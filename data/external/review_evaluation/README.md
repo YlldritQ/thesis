@@ -30,6 +30,12 @@ own manifest, checked by `tests/unit/test_operating_points.py`.
 **Sources and personal data.** The records come from the public OSHP register
 and public procurement documents. Names of economic operators are part of the
 public register. Text snippets quoted from complaint documents in
-`registration/audit/alias-document-results*.json` include business contact
-details printed in those documents; they are evidence for identity matching
-only and are not used as features.
+`registration/audit/alias-document-results*.json` are evidence for identity
+matching only and are not used as features. Two of those snippets quote the
+complainant block of a complaint form; the contact details printed there
+(telephone number, e-mail address, street address and the name of the
+company's representative) are replaced by `[redacted]` in this repository,
+while the name of the complaining operator, which the register publishes, is
+kept. A sole proprietorship (B.I.) is registered under its owner's name, so
+some operator names contain a person's name; they appear only as operator
+names, as the register and the award data publish them.

@@ -15,6 +15,17 @@ regenerated from that release; hand-typed figures in `docs/methodology.md`
 were recomputed on 14 November. A version number for this generation has not
 been assigned yet.
 
+### Publikimi në GitHub — 10 dhjetor 2026
+
+- Dy skedarët e auditimit `registration/audit/alias-document-results.json`
+  dhe `alias-document-results-with-ocr.json` u shtuan në repo pa të dhënat e
+  kontaktit: numri i telefonit, adresa elektronike, adresa dhe emri i
+  përfaqësuesit, të cituara nga dy formularë ankese, janë zëvendësuar me
+  `[redacted]`. Emri i operatorit ekonomik ankues, të cilin e publikon
+  regjistri i OSHP-së, është ruajtur. U përditësuan vlerat SHA-256 në
+  `artifact-manifest.json`, shënimi për burimet dhe të dhënat personale dhe
+  pjesa «Privatësia» te `docs/responsible_use.md`.
+
 ### Gjuha sipas përdorimit në Kosovë dhe përgatitja për prezantim — 6 dhjetor 2026
 
 - Terminologjia e panelit (11 faqe), e README-së dhe e dokumenteve në shqip u
