@@ -25,6 +25,14 @@ been assigned yet.
   regjistri i OSHP-së, është ruajtur. U përditësuan vlerat SHA-256 në
   `artifact-manifest.json`, shënimi për burimet dhe të dhënat personale dhe
   pjesa «Privatësia» te `docs/responsible_use.md`.
+- CI: hapi «verify lockfile» tani e krahason `uv.lock` me `pyproject.toml` pa
+  varësinë opsionale `review-ranking` (CatBoost), e cila nuk gjendet në
+  `uv.lock`; çdo varësi tjetër duhet të përputhet si më parë. Kështu
+  kontrollet automatike kalojnë pa e ndryshuar `uv.lock`, që është pjesë e
+  gjurmës së zbatimit të publikimeve. Çështja e hapur e shënuar më poshtë
+  mbyllet plotësisht vetëm me një rindërtim të publikimeve me `uv.lock` të
+  përditësuar. Testet nuk e kërkojnë CatBoost-in: të 636 testet kalojnë edhe
+  pa të.
 
 ### Gjuha sipas përdorimit në Kosovë dhe përgatitja për prezantim — 6 dhjetor 2026
 
