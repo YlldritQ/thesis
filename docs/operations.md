@@ -150,7 +150,7 @@ only; downstream results then require rebuilding when the source changes.
 `pipeline bronze --force` also forces a fresh download and extraction. These
 commands are maintenance operations, not prerequisites for opening the dashboard.
 
-## Docker and scheduling
+## Airflow and Docker
 
 Restore the raw JSONL before starting the Compose app:
 
@@ -167,8 +167,56 @@ dataset by itself.
 30 seconds; a healthy process does not prove that a page can read its data.
 Use the page tests or open the dashboard to verify that separately.
 
-`airflow_dags/` is an optional orchestration example. It is not started by the
-Compose app and does not make this submitted snapshot a live monitoring service.
+Start the Airflow 3.4 local scheduler and UI separately from the demo.
+
+```bash
+docker compose --profile airflow up --build -d --wait airflow
+docker compose exec -T airflow airflow dags unpause kosovo_procurement_pipeline
+docker compose exec -T airflow airflow dags list-runs kosovo_procurement_pipeline
+```
+
+The local UI listens on `127.0.0.1:8081`. Airflow standalone manages a local
+metadata database and creates its login on first start. Its persistent
+`simple_auth_manager_passwords.json.generated` file in `AIRFLOW_HOME` holds
+the generated password. For a shared deployment, use the same DAG with a
+managed metadata database and the deployment's access controls. [Airflow Quick Start](https://airflow.apache.org/docs/apache-airflow/stable/start.html)
+
+The DAG runs daily at 07:30 Europe/Berlin with catchup disabled and one active
+run at a time. The KRPP capture task anchors the deadline windows to the run
+date. Source timeouts fail that task for retry and retain any successful
+captures from the same attempt. Archived KRPP releases are screened under the
+current policy even if a live request fails. A changed OCP archive runs
+Bronze, Silver, Gold and the review export as visible tasks. When a verified
+local mirror is current and the review policy has changed, Airflow refreshes
+the review export using that mirror. Benchmarking and refitting are
+reproducible study commands.
+
+`capture_bid_records` revisits up to 50 stored procurement numbers per run,
+fetching the public `Bid` and `Award` endpoints into the same SQLite evidence
+store. Successful responses become eligible again after 24 hours; failures
+remain eligible, with the oldest attempted tenders processed first. It runs
+even if release capture fails. The final `complete_source_capture` dependency
+ensures that a successful bid task cannot conceal a failed release task.
+Exact response bytes, hashes, observation times and empty/error/access-denied
+states are retained. Each run exports source packets under `bid-cases/`.
+These packets require source interpretation before the bid assessment API can
+use them; opaque status codes are not treated as verified qualification.
+
+Compose mounts the thesis snapshot read-only. Airflow metadata and the evidence
+store use separate persistent volumes. `THESIS_AIRFLOW_STATE_DIR` and
+`THESIS_REVIEW_STATE_DIR` can point to existing host directories. Set
+`THESIS_AIRFLOW_UID` to the owner of those directories when needed. Keep the
+same settings when recreating the service. The data subprocess uses the
+project's lockfile environment at `/app/.venv`.
+
+Run an exact manual recheck and inspect its task states through Airflow.
+
+```bash
+docker compose exec -T airflow airflow dags trigger kosovo_procurement_pipeline \
+  --run-id verify_krpp --conf '{"tender_number":"TK-26-8752-1-3-6"}'
+docker compose exec -T airflow airflow tasks states-for-dag-run \
+  kosovo_procurement_pipeline verify_krpp
+```
 
 ## Troubleshooting and maintenance
 

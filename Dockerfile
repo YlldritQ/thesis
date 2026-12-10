@@ -43,6 +43,7 @@ COPY --from=builder /app/.venv /app/.venv
 # Copy application code (Streamlit, Airflow DAG, docs, tests)
 WORKDIR /app
 COPY src/thesis ./src/thesis
+COPY src/procurement_review ./src/procurement_review
 COPY streamlit_app ./streamlit_app
 COPY airflow_dags ./airflow_dags
 COPY docs ./docs

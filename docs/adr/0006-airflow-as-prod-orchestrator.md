@@ -1,54 +1,21 @@
-# ADR-0006: Airflow for production orchestration; lightweight DAG runner locally
+# ADR-0006 — Airflow as the scheduled orchestrator
 
-* **Status:** Accepted
-* **Date:** 2026-04; amended 2026-07
+**Status** Accepted and implemented
 
-## Context
+Airflow owns the daily procurement data workflow. One DAG checks the OCP
+mirror and captures current KRPP releases on independent branches. An OCP
+change runs Bronze, Silver, Gold and review publication as separate tasks.
+Airflow records the state, logs and retry history for each task.
 
-The repository needs to demonstrate scheduled deployment while remaining
-usable ad hoc during development, demos, and debugging. Airflow carries a
-metadata DB, scheduler, and webserver; forcing it into the local loop would
-add friction. The submitted system remains a static snapshot, and the full
-checkpointed benchmark is materially slower than the transformation stages.
+The DAG calls the existing project commands through a separate, lockfile-based
+Python environment. Local CLI runs remain available for reproducibility and
+debugging. Model selection and refitting are study runs on fixed input versions.
+The Streamlit demo reads the pinned results and uses the same review policy as
+the daily processing workflow.
 
-## Decision
+The local Compose profile is a single-machine Airflow setup. A shared
+installation can deploy the DAG in its existing Airflow environment with a
+writable evidence directory and the project's Python environment. Parquet
+keeps the normalized tables portable as compute needs change.
 
-Provide **two execution paths** that share the *same* CLI:
-
-1. **Local: `thesis.pipeline.dag.run_dag()`** — a small custom DAG
-   runner that:
-   * declares each task's inputs and outputs,
-   * skips stages whose release manifests still validate against the current
-     inputs, code, configuration and runtime,
-   * supports `--only`, `--from`, `--force`,
-   * has zero external dependencies.
-
-2. **Production: `airflow_dags/kosovo_procurement.py`** — an Airflow
-   DAG of `BashOperator`s, each running `python -m thesis pipeline …`.
-   The DAG ships in this repo but Airflow is **not** a dependency of
-   `pyproject.toml` — it's the worker image's responsibility.
-
-Both paths invoke the same CLI subcommands, so local and scheduled execution
-use the same stage implementations. The canonical sequence is
-bronze → silver → gold/`tender_features` → benchmark → ML/`tender_summary`.
-The Airflow example appends a standalone DQ evidence task; the producing
-silver and ML stages already enforce their pre-publication DQ gates.
-
-## Consequences
-
-**Positive:**
-
-* Local dev stays instant (no Airflow infra to spin up).
-* Production gets retries, alerts, scheduling, dependency graphs.
-* The CLI is the contract between the two — adding a new stage
-  changes the CLI once and both paths pick it up.
-
-**Negative:**
-
-* Two orchestration layers must be kept in sync. Both are thin wrappers around
-  the same CLI, but a new stage still requires editing both task graphs.
-
-## Migration plan if scale outgrows the local runner
-
-Replace `dag.run_dag()` with a Prefect or Dagster runner using the same
-task definitions. The CLI stays. The Airflow DAG stays.
+[Run the pipeline](../operations.md#airflow-and-docker)
