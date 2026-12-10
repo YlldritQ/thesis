@@ -2,6 +2,7 @@
 #   docker compose up app          - launch Streamlit on http://localhost:8501
 #   docker compose run pipeline    - run the full pipeline once
 #   docker compose run shell       - drop into a Python shell with the package installed
+#   docker compose --profile airflow up --build -d airflow - start local Airflow
 
 services:
   app:
@@ -40,3 +41,46 @@ services:
     entrypoint: ["python"]
     stdin_open: true
     tty: true
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: kosovo-procurement-thesis:airflow-local
+    profiles: ["airflow"]
+    user: "${THESIS_AIRFLOW_UID:-50000}:0"
+    command: ["standalone"]
+    ports: ["127.0.0.1:${THESIS_AIRFLOW_PORT:-8081}:8080"]
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /app/airflow_dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      THESIS_PROJECT_ROOT: /app
+      THESIS_PYTHON: /app/.venv/bin/python
+      THESIS_REVIEW_DIR: /review-state
+      THESIS_DATA_DIR: /data
+    volumes:
+      - ${THESIS_AIRFLOW_STATE_DIR:-airflow-state}:/opt/airflow
+      - ${THESIS_REVIEW_STATE_DIR:-review-state}:/review-state
+      - ./airflow_dags:/app/airflow_dags:ro
+      - ./src:/app/src:ro
+      - ./data:/data:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import json, urllib.request;
+          health = json.load(urllib.request.urlopen('http://127.0.0.1:8080/api/v2/monitor/health', timeout=5));
+          assert all(health[name]['status'] == 'healthy' for name in ('metadatabase', 'scheduler', 'dag_processor', 'triggerer'))
+      interval: 15s
+      timeout: 10s
+      start_period: 45s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  airflow-state:
+  review-state:

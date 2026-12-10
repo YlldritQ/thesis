@@ -1,108 +1,148 @@
-"""Airflow DAG: kosovo_procurement_pipeline.
-
-Production deployment delegates to the same Typer CLI used locally, so the
-DAG stays tiny — pipeline-stage BashOperator wrappers + a DQ smoke test.
-
-The DAG is *idempotent*: bronze checks the remote publication on every run and
-promotes it only when validated content changes; downstream stages are
-deterministic and safe to rebuild from the canonical snapshot.
-
-To deploy:
-1. ``pip install apache-airflow`` in the Airflow worker image (not in
-   this project's pyproject — Airflow drags in 100+ deps).
-2. Sym-link ``airflow_dags/`` into your Airflow ``dags_folder``.
-3. Set the Airflow Variable / env var ``THESIS_PROJECT_ROOT`` to the
-   repo path on the worker.
-
-For a thesis-grade deployment the Variables can be set once via:
-
-    airflow variables set thesis_project_root /opt/kosovo-procurement-thesis
-"""
+"""Daily Airflow ingestion and review pipeline for the two procurement sources."""
 
 from __future__ import annotations
 
+import json
 import os
-from datetime import datetime, timedelta
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 try:
-    from airflow import DAG
-    from airflow.operators.bash import BashOperator
-except ImportError:  # pragma: no cover
-    # Airflow is intentionally NOT a hard dependency of this repo.
-    # The DAG file imports cleanly anywhere; it just can't be parsed
-    # by Airflow itself unless Airflow is installed in the worker.
-    DAG = None  # type: ignore[assignment]
-    BashOperator = None  # type: ignore[assignment]
-
-PROJECT_ROOT = os.environ.get("THESIS_PROJECT_ROOT", "/opt/kosovo-procurement-thesis")
-
-default_args = {
-    "owner": "data-engineering",
-    "depends_on_past": False,
-    "email_on_failure": True,
-    "retries": 1,
-    "retry_delay": timedelta(minutes=5),
-    "execution_timeout": timedelta(minutes=30),
-}
+    from airflow.sdk import DAG, Param, get_current_context, task
+except ModuleNotFoundError as exc:  # The thesis environment does not require Airflow.
+    if exc.name != "airflow":
+        raise
+    DAG = None
+else:
+    import pendulum
 
 
-def _bash(cmd: str) -> str:
-    """Run a CLI command from the project root with logging-friendly output."""
-    return (
-        f"set -euo pipefail; "
-        f"cd {PROJECT_ROOT} && "
-        f"THESIS_LOG_FORMAT=json THESIS_LOG_LEVEL=INFO "
-        f"{cmd}"
+def _run_module(module: str, *args: str, mirror: bool = False, read_json: bool = False) -> dict:
+    project = Path(os.environ.get("THESIS_PROJECT_ROOT", Path(__file__).resolve().parents[1]))
+    python = os.environ.get("THESIS_PYTHON", str(project / ".venv" / "bin" / "python"))
+    state = Path(os.environ.get("THESIS_REVIEW_DIR", Path.home() / ".thesis-review"))
+    mirror_data = state / "ocp-mirror"
+    env = {**os.environ, "THESIS_LOG_FORMAT": "json"}
+    if mirror:
+        if mirror_data.resolve() == Path(env.get("THESIS_DATA_DIR", project / "data")).resolve():
+            raise ValueError("The live mirror directory must differ from the thesis dataset")
+        env["THESIS_DATA_DIR"] = str(mirror_data)
+    if module in {"procurement_review.refresh", "procurement_review.bid_capture"}:
+        args = ("--store", str(state / "krpp-evidence.sqlite3"), *args)
+        if module == "procurement_review.refresh" and "--skip-mirror" not in args:
+            args += ("--mirror-data", str(mirror_data))
+        if module == "procurement_review.bid_capture":
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            args += ("--export-dir", str(state / "bid-cases" / stamp))
+    result = subprocess.run(
+        [python, "-m", module, *args],
+        cwd=project,
+        env=env,
+        stdout=subprocess.PIPE if read_json else None,
+        text=True,
+        check=False,
+        # Leave Airflow time to terminate the task cleanly if a child hangs.
+        timeout=timedelta(minutes=25).total_seconds(),
     )
+    if read_json:
+        print(result.stdout, end="")
+    result.check_returncode()
+    return json.loads(result.stdout) if read_json else {}
 
 
 if DAG is not None:
     with DAG(
         dag_id="kosovo_procurement_pipeline",
-        description="Kosovo OCDS bronze→silver→gold→exploratory-ranking pipeline",
-        default_args=default_args,
-        schedule="0 4 * * *",  # 04:00 UTC daily
-        start_date=datetime(2026, 1, 1),
+        description="Capture KRPP releases and build review data when the OCP mirror changes",
+        start_date=pendulum.datetime(2026, 1, 1, tz="Europe/Berlin"),
+        schedule="30 7 * * *",
         catchup=False,
         max_active_runs=1,
-        tags=["thesis", "ocds", "kosovo", "anomaly-ranking"],
+        default_args={
+            "owner": "data-engineering",
+            "retries": 1,
+            "retry_delay": timedelta(minutes=5),
+            "execution_timeout": timedelta(minutes=30),
+        },
+        params={
+            "tender_number": Param(
+                None,
+                type=["null", "string"],
+                minLength=1,
+                description="Optional exact KRPP tender number for a manual recheck",
+            )
+        },
+        tags=["ocds", "kosovo", "review"],
     ) as dag:
-        bronze = BashOperator(
-            task_id="bronze_check_updates",
-            bash_command=_bash("python -m thesis pipeline check-updates"),
-        )
 
-        silver = BashOperator(
-            task_id="silver_build",
-            bash_command=_bash("python -m thesis pipeline silver"),
-        )
+        @task
+        def capture_krpp_releases() -> dict:
+            context = get_current_context()
+            tender_number = context["params"]["tender_number"]
+            if tender_number is not None:
+                selector = ("--tender-number", tender_number)
+            else:
+                anchor = context.get("data_interval_end") or context["dag_run"].run_after
+                selector = (
+                    "--as-of",
+                    pendulum.instance(anchor).in_timezone("Europe/Berlin").to_date_string(),
+                )
+            return _run_module(
+                "procurement_review.refresh", "--skip-mirror", *selector, read_json=True
+            )
 
-        gold = BashOperator(
-            task_id="gold_build",
-            bash_command=_bash("python -m thesis pipeline gold"),
-        )
+        @task(trigger_rule="all_done")
+        def capture_bid_records() -> dict:
+            # Bids and decisions can appear after the original tender deadline.
+            # Revisit stored tenders even if today's release endpoint failed.
+            context = get_current_context()
+            number = context["params"]["tender_number"]
+            selector = ("--tender-number", number) if number else ("--pending", "--limit", "50")
+            return _run_module("procurement_review.bid_capture", *selector, read_json=True)
 
-        benchmark = BashOperator(
-            task_id="benchmark_model_selection",
-            bash_command=_bash("python -m thesis pipeline benchmark"),
-            # Full checkpointed election is intentionally slower than routine
-            # transformation tasks; stale champions are rejected by ML.
-            execution_timeout=timedelta(hours=4),
-        )
+        @task(trigger_rule="none_failed_min_one_success")
+        def complete_source_capture() -> None:
+            # A successful all_done bid task must not mask a failed release task
+            # when Airflow determines the DAG result from terminal task states.
+            pass
 
-        ml = BashOperator(
-            task_id="ml_train_score",
-            bash_command=_bash("python -m thesis pipeline ml"),
-        )
+        @task.branch
+        def check_ocp_mirror() -> str | None:
+            result = _run_module(
+                "procurement_review.refresh", "--mirror-check-only", read_json=True
+            )
+            mirror = result["mirror"]
+            if mirror["status"] == "verify_download":
+                return "build_bronze"
+            if mirror["review_priorities_stale"]:
+                return "publish_review_priorities"
+            return None
 
-        dq = BashOperator(
-            task_id="dq_run",
-            bash_command=_bash("python -m thesis dq run"),
-        )
+        @task
+        def build_bronze() -> None:
+            _run_module("thesis", "pipeline", "run", "--only", "bronze", mirror=True)
 
-        validate_releases = BashOperator(
-            task_id="validate_release_chain",
-            bash_command=_bash("python -m thesis pipeline validate-releases"),
-        )
+        @task
+        def build_silver() -> None:
+            _run_module("thesis", "pipeline", "run", "--only", "silver", mirror=True)
 
-        bronze >> silver >> gold >> benchmark >> ml >> dq >> validate_releases
+        @task
+        def build_gold() -> None:
+            _run_module("thesis", "pipeline", "run", "--only", "gold", mirror=True)
+
+        @task(trigger_rule="none_failed_min_one_success")
+        def publish_review_priorities() -> dict:
+            return _run_module(
+                "procurement_review.refresh", "--publish-mirror", mirror=True, read_json=True
+            )
+
+        releases = capture_krpp_releases()
+        bids = capture_bid_records()
+        captured = complete_source_capture()
+        releases >> bids >> captured
+        releases >> captured
+        mirror_check = check_ocp_mirror()
+        publish = publish_review_priorities()
+        mirror_check >> build_bronze() >> build_silver() >> build_gold() >> publish
+        mirror_check >> publish
