@@ -68,9 +68,297 @@ def test_truncated_http_response_is_recorded_without_losing_other_observations()
     with closing(sqlite3.connect(":memory:")) as conn:
         conn.executescript(capture.SCHEMA)
         result = capture.capture_many(conn, ["x-25-1"], fetcher=fetcher, interval=0)
-        assert [row["status"] for row in result] == ["source_error", "observed_empty"]
+        # The broken transfer is requested once more; both attempts are kept.
+        assert [(row["endpoint"], row["status"]) for row in result] == [
+            ("Bid", "source_error"),
+            ("Award", "observed_empty"),
+            ("Bid", "source_error"),
+        ]
         assert result[0]["response_sha256"] is None
-        assert conn.execute("SELECT count(*) FROM bid_capture_check").fetchone()[0] == 2
+        assert conn.execute("SELECT count(*) FROM bid_capture_check").fetchone()[0] == 3
+
+
+def test_a_request_that_failed_in_transit_is_made_once_more_with_more_time():
+    calls = []
+
+    def slow_then_fine(request, *, timeout):
+        calls.append(("Bid", timeout))
+        if len(calls) == 1:
+            raise TimeoutError("The read operation timed out")
+        return Reply(b'[{"tenderNumber":"x-25-1","id":"1"}]', request.full_url)
+
+    def server_error(request, *, timeout):
+        calls.append(("Award", timeout))
+        raise HTTPError(request.full_url, 500, "Internal Server Error", {}, io.BytesIO(b""))
+
+    def fetcher(number, endpoint, *, timeout):
+        opener = slow_then_fine if endpoint == "Bid" else server_error
+        return capture.fetch(number, endpoint, timeout=timeout, opener=opener)
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(capture.SCHEMA)
+        checks = capture.capture_many(conn, ["x-25-1"], workers=1, fetcher=fetcher, interval=0)
+        assert [(row["endpoint"], row["status"]) for row in checks] == [
+            ("Bid", "source_error"),
+            ("Award", "source_error"),
+            ("Bid", "observed"),
+            ("Award", "source_error"),
+        ]
+        # The second attempt waits twice as long, and there is no third one.
+        assert calls == [("Bid", 30), ("Award", 30), ("Bid", 60), ("Award", 60)]
+        assert all("transient" not in row for row in checks)
+        assert conn.execute("SELECT count(*) FROM bid_capture_check").fetchone()[0] == 4
+        assert capture.latest(conn, "x-25-1")["Bid"]["status"] == "observed"
+        assert capture.summarize(checks, jobs=2) == {
+            "requested": 2,
+            "unanswered": 1,
+            "access_denied": 0,
+            "not_requested": 0,
+            "endpoints_without_answer": ["Award"],
+        }
+        # Twice the first waiting time, but never more than the longest one allowed.
+        for first, second in ((20, 40), (45, capture.MAX_TIMEOUT)):
+            calls.clear()
+            capture.capture_many(
+                conn, ["x-25-1"], workers=1, timeout=first, fetcher=fetcher, interval=0
+            )
+            assert [timeout for _, timeout in calls] == [first, first, second, second]
+
+
+def test_a_rejected_answer_or_a_refusal_is_not_requested_again():
+    calls = []
+
+    def fetcher(number, endpoint, *, timeout):
+        calls.append(endpoint)
+        if endpoint == "Bid":
+            return observed(b'[{"tenderNumber":"another"}]', endpoint)
+
+        def denied(request, **kwargs):
+            raise HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO(b"Sign in"))
+
+        return capture.fetch(number, endpoint, opener=denied)
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(capture.SCHEMA)
+        checks = capture.capture_many(conn, ["x-25-1"], workers=1, fetcher=fetcher, interval=0)
+        assert calls == ["Bid", "Award"]
+        assert [row["status"] for row in checks] == ["source_error", "access_denied"]
+    assert capture.fetch("x-25-1", "Bid", opener=response(b"[]"))["transient"] is False
+    with pytest.raises(ValueError, match="timeout"):
+        capture.fetch("x-25-1", "Bid", timeout=61)
+
+
+def test_no_request_starts_after_the_time_budget_and_the_worklist_order_is_kept():
+    clock = [0.0]
+
+    def fetcher(number, endpoint, *, timeout):
+        clock[0] += 40  # every answer takes forty seconds
+        return capture.fetch(number, endpoint, opener=response(b"[]"))
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(capture.SCHEMA)
+        checks = capture.capture_many(
+            conn,
+            ["c-25-3", "a-25-1", "C-25-3", "b-25-2"],
+            workers=1,
+            fetcher=fetcher,
+            interval=0,
+            time_budget=100,
+            clock=lambda: clock[0],
+        )
+        # Requests start at 0, 40 and 80 seconds; the fourth would start at 120.
+        assert [(row["tender_number"], row["endpoint"]) for row in checks] == [
+            ("c-25-3", "Bid"),
+            ("c-25-3", "Award"),
+            ("a-25-1", "Bid"),
+        ]
+        assert conn.execute("SELECT count(*) FROM bid_capture_check").fetchone()[0] == 3
+        assert capture.summarize(checks, jobs=6) == {
+            "requested": 3,
+            "unanswered": 0,
+            "access_denied": 0,
+            "not_requested": 3,
+            "endpoints_without_answer": [],
+        }
+        # What was not requested is not recorded, so it stays on the worklist.
+        assert capture.latest(conn, "b-25-2") == {}
+        with pytest.raises(ValueError, match="concurrency"):
+            capture.capture_many(conn, ["a-25-1"], time_budget=0)
+    # The Airflow task stops the program after 25 minutes; the last request ends before that.
+    assert capture.PENDING_BUDGET + capture.MAX_TIMEOUT < 25 * 60
+
+
+def test_second_attempts_stop_at_the_time_budget_too():
+    clock, calls = [0.0], []
+
+    def broken(request, **kwargs):
+        raise TimeoutError("The read operation timed out")
+
+    def fetcher(number, endpoint, *, timeout):
+        calls.append((number, endpoint, timeout))
+        clock[0] += 40  # every request fails after forty seconds
+        return capture.fetch(number, endpoint, timeout=timeout, opener=broken)
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(capture.SCHEMA)
+        checks = capture.capture_many(
+            conn,
+            ["a-25-1", "b-25-2"],
+            workers=1,
+            fetcher=fetcher,
+            interval=0,
+            time_budget=200,
+            clock=lambda: clock[0],
+        )
+        # Four first attempts end at 160 seconds. One second attempt starts then; the next
+        # would start at 200 seconds, exactly when the budget is used up, and is not made.
+        assert calls == [
+            ("a-25-1", "Bid", 30),
+            ("a-25-1", "Award", 30),
+            ("b-25-2", "Bid", 30),
+            ("b-25-2", "Award", 30),
+            ("a-25-1", "Bid", 60),
+        ]
+        assert len(checks) == 5
+        assert conn.execute("SELECT count(*) FROM bid_capture_check").fetchone()[0] == 5
+        summary = capture.summarize(checks, jobs=4)
+        assert summary["requested"] == 4 and summary["unanswered"] == 4
+        assert summary["endpoints_without_answer"] == ["Award", "Bid"]
+
+
+def test_request_starts_are_spaced_and_a_start_past_the_budget_is_not_made():
+    clock, starts = [0.0], []
+
+    def fetcher(number, endpoint, *, timeout):
+        starts.append(clock[0])  # the answer itself takes no time
+        return capture.fetch(number, endpoint, opener=response(b"[]"))
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(capture.SCHEMA)
+        checks = capture.capture_many(
+            conn,
+            ["a-25-1", "b-25-2", "c-25-3"],
+            workers=1,
+            fetcher=fetcher,
+            interval=2,
+            time_budget=7,
+            clock=lambda: clock[0],
+            sleep=lambda seconds: clock.__setitem__(0, clock[0] + seconds),
+        )
+        # One start every two seconds. The fifth would start at eight seconds, after the
+        # budget of seven, although the clock still shows six when it is planned.
+        assert starts == [0, 2, 4, 6] and len(checks) == 4
+
+
+def test_a_daily_run_fails_for_a_refusal_a_silent_endpoint_or_mostly_missing_answers():
+    def summary(**changes):
+        return {
+            "requested": 10,
+            "unanswered": 0,
+            "access_denied": 0,
+            "not_requested": 0,
+            "endpoints_without_answer": [],
+        } | changes
+
+    # The daily worklist keeps unanswered requests for the next run.
+    assert not capture.run_failed(summary(unanswered=5), strict=False)
+    assert capture.run_failed(summary(unanswered=6), strict=False)
+    assert capture.run_failed(summary(unanswered=1, access_denied=1), strict=False)
+    # An endpoint that answered for no tender at all is an outage, not a slow day.
+    silent_bid = capture.summarize(
+        [
+            {"tender_number": number, "endpoint": endpoint, "status": status}
+            for number in ("a-25-1", "b-25-2", "c-25-3")
+            for endpoint, status in (("Bid", "source_error"), ("Award", "observed_empty"))
+        ],
+        jobs=6,
+    )
+    assert silent_bid["unanswered"] == 3 and silent_bid["endpoints_without_answer"] == ["Bid"]
+    assert capture.run_failed(silent_bid, strict=False)
+    assert not capture.run_failed(summary(not_requested=40), strict=False)
+    assert capture.run_failed(summary(requested=0, not_requested=4), strict=False)
+    assert not capture.run_failed(summary(requested=0), strict=False)
+    # A request for named tenders needs every answer.
+    assert not capture.run_failed(summary(), strict=True)
+    assert capture.run_failed(summary(unanswered=1), strict=True)
+    assert capture.run_failed(summary(not_requested=1), strict=True)
+
+
+def test_command_line_applies_the_daily_rule_and_the_strict_rule(tmp_path, monkeypatch, capsys):
+    store = tmp_path / "evidence.sqlite3"
+    seen = {}
+
+    def one_of_four_unanswered(connection, numbers, **options):
+        seen.update(options, numbers=list(numbers))
+        return [
+            {"tender_number": number, "endpoint": endpoint, "status": status}
+            for number, endpoint, status in (
+                ("a-25-1", "Bid", "source_error"),
+                ("a-25-1", "Award", "observed_empty"),
+                ("b-25-2", "Bid", "observed"),
+                ("b-25-2", "Award", "observed_empty"),
+            )
+        ]
+
+    monkeypatch.setattr(capture, "capture_many", one_of_four_unanswered)
+    worklist = ["a-25-1", "b-25-2", "c-25-3", "C-25-3"]  # the third is never requested
+    monkeypatch.setattr(capture, "pending", lambda *args, **kwargs: worklist)
+    monkeypatch.setattr("sys.argv", ["bid_capture", "--store", str(store), "--pending"])
+    capture.main()
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["summary"] == {
+        "requested": 4,
+        "unanswered": 1,
+        "access_denied": 0,
+        "not_requested": 2,
+        "endpoints_without_answer": [],
+    }
+    assert seen["time_budget"] == capture.PENDING_BUDGET and seen["timeout"] == capture.TIMEOUT
+    assert capture.PENDING_BUDGET == 18 * 60
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "bid_capture",
+            "--store",
+            str(store),
+            "--pending",
+            "--time-budget",
+            "100",
+            "--timeout",
+            "45",
+        ],
+    )
+    capture.main()
+    assert seen["time_budget"] == 100 and seen["timeout"] == 45
+    capsys.readouterr()
+    monkeypatch.setattr(
+        "sys.argv", ["bid_capture", "--store", str(store), "--pending", "--time-budget", "0"]
+    )
+    with pytest.raises(SystemExit, match="2"):
+        capture.main()
+    capsys.readouterr()
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "bid_capture",
+            "--store",
+            str(store),
+            "--tender-number",
+            "a-25-1",
+            "--tender-number",
+            "b-25-2",
+        ],
+    )
+    with pytest.raises(SystemExit, match="1"):
+        capture.main()
+    assert seen["time_budget"] is None and seen["numbers"] == ["a-25-1", "b-25-2"]
+    capsys.readouterr()
+    monkeypatch.setattr(
+        "sys.argv", ["bid_capture", "--store", str(store), "--pending", "--timeout", "90"]
+    )
+    with pytest.raises(SystemExit, match="2"):
+        capture.main()
 
 
 def test_access_denied_redirect_and_oversize_do_not_become_bid_data(monkeypatch):

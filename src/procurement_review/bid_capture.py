@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException, HTTPSConnection
+from itertools import repeat
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -26,6 +27,17 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 API = "https://ocdskrpp.rks-gov.net/krppAPI"
 ENDPOINTS = ("Bid", "Award")
 MAX_BYTES = 8 * 1024 * 1024
+# The source often needs ten to thirty seconds for one answer, sometimes more.
+# The limit applies to each wait for data, not to the whole transfer.
+TIMEOUT = 30
+MAX_TIMEOUT = 60
+# The daily worklist stops starting requests after 18 minutes; the Airflow task
+# stops its subprocess after 25. A request that starts just before the limit
+# and waits out a full time limit still ends before that.
+PENDING_BUDGET = 18 * 60
+# A daily run fails only if more than this share of its requests stays unanswered.
+FAILED_SHARE_LIMIT = 0.5
+ANSWERED = {"observed", "observed_empty"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS bid_response (
     sha256 TEXT PRIMARY KEY,
@@ -85,10 +97,15 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(number: str, endpoint: str, *, timeout: float = 12, opener=None) -> dict:
-    """One bounded request, retaining actual bytes even for a malformed response."""
+def fetch(number: str, endpoint: str, *, timeout: float = TIMEOUT, opener=None) -> dict:
+    """One bounded request, retaining actual bytes even for a malformed response.
+
+    ``transient`` marks a failure in transit or a server error, which a second
+    request may get past. An answer that arrived and was rejected is not
+    transient: it would be rejected again.
+    """
     number = tender_number(number)
-    if endpoint not in ENDPOINTS or not 0 < timeout <= 60:
+    if endpoint not in ENDPOINTS or not 0 < timeout <= MAX_TIMEOUT:
         raise ValueError("Unsupported endpoint or timeout")
     url = f"{API}/{endpoint}?{urlencode({'tenderNumber': number})}"
     result = {
@@ -100,6 +117,7 @@ def fetch(number: str, endpoint: str, *, timeout: float = 12, opener=None) -> di
         "record_count": None,
         "detail": None,
         "body": None,
+        "transient": False,
     }
     request = Request(
         url, headers={"Accept": "application/json", "User-Agent": "Procurement-study/1.0"}
@@ -129,7 +147,7 @@ def fetch(number: str, endpoint: str, *, timeout: float = 12, opener=None) -> di
                     raise ValueError("Response contains a different procurement number")
         result.update(status="observed" if rows else "observed_empty", record_count=len(rows))
     except HTTPError as exc:
-        result.update(http_status=exc.code, detail=f"HTTP {exc.code}")
+        result.update(http_status=exc.code, detail=f"HTTP {exc.code}", transient=exc.code >= 500)
         if exc.code in (401, 403):
             result["status"] = "access_denied"
         try:
@@ -139,8 +157,10 @@ def fetch(number: str, endpoint: str, *, timeout: float = 12, opener=None) -> di
                 result["body"] = body
         except (OSError, HTTPException):
             result["detail"] += "; error response body unavailable"
-    except (URLError, TimeoutError, OSError, HTTPException, ValueError) as exc:
+    except ValueError as exc:
         result["detail"] = str(exc)
+    except (URLError, TimeoutError, OSError, HTTPException) as exc:
+        result.update(detail=str(exc), transient=True)
     # Time is when the response was actually observed, never a document's date.
     result["observed_at"] = utc_text(datetime.now(timezone.utc))
     result["response_sha256"] = (
@@ -248,32 +268,88 @@ def capture_many(
     numbers: list[str],
     *,
     workers: int = 2,
-    timeout: float = 12,
+    timeout: float = TIMEOUT,
     fetcher=fetch,
     interval: float = 0.5,
+    time_budget: float | None = None,
+    clock=time.monotonic,
+    sleep=time.sleep,
 ) -> list[dict]:
-    """Fetch concurrently, rate-limit request starts, write SQLite in one thread."""
-    if not 1 <= workers <= 4 or interval < 0:
+    """Fetch concurrently, rate-limit request starts, write SQLite in one thread.
+
+    Tenders are taken in the order given. A request that failed in transit or
+    with a server error is made once more, with twice the waiting time (at
+    most ``MAX_TIMEOUT``), after every other request has had its turn. No
+    request starts once ``time_budget`` seconds have passed; a request that
+    never started is not recorded and stays on the worklist. Every request
+    made is recorded, so a retried one appears twice.
+    """
+    if not 1 <= workers <= 4 or interval < 0 or (time_budget is not None and time_budget <= 0):
         raise ValueError("Invalid request concurrency")
     jobs = [
         (number, endpoint)
-        for number in sorted({tender_number(n) for n in numbers})
+        for number in dict.fromkeys(tender_number(n) for n in numbers)
         for endpoint in ENDPOINTS
     ]
     lock = threading.Lock()
     next_start = 0.0
+    stop_at = None if time_budget is None else clock() + time_budget
 
-    def run(job):
+    def run(job, waiting_time):
         nonlocal next_start
         with lock:
-            wait = max(0, next_start - time.monotonic())
-            next_start = max(next_start, time.monotonic()) + interval
-        if wait:
-            time.sleep(wait)
-        return fetcher(*job, timeout=timeout)
+            now = clock()
+            start = max(next_start, now)
+            if stop_at is not None and start >= stop_at:
+                return None
+            next_start = start + interval
+        if start > now:
+            sleep(start - now)
+        return fetcher(*job, timeout=waiting_time)
 
+    checks = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        return [record(connection, result) for result in pool.map(run, jobs)]
+        for waiting_time in (timeout, min(2 * timeout, MAX_TIMEOUT)):
+            again = []
+            for job, result in zip(jobs, pool.map(run, jobs, repeat(waiting_time))):
+                if result is None:
+                    continue
+                if result.pop("transient", False):
+                    again.append(job)
+                checks.append(record(connection, result))
+            jobs = again
+    return checks
+
+
+def summarize(checks: list[dict], jobs: int) -> dict:
+    """Where each requested tender and endpoint stands after its last attempt."""
+    final = {(row["tender_number"], row["endpoint"]): row["status"] for row in checks}
+    answered = {endpoint for (_, endpoint), status in final.items() if status in ANSWERED}
+    return {
+        "requested": len(final),
+        "unanswered": sum(status not in ANSWERED for status in final.values()),
+        "access_denied": sum(status == "access_denied" for status in final.values()),
+        "not_requested": max(0, jobs - len(final)),
+        "endpoints_without_answer": sorted({endpoint for _, endpoint in final} - answered),
+    }
+
+
+def run_failed(summary: dict, *, strict: bool) -> bool:
+    """Whether the run ends as failed.
+
+    A request for named tenders is strict: every answer must be there. The
+    daily worklist keeps unanswered requests for the next run, so it fails only
+    when access is refused, when nothing at all could be requested, when one
+    of the two endpoints gave no answer at all, or when more than half of the
+    requested answers are missing.
+    """
+    if strict:
+        return summary["unanswered"] > 0 or summary["not_requested"] > 0
+    if summary["access_denied"] or summary["endpoints_without_answer"]:
+        return True
+    if summary["not_requested"] and not summary["requested"]:
+        return True
+    return summary["unanswered"] > FAILED_SHARE_LIMIT * summary["requested"]
 
 
 def export_cases(connection: sqlite3.Connection, numbers: list[str], output: Path) -> dict:
@@ -339,11 +415,28 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--refresh-hours", type=float, default=24)
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
-    parser.add_argument("--timeout", type=float, default=12)
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=TIMEOUT,
+        help=f"Seconds to wait each time for data, at most {MAX_TIMEOUT}; "
+        "a second attempt waits twice as long, within the same limit",
+    )
+    parser.add_argument(
+        "--time-budget",
+        type=float,
+        help="Seconds after which no further request starts "
+        f"(default: {PENDING_BUDGET} with --pending, no limit with --tender-number)",
+    )
     parser.add_argument(
         "--export-dir", type=Path, help="New directory for source packets and exact bytes"
     )
     args = parser.parse_args()
+    if not 0 < args.timeout <= MAX_TIMEOUT:
+        parser.error(f"--timeout must be above 0 and at most {MAX_TIMEOUT} seconds")
+    if args.time_budget is not None and args.time_budget <= 0:
+        parser.error("--time-budget must be above 0 seconds")
+    time_budget = args.time_budget or (PENDING_BUDGET if args.pending else None)
     args.store.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(args.store, timeout=20)) as connection:
         connection.execute("PRAGMA foreign_keys=ON")
@@ -354,20 +447,28 @@ def main() -> None:
             limit=args.limit,
             refresh_hours=args.refresh_hours,
         )
-        checks = capture_many(connection, numbers, workers=args.workers, timeout=args.timeout)
+        checks = capture_many(
+            connection,
+            numbers,
+            workers=args.workers,
+            timeout=args.timeout,
+            time_budget=time_budget,
+        )
         packet = export_cases(connection, numbers, args.export_dir) if args.export_dir else None
+    summary = summarize(checks, len(ENDPOINTS) * len({tender_number(n) for n in numbers}))
     print(
         json.dumps(
             {
                 "store": str(args.store),
                 "tenders": len(numbers),
+                "summary": summary,
                 "checks": checks,
                 "case_packet": packet,
             },
             indent=2,
         )
     )
-    if any(row["status"] not in {"observed", "observed_empty"} for row in checks):
+    if run_failed(summary, strict=not args.pending):
         raise SystemExit(1)
 
 

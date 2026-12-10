@@ -15,6 +15,58 @@ regenerated from that release; hand-typed figures in `docs/methodology.md`
 were recomputed on 14 November. A version number for this generation has not
 been assigned yet.
 
+### Marrja e përditshme nga KRPP-ja kur burimi është i ngadaltë — 10 dhjetor 2026
+
+- Arsyeja: nga 11 nëntori deri më 8 dhjetor 2026 dështuan 107 nga 175 kërkesat
+  për regjistrimet e KRPP-së, 100 prej tyre sepse të dhënat nuk erdhën brenda
+  35 sekondave, dhe 1 137 nga 3 944 kërkesat për oferta dhe vendime, të gjitha
+  sepse të dhënat nuk erdhën brenda 12 sekondave. Në shkarkimin e ofertave në
+  nëntor, me kufi 60 sekonda, përpjekja e radhës mori përgjigje për 614 nga 617
+  kërkesat e dështuara. Dështimet janë kalimtare, prandaj shumica e
+  ekzekutimeve të përditshme përfundonin me gabim pa pasur ndërprerje të
+  vërtetë të burimit.
+- `procurement_review.refresh`: një kërkesë pret deri në 90 sekonda për të
+  dhënat (më parë 35). Kërkesa që dështon para ose gjatë transmetimit ose me
+  gabim të serverit bëhet edhe një herë brenda të njëjtit ekzekutim, pas 20
+  sekondash; ajo nuk përsëritet kur përgjigjja ka mbërritur, por është refuzim,
+  nuk mund të lexohet ose nuk i kalon kontrollet. Dritarja e djeshme, e sotme
+  dhe e nesërme kërkohen të parat, bashkë me përpjekjet e tyre të dyta, dhe
+  ekzekutimi i përditshëm dështon vetëm kur njëra prej tyre mungon në fund.
+  Deri në dy dritare më të vjetra nga dy javët e fundit që ende nuk janë
+  vëzhguar, qoftë sepse kërkesa ka dështuar, qoftë sepse nuk është bërë fare,
+  provohen me radhë, pa ndikuar në rezultat; ato që mungojnë ende shënohen te
+  fusha `unobserved_older`. Përpjekjet e dyta dhe dritaret më të vjetra nisin
+  vetëm kur një kërkesë që i shfrytëzon plotësisht kufijtë e pritjes mund të
+  përfundojë brenda 15 minutave të para (opsionet `--read-timeout` dhe
+  `--time-budget`). Kur Airflow e përsërit ekzekutimin, një dritare e vëzhguar
+  brenda orës së fundit nuk kërkohet sërish. Dritaret dhe numrat e prokurimit
+  të kërkuar me `--deadline` ose `--tender-number` kërkohen gjithmonë dhe duhet
+  të vëzhgohen.
+- `procurement_review.bid_capture`: një kërkesë pret deri në 30 sekonda (më
+  parë 12); ajo që dështon para ose gjatë transmetimit ose me gabim të serverit
+  bëhet edhe një herë pas të tjerave, me pritje deri në 60 sekonda. Lista e
+  punës ndiqet sipas radhës së saj edhe kur koha mbaron: pas 18 minutash nuk
+  nis asnjë kërkesë e re dhe kërkesat që nuk kanë nisur nuk regjistrohen
+  (opsioni `--time-budget`). Me `--pending`, ekzekutimi dështon vetëm kur
+  mungon më shumë se gjysma e përgjigjeve të kërkuara, kur `Bid` ose `Award`
+  nuk jep asnjë përgjigje, kur qasja është e mohuar ose kur ka pasur punë, por
+  nuk ka mundur të nisë asnjë kërkesë; me `--tender-number` ekzekutimi dështon,
+  si më parë, nëse mungon qoftë edhe një përgjigje. Rezultati i printuar ka
+  fushën `summary`.
+- Një regjistrim që e kalon kontrollin e paketës, por e ndërpret vlerësimin,
+  ruhet tani si kërkesë e dështuar dhe nuk e ndal më ekzekutimin para dritareve
+  të tjera.
+- Çdo kërkesë e bërë regjistrohet si më parë, edhe përpjekja e dytë. DAG-u i
+  Airflow-it nuk ndryshoi. Ekzekutimi i parë pas këtij ndryshimi i vlerëson
+  sërish versionet e ruajtura (572 versione në më pak se 2 sekonda, e provuar
+  në një kopje të bazës), sepse gjurma e `refresh.py` është pjesë e gjurmës së
+  politikës.
+- Kontrolli: 651 teste kalojnë në mjedisin vendor, 15 prej tyre të reja për
+  këto dy programe; 69 gabime të futura me qëllim në kod u kapën të gjitha nga
+  testet; `thesis pipeline validate-releases` kalon. Testet punojnë pa rrjet:
+  për këtë ndryshim nuk u dërgua asnjë kërkesë te KRPP-ja, prandaj sjellja me
+  serverin e vërtetë shihet në ekzekutimet e ardhshme.
+
 ### Publikimi në GitHub — 10 dhjetor 2026
 
 - Dy skedarët e auditimit `registration/audit/alias-document-results.json`

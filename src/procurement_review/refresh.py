@@ -3,6 +3,12 @@
 KRPP's dated endpoint selects tender deadlines. Each request and each distinct
 release are retained so consumers can see which windows succeeded and which
 records were new or revised. This is a separate store from the thesis snapshot.
+
+KRPP answers slowly and sometimes not at all. A request that fails in transit
+or with a server error is made once more in the same run. A daily run fails
+only when yesterday's, today's or tomorrow's window is still missing at its
+end; a window or tender asked for by date or number must always be observed.
+Without --skip-mirror a failed mirror check fails the run as well.
 """
 
 from __future__ import annotations
@@ -15,6 +21,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
 from contextlib import closing
 from dataclasses import asdict
 from datetime import date, datetime, timedelta, timezone
@@ -44,6 +51,21 @@ from . import ReviewPolicy, evaluate_tenders, policy_fingerprint
 OFFICIAL_RELEASE_URL = "https://ocdskrpp.rks-gov.net/krppAPI/TenderRelease"
 OCID = re.compile(r"ocds-uhzcmx-[^\x00-\x1f\x7f]{1,200}", re.IGNORECASE)
 TIMEOUT = (8, 35)
+# Seconds to connect and to wait for data. A deadline window often takes half a
+# minute before KRPP starts to answer, and some have taken more than a minute.
+# The second number limits each wait for data, not the whole transfer.
+RELEASE_TIMEOUT = (10, 90)
+ATTEMPTS = 2
+RETRY_PAUSE = 20
+# Second attempts and older windows start only while a request that runs into
+# both limits would still end within this many seconds; the Airflow task stops
+# its subprocess after 25 minutes.
+TIME_BUDGET = 15 * 60
+# Older windows that never answered, tried again by each daily run.
+OLDER_WINDOWS = 2
+# A daily window observed this recently is not requested again, so that a
+# repeated run of the task only asks for what is still missing.
+REUSE_WITHIN = timedelta(minutes=60)
 AWARD_COLUMNS = [
     "ocid",
     "award_id",
@@ -191,28 +213,53 @@ def record_check(
     return int(cursor.lastrowid)
 
 
+def selector_of(*, deadline: date | None = None, tender_number: str | None = None) -> str:
+    if (deadline is None) == (tender_number is None):
+        raise ValueError("Choose exactly one deadline date or tender number")
+    return f"deadline:{deadline.isoformat()}" if deadline is not None else f"tender:{tender_number}"
+
+
+def _worth_repeating(exc: Exception) -> bool:
+    """Whether a second request may succeed where this one failed.
+
+    A request that failed in transit (no connection, a timeout, a transfer
+    that broke off) or with a server error may pass. An answer that arrived
+    and was refused, could not be read or was rejected would end the same way.
+    """
+    if isinstance(exc, requests.HTTPError):
+        status = getattr(exc.response, "status_code", None)
+        return status is not None and status >= 500
+    return isinstance(
+        exc,
+        (
+            requests.ConnectionError,
+            requests.Timeout,
+            requests.exceptions.ChunkedEncodingError,
+            requests.exceptions.ContentDecodingError,
+        ),
+    )
+
+
 def capture(
     connection: sqlite3.Connection,
     session: requests.Session,
     *,
     deadline: date | None = None,
     tender_number: str | None = None,
+    timeout: tuple[float, float] = RELEASE_TIMEOUT,
 ) -> dict:
-    if (deadline is None) == (tender_number is None):
-        raise ValueError("Choose exactly one deadline date or tender number")
+    selector = selector_of(deadline=deadline, tender_number=tender_number)
     if deadline is not None:
-        selector = f"deadline:{deadline.isoformat()}"
         params = {
             "endDateFrom": deadline.isoformat(),
             "endDateEnd": (deadline + timedelta(days=1)).isoformat(),
         }
     else:
-        selector = f"tender:{tender_number}"
         params = {"tenderNumber": tender_number}
     url = requests.Request("GET", OFFICIAL_RELEASE_URL, params=params).prepare().url
     body_hash = None
     try:
-        response = session.get(url, timeout=TIMEOUT)
+        response = session.get(url, timeout=timeout)
         response.raise_for_status()
         body_hash = digest(response.content)
         releases = parse_packages(response.json(), tender_number)
@@ -226,13 +273,18 @@ def capture(
                 body_hash=body_hash,
                 detail=str(exc),
             )
-        return {"selector": selector, "status": "source_error", "detail": str(exc)}
+        return {
+            "selector": selector,
+            "status": "source_error",
+            "detail": str(exc),
+            "retryable": _worth_repeating(exc),
+        }
 
     policy = ReviewPolicy()
     policy_hash, policy_json = policy_record(policy)
     try:
         scores = screen_release_batch(releases, policy)
-    except (ValueError, TypeError, KeyError, OverflowError) as exc:
+    except (ValueError, TypeError, KeyError, OverflowError, AttributeError, IndexError) as exc:
         detail = f"Release processing failed: {exc}"
         with connection:
             record_check(
@@ -276,6 +328,94 @@ def capture(
         "status": "observed",
         "records": len(releases),
         "new_versions": new,
+    }
+
+
+def capture_targets(
+    connection: sqlite3.Connection,
+    session: requests.Session,
+    targets: list[tuple[dict, bool]],
+    *,
+    read_timeout: float = RELEASE_TIMEOUT[1],
+    time_budget: float = TIME_BUDGET,
+    pause: float | None = None,
+    clock=time.monotonic,
+    sleep=time.sleep,
+) -> list[dict]:
+    """Request every target, and the failed ones once more, within a time budget.
+
+    A target is the keyword arguments of one request (``deadline`` or
+    ``tender_number``) and whether the run needs it. A needed target is always
+    requested once. What the run needs comes first, with its second attempts;
+    the other targets get the time that is left. Second attempts, and targets
+    the run does not need, start only while a request that runs into both time
+    limits would still end within ``time_budget`` seconds. The budget decides
+    when a request may start; it does not cut one short. Every request made is
+    stored as its own source check.
+    """
+    timeout = (RELEASE_TIMEOUT[0], read_timeout)
+    pause = RETRY_PAUSE if pause is None else pause
+    started = clock()
+
+    def fits(delay: float = 0.0) -> bool:
+        return clock() - started + delay + sum(timeout) <= time_budget
+
+    results: list[dict | None] = [None] * len(targets)
+    for wanted in (True, False):
+        queue = [index for index, (_, needed) in enumerate(targets) if bool(needed) is wanted]
+        for attempt in range(1, ATTEMPTS + 1):
+            again = []
+            for index in queue:
+                request, needed = targets[index]
+                if not (needed and attempt == 1) and not fits():
+                    continue
+                check = capture(connection, session, timeout=timeout, **request)
+                if check.pop("retryable", False):
+                    again.append(index)
+                results[index] = {**check, "attempts": attempt, "required": needed}
+            queue = again
+            if not queue or attempt == ATTEMPTS or not fits(pause):
+                break
+            sleep(pause)
+    return [
+        result
+        or {
+            "selector": selector_of(**request),
+            "status": "not_requested",
+            "detail": "The time budget of this run was used up",
+            "attempts": 0,
+            "required": needed,
+        }
+        for result, (request, needed) in zip(results, targets)
+    ]
+
+
+def observed_recently(
+    connection: sqlite3.Connection,
+    selector: str,
+    *,
+    now: datetime | None = None,
+    within: timedelta = REUSE_WITHIN,
+) -> dict | None:
+    """The last successful check of a selector, if it is recent enough to stand for this run."""
+    row = connection.execute(
+        "SELECT checked_at, records FROM source_check WHERE selector = ? AND status = 'observed' "
+        "ORDER BY id DESC LIMIT 1",
+        (selector,),
+    ).fetchone()
+    if row is None:
+        return None
+    try:
+        age = (now or datetime.now(timezone.utc)) - datetime.fromisoformat(row[0])
+    except (TypeError, ValueError):  # a time this program did not write
+        return None
+    if not timedelta(0) <= age <= within:
+        return None
+    return {
+        "selector": selector,
+        "status": "observed_earlier",
+        "checked_at": row[0],
+        "records": row[1],
     }
 
 
@@ -416,18 +556,39 @@ def publish_mirror_screening(data_dir: Path, verified_manifest: Path) -> dict:
     return report
 
 
+def regular_deadlines(today: date) -> list[date]:
+    """Yesterday's, today's and tomorrow's deadline windows, which every daily run needs."""
+    return [today + timedelta(days=offset) for offset in (-1, 0, 1)]
+
+
+def unobserved_deadlines(connection: sqlite3.Connection, today: date) -> list[date]:
+    """Windows of the last two weeks, before yesterday's, that were never observed.
+
+    A window that was never requested comes first, the oldest first. The others
+    follow with the one whose last request is longest ago first, so that the
+    few tried by each run are not always the same ones.
+    """
+    first, end = today - timedelta(days=14), regular_deadlines(today)[0]
+    checked = {
+        selector: (last, observed)
+        for selector, last, observed in connection.execute(
+            "SELECT selector, MAX(id), SUM(status = 'observed') FROM source_check "
+            "WHERE selector >= ? AND selector < ? GROUP BY selector",
+            (f"deadline:{first}", f"deadline:{end}"),
+        )
+    }
+    gaps = []
+    for offset in range((end - first).days):
+        day = first + timedelta(days=offset)
+        last, observed = checked.get(f"deadline:{day}", (0, 0))
+        if not observed:
+            gaps.append((last, day))
+    return [day for _, day in sorted(gaps)]
+
+
 def recent_deadlines(connection: sqlite3.Connection, today: date) -> list[date]:
-    regular = [today + timedelta(days=offset) for offset in (-1, 0, 1)]
-    start = f"deadline:{today - timedelta(days=14)}"
-    end = f"deadline:{regular[0]}"
-    # Retry up to two recent windows that have never returned a usable response.
-    failed = connection.execute(
-        "SELECT selector FROM source_check WHERE selector >= ? AND selector < ? "
-        "GROUP BY selector HAVING SUM(status = 'observed') = 0 "
-        "ORDER BY selector DESC LIMIT 2",
-        (start, end),
-    )
-    return [*regular, *(date.fromisoformat(selector.split(":", 1)[1]) for (selector,) in failed)]
+    older = unobserved_deadlines(connection, today)[:OLDER_WINDOWS]
+    return [*regular_deadlines(today), *older]
 
 
 def main() -> None:
@@ -444,7 +605,21 @@ def main() -> None:
     parser.add_argument(
         "--mirror-data", type=Path, help="Process changed mirror data in this separate directory"
     )
+    parser.add_argument(
+        "--read-timeout",
+        type=float,
+        default=RELEASE_TIMEOUT[1],
+        help="Seconds to wait each time for KRPP to send data",
+    )
+    parser.add_argument(
+        "--time-budget",
+        type=float,
+        default=TIME_BUDGET,
+        help="Seconds within which a second attempt or an older window must be able to end",
+    )
     args = parser.parse_args()
+    if args.read_timeout <= 0 or args.time_budget <= 0:
+        parser.error("--read-timeout and --time-budget must be above 0 seconds")
     mirror_data = args.mirror_data.resolve() if args.mirror_data else None
     verified_manifest = mirror_data / "verified-bronze.json" if mirror_data is not None else None
     if args.publish_mirror:
@@ -478,20 +653,46 @@ def main() -> None:
             if result["mirror"]["status"] == "source_error":
                 raise SystemExit(1)
             return
+        # What was asked for by date or number is needed and always requested.
         if args.tender_number:
-            for tender_number in dict.fromkeys(args.tender_number):
-                result["checks"].append(capture(connection, session, tender_number=tender_number))
+            targets = [
+                ({"tender_number": number}, True) for number in dict.fromkeys(args.tender_number)
+            ]
+        elif args.deadline:
+            targets = [({"deadline": deadline}, True) for deadline in dict.fromkeys(args.deadline)]
         else:
             today = args.as_of or datetime.now(ZoneInfo("Europe/Belgrade")).date()
-            deadlines = args.deadline or recent_deadlines(connection, today)
-            for deadline in dict.fromkeys(deadlines):
-                result["checks"].append(capture(connection, session, deadline=deadline))
+            regular = regular_deadlines(today)
+            targets = []
+            # Older windows that never answered are tried again without deciding the result.
+            for deadline in dict.fromkeys(recent_deadlines(connection, today)):
+                needed = deadline in regular
+                earlier = observed_recently(connection, selector_of(deadline=deadline))
+                if earlier is None:
+                    targets.append(({"deadline": deadline}, needed))
+                else:
+                    result["checks"].append({**earlier, "attempts": 0, "required": needed})
+        result["checks"] += capture_targets(
+            connection,
+            session,
+            targets,
+            read_timeout=args.read_timeout,
+            time_budget=args.time_budget,
+        )
+        if not (args.tender_number or args.deadline):
+            # Older windows do not decide the result; the gaps that remain are listed.
+            result["unobserved_older"] = [
+                deadline.isoformat() for deadline in unobserved_deadlines(connection, today)
+            ]
         result["new_screenings"] = rescreen(connection)
         if mirror_data is not None and result.get("mirror", {}).get("status") == "verify_download":
             result["mirror"]["processed"] = process_mirror(mirror_data, verified_manifest)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     if (
-        any(check["status"] == "source_error" for check in result["checks"])
+        any(
+            check["required"] and check["status"] not in {"observed", "observed_earlier"}
+            for check in result["checks"]
+        )
         or result.get("mirror", {}).get("status") == "source_error"
     ):
         raise SystemExit(1)
