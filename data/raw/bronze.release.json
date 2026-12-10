@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage": "bronze",
-  "release_id": "run-20260719T121903-10fc4e60",
-  "generation_fingerprint": "a034b5de65fb7842078a7f306f601662cf357d979aabbc72a9f89023f631f184",
-  "created_at": "2026-07-19T12:19:11.822993+00:00",
+  "release_id": "run-20261112T132324-2a1c02d3",
+  "generation_fingerprint": "f0ecdb54507fdfed30f4018e1cd4523a1f551eee932dfd814d0c48f1f9717af2",
+  "created_at": "2026-11-12T13:23:30.132011+00:00",
   "inputs": [],
   "artifacts": [
     {
@@ -27,16 +27,16 @@
       "evidence_available": true,
       "size_bytes": 23499427,
       "source_url": "https://data.open-contracting.org/en/publication/115/download?name=full.jsonl.gz",
-      "retrieved_at": "2026-07-19T12:19:06.120806+00:00",
+      "retrieved_at": "2026-11-12T12:21:34.449883+00:00",
       "etag": "\"16692a3-64c86b5474c6b\"",
       "last_modified": "Sun, 08 Mar 2026 17:35:10 GMT",
       "content_length": "23499427"
     },
     "lineage_sidecars": true,
     "provenance": {
-      "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+      "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
       "implementation_manifest": {
-        "pyproject.toml": "bca10d361c7efe6b83d666d95f69ea1e6096b44e52c4779ae68184b867ac4159",
+        "pyproject.toml": "45eaac9f418c8a083bb9cd00f43a883c0535fa24d3a8be1b88f247628041c311",
         "requirements-lock.txt": "2b40d619a3834d2f596cdcc6dd9aa2dfd0d3bc4678017b9cae21f842e34e60fc",
         "requirements.txt": "a84da885dd594d0923536e1ca048329bd2f289aafdd0b687b3621f8926bb0ca0",
         "src/thesis/__init__.py": "e6a4e4a7b8bdd4103d6d0473a45ea12e4c90cb39d8a005800f8f6a5eec56240c",
@@ -79,7 +79,7 @@
         "src/thesis/pipeline/dag.py": "2282a8843ef5ace1393844c87e224a0aef6cacb33edfab7899efb8a21a4baaa7",
         "src/thesis/pipeline/gold.py": "3402ba1215fbb246a7d468f9f030fd7ef815074265b25c9455dc5d16729d079c",
         "src/thesis/pipeline/ml.py": "cbea959876d2188aebb4a7e303d27d800e59befd2fe60a78cfda19e6d5430432",
-        "src/thesis/pipeline/silver.py": "645e9a39362d4a370426cfe86d7e2a3d5c7c7ff04983f0c958fbc9165b0fd059",
+        "src/thesis/pipeline/silver.py": "79ca7a6eb2c2502902185effe4cf24bbdb228ad2c406e99d66ab571068f70b3e",
         "src/thesis/provenance.py": "c438f9462b9447e17e4b7bffa40431fefa285f764c6452cf304fc8364d796785",
         "src/thesis/release.py": "1908288f58ec94df626a8f62d31f0c6d70f41c21fb1991ec948b8e8c776894a7",
         "src/thesis/reporting.py": "bd27394dce53b9628981cc51206e5521ba8b16d96b162f8db04aa65b4338675d",

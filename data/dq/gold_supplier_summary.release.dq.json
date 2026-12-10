@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 6,
   "fail_count": 0,
-  "duration_ms": 432.27481842041016,
-  "timestamp": "2026-07-19T12:19:45.619636+00:00",
+  "duration_ms": 436.36369705200195,
+  "timestamp": "2026-11-12T13:24:06.336392+00:00",
   "rows": 9940,
   "columns": 23,
-  "data_fingerprint": "ec82b37eb4eb90540c20d4f65a8021a82720eb35c99e0c021d41720eb45bcff1",
+  "data_fingerprint": "d9d4771d6457749a3609364d033e37250438c5c16b89c923dcc29d64a6c7b7c8",
   "expectations": [
     {
       "name": "row_count_positive",
@@ -19,7 +19,7 @@
       "severity": "error",
       "passed": true,
       "observed": 9940,
-      "duration_ms": 0.0040531158447265625
+      "duration_ms": 0.004291534423828125
     },
     {
       "name": "supplier_key_unique_non_null",
@@ -30,7 +30,7 @@
         "null": 0,
         "duplicates": 0
       },
-      "duration_ms": 2.8290748596191406
+      "duration_ms": 2.7618408203125
     },
     {
       "name": "counts_and_values_non_negative",
@@ -38,7 +38,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 2.398967742919922
+      "duration_ms": 1.9838809967041016
     },
     {
       "name": "percentage_columns_in_range",
@@ -46,7 +46,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 1.325845718383789
+      "duration_ms": 1.1661052703857422
     },
     {
       "name": "identity_source_declared",
@@ -58,7 +58,7 @@
         "business_id": 4576,
         "source_party_id_fallback": 513
       },
-      "duration_ms": 0.4410743713378906
+      "duration_ms": 0.48804283142089844
     },
     {
       "name": "source_award_reconciliation",
@@ -91,12 +91,12 @@
         "actual_identified_award_rows": 62129.0,
         "actual_identified_awarded_eur": 4765544184.67
       },
-      "duration_ms": 425.25219917297363
+      "duration_ms": 429.9349784851074
     }
   ],
   "release_binding": {
     "artifact_path": "gold/supplier_summary.parquet",
-    "artifact_sha256": "7a2811d4c682299f3a9daa76875c65d710c06cf384be619acdec240d6f3ef1a4",
-    "artifact_size_bytes": 1354410
+    "artifact_sha256": "c74a277294582b7cb43b81fddce92009e0ad96b4ea4140ecf96bf280d792c3e0",
+    "artifact_size_bytes": 1372568
   }
 }

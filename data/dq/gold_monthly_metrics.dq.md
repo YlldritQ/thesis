@@ -1,10 +1,10 @@
 # DQ — gold_monthly_metrics
 
-_Run at_: `2026-07-19T12:19:44.127840+00:00`  ·  _table_: `gold.monthly_metrics`
+_Run at_: `2026-11-12T13:24:04.821933+00:00`  ·  _table_: `gold.monthly_metrics`
 
 _shape_: `122 × 15`  ·  _data fingerprint_: `fbd5147dfa5dfb4674084c2cb1fcaadeae2d3d71e21712b64f3dbe69d95ed36a`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=5.2
+**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=4.1
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

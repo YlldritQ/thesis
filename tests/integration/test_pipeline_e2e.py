@@ -86,6 +86,8 @@ def test_pipeline_end_to_end(
 
     # Drop synthetic bronze fixture into the new raw dir
     paths.ensure_dirs()
+    synthetic_ocds_records[1]["award"][0]["date"] = "2024-06-16T00:15:00.123"
+    synthetic_ocds_records[1]["tender"]["tenderPeriod"]["endDate"] = "2024-05-31T14:00:00.123+02:00"
     with open(paths.RAW_JSONL, "w") as f:
         for rec in synthetic_ocds_records:
             f.write(json.dumps(rec) + "\n")
@@ -106,6 +108,10 @@ def test_pipeline_end_to_end(
     assert res_silver["tenders"] == len(synthetic_ocds_records)
     assert paths.SILVER_TENDERS.exists()
     assert paths.SILVER_AWARDS.exists()
+    silver_tenders = pd.read_parquet(paths.SILVER_TENDERS).set_index("ocid")
+    assert silver_tenders.at["ocds-uhzcmx-test-002", "end_date"] == pd.Timestamp(
+        "2024-05-31T12:00:00.123Z"
+    )
     release.validate_canonical_release(
         "silver",
         require_current_provenance=True,
@@ -128,6 +134,9 @@ def test_pipeline_end_to_end(
     )
     assert not paths.GOLD_TENDERS.exists()
     g = pd.read_parquet(paths.GOLD_FEATURES)
+    assert g.set_index("ocid").at["ocds-uhzcmx-test-002", "first_award_date"] == pd.Timestamp(
+        "2024-06-16T00:15:00.123Z"
+    )
     assert "rule_score" in g.columns
     assert "ensemble_score" not in g.columns
     # Synthetic test-002 is an open procedure, so the mutually exclusive

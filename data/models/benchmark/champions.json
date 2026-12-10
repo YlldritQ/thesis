@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "data_fingerprint": "03e8f6b3d597540b",
+  "data_fingerprint": "2e883474b3a99ce7",
   "benchmark_protocol": {
     "protocol_version": "2026-07-r6-implementation-bound-semantic-election",
     "library_versions": {
@@ -347,7 +347,7 @@
   },
   "protocol_fingerprint": "0e377abdd3607b8d",
   "implementation_fingerprint": "f411ec1ea85d2b9fd0089adc8dfa1222ccdeba8aa416bb9bbb878a54bebfb318",
-  "created_at": "2026-07-19T12:28:01.106923+00:00",
+  "created_at": "2026-11-12T13:24:15.542789+00:00",
   "quick": false,
   "completeness": {
     "quick": false,
@@ -473,35 +473,35 @@
     "ee": {
       "config_key": "e8f4690a141c8384",
       "params": {},
-      "election_score": 0.7952,
-      "composite": 0.7952,
-      "proxy_auc_07": 0.8503,
+      "election_score": 0.8506,
+      "composite": 0.8506,
+      "proxy_auc_07": 0.8507,
       "precision_at_k": 0.002,
-      "stability_jaccard": 0.6079,
-      "seed_consistency": 0.9993
+      "stability_jaccard": 0.7658,
+      "seed_consistency": 0.9988
     },
     "gmm": {
-      "config_key": "05cb79428e0182bd",
+      "config_key": "54228c8bb16fc6e4",
       "params": {
-        "n_components": 8
+        "n_components": 2
       },
-      "election_score": 0.8542,
-      "composite": 0.8542,
-      "proxy_auc_07": 0.9048,
-      "precision_at_k": 0.006,
-      "stability_jaccard": 0.7919,
-      "seed_consistency": 0.8494
+      "election_score": 0.7716,
+      "composite": 0.7716,
+      "proxy_auc_07": 0.6913,
+      "precision_at_k": 0.002,
+      "stability_jaccard": 0.9464,
+      "seed_consistency": 0.6468
     },
     "hbos": {
       "config_key": "386c08213b0f306c",
       "params": {
         "n_bins": 50
       },
-      "election_score": 0.8761,
-      "composite": 0.8761,
-      "proxy_auc_07": 0.8439,
+      "election_score": 0.8759,
+      "composite": 0.8759,
+      "proxy_auc_07": 0.8445,
       "precision_at_k": 0.0,
-      "stability_jaccard": 0.8468,
+      "stability_jaccard": 0.8455,
       "seed_consistency": 1.0
     },
     "iso": {
@@ -509,35 +509,35 @@
       "params": {
         "n_estimators": 500
       },
-      "election_score": 0.8977,
-      "composite": 0.8977,
-      "proxy_auc_07": 0.9115,
+      "election_score": 0.8939,
+      "composite": 0.8939,
+      "proxy_auc_07": 0.9039,
       "precision_at_k": 0.0,
-      "stability_jaccard": 0.8244,
-      "seed_consistency": 0.9951
+      "stability_jaccard": 0.8231,
+      "seed_consistency": 0.9953
     },
     "knn": {
       "config_key": "bd5e81f32fb87ad5",
       "params": {
         "n_neighbors": 20
       },
-      "election_score": 0.8721,
-      "composite": 0.8721,
-      "proxy_auc_07": 0.8494,
+      "election_score": 0.874,
+      "composite": 0.874,
+      "proxy_auc_07": 0.8543,
       "precision_at_k": 0.002,
-      "stability_jaccard": 0.8335,
-      "seed_consistency": 0.9905
+      "stability_jaccard": 0.8328,
+      "seed_consistency": 0.9907
     },
     "lof": {
       "config_key": "475bbff5b981ab13",
       "params": {
         "n_neighbors": 100
       },
-      "election_score": 0.8173,
-      "composite": 0.8173,
-      "proxy_auc_07": 0.8713,
+      "election_score": 0.8181,
+      "composite": 0.8181,
+      "proxy_auc_07": 0.8733,
       "precision_at_k": 0.002,
-      "stability_jaccard": 0.6435,
+      "stability_jaccard": 0.6432,
       "seed_consistency": 1.0
     },
     "ocsvm": {
@@ -545,11 +545,11 @@
       "params": {
         "nu": 0.1
       },
-      "election_score": 0.9272,
-      "composite": 0.9272,
-      "proxy_auc_07": 0.9101,
+      "election_score": 0.9248,
+      "composite": 0.9248,
+      "proxy_auc_07": 0.9088,
       "precision_at_k": 0.002,
-      "stability_jaccard": 0.9095,
+      "stability_jaccard": 0.9042,
       "seed_consistency": 0.9969
     },
     "pca": {
@@ -557,11 +557,11 @@
       "params": {
         "n_components": 10
       },
-      "election_score": 0.8214,
-      "composite": 0.8214,
-      "proxy_auc_07": 0.7278,
+      "election_score": 0.826,
+      "composite": 0.826,
+      "proxy_auc_07": 0.7383,
       "precision_at_k": 0.0,
-      "stability_jaccard": 0.8397,
+      "stability_jaccard": 0.8393,
       "seed_consistency": 1.0
     }
   },
@@ -581,7 +581,7 @@
     },
     "oot_rocauc": 1.0,
     "cv_rocauc_mean": 1.0,
-    "cv_prauc_mean": 0.9933
+    "cv_prauc_mean": 0.9896
   },
   "explainer": {
     "family": "hgb",
@@ -615,7 +615,7 @@
           "knn"
         ],
         "top_k_jaccard_vs_declared": 1.0,
-        "changed_family_configuration_count": 1,
+        "changed_family_configuration_count": 0,
         "family_config_keys": {
           "ee": "e8f4690a141c8384",
           "gmm": "54228c8bb16fc6e4",
@@ -635,12 +635,12 @@
         },
         "ensemble_families": [
           "ocsvm",
-          "gmm",
           "iso",
-          "hbos"
+          "hbos",
+          "knn"
         ],
-        "top_k_jaccard_vs_declared": 0.6,
-        "changed_family_configuration_count": 1,
+        "top_k_jaccard_vs_declared": 1.0,
+        "changed_family_configuration_count": 0,
         "family_config_keys": {
           "ee": "e8f4690a141c8384",
           "gmm": "54228c8bb16fc6e4",
@@ -661,11 +661,11 @@
         "ensemble_families": [
           "ocsvm",
           "iso",
-          "gmm",
+          "knn",
           "hbos"
         ],
-        "top_k_jaccard_vs_declared": 0.6,
-        "changed_family_configuration_count": 0,
+        "top_k_jaccard_vs_declared": 1.0,
+        "changed_family_configuration_count": 2,
         "family_config_keys": {
           "ee": "e8f4690a141c8384",
           "gmm": "05cb79428e0182bd",
@@ -674,16 +674,16 @@
           "knn": "bd5e81f32fb87ad5",
           "lof": "475bbff5b981ab13",
           "ocsvm": "ccc2c5cb74977bf4",
-          "pca": "58bdfe4dc53487eb"
+          "pca": "c06e12e49723fd12"
         }
       }
     },
     "precision_at_k_ranking": {
       "ensemble_families": [
+        "lof",
         "gmm",
         "iso",
-        "lof",
-        "ee"
+        "pca"
       ],
       "top_k_jaccard_vs_declared": 0.1429,
       "pairwise_rank_conflicts_within_declared_top_k": 3,

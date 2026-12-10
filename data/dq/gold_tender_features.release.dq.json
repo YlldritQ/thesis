@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 13,
   "fail_count": 0,
-  "duration_ms": 140.09809494018555,
-  "timestamp": "2026-07-19T12:19:44.856449+00:00",
+  "duration_ms": 151.7009735107422,
+  "timestamp": "2026-11-12T13:24:05.585856+00:00",
   "rows": 75710,
   "columns": 82,
-  "data_fingerprint": "2c58ae397acbdde2a57bed4b7195b997df5733fade45c39521d6593fd608d0dd",
+  "data_fingerprint": "0880ababbaa2a73f087e5cb6160a866028ae99685168d23595e555eb77861285",
   "expectations": [
     {
       "name": "row_count_positive",
@@ -19,7 +19,7 @@
       "severity": "error",
       "passed": true,
       "observed": 75710,
-      "duration_ms": 0.011920928955078125
+      "duration_ms": 0.015020370483398438
     },
     {
       "name": "ocid_unique",
@@ -27,7 +27,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 14.110088348388672
+      "duration_ms": 15.771150588989258
     },
     {
       "name": "ocid_non_null",
@@ -35,7 +35,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 4.532098770141602
+      "duration_ms": 5.251884460449219
     },
     {
       "name": "expected_ml_feature_columns",
@@ -43,7 +43,7 @@
       "severity": "error",
       "passed": true,
       "observed": [],
-      "duration_ms": 0.03695487976074219
+      "duration_ms": 0.03886222839355469
     },
     {
       "name": "procurement_semantic_columns",
@@ -51,7 +51,7 @@
       "severity": "error",
       "passed": true,
       "observed": [],
-      "duration_ms": 0.010013580322265625
+      "duration_ms": 0.012159347534179688
     },
     {
       "name": "expected_rule_columns",
@@ -59,7 +59,7 @@
       "severity": "error",
       "passed": true,
       "observed": [],
-      "duration_ms": 0.03981590270996094
+      "duration_ms": 0.02384185791015625
     },
     {
       "name": "ml_features_numeric_or_null",
@@ -67,7 +67,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 9.27877426147461
+      "duration_ms": 10.127067565917969
     },
     {
       "name": "ml_features_no_infinity",
@@ -75,7 +75,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 7.795095443725586
+      "duration_ms": 5.729198455810547
     },
     {
       "name": "rule_indicators_binary_non_null",
@@ -83,7 +83,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 61.979055404663086
+      "duration_ms": 68.75896453857422
     },
     {
       "name": "rule_score_finite_in_unit_interval",
@@ -94,7 +94,7 @@
         "null_or_non_numeric": 0,
         "outside_unit_interval": 0
       },
-      "duration_ms": 0.6198883056640625
+      "duration_ms": 0.9019374847412109
     },
     {
       "name": "procedure_subtype_nonblank",
@@ -102,7 +102,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 22.840023040771484
+      "duration_ms": 25.1767635345459
     },
     {
       "name": "bidder_observation_matches_nullable_count",
@@ -110,7 +110,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 0.2110004425048828
+      "duration_ms": 0.2570152282714844
     },
     {
       "name": "silver_to_gold_ocid_parity",
@@ -123,12 +123,12 @@
         "missing_ocids": 0,
         "unexpected_ocids": 0
       },
-      "duration_ms": 18.559932708740234
+      "duration_ms": 19.533157348632812
     }
   ],
   "release_binding": {
     "artifact_path": "gold/tender_features.parquet",
-    "artifact_sha256": "6f776a40a2bd6b71d38e3b683992152fb53f751a11803b107ab77ebf5d95a10e",
-    "artifact_size_bytes": 14022508
+    "artifact_sha256": "e517948408a9da20297c23fb46c1eba913daed189a22685fe205bd26e6041603",
+    "artifact_size_bytes": 14247903
   }
 }

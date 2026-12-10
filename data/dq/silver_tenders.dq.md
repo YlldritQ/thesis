@@ -1,10 +1,10 @@
 # DQ — silver_tenders
 
-_Run at_: `2026-07-19T12:19:20.887518+00:00`  ·  _table_: `silver.tenders`
+_Run at_: `2026-11-12T13:23:41.084152+00:00`  ·  _table_: `silver.tenders`
 
 _shape_: `75710 × 28`  ·  _data fingerprint_: `e1ea81ac5f0a1254f8cfd328f6c4550944f5632e2e1ca928b6519053541f26a5`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=3  infos=0  passed=13  failed=3  duration_ms=448.5
+**Result:** ✅ PASS  ·  errors=0  warnings=3  infos=0  passed=13  failed=3  duration_ms=418.5
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

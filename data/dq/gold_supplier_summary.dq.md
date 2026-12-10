@@ -1,10 +1,10 @@
 # DQ — gold_supplier_summary
 
-_Run at_: `2026-07-19T12:19:44.081999+00:00`  ·  _table_: `gold.supplier_summary`
+_Run at_: `2026-11-12T13:24:04.782634+00:00`  ·  _table_: `gold.supplier_summary`
 
-_shape_: `9940 × 23`  ·  _data fingerprint_: `ec82b37eb4eb90540c20d4f65a8021a82720eb35c99e0c021d41720eb45bcff1`
+_shape_: `9940 × 23`  ·  _data fingerprint_: `d9d4771d6457749a3609364d033e37250438c5c16b89c923dcc29d64a6c7b7c8`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=6  failed=0  duration_ms=427.3
+**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=6  failed=0  duration_ms=472.1
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

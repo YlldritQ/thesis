@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 11,
   "fail_count": 1,
-  "duration_ms": 257.2000026702881,
-  "timestamp": "2026-07-19T12:19:23.414649+00:00",
+  "duration_ms": 268.47219467163086,
+  "timestamp": "2026-11-12T13:23:43.831526+00:00",
   "rows": 62129,
   "columns": 28,
-  "data_fingerprint": "2f39dbd63b93976c8f6097069911edab682b2ec1632ab7585d5698992995b943",
+  "data_fingerprint": "848f48c402b00933b838960281325b6456e7335be59c2a1f5fc28ca28625fb5b",
   "expectations": [
     {
       "name": "row_count_positive",
@@ -19,7 +19,7 @@
       "severity": "error",
       "passed": true,
       "observed": 62129,
-      "duration_ms": 0.008344650268554688
+      "duration_ms": 0.013828277587890625
     },
     {
       "name": "ocid_non_null",
@@ -27,7 +27,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 2.6068687438964844
+      "duration_ms": 4.476070404052734
     },
     {
       "name": "awarded_value_non_negative",
@@ -35,7 +35,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 0.6699562072753906
+      "duration_ms": 0.5681514739990234
     },
     {
       "name": "bidder_observation_matches_nullable_count",
@@ -43,7 +43,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 0.2448558807373047
+      "duration_ms": 0.2522468566894531
     },
     {
       "name": "supplier_business_id_coverage",
@@ -51,7 +51,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 0.7055,
-      "duration_ms": 26.55196189880371
+      "duration_ms": 30.228853225708008
     },
     {
       "name": "supplier_business_id_value_coverage",
@@ -59,7 +59,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 0.4808,
-      "duration_ms": 27.85181999206543
+      "duration_ms": 29.922008514404297
     },
     {
       "name": "supplier_robust_identity_coverage",
@@ -67,7 +67,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 1.0,
-      "duration_ms": 67.57593154907227
+      "duration_ms": 74.90110397338867
     },
     {
       "name": "supplier_robust_identity_value_coverage",
@@ -75,7 +75,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 1.0,
-      "duration_ms": 72.59106636047363
+      "duration_ms": 68.29333305358887
     },
     {
       "name": "supplier_business_id_sentinels_normalized",
@@ -83,7 +83,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 29.07395362854004
+      "duration_ms": 29.532909393310547
     },
     {
       "name": "source_party_id_coverage",
@@ -91,7 +91,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 1.0,
-      "duration_ms": 20.166873931884766
+      "duration_ms": 19.254207611083984
     },
     {
       "name": "award_lot_title_linkage",
@@ -104,7 +104,7 @@
         "exact_ambiguous": 244,
         "missing_title": 120
       },
-      "duration_ms": 2.3691654205322266
+      "duration_ms": 2.4099349975585938
     },
     {
       "name": "award_ocids_reference_tenders",
@@ -120,12 +120,12 @@
         "null_award_ocids": 0,
         "orphan_ocid_sample": []
       },
-      "duration_ms": 7.416009902954102
+      "duration_ms": 8.527994155883789
     }
   ],
   "release_binding": {
     "artifact_path": "silver/awards.parquet",
-    "artifact_sha256": "3498ec4d4157b81db443e41d63d45d88e4d254d47d369196fd63860c6179ffb9",
-    "artifact_size_bytes": 12586172
+    "artifact_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+    "artifact_size_bytes": 12659008
   }
 }

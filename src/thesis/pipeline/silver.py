@@ -222,6 +222,11 @@ def _extract_awards(rec: dict) -> list[dict]:
     return out
 
 
+def parse_source_dates(values: pd.Series) -> pd.Series:
+    """Parse ISO dates with mixed precision and offsets, treating offsetless dates as UTC."""
+    return pd.to_datetime(values, format="ISO8601", errors="coerce", utc=True)
+
+
 def _build_silver_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     tenders: list[dict] = []
     awards: list[dict] = []
@@ -237,7 +242,7 @@ def _build_silver_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     tdf = pd.DataFrame(tenders)
     for col in ("release_date", "start_date", "end_date"):
-        tdf[col] = pd.to_datetime(tdf[col], errors="coerce", utc=True)
+        tdf[col] = parse_source_dates(tdf[col])
     tdf["num_bidders"] = pd.to_numeric(tdf["num_bidders"], errors="coerce").astype("Int64")
     tdf["duration_computed_days"] = (
         (tdf["end_date"] - tdf["start_date"]).dt.total_seconds() / 86400
@@ -246,7 +251,7 @@ def _build_silver_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     adf = pd.DataFrame(awards)
     if not adf.empty:
-        adf["award_date"] = pd.to_datetime(adf["award_date"], errors="coerce", utc=True)
+        adf["award_date"] = parse_source_dates(adf["award_date"])
 
     enrich = tdf[
         [

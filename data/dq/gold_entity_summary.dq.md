@@ -1,10 +1,10 @@
 # DQ — gold_entity_summary
 
-_Run at_: `2026-07-19T12:19:44.121375+00:00`  ·  _table_: `gold.procuring_entity_summary`
+_Run at_: `2026-11-12T13:24:04.816818+00:00`  ·  _table_: `gold.procuring_entity_summary`
 
 _shape_: `206 × 26`  ·  _data fingerprint_: `347998d5590cb1bbf55fc224824f629fd6600785f3a8677ef0f82928e573bd31`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=22.0
+**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=19.1
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

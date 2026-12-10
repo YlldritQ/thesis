@@ -1,66 +1,66 @@
 {
   "schema_version": 1,
   "stage": "benchmark",
-  "release_id": "run-20260719T121903-10fc4e60",
-  "generation_fingerprint": "8a6235fa00234bb7c4c555211f5eaa20ec8323e0bac7ae2963b187c3dbd131ed",
-  "created_at": "2026-07-19T12:28:02.605855+00:00",
+  "release_id": "run-20261112T132331-55c383b4",
+  "generation_fingerprint": "51b78d69f489b7874c68dbf191d1d2d214505ed4b98f32120691f1f25a933314",
+  "created_at": "2026-11-12T13:24:17.082494+00:00",
   "inputs": [
     {
       "path": "gold/gold.release.json",
-      "sha256": "d893acf1204f38fe6063bc8609a844783941a59c233b06508b4432c40e4fd5f2",
+      "sha256": "a3f51f5f0027ed096d206dc25993df2d47ad04c9832b95f38a5dcfec301dbc11",
       "size_bytes": 10366
     },
     {
       "path": "gold/tender_features.parquet",
-      "sha256": "6f776a40a2bd6b71d38e3b683992152fb53f751a11803b107ab77ebf5d95a10e",
-      "size_bytes": 14022508
+      "sha256": "e517948408a9da20297c23fb46c1eba913daed189a22685fe205bd26e6041603",
+      "size_bytes": 14247903
     }
   ],
   "artifacts": [
     {
       "path": "models/benchmark/results.jsonl",
-      "sha256": "7848f2d8e4acab8428b0ead2566c2fafeeb4f067df66371d761e37957a99417b",
-      "size_bytes": 64605
+      "sha256": "a65b95e63bfc32a7942cf5f1e60b1a6ceca012ab9228b496fd0a48e7adc7d0c0",
+      "size_bytes": 64612
     },
     {
       "path": "models/benchmark/champions.json",
-      "sha256": "733b592ab098315ece756e20bc82511d3b7ab20f79043fb453ca53bff6f39571",
-      "size_bytes": 17407
+      "sha256": "5c5704bfd2fb834ef4480cc0787130635006325a8ebdc63f3a803b15d5eac85a",
+      "size_bytes": 17404
     },
     {
       "path": "models/benchmark/leaderboard.parquet",
-      "sha256": "7a0d827354df609260be01f1148e9d1c899705bb5809dd26ff18fb38e53553bc",
-      "size_bytes": 32910
+      "sha256": "4d39c60f37a844f2ac802d05a85d7f5478c132ee204e68027c380cfa3584a249",
+      "size_bytes": 32933
     },
     {
       "path": "models/benchmark/leaderboard.md",
-      "sha256": "850134a619a29aab5abaae821bed821d04d71e5d87cc38946a0e42eca45073b0",
+      "sha256": "2797581adb72830df89dda54ba8c07c7a3991709530d2a1d77843f96b9560155",
       "size_bytes": 11907
     },
     {
       "path": "models/benchmark/leaderboard.parquet.lineage.json",
-      "sha256": "55021633b78e97e310a9e781bc9047c2583848f6a60f1739280954519779603c",
+      "sha256": "8a3537fe607f8b161ef0f8e7a74a9049385bc6865a4133f77c16fc585a8a434f",
       "size_bytes": 1678
     }
   ],
   "checks": [
     {
       "path": "dq/benchmark.release.dq.json",
-      "sha256": "1c47d121d79a75c1ed4baa35cabbc6bbb6f1cf0ac46dc9d86cae72fc92850031",
+      "sha256": "3d4ff1e4a8e1ea4a37970dfb7b039d3fdb80f7d50613555b550958602ab6caab",
       "size_bytes": 1044,
       "passed": true
     }
   ],
   "metadata": {
-    "data_fingerprint": "03e8f6b3d597540b",
+    "data_fingerprint": "2e883474b3a99ce7",
     "protocol_fingerprint": "0e377abdd3607b8d",
     "implementation_fingerprint": "f411ec1ea85d2b9fd0089adc8dfa1222ccdeba8aa416bb9bbb878a54bebfb318",
-    "semantic_fingerprint": "7516c9e49e6a4b975dfeffedff43b504b9b2a46fdb376de46e3f743e91c5a1aa",
+    "semantic_fingerprint": "5076e2bdb74f076245c92ddd79e32319be1ee571f19fd24f67b5bcc9b1b274bf",
     "lineage_sidecars": true,
     "provenance": {
-      "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+      "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
       "implementation_manifest": {
-        "pyproject.toml": "bca10d361c7efe6b83d666d95f69ea1e6096b44e52c4779ae68184b867ac4159",
+        "pyproject.toml": "45eaac9f418c8a083bb9cd00f43a883c0535fa24d3a8be1b88f247628041c311",
         "requirements-lock.txt": "2b40d619a3834d2f596cdcc6dd9aa2dfd0d3bc4678017b9cae21f842e34e60fc",
         "requirements.txt": "a84da885dd594d0923536e1ca048329bd2f289aafdd0b687b3621f8926bb0ca0",
         "src/thesis/__init__.py": "e6a4e4a7b8bdd4103d6d0473a45ea12e4c90cb39d8a005800f8f6a5eec56240c",
@@ -103,7 +103,7 @@
         "src/thesis/pipeline/dag.py": "2282a8843ef5ace1393844c87e224a0aef6cacb33edfab7899efb8a21a4baaa7",
         "src/thesis/pipeline/gold.py": "3402ba1215fbb246a7d468f9f030fd7ef815074265b25c9455dc5d16729d079c",
         "src/thesis/pipeline/ml.py": "cbea959876d2188aebb4a7e303d27d800e59befd2fe60a78cfda19e6d5430432",
-        "src/thesis/pipeline/silver.py": "645e9a39362d4a370426cfe86d7e2a3d5c7c7ff04983f0c958fbc9165b0fd059",
+        "src/thesis/pipeline/silver.py": "79ca7a6eb2c2502902185effe4cf24bbdb228ad2c406e99d66ab571068f70b3e",
         "src/thesis/provenance.py": "c438f9462b9447e17e4b7bffa40431fefa285f764c6452cf304fc8364d796785",
         "src/thesis/release.py": "1908288f58ec94df626a8f62d31f0c6d70f41c21fb1991ec948b8e8c776894a7",
         "src/thesis/reporting.py": "bd27394dce53b9628981cc51206e5521ba8b16d96b162f8db04aa65b4338675d",
