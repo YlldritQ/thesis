@@ -115,7 +115,18 @@ def test_demo_scores_are_the_final_weights_applied_to_the_stored_signals(study):
     assert manifest["weights_per_standard_deviation"]["SINGLE_BIDDER"] < 0
 
 
-def test_one_year_of_detectors_refits_exactly(study):
+# The local outlier factor and the elliptic envelope do not refit to the last digit on
+# every processor. The numeric library rounds intermediate results differently on each
+# processor type; the choice among nearly equal neighbour distances and the robust
+# covariance fit turn that into visible differences. Against the stored scores, which
+# come from an Apple processor, two processor types of GitHub's machines gave: at most
+# 0.0008 on the scale from 0 to 1 and a rank correlation of 0.9995 or more. For the
+# elliptic envelope that is what another random seed does as well. One neighbour fewer,
+# another share of variance or a year less of history moves a score by 0.014 or more.
+PROCESSOR_DEPENDENT = ("lof", "ee")
+
+
+def test_one_year_of_detectors_refits(study):
     _, gold, stored, _ = study
     params = {
         family: spec["params"]
@@ -124,10 +135,24 @@ def test_one_year_of_detectors_refits_exactly(study):
         ].items()
     }
     refit = rolling_detector_scores(gold, "notice_time", params, [2025])
-    columns = [f"notice_time__{f}" for f in FAMILIES]
+    published = stored.loc[refit.index, [f"notice_time__{f}" for f in FAMILIES]]
+    published.columns = list(FAMILIES)
+    same_everywhere = [f for f in FAMILIES if f not in PROCESSOR_DEPENDENT]
     np.testing.assert_allclose(
-        refit[list(FAMILIES)].to_numpy(), stored.loc[refit.index, columns].to_numpy(), atol=1e-12
+        refit[same_everywhere].to_numpy(),
+        published[same_everywhere].to_numpy(),
+        rtol=0,
+        atol=1e-9,
     )
+    for family in PROCESSOR_DEPENDENT:
+        np.testing.assert_allclose(
+            refit[family].to_numpy(),
+            published[family].to_numpy(),
+            rtol=0,
+            atol=5e-3,
+            err_msg=family,
+        )
+        assert refit[family].rank().corr(published[family].rank()) >= 0.995, family
 
 
 def test_evidence_files_and_post_hoc_baselines_reproduce(tmp_path):

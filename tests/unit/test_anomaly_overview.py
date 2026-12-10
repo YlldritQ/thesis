@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -244,6 +245,33 @@ def test_a_notice_link_without_a_document_number_is_dropped():
     assert usable_notice(None) == "" and usable_notice("http://example.org") == ""
 
 
+def _assert_same_table(rebuilt: Path, published: Path) -> None:
+    """Every cell is the published text; a number may differ after its fifteenth digit.
+
+    The two bid ratios are read from a CSV file. The fast number reader of
+    pandas may be off by one unit in the last digit, and it is off for
+    different numbers on Apple and on Intel or AMD processors: the text
+    ``2.9403610223642174`` is read as ``2.940361022364218`` on the machine that
+    published the table and as written on GitHub's. The table therefore
+    rebuilds byte for byte where it was published, and with the last digit of
+    a few ratios changed elsewhere.
+    """
+    ours = pd.read_csv(rebuilt, dtype=str, keep_default_na=False)
+    theirs = pd.read_csv(published, dtype=str, keep_default_na=False)
+    assert list(ours.columns) == list(theirs.columns) and len(ours) == len(theirs)
+    differs = ours.ne(theirs)
+    for column in ours.columns[differs.any()]:
+        rows = differs[column]
+        # Text that is not a number cannot be converted and fails here.
+        np.testing.assert_allclose(
+            ours.loc[rows, column].astype(float),
+            theirs.loc[rows, column].astype(float),
+            rtol=1e-12,
+            atol=0,
+            err_msg=column,
+        )
+
+
 @pytest.mark.skipif(not RAW.is_file(), reason="the extracted source archive is not present")
 def test_published_overview_rebuilds_from_the_dataset(tmp_path):
     from scripts.build_anomaly_overview import build
@@ -255,8 +283,11 @@ def test_published_overview_rebuilds_from_the_dataset(tmp_path):
     rebuilt = build(
         GOLD, AWARDS, RAW, COMPETITION, MODEL, POINTS, CHAMPIONS, tmp_path / "out", bids, labels
     )
-    assert rebuilt == manifest
-    assert file_sha256(tmp_path / "out" / "tenders.csv") == manifest["tenders_sha256"]
+    table = tmp_path / "out" / "tenders.csv"
+    # The rebuilt record names the rebuilt table and is otherwise the published record.
+    assert rebuilt["tenders_sha256"] == file_sha256(table)
+    assert {**rebuilt, "tenders_sha256": manifest["tenders_sha256"]} == manifest
+    _assert_same_table(table, ARTIFACT / "tenders.csv")
     with pytest.raises(ValueError, match="never overwritten"):
         build(GOLD, AWARDS, RAW, COMPETITION, MODEL, POINTS, CHAMPIONS, tmp_path / "out", bids)
 

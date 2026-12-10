@@ -33,6 +33,26 @@ been assigned yet.
   mbyllet plotësisht vetëm me një rindërtim të publikimeve me `uv.lock` të
   përditësuar. Testet nuk e kërkojnë CatBoost-in: të 636 testet kalojnë edhe
   pa të.
+- CI: dy teste që e rindërtojnë një rezultat të publikuar kalonin në
+  kompjuterin ku u prodhuan rezultatet (procesor Apple) dhe dështonin në
+  makinat e GitHub-it (Linux, procesorë Intel dhe AMD), njësoj me Python 3.10,
+  3.11 dhe 3.12. Shkaku është lloji i procesorit, jo versionet e
+  bibliotekave. Te tabela e tenderëve e anomalive (`tenders.csv`, 8 524
+  rreshta dhe 58 kolona) ndryshojnë pesë qeliza, vetëm në shifrën e fundit:
+  lexuesi i shpejtë i numrave i `pandas` e rrumbullakon atë shifër ndryshe në
+  procesorë të ndryshëm. Te pikët e tetë detektorëve, gjashtë familje
+  rindërtohen njësoj (ndryshimi nën `1e-14`), ndërsa `lof` dhe `ee`
+  (EllipticEnvelope) ndryshojnë deri në 0,0008 në shkallën 0–1, me korrelacion
+  të renditjes së paku 0,9995 dhe me së paku 450 nga 452 tenderët e 5%-shit
+  të parë të njëjtë. Testet tani e krahasojnë tabelën qelizë për qelizë
+  (teksti duhet të jetë i njëjtë; një numër mund të ndryshojë deri në `1e-12`
+  relativisht) dhe kërkojnë që gjashtë familjet të përputhen deri në `1e-9`,
+  ndërsa `lof` dhe `ee` brenda 0,005 dhe me korrelacion të renditjes së paku
+  0,995. Me këtë tolerancë testi ende dështon kur `lof` përdor 99 fqinjë në
+  vend të 100, kur `ee` mban 95% të variancës në vend të 99% ose kur nga
+  historia hiqet një vit; për `ee`, një vlerë tjetër fillestare e rastësisë
+  (seed) jep ndryshim të së njëjtës madhësi si procesori tjetër. Rezultatet e
+  publikuara nuk ndryshuan.
 
 ### Gjuha sipas përdorimit në Kosovë dhe përgatitja për prezantim — 6 dhjetor 2026
 
