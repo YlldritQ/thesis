@@ -181,7 +181,11 @@ ofertues. Mungesa e publikimit nuk interpretohet si mungesë konkurrence.
 
 Burimi OCDS është plotësisht publik. Ruhet vetëm ajo që publikohet; nuk
 pasurohet me të dhëna private dhe nuk lidhen individë me regjistrimet e
-prokurimit.
+prokurimit. Edhe regjistri i OSHP-së, i përdorur për vlerësim, është publik.
+Bizneset individuale (B.I.) janë të regjistruara me emrin e pronarit; këta
+emra shfaqen vetëm si emra operatorësh ekonomikë, ashtu siç i publikojnë
+KRPP-ja dhe OSHP-ja. Të dhënat e kontaktit në pjesët e cituara nga formularët
+e ankesave janë hequr.
 
 ## Raportimi i problemeve
 
