@@ -18,23 +18,38 @@ prokurimit kombëtar.
 > **Nuk** do të thotë që tenderi është mashtrues, që dikush ka vepruar
 > në mënyrë të parregullt apo që ka ndodhur ndonjë shkelje.
 
-Me qëllim përdorim fjalët **sinjal**, **shenjë** dhe **shqyrtim** — **kurrë**
-«mashtrim» ose «korrupsion» — kur përshkruajmë rezultatet e modeleve.
+Për rezultatet e modeleve përdoren fjalët **sinjal**, **shenjë** dhe
+**shqyrtim**, jo «mashtrim» ose «korrupsion». Faqja **Anomalitë** i quan
+«flamuj të kuq» nëntë sinjalet që mbështeten në një rregull të publikuar dhe
+«sinjale statistikore» dy sinjalet pa rregull të publikuar. As flamujt e kuq
+nuk janë akuza: ata kontrollojnë fakte të regjistruara dhe listat e tyre nuk
+emërtojnë operatorë ekonomikë.
+
+Për **modelin e ankesave**, i cili ka pamjen e vet te faqja **Sinjalet për
+shqyrtim (në hollësi)**, një vlerësim i lartë do të thotë: «ky tender u ngjan
+tenderëve të mëparshëm për të cilët është regjistruar ankesë në Organin
+Shqyrtues të Prokurimit (OSHP)». Ankesa është e drejtë ligjore e operatorit
+ekonomik dhe regjistrohet pavarësisht përfundimit; nuk është konstatim
+shkeljeje as për autoritetin kontraktues, as për ofertuesit. Kontributet e veçorive që
+shfaq paneli tregojnë çfarë e lëvizi renditjen e modelit, jo shkakun e një
+ankese. Disa veçori përshkruajnë ankesat e mëparshme të operatorëve që kanë
+ofertuar; ato nuk duhen lexuar si vlerësim i sjelljes së një operatori.
 
 Objekti OCDS `award` është vetëm një **vendim i regjistruar për dhënien e
 kontratës**. Fusha `awarded_value_eur` nuk dëshmon vlerën e një kontrate të
 nënshkruar, të zbatuar ose të paguar dhe nuk është shpenzim real. Për këtë
-arsye paneli përdor shprehjen «vlera e vendimeve të dhënies».
+arsye paneli përdor shprehjen «vlera sipas vendimeve për dhënien e kontratës».
 
-## Çfarë bëjmë për t'u mbrojtur nga akuzat e rreme
+## Çfarë bëhet për t’u mbrojtur nga akuzat e rreme
 
 1. **Pajtim renditjesh, jo provë e pavarur.** Pikët e kombinuara bashkojnë
    renditjet e katër modeleve të përzgjedhura me pikët e rregullave dhe
    pikët e kontekstit. Kolona teknike `high_confidence` (emër i trashëguar),
-   së cilës i përgjigjet filtri «Vetëm tenderët ku modelet pajtohen…»,
-   do të thotë vetëm se të paktën **3 nga 4** modelet e vendosin tenderin
-   mes **5% më të pazakontëve të grupit të analizuar**. Nuk është
-   besueshmëri e kalibruar dhe nuk provon se ka më pak pozitive të rreme.
+   së cilës i përgjigjet pamja «Përputhja ndërmjet modeleve» te «Sinjalet
+   për shqyrtim (në hollësi)», do të thotë vetëm se të paktën **3 nga 4**
+   modelet e vendosin tenderin mes **5% më të pazakontëve të grupit të
+   analizuar**. Nuk është besueshmëri e kalibruar dhe nuk provon se ka më pak
+   pozitivë të rremë.
 
 2. **Rregulla transparente.** Çdo rregull ka kod, përshkrim në gjuhë të
    thjeshtë, arsyetim ose prag të deklaruar, kufizime dhe peshë fikse. Nga
@@ -43,7 +58,7 @@ arsye paneli përdor shprehjen «vlera e vendimeve të dhënies».
    `src/thesis/anomaly/rules.py`.
 
 3. **Vlerësim sipas kontekstit.** Anomalia varet nga konteksti: një tender
-   prej 5 mln € mund të jetë i zakonshëm për Ministrinë e Infrastrukturës
+   prej 5 milionë € mund të jetë i zakonshëm për Ministrinë e Infrastrukturës
    dhe i pazakontë për një komunë të vogël. Pikët e kontekstit («Dallimet nga
    tenderët e ngjashëm», `context_score`) e pasqyrojnë këtë drejtpërdrejt.
 
@@ -73,10 +88,22 @@ arsye paneli përdor shprehjen «vlera e vendimeve të dhënies».
    gjithë skedarët e prodhuar. Kjo mbështet auditimin e grupit të ruajtur të
    të dhënave, por hash-i nuk dëshmon që përmbajtja është e saktë në kuptim.
 
-## Çfarë nuk dimë për pozitivët e rremë
+## Çfarë nuk dihet për pozitivët e rremë
 
-Paketa e dorëzuar nuk përmban etiketa të pavarura, prandaj projekti nuk mund
-të llogarisë normën e pozitivëve të rremë. Numri i tenderëve në radhën e
+Duhen dalluar dy objektiva. Për **rregullat dhe pikët e kombinuara** paketa
+nuk përmban etiketa të pavarura, prandaj projekti nuk mund të llogarisë
+normën e pozitivëve të rremë. Për **modelin e ankesave** ekziston një burim i
+jashtëm, regjistri i OSHP-së, dhe raportohen mbulimi (ang. recall), precizioni,
+ngarkesa (numri i tenderëve që duhen shqyrtuar) dhe saktësia kundrejt
+ankesave të regjistruara (në 2025, me pragun me synim mbulimi 95%: 689 nga
+723 raste me 4 130 tenderë të përzgjedhur). Kur një tender i përzgjedhur pa
+ankesë numërohet si gabim, pragu i parazgjedhur i demonstrimit përzgjedh 162
+tenderë, prej të cilëve 63 pa ankesë, ndërsa pragu me synim mbulimi 95%
+përzgjedh 4 130 tenderë, prej të cilëve 3 441 pa ankesë. Por tenderi i përzgjedhur pa ankesë nuk
+është «pozitiv i rremë» në kuptimin e shkeljes, dhe tenderi me ankesë nuk
+është shkelje e vërtetuar; regjistri mat vetëm nëse u paraqit ankesë.
+
+Numri i tenderëve në radhën e
 shqyrtimit varet nga pragjet, përbërja e procedurave dhe grupi i ruajtur i të
 dhënave. Përqindjet e tenderëve me një ofertues duhen lexuar sipas nënllojit të
 procedurës, statusit të dhënies, vitit dhe brezit të vlerës — jo si një
@@ -90,14 +117,14 @@ tender. Projekti nuk ruan statistika referuese fikse, me version të përcaktuar
 për vlerësimin e vazhdueshëm të tenderëve të rinj. Çdo ekzekutim i plotë i
 analizës prodhon një renditje të re brenda bashkësisë përkatëse të të dhënave.
 
-Identiteti i furnizuesve paraqitet në tri mënyra, për të kontrolluar
+Identiteti i operatorëve ekonomikë paraqitet në tri mënyra, për të kontrolluar
 ndjeshmërinë e rezultateve: ID-ja e biznesit me emrin; ID-ja e biznesit me
 ID-në e palës në burim dhe emrin; dhe vetëm ID-ja e biznesit. Vlerat
 zëvendësuese që nuk janë ID reale trajtohen si të munguara, por ruhen në
 fushën e papërpunuar. ID-ja e palës është çelës brenda publikimit, jo
 identifikues juridik i verifikuar; i njëjti emër mund të bashkojë subjekte
 të ndryshme, ndërsa ID-ja burimore mund ta ndajë të njëjtin subjekt. Këto
-pamje nuk e zgjidhin plotësisht identifikimin e furnizuesve dhe nuk e bëjnë
+pamje nuk e zgjidhin plotësisht identifikimin e operatorëve ekonomikë dhe nuk e bëjnë
 HHI-në matës të përqendrimit në një treg përkatës.
 
 Kur burimi nuk publikon numrin e ofertuesve, ky numër mbetet i papërcaktuar
@@ -106,36 +133,44 @@ ofertues. Mungesa e publikimit nuk interpretohet si mungesë konkurrence.
 
 ## Si ta përdorni panelin me përgjegjësi
 
-1. **Filloni nga faqet «Kontrollet e modeleve» dhe «Krahasimi i
-   modeleve».** Lexoni kufizimet dhe kontrollet e brendshme para se të
-   përdorni renditjen.
-2. **Kufizoni analizën në fushën tuaj.** Një auditor komunal ka gjasa të
-   dojë vetëm autoritetin e vet; përdorni filtrat në shiritin anësor.
-3. **Zgjidhni renditjen te «Rendit sipas».** «Pikët e rregullave»
-   (`rule_score`) japin renditjen më transparente, ndërsa «Pikët e
-   kombinuara» (`ensemble_score`) japin një renditje eksploruese. Kutia
-   «Vetëm tenderët ku modelet pajtohen…» e ngushton listën te tenderët që
-   të paktën 3 nga 4 modelet i rendisin mes 5% më të pazakontëve; ajo nuk e
-   rrit automatikisht vlefshmërinë e gjetjeve.
-4. **Hapni hollësitë e tenderit.** Për «Pikët e kombinuara», përdorni
-   zbërthimin e saktë në percentilet e renditjes së modeleve, pikët e
+1. **Filloni nga faqja «Anomalitë».** Zgjidhni një lloj sinjali, hapni një
+   tender dhe lexoni pse u shënua dhe çfarë nuk tregon sinjali. Flamujt e kuq
+   kontrollojnë fakte të regjistruara sipas rregullave të publikuara; nuk janë
+   akuza dhe listat nuk emërtojnë operatorë ekonomikë.
+2. **Për vlerësimin e modeleve, lexoni faqet «Vlerësimi i modeleve» dhe
+   «Krahasimi i modeleve».** Lexoni kufizimet dhe kontrollet e brendshme para
+   se të përdorni renditjen.
+3. **Kufizoni analizën në fushën tuaj.** Një auditor komunal ka gjasa të
+   dojë vetëm autoritetin kontraktues të vet; përdorni filtrat në shiritin
+   anësor.
+4. **Zgjidhni renditjen te «Rendit sipas»** (pamja «Sipas pikëve të analizës
+   fillestare» te «Sinjalet për shqyrtim (në hollësi)»). «Pikët sipas
+   rregullave» (`rule_score`) japin renditjen më transparente, ndërsa «Pikët e
+   kombinuara» (`ensemble_score`) japin një renditje eksploruese. Pamja
+   «Përputhja ndërmjet modeleve» e ngushton listën te tenderët që të paktën 3
+   nga 4 modelet i rendisin mes 5% më të pazakontëve; ajo nuk e rrit
+   automatikisht vlefshmërinë e gjetjeve.
+5. **Hapni hollësitë e tenderit.** Për «Pikët e kombinuara», përdorni
+   zbërthimin e saktë në percentilet e renditjes së modeleve, pikët sipas
    rregullave dhe pikët e kontekstit; vlera bazë plus ndikimet e përbërësve
-   duhet ta rindërtojnë pikën e publikuar. Për «Pikët e rregullave»,
+   duhet t’i rindërtojnë pikët e publikuara. Për «Pikët sipas rregullave»,
    shpjegimi parësor është lista e rregullave të aktivizuara dhe llogaritja
    e tyre. Grafiku SHAP (ujëvara) është vetëm shpjegim dytësor i modelit
    ndihmës që imiton rregullat (dalje në log-shanse) dhe nuk shpjegon pikët e
    kombinuara.
-5. **Merrni dokumentet burimore** para çdo përfundimi. Njoftimi i tenderit,
-   kontrata e nënshkruar (nëse ekziston) dhe vendimi i dhënies gjenden te
-   autoriteti kontraktues dhe te KRPP-ja; ato janë burimi përfundimtar për
+6. **Merrni dokumentet burimore** para çdo përfundimi. Njoftimi i tenderit,
+   kontrata e nënshkruar (nëse ekziston) dhe vendimi për dhënien e kontratës
+   gjenden te autoriteti kontraktues dhe te Komisioni Rregullativ i Prokurimit
+   Publik (KRPP); ato janë burimi përfundimtar për
    verifikim.
 
 ## Si të mos e përdorni panelin
 
-- **Mos** publikoni lista «kontraktorësh të dyshimtë» bazuar në tenderët e
-  sinjalizuar.
-- **Mos** e lidhni pikën me emrin e një personi në asnjë publikim.
-- **Mos** e trajtoni sinjalin «Vlera e vendimeve tejkalon parashikimin» si
+- **Mos** publikoni lista «operatorësh ekonomikë të dyshimtë» mbi bazën e
+  tenderëve të sinjalizuar.
+- **Mos** e lidhni vlerësimin e një tenderi me emrin e një personi në asnjë
+  publikim.
+- **Mos** e trajtoni flamurin «Kontratë shumë mbi vlerën e parashikuar» si
   provë manipulimi të çmimit; ai mund të tregojë thjesht se vlera e
   parashikuar ishte jorealiste ose se lotet nuk janë të krahasueshme.
 - **Mos** i trajtoni tenderët me pak ofertues si automatikisht të dyshimtë;
@@ -144,13 +179,13 @@ ofertues. Mungesa e publikimit nuk interpretohet si mungesë konkurrence.
 
 ## Privatësia
 
-Burimi OCDS është plotësisht publik. Ruajmë vetëm atë që publikohet, nuk e
-pasurojmë me të dhëna private dhe nuk lidhim individë me regjistrimet e
+Burimi OCDS është plotësisht publik. Ruhet vetëm ajo që publikohet; nuk
+pasurohet me të dhëna private dhe nuk lidhen individë me regjistrimet e
 prokurimit.
 
 ## Raportimi i problemeve
 
 Nëse vëreni një tender që besoni se është klasifikuar gabim, ose një veçori
 të modelit që anon sistematikisht kundër një kategorie autoritetesh
-kontraktuese apo furnizuesish, raportojeni problemin te autori i projektit.
+kontraktuese apo operatorësh ekonomikë, raportojeni problemin te autori i projektit.
 Raporte të tilla trajtohen si gabime që duhen korrigjuar, jo si mendime.

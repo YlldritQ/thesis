@@ -1,5 +1,9 @@
 # Manual tender-audit protocol
 
+The [ranking experiment](review-ranking-experiment.md) includes a second design
+for comparing two queues of equal size. Its reviewer file conceals scores and
+queue membership and uses sampling weights for the comparison.
+
 The statistical benchmark in this repository measures how faithfully models
 reproduce author-defined screening rules. It does **not** measure whether a
 tender contains an integrity problem. The four-quadrant audit queue is the
