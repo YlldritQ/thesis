@@ -11,11 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from _bootstrap import page_header
-from _charts import fmt_columns, fmt_datetime, fmt_number
+from _bootstrap import app_link, page_header
+from _charts import MODEL_LABELS_SQ, fmt_columns, fmt_datetime, fmt_number, model_label
 
 from thesis import paths
-from thesis.anomaly.detectors import FAMILY_LABELS_SQ
 from thesis.io import readers
 from thesis.release import validate_canonical_release
 from thesis.viz import PALETTE
@@ -24,9 +23,15 @@ st.set_page_config(
     page_title="Krahasimi i modeleve · Prokurimi në Kosovë", page_icon="🏁", layout="wide"
 )
 page_header(
-    "🏁 Krahasimi i modeleve",
-    "Modelet e përzgjedhura, qëndrueshmëria e rezultateve dhe kuptimi i matjeve të krahasimit.",
+    "Krahasimi i modeleve",
+    "Si u zgjodhën modelet e pambikëqyrura që kombinohen për zbulimin e anomalive, sa janë të "
+    "qëndrueshme rezultatet dhe çfarë kuptimi kanë matjet.",
 )
+link_cols = st.columns(3)
+with link_cols[0]:
+    app_link("pages/6_Validation.py", "Vlerësimi i modeleve")
+with link_cols[1]:
+    app_link("pages/0_Gjej_anomali.py", "Anomalitë")
 
 
 @st.cache_data(show_spinner="Po ngarkohen rezultatet e krahasimit…")
@@ -49,7 +54,8 @@ if lb.empty:
     with st.expander("Udhëzime për mirëmbajtjen"):
         st.code("thesis pipeline benchmark", language="bash")
         st.caption(
-            "Ekzekutimi i plotë mund të zgjasë. Prova --quick nuk zëvendëson rezultatet e plota."
+            "Ekzekutimi i plotë mund të zgjasë. Ekzekutimi i shkurtër (--quick) nuk "
+            "zëvendëson rezultatet e plota."
         )
     st.stop()
 
@@ -57,6 +63,9 @@ if lb.empty:
 lb["family_label_sq"] = lb["family_label_sq"].replace(
     {"Regresion Logjistik": "Regresion logjistik"}
 )
+# One Albanian name per unsupervised model, the same as on the page «Vlerësimi i modeleve».
+known_models = (lb["kind"] == "unsupervised") & lb["family"].isin(MODEL_LABELS_SQ)
+lb.loc[known_models, "family_label_sq"] = lb.loc[known_models, "family"].map(model_label)
 unsup = lb[lb["kind"] == "unsupervised"].copy()
 sup = lb[lb["kind"] == "supervised"].copy()
 selected_families = champions.get("ensemble_families") or []
@@ -70,20 +79,41 @@ precision_k = thresholds.get("benchmark_precision_at", 500)
 st.info(
     "Krahasimi mat qëndrueshmërinë dhe përputhjen me etiketa të nxjerra nga rregullat. "
     "Nuk ka shkelje të konfirmuara si bazë testimi, prandaj rezultatet nuk tregojnë "
-    "cili model zbulon më saktë mashtrimin."
+    "cili model zbulon më saktë mashtrimin. Modelet e kombinimit u zgjodhën vetëm sipas "
+    "këtyre matjeve të brendshme. Krahasimi me ankesat e regjistruara në OSHP (Organi "
+    "Shqyrtues i Prokurimit) është te faqja «Vlerësimi i modeleve»: aty kombinimi i modeleve "
+    "krahasohet me modelin më të mirë të vetëm sipas precizionit mesatar (AP)."
 )
 c1, c2, c3 = st.columns(3)
-c1.metric("Konfigurime të krahasuara", fmt_number(len(lb)))
-c2.metric("Familje modelesh", str(lb["family"].nunique()))
-c3.metric("Modele të përzgjedhura", str(len(selected_families)))
+c1.metric(
+    "Konfigurime të krahasuara",
+    fmt_number(len(lb)),
+    help=f"{fmt_number(len(unsup))} pa etiketa (modele të pambikëqyrura) dhe "
+    f"{fmt_number(len(sup))} me etiketa (modele të mbikëqyrura).",
+)
+c2.metric(
+    "Familje modelesh",
+    str(lb["family"].nunique()),
+    help=f"{unsup['family'].nunique()} të pambikëqyrura dhe {sup['family'].nunique()} të "
+    "mbikëqyrura.",
+)
+c3.metric("Modele në kombinim", str(len(selected_families)))
+st.caption(
+    f"Konfigurimet: {fmt_number(len(unsup))} pa etiketa (modele të pambikëqyrura, që gjejnë "
+    f"tenderë të pazakonshëm) dhe {fmt_number(len(sup))} me etiketa (modele të mbikëqyrura, "
+    "që mësojnë etiketat sipas rregullave)."
+)
 if selected_families:
     st.markdown(
-        "**Modelet që përdoren së bashku:** "
-        + ", ".join(FAMILY_LABELS_SQ.get(family, family) for family in selected_families)
+        "**Modelet në kombinim:** " + ", ".join(model_label(family) for family in selected_families)
     )
 
 tab_selection, tab_supervised, tab_details = st.tabs(
-    ["Përzgjedhja e modeleve", "Riprodhimi i rregullave", "Metoda dhe hollësitë"]
+    [
+        "Zgjedhja e modeleve për kombinim",
+        "Modelet e klasifikimit dhe rregullat",
+        "Metoda dhe hollësitë",
+    ]
 )
 
 with tab_selection:
@@ -167,7 +197,16 @@ with tab_selection:
         st.caption(
             "Jaccard: 1 = përzgjidhen të njëjtët tenderë, 0 = asnjë tender i përbashkët. "
             "Përputhja e lartë me rregullat tregon ngjashmëri me rregullat ekzistuese, "
-            "jo saktësi kundrejt rasteve reale."
+            "jo saktësi kundrejt rasteve reale. "
+            f"AUC (sipërfaqja nën kurbën ROC) matet kundrejt etiketave sipas rregullave: "
+            f"≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)} do të "
+            "thotë se tenderi llogaritet «me përparësi sipas rregullave» kur pikët sipas "
+            "rregullave janë të paktën aq; "
+            f"≥{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)} është pragu "
+            "më i gjerë i etiketës. Modelet e klasifikimit (skeda tjetër) mësojnë etiketën me pragun "
+            f"{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}; një prag "
+            "tjetër i pikëve sipas rregullave përdoret për krahasimin e listave te faqja "
+            "«Vlerësimi i modeleve»."
         )
         with st.expander("Të gjitha konfigurimet dhe parametrat"):
             columns = [
@@ -183,14 +222,17 @@ with tab_selection:
                 "fit_seconds",
                 "n_fits",
             ]
+            all_configs = unsup.sort_values("composite", ascending=False).reindex(columns=columns)
+            # Share of the top-ranked tenders that carry a rule label, shown as a percentage.
+            all_configs["precision_at_k"] = 100 * all_configs["precision_at_k"]
             st.dataframe(
                 fmt_columns(
-                    unsup.sort_values("composite", ascending=False).reindex(columns=columns),
+                    all_configs,
                     {
                         "composite": 3,
                         "proxy_auc_07": 3,
                         "proxy_auc_04": 3,
-                        "precision_at_k": 3,
+                        "precision_at_k": 1,
                         "stability_jaccard": 3,
                         "seed_consistency": 3,
                         "spearman_rule": 3,
@@ -204,15 +246,20 @@ with tab_selection:
                     "family_label_sq": "Modeli",
                     "params": "Parametrat",
                     "composite": "Pikët e krahasimit",
-                    "proxy_auc_07": "AUC ndaj rregullave ≥0,7",
-                    "proxy_auc_04": "AUC ndaj rregullave ≥0,4",
-                    "precision_at_k": f"Përputhja në {precision_k} vendet e para",
+                    "proxy_auc_07": f"AUC ndaj rregullave ≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)}",
+                    "proxy_auc_04": f"AUC ndaj rregullave ≥{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}",
+                    "precision_at_k": f"Tenderë me etiketë sipas rregullave ndër {precision_k} të parët (%)",
                     "stability_jaccard": "Jaccard",
                     "seed_consistency": "Qëndrueshmëria ndaj rastësisë",
                     "spearman_rule": "Spearman ndaj rregullave",
                     "fit_seconds": "Koha (sekonda)",
                     "n_fits": "Trajnime",
                 },
+            )
+            st.caption(
+                "AUC e lartë, së bashku me pjesën e ulët të tenderëve me etiketë sipas rregullave "
+                f"ndër {precision_k} të parët, tregon se detektorët nuk e gjejnë të njëjtin grup "
+                "tenderësh me rregullat."
             )
             st.download_button(
                 "Shkarko tabelën e plotë (CSV)",
@@ -236,7 +283,7 @@ with tab_selection:
                     hover_data=["params"],
                     labels={
                         "stability_jaccard": "Qëndrueshmëria (Jaccard)",
-                        "proxy_auc_07": "Përputhja me rregullat ≥0,7 (AUC)",
+                        "proxy_auc_07": f"Përputhja me rregullat ≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)} (AUC)",
                         "family_label_sq": "Modeli",
                         "params": "Parametrat",
                     },
@@ -252,19 +299,21 @@ with tab_selection:
                 st.plotly_chart(fig, use_container_width=True)
 
 with tab_supervised:
-    st.subheader("Sa mirë i riprodhojnë klasifikuesit rregullat?")
+    st.subheader("Sa mirë i riprodhojnë modelet e klasifikimit rregullat?")
     st.markdown(
-        f"Modelet trajnohen me tenderët deri në vitin **{train_end}** dhe testohen "
+        f"Modelet e mbikëqyrura trajnohen me tenderët deri në vitin **{train_end}** dhe testohen "
         f"me tenderët nga **{test_start}** e tutje. Në të dyja bashkësitë, etiketat "
-        "për krahasim përcaktohen nga vetë rregullat. Meqë modelet dhe rregullat përdorin "
-        "informacion të ngjashëm, rezultate shumë të larta janë të pritshme."
+        "për krahasim përcaktohen nga vetë rregullat (pragu "
+        f"{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}). Etiketa llogaritet "
+        "nga të njëjtat fusha që modeli merr si hyrje, prandaj ROC-AUC afër 1,0000 tregon "
+        "vetëm se modeli e kopjon formulën. Nuk është provë se zbulon parregullsi."
     )
     st.caption(
         "Ky vlerësim me ndarje kohore nuk simulon përdorimin në kohë reale dhe nuk vërteton "
         "aftësinë për të zbuluar shkelje ose për të përgjithësuar rezultatet në të dhëna të reja."
     )
     if sup.empty:
-        st.info("Nuk ka rezultate për klasifikuesit.")
+        st.info("Nuk ka rezultate për modelet e klasifikimit.")
     else:
         supervised_columns = ["family_label_sq", "oot_rocauc", "oot_prauc", "cv_rocauc_mean"]
         supervised_labels = {
@@ -303,7 +352,8 @@ with tab_supervised:
             column_config={column: supervised_labels[column] for column in supervised_columns},
         )
         st.caption(
-            "Çdo rresht paraqet një konfigurim. Mungesa e vlerës tregon se matja nuk është kryer."
+            "Çdo rresht paraqet një konfigurim. Mungesa e vlerës tregon se matja nuk është kryer. "
+            "ROC-AUC dhe PR-AUC janë sipërfaqet nën kurbën ROC dhe nën kurbën precizion–mbulim."
         )
         # Missing future-period evaluations must never be replaced by CV
         # and then relabelled as held-out evidence.
@@ -340,7 +390,7 @@ with tab_supervised:
                 )
                 fig.update_layout(separators=", ")
                 st.plotly_chart(fig, use_container_width=True)
-        with st.expander("Parametrat dhe matjet e plota të klasifikuesve"):
+        with st.expander("Parametrat dhe matjet e plota të modeleve të klasifikimit"):
             st.dataframe(
                 fmt_columns(sup.reindex(columns=list(supervised_labels)), supervised_decimals),
                 hide_index=True,
@@ -348,11 +398,33 @@ with tab_supervised:
                 column_config=supervised_labels,
             )
 
+PARAM_LABELS = {
+    "learning_rate": "Shkalla e mësimit",
+    "max_depth": "Thellësia maksimale",
+    "max_iter": "Iteracione",
+}
+
+
+def _model_summary(info: dict, name: str) -> dict:
+    """One labelled row for a chosen supervised model (name, settings, measured scores)."""
+    params = info.get("params") or {}
+    return {
+        "Modeli": name,
+        "Parametrat": "; ".join(
+            f"{PARAM_LABELS.get(key, key)} {fmt_number(value, 2) if isinstance(value, float) else value}"
+            for key, value in params.items()
+        ),
+        "ROC-AUC nga 2024": info.get("oot_rocauc"),
+        "ROC-AUC (vlerësim i kryqëzuar)": info.get("cv_rocauc_mean"),
+    }
+
+
 with tab_details:
     st.subheader("Si u bë përzgjedhja?")
     st.markdown(
-        "Për secilën familje modelesh provohen disa konfigurime. Fillimisht përzgjidhet konfigurimi me "
-        "pikët më të larta për çdo familje, pastaj familjet që do të përdoren në kombinim. "
+        "Për secilën familje modelesh provohen disa konfigurime. Fillimisht përzgjidhet "
+        "konfigurimi me pikët më të larta për çdo familje, pastaj familjet që do të përdoren "
+        "në kombinim. "
         "Përzgjedhja bazohet në krahasime brenda bashkësisë së analizuar. "
         "Pikët dhe percentilet kanë kuptim vetëm në raport me këtë bashkësi të dhënash."
     )
@@ -366,7 +438,7 @@ with tab_details:
     with st.expander("Konfigurimet e përzgjedhura"):
         rows = [
             {
-                "Modeli": FAMILY_LABELS_SQ.get(family, family),
+                "Modeli": model_label(family),
                 "Përdoret në kombinim": "Po" if family in selected_families else "Jo",
                 "Parametrat": json.dumps(info.get("params", {})),
                 "Pikët e krahasimit": info.get("composite"),
@@ -391,14 +463,38 @@ with tab_details:
             family = selected.get("family")
             family_labels = sup.drop_duplicates("family").set_index("family")["family_label_sq"]
             readable_family = family_labels.get(family, family) if family else "—"
-            st.markdown(f"**Klasifikuesi i përzgjedhur:** {readable_family}")
-            st.json(selected)
+            st.markdown(f"**Modeli i përzgjedhur i klasifikimit:** {readable_family}")
+            st.dataframe(
+                fmt_columns(
+                    pd.DataFrame([_model_summary(selected, readable_family)]),
+                    {"ROC-AUC nga 2024": 4, "ROC-AUC (vlerësim i kryqëzuar)": 4},
+                ),
+                hide_index=True,
+                use_container_width=True,
+            )
         if champions.get("explainer"):
+            explainer = champions["explainer"]
+            explainer_family = explainer.get("family")
+            explainer_name = (
+                sup.drop_duplicates("family")
+                .set_index("family")["family_label_sq"]
+                .get(explainer_family, explainer_family)
+                if explainer_family
+                else "—"
+            )
             st.markdown(
                 "**Modeli shpjegues SHAP** riprodhon etiketat sipas rregullave. "
-                "Ai nuk shpjegon pikët e kombinuara dhe nuk është model i pavarur për zbulimin e anomalive."
+                "Ai nuk shpjegon pikët e kombinuara dhe nuk është model i pavarur për zbulimin e "
+                "anomalive."
             )
-            st.json(champions["explainer"])
+            st.dataframe(
+                fmt_columns(
+                    pd.DataFrame([_model_summary(explainer, explainer_name)]),
+                    {"ROC-AUC nga 2024": 4, "ROC-AUC (vlerësim i kryqëzuar)": 4},
+                ),
+                hide_index=True,
+                use_container_width=True,
+            )
 
     with st.expander("A ndryshon përzgjedhja nëse ndryshojnë peshat?"):
         sensitivity = champions.get("model_election_sensitivity") or {}
@@ -412,8 +508,7 @@ with tab_details:
             {
                 "Skenari": scenario_labels.get(name, name),
                 "Modelet e përzgjedhura": ", ".join(
-                    FAMILY_LABELS_SQ.get(family, family)
-                    for family in value.get("ensemble_families", [])
+                    model_label(family) for family in value.get("ensemble_families", [])
                 ),
                 "Jaccard ndaj përzgjedhjes bazë": value.get("top_k_jaccard_vs_declared"),
                 "Konfigurime të ndryshuara": value.get("changed_family_configuration_count"),
@@ -424,10 +519,9 @@ with tab_details:
         if precision:
             sensitivity_rows.append(
                 {
-                    "Skenari": f"Vetëm përputhja në {precision_k} vendet e para",
+                    "Skenari": f"Vetëm përputhja në {precision_k} tenderët e parë",
                     "Modelet e përzgjedhura": ", ".join(
-                        FAMILY_LABELS_SQ.get(family, family)
-                        for family in precision.get("ensemble_families", [])
+                        model_label(family) for family in precision.get("ensemble_families", [])
                     ),
                     "Jaccard ndaj përzgjedhjes bazë": precision.get("top_k_jaccard_vs_declared"),
                     "Konfigurime të ndryshuara": None,
@@ -457,13 +551,40 @@ with tab_details:
             "kryhet përpara ngarkimit, në mënyrë që rezultatet nga ekzekutime të ndryshme të mos "
             "përzihen. Ky kontroll teknik nuk zëvendëson verifikimin e përfundimeve."
         )
-        st.code(champions.get("composite_formula", ""), language="text")
+        weights = champions.get("composite_weights") or {}
+        if weights:
+            st.markdown(
+                "**Formula e pikëve të krahasimit:** "
+                f"{fmt_number(weights.get('proxy_auc_07', 0), 2)} × përputhja me rregullat (AUC) + "
+                f"{fmt_number(weights.get('stability_jaccard', 0), 2)} × qëndrueshmëria (Jaccard) + "
+                f"{fmt_number(weights.get('seed_consistency', 0), 2)} × qëndrueshmëria ndaj "
+                "rastësisë"
+            )
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {"Gjurma": "Të dhënat", "Kodi": champions.get("data_fingerprint")},
+                    {"Gjurma": "Protokolli", "Kodi": champions.get("protocol_fingerprint")},
+                    {
+                        "Gjurma": "Zbatimi i kodit",
+                        "Kodi": champions.get("implementation_fingerprint"),
+                    },
+                ]
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
+        st.caption(
+            "Përshkrimi i plotë i metodës është në dokumentin docs/methodology.md; tabela e "
+            "plotë në data/models/benchmark/leaderboard.md."
+        )
+
+    with st.expander("Të dhëna teknike (në anglisht)"):
         st.json(
             {
-                "data_fingerprint": champions.get("data_fingerprint"),
-                "protocol_fingerprint": champions.get("protocol_fingerprint"),
-                "implementation_fingerprint": champions.get("implementation_fingerprint"),
+                "supervised_champion": champions.get("supervised_champion"),
+                "explainer": champions.get("explainer"),
+                "composite_formula": champions.get("composite_formula"),
                 "protocol": protocol,
             }
         )
-        st.caption("Dokumentet: docs/methodology.md dhe data/models/benchmark/leaderboard.md")

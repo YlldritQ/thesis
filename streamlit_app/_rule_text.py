@@ -46,8 +46,8 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
             "Vlera sipas vendimeve është të paktën 1%, por më pak se 50% e vlerës së parashikuar."
         ),
         "threshold_rationale": (
-            "Brezi diagnostik i ruajtur nga versionet e mëparshme është 0,01 ≤ raporti < 0,50. "
-            "Nuk është përcaktuar sipas pragjeve ligjore."
+            "Intervali i kontrollit është 0,01 ≤ raporti < 0,50. Është zgjedhje e projektit "
+            "dhe nuk është përcaktuar sipas pragjeve ligjore."
         ),
         "limitations": (
             "Shuma e vlerave sipas vendimeve për të gjithë tenderin mund të mos jetë e "
@@ -60,8 +60,8 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
             "vlerës së parashikuar (interval krahasimi)."
         ),
         "threshold_rationale": (
-            "Brezi diagnostik 1,05–4,00 është ruajtur nga versionet e mëparshme. "
-            "Nuk është përcaktuar sipas pragjeve ligjore."
+            "Intervali i kontrollit është 1,05–4,00. Është zgjedhje e projektit dhe nuk "
+            "është përcaktuar sipas pragjeve ligjore."
         ),
         "limitations": (
             "Nuk shton pikë derisa të sigurohet se vlerat e parashikuara dhe vlerat sipas "
@@ -74,8 +74,8 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
             "mund të mos jenë të krahasueshme ose mund të ketë gabim në të dhëna."
         ),
         "threshold_rationale": (
-            "Raporti mbi 4,0 është ruajtur nga versionet e mëparshme dhe përdoret për "
-            "kontrollin e cilësisë së të dhënave."
+            "Raporti mbi 4,0 është zgjedhje e projektit dhe përdoret vetëm për kontrollin "
+            "e cilësisë së të dhënave."
         ),
         "limitations": (
             "Dallimi mund të shpjegohet nga një gabim në burim. Nuk nxirret përfundim për "
@@ -97,8 +97,8 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
     },
     "ULTRA_SHORT_OPEN": {
         "description": (
-            "Afati për ofertim është më i shkurtër se 7 ditë në një procedurë që burimi e "
-            "klasifikon si procedurë e hapur standarde (vetëm për kontroll)."
+            "Afati për dorëzimin e ofertave është më i shkurtër se 7 ditë në një procedurë "
+            "që burimi e klasifikon si procedurë të hapur standarde (vetëm për kontroll)."
         ),
         "threshold_rationale": (
             "Prag konservativ i përzgjedhur nga autori për shqyrtimin e rasteve, jo test i "
@@ -107,17 +107,19 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
         "limitations": (
             "Të dhënat e nxjerra nuk përfshijnë rrethanat e urgjencës, korrigjimet e "
             "njoftimeve ose të gjitha përjashtimet që vlejnë në periudha të ndryshme. Për "
-            "këtë arsye, ky tregues nuk jep kontribut të drejtpërdrejtë në pikët e kombinuara."
+            "këtë arsye, ky tregues nuk jep kontribut të drejtpërdrejtë në pikët e kombinuara. "
+            "Është i veçantë nga flamuri «Afat shumë i shkurtër për oferta» te faqja "
+            "Anomalitë, i cili krahasohet me afatin minimal ligjor."
         ),
     },
     "PRICE_QUOTATION_VALUE_BAND_CONFLICT": {
         "description": (
             "Burimi e kodon procedurën si kuotim të çmimeve, ndërsa vlera e parashikuar "
-            "është të paktën 10 000 € (kontroll i cilësisë së të dhënave)."
+            "është të paktën 10\u00a0000\u00a0€ (kontroll i cilësisë së të dhënave)."
         ),
         "threshold_rationale": (
             "Nënlloji i publikuar i procedurës është kuotim i çmimeve dhe vlera e "
-            "parashikuar është të paktën 10 000 €."
+            "parashikuar është të paktën 10\u00a0000\u00a0€."
         ),
         "limitations": (
             "Mund të shpjegohet nga gabime në burim, ndryshime të dokumenteve, mënyra e "
@@ -182,11 +184,11 @@ RULE_TEXT_SQ: dict[str, dict[str, str]] = {
     },
     "WINNER_TAKES_ALL_LARGE": {
         "description": (
-            "Në një tender me disa lote dhe vlerë të parashikuar të paktën 100 000 €, "
-            "të paktën 95% e vlerës sipas vendimeve lidhet me një furnizues."
+            "Në një tender me disa lote dhe vlerë të parashikuar të paktën 100\u00a0000\u00a0€, "
+            "të paktën 95% e vlerës sipas vendimeve lidhet me një operator ekonomik."
         ),
         "threshold_rationale": (
-            "Pjesa prej 95% dhe vlera minimale prej 100 000 € janë përzgjedhur nga autori."
+            "Pjesa prej 95% dhe vlera minimale prej 100\u00a0000\u00a0€ janë përzgjedhur nga autori."
         ),
         "limitations": (
             "Përdor shumën e vlerave sipas vendimeve për të gjithë tenderin, sepse "

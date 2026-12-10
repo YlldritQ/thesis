@@ -11,6 +11,7 @@ strings are in Albanian.
 
 from __future__ import annotations
 
+import os
 import sys
 from html import escape
 from pathlib import Path
@@ -32,6 +33,7 @@ from _charts import (  # noqa: E402,F401
 )
 from streamlit.errors import StreamlitPageNotFoundError  # noqa: E402
 
+from procurement_review import evaluate_tenders, policy_fingerprint  # noqa: E402
 from thesis import paths  # noqa: E402,F401
 from thesis.io import readers  # noqa: E402
 from thesis.release import canonical_release_contract, validate_canonical_release  # noqa: E402
@@ -61,19 +63,77 @@ def _to_source_local_time(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+# What a release validation reads besides the data folder: the package source and, in the
+# checkout that holds the imported package, these files.
+_PACKAGE_ROOT = Path(paths.__file__).resolve().parent
+_DEPENDENCY_FILES = ("pyproject.toml", "requirements.txt", "requirements-lock.txt", "uv.lock")
+# Manifest path -> (state of the files when it was validated, validated token).
+_validated_tokens: dict[str, tuple[tuple[tuple[str, int, int], ...], str]] = {}
+
+
+def _disk_state() -> tuple[tuple[str, int, int], ...]:
+    """Path, size and modification time of every file a release validation depends on.
+
+    The publication lock is left out: it is not a bound artifact, and a publisher that takes it
+    also rewrites files that are listed here.
+    """
+    found: list[tuple[str, int, int]] = []
+    folders = [Path(paths.DATA), _PACKAGE_ROOT]
+    while folders:
+        folder = folders.pop()
+        try:
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        if entry.name != "__pycache__":
+                            folders.append(Path(entry.path))
+                    elif entry.name != ".pipeline.lock":
+                        try:
+                            info = entry.stat()
+                            found.append((entry.path, info.st_size, info.st_mtime_ns))
+                        except OSError:
+                            found.append((entry.path, -1, -1))
+        except OSError:
+            found.append((str(folder), -1, -1))
+    # Provenance takes them from the checkout of the imported package, not from the
+    # configured project root, so the same place is watched here.
+    checkout = _PACKAGE_ROOT.parent.parent
+    for name in _DEPENDENCY_FILES:
+        try:
+            info = (checkout / name).stat()
+            found.append((name, info.st_size, info.st_mtime_ns))
+        except OSError:
+            found.append((name, -1, -1))
+    return tuple(sorted(found))
+
+
 def _release_token(manifest: Path) -> str:
     """Validate the release chain, then return its exact manifest cache key.
 
     Validation happens before Streamlit can return a cached frame. A changed
     artifact with an unchanged manifest therefore fails closed instead of
     remaining hidden behind a prior cache entry.
+
+    A full validation hashes every bound file and takes seconds, so its result is reused while
+    the files on disk are the ones it read: as soon as any file under the data folder, in the
+    package source or among the dependency files has another size or modification time, the
+    chain is validated again before any cached frame is returned.
     """
+    key = str(manifest)
+    state = _disk_state()
+    known = _validated_tokens.get(key)
+    if known is not None and known[0] == state:
+        return known[1]
     for stage in ("bronze", "silver", "gold", "benchmark", "ml"):
         if canonical_release_contract(stage).manifest.resolve() == manifest.resolve():
-            return validate_canonical_release(
+            token = validate_canonical_release(
                 stage,
                 require_current_provenance=True,
             ).manifest_sha256
+            # The state was read before the validation: a file that changed meanwhile will
+            # not match it at the next call.
+            _validated_tokens[key] = (state, token)
+            return token
     raise ValueError(f"not a canonical release manifest: {manifest}")
 
 
@@ -107,7 +167,7 @@ def cached_gold() -> pd.DataFrame:
     return _cached_gold(_release_token(paths.ML_RELEASE))
 
 
-@st.cache_data(show_spinner="Po ngarkohet përmbledhja e furnizuesve…")
+@st.cache_data(show_spinner="Po ngarkohet përmbledhja e operatorëve ekonomikë…")
 def _cached_suppliers(release_token: str) -> pd.DataFrame:
     del release_token
     return _to_source_local_time(readers.load_gold_suppliers())
@@ -154,12 +214,16 @@ def _cached_dashboard_bundle(
     ml_release_token: str,
     include_shap: bool,
     include_model_metadata: bool,
+    review_policy_sha256: str | None,
 ) -> dict[str, Any]:
     del silver_release_token, gold_release_token, ml_release_token
     bundle = readers.load_dashboard_bundle(
         include_shap=include_shap,
         include_model_metadata=include_model_metadata,
     )
+    if review_policy_sha256 is not None:
+        gold = bundle["gold"]
+        bundle["gold"] = gold.join(evaluate_tenders(gold, bundle["awards"]))
     return {
         key: _to_source_local_time(value) if isinstance(value, pd.DataFrame) else value
         for key, value in bundle.items()
@@ -170,6 +234,7 @@ def cached_dashboard_bundle(
     *,
     include_shap: bool = False,
     include_model_metadata: bool = False,
+    include_review: bool = False,
 ) -> dict[str, Any]:
     """Return cross-stage page inputs from one guarded release-chain read."""
     return _cached_dashboard_bundle(
@@ -178,6 +243,7 @@ def cached_dashboard_bundle(
         _release_token(paths.ML_RELEASE),
         include_shap,
         include_model_metadata,
+        policy_fingerprint() if include_review else None,
     )
 
 
@@ -334,7 +400,7 @@ CAVEAT_TEXT = (
 )
 
 STUDENT_DISCLAIMER = (
-    "Projekt diplome bachelor · Të dhëna të ruajtura, pa përditësim automatik. "
+    "Punim diplome (Bachelor) · Të dhëna të ruajtura, pa përditësim automatik. "
     "Paneli nuk është shërbim zyrtar i institucioneve."
 )
 
@@ -369,21 +435,30 @@ def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
     st.markdown(
         """<style>
       [data-testid="stSidebarNav"] {display:none}
+      [data-testid="stHeader"] {background:transparent;pointer-events:none}
+      [data-testid="stHeader"] button, [data-testid="stHeader"] a {pointer-events:auto}
       .block-container {padding-top:2.4rem; max-width:1500px}
       h1 {font-size:2.25rem !important; letter-spacing:-.04em; line-height:1.16 !important}
       h2 {font-size:1.5rem !important; letter-spacing:-.025em}
       h3 {font-size:1.13rem !important}
       [data-testid="stMetric"] {border:1px solid rgba(128,128,128,.22);border-radius:12px;padding:16px 18px;min-height:115px}
-      [data-testid="stMetricValue"] {font-size:1.65rem;letter-spacing:-.025em}
+      [data-testid="stMetric"] {container-type:inline-size}
+      [class*="st-key-signal_card_"] [data-testid="stMetric"] {border:none;padding:0;min-height:0}
+      [data-testid="stMetricValue"] {font-size:clamp(1.15rem,13cqw,1.65rem);letter-spacing:-.025em}
+      [data-testid="stMetricValue"] > div {white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
       [data-testid="stMetricLabel"] {white-space:normal}
       [data-testid="stMetricLabel"] p {white-space:normal;overflow:visible}
       [data-testid^="stMetricDeltaIcon"] {display:none}
+      [data-testid="stMetricDelta"] {border-radius:10px}
+      [data-testid="stMetricDelta"] > div {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
       .brand {font-size:1.1rem;font-weight:750;letter-spacing:-.025em;margin-bottom:2px}
       .brand-note {font-size:.75rem;opacity:.65;margin-bottom:24px}
       .nav-heading {font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;opacity:.6;margin:20px 0 8px}
       .nav-item {display:block;text-decoration:none !important;color:inherit !important;padding:9px 12px;border-radius:7px;font-size:.89rem}
       .nav-item:hover {background:rgba(19,135,123,.12)}
       .nav-item[aria-current="page"] {background:rgba(19,135,123,.16);font-weight:650}
+      [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] > span {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;padding:5px 0}
+      [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] > span * {white-space:normal;line-height:1.35}
       .page-kicker {font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:12px;opacity:.7}
       @media(max-width:700px) {h1 {font-size:1.8rem !important}.block-container {padding-top:1.4rem}}
     </style>""",
@@ -394,10 +469,12 @@ def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
             "Analiza",
             [
                 ("Home.py", "", "Ballina"),
+                ("0_Gjej_anomali.py", "Gjej_anomali", "Anomalitë"),
+                ("3_Anomalies.py", "Anomalies", "Sinjalet për shqyrtim (në hollësi)"),
                 ("1_Overview.py", "Overview", "Përmbledhja"),
                 ("2_Explore.py", "Explore", "Kërko tenderë"),
-                ("3_Anomalies.py", "Anomalies", "Sinjalet për shqyrtim"),
-                ("4_Entities.py", "Entities", "Autoritetet dhe furnizuesit"),
+                ("4_Entities.py", "Entities", "Autoritetet dhe operatorët ekonomikë"),
+                ("9_Komunat.py", "Komunat", "Komunat"),
             ],
         ),
         (
@@ -422,7 +499,7 @@ def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
         if key in st.session_state:
             st.session_state[key] = st.session_state[key]
     st.sidebar.markdown(
-        '<div class="brand">Prokurimi në Kosovë</div><div class="brand-note">Të dhëna publike · Projekt diplome</div>',
+        '<div class="brand">Prokurimi në Kosovë</div><div class="brand-note">Të dhëna publike · Punim diplome</div>',
         unsafe_allow_html=True,
     )
     for heading, links in groups:

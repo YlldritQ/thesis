@@ -1,0 +1,14 @@
+# Loaded by Streamlit for scripts in this folder (`thesis ui`, Docker).
+# The panel draws its own Albanian menu, so the default page list is hidden
+# from the first moment instead of flashing English file names while loading.
+
+[client]
+showSidebarNavigation = false
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#13877b"

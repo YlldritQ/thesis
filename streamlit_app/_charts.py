@@ -14,23 +14,67 @@ from thesis.viz import shap_waterfall as _shap_waterfall
 
 CATEGORY_LABELS = {"goods": "Furnizime", "services": "Shërbime", "works": "Punë"}
 METHOD_LABELS = {
-    "open": "E hapur (klasifikimi i burimit)",
-    "limited": "E kufizuar (klasifikimi i burimit)",
-    "selective": "Përzgjedhëse (klasifikimi i burimit)",
+    "open": "E hapur (sipas burimit)",
+    "limited": "E kufizuar (sipas burimit)",
+    "selective": "Përzgjedhëse (sipas burimit)",
     "minimum": "Vlerë minimale",
     "direct": "E drejtpërdrejtë",
 }
+# Names follow the Albanian text of Law No. 04/L-042 (Articles 33 to 37 and 38).
 PROCEDURE_LABELS = {
     "standard_open": "Procedurë e hapur",
     "restricted": "Procedurë e kufizuar",
     "price_quotation": "Kuotim i çmimeve",
-    "minimum_value": "Vlerë minimale",
+    "minimum_value": "Procedurë për vlerë minimale",
     "design_contest": "Konkurs projektimi",
-    "negotiated_without_notice": "Procedurë e negociuar pa publikim",
-    "negotiated_with_notice": "Procedurë e negociuar me publikim",
-    "framework_mini_tender": "Mini-tender në marrëveshje kornizë",
+    "negotiated_without_notice": "Procedurë e negociuar pa publikimin e njoftimit të kontratës",
+    "negotiated_with_notice": "Procedurë konkurruese me negociata",
+    "framework_mini_tender": "Mini-tender në kontratë publike kornizë",
     "selective": "Procedurë përzgjedhëse",
     "unknown": "E papërcaktuar",
+}
+# The unsupervised models, named once for every page.
+MODEL_LABELS_SQ = {
+    "iso": "Isolation Forest",
+    "lof": "LOF (faktori lokal i anomalisë)",
+    "ee": "Elliptic Envelope",
+    "ocsvm": "One-Class SVM",
+    "pca": "PCA (gabimi i rindërtimit)",
+    "gmm": "GMM (përzierje gausiane)",
+    "knn": "KNN (distanca te fqinjët)",
+    "hbos": "HBOS (histogrami)",
+}
+# Inputs of the unsupervised models and of the comparison with similar tenders.
+FEATURE_LABELS_SQ = {
+    "log_estimated_eur": "Vlera e parashikuar (logaritëm)",
+    "num_lots": "Numri i loteve",
+    "num_bidders": "Numri i ofertuesve",
+    "num_parties": "Numri i palëve të regjistruara",
+    "n_awards": "Numri i vendimeve për dhënien e kontratës",
+    "n_supplier_identities": "Numri i operatorëve ekonomikë fitues",
+    "log_awarded_eur": "Vlera sipas vendimeve (logaritëm)",
+    "awarded_value_ratio": "Vlera sipas vendimeve ndaj vlerës së parashikuar",
+    "days_to_first_award": "Ditët nga afati i ofertave deri te vendimi i parë",
+    "days_tender_open": "Afati për dorëzimin e ofertave (ditë)",
+    "winner_top_share": "Pjesa e vlerës te fituesi kryesor",
+    "value_rank_within_category": "Renditja e vlerës brenda kategorisë",
+    "value_rank_within_method": "Renditja e vlerës brenda procedurës",
+    "value_rank_within_entity": "Renditja e vlerës brenda autoritetit kontraktues",
+    "entity_tender_count": "Numri i tenderëve të autoritetit kontraktues",
+    "is_single_bidder": "Vetëm një ofertues",
+    "is_zero_bidder": "Asnjë ofertues i regjistruar",
+    "was_awarded": "Ka vendim për dhënien e kontratës",
+    "lot_value_mismatch": "Shuma e loteve ndryshon nga vlera e tenderit",
+    "end_before_start": "Afati mbaron para datës së fillimit",
+    # Comparison with similar tenders: distance from the group's usual value (z-score).
+    "log_value_z_within_entity": "Vlera e parashikuar kundrejt tenderëve të autoritetit kontraktues",
+    "log_value_z_within_category": "Vlera e parashikuar kundrejt tenderëve të kategorisë",
+    "log_value_z_within_method": "Vlera e parashikuar kundrejt tenderëve të procedurës",
+    "bidders_z_within_entity": "Numri i ofertuesve kundrejt tenderëve të autoritetit kontraktues",
+    "bidders_z_within_category": "Numri i ofertuesve kundrejt tenderëve të kategorisë",
+    "awarded_ratio_z_within_category": (
+        "Vlera sipas vendimeve ndaj vlerës së parashikuar, kundrejt tenderëve të kategorisë"
+    ),
 }
 
 
@@ -52,21 +96,108 @@ def procedure_label(value: object) -> str:
     return _label(value, PROCEDURE_LABELS)
 
 
+def model_label(family: object) -> str:
+    """One Albanian name per unsupervised model; an unknown code is shown as given."""
+    return MODEL_LABELS_SQ.get(str(family), str(family))
+
+
+def feature_label(name: object) -> str:
+    """Readable name of a model input; an unknown column keeps its technical name."""
+    return FEATURE_LABELS_SQ.get(str(name), str(name))
+
+
+# A no-break space: «75 710» and «10,49 miliardë €» are never split at the end of a line.
+NBSP = "\u00a0"
+
+
 def fmt_number(value: float | None, decimals: int = 0) -> str:
     if value is None or pd.isna(value):
         return "—"
-    return f"{value:,.{decimals}f}".translate(str.maketrans({",": " ", ".": ","}))
+    return f"{value:,.{decimals}f}".translate(str.maketrans({",": NBSP, ".": ","}))
 
 
 def fmt_eur(value: float | None) -> str:
     if value is None or pd.isna(value):
         return "—"
-    for threshold, suffix in ((1e9, "miliardë €"), (1e6, "milionë €"), (1e3, "mijë €")):
-        if abs(value) >= threshold:
-            if abs(value) == threshold and threshold >= 1e6:
-                suffix = "miliard €" if threshold == 1e9 else "milion €"
-            return f"{fmt_number(value / threshold, 2 if threshold >= 1e6 else 1)} {suffix}"
-    return f"{fmt_number(value)} €"
+    sign = -1 if value < 0 else 1
+    # A unit is used from the amount that the smaller unit would already print as a full
+    # thousand, so that 999 960 € reads «1,00 milion €» and not «1 000,0 mijë €».
+    for threshold, one, many, digits, below, below_digits in (
+        (1e9, "miliard", "miliardë", 2, 1e6, 2),
+        (1e6, "milion", "milionë", 2, 1e3, 1),
+        (1e3, "mijë", "mijë", 1, 1, 0),
+    ):
+        if round(abs(value) / below, below_digits) * below >= threshold:
+            scaled = max(round(abs(value) / threshold, digits), 1.0)
+            unit = one if scaled == 1 else many
+            return f"{fmt_number(sign * scaled, digits)}{NBSP}{unit}{NBSP}€"
+    return f"{fmt_number(value)}{NBSP}€"
+
+
+def fmt_eur_exact(value: float | None) -> str:
+    """Amounts under 100 000 € in full euros, so that 9 990 € is not shown as 10,0 thousand."""
+    if value is not None and pd.notna(value) and abs(value) < 100_000:
+        return f"{fmt_number(round(value))}{NBSP}€"
+    return fmt_eur(value)
+
+
+def _natural(value: object) -> str:
+    """Up to three decimals, none of them a trailing zero: «49 000», «42 772,63», «0,932»."""
+    if value is None or pd.isna(value):
+        return "—"
+    text = fmt_number(value, 3)
+    return text.rstrip("0").rstrip(",") if "," in text else text
+
+
+# For `sq_table`: an amount in euro, written whole or with its cents.
+MONEY = "money"
+
+
+def _money(value: object) -> str:
+    """Whole amounts without decimals, the others with cents: «49 000», «3 951 175,80»."""
+    if value is None or pd.isna(value):
+        return "—"
+    return fmt_number(value, 0 if float(value).is_integer() else 2)
+
+
+def _writer(places: int | str | None):
+    if places is None:
+        return _natural
+    if places == MONEY:
+        return _money
+    return lambda value: fmt_number(value, places)
+
+
+def sq_table(frame: pd.DataFrame, decimals: dict[str, int | str | None]):
+    """The table with its numbers written as in the text: «42 772,63», «0,53».
+
+    Streamlit's own number formats follow the language of the browser or print a decimal point.
+    A column named here is still sorted as a number, but it must not also get a `format` in
+    `column_config`, which would be used instead. A number fixes the decimals, `MONEY` writes
+    an amount whole or with its cents, and `None` shows decimals only where the value has them.
+    """
+    shown = frame if frame.index.is_unique else frame.reset_index(drop=True)
+    return shown.style.format(
+        {column: _writer(places) for column, places in decimals.items() if column in shown.columns}
+    )
+
+
+def count_phrase(count: float, one: str, many: str) -> str:
+    """«1 tender», «2 tenderë»: the noun agrees with the number."""
+    return f"{fmt_number(count)} {one if pd.notna(count) and int(count) == 1 else many}"
+
+
+# Month and year as numbers at every zoom level; Plotly's own date labels are English.
+_DATE_TICKS = [
+    {"dtickrange": [None, "M1"], "value": "%d.%m.%Y"},
+    {"dtickrange": ["M1", "M12"], "value": "%m.%Y"},
+    {"dtickrange": ["M12", None], "value": "%Y"},
+]
+
+
+def numeric_date_axis(fig: go.Figure) -> go.Figure:
+    fig.update_xaxes(tickformatstops=_DATE_TICKS)
+    return fig
 
 
 def fmt_datetime(value: object) -> str:
@@ -123,14 +254,125 @@ def shap_waterfall(
         title=title
         or (
             "SHAP: modeli i trajnuar sipas rregullave "
-            f"(dalja log-odds: {fmt_number(x_value, 3)}; baza: {fmt_number(base_value, 3)})"
+            f"(vlera e modelit në log-shanse: {fmt_number(x_value, 3)}; "
+            f"baza: {fmt_number(base_value, 3)})"
         ),
-        xaxis_title="Kontributi në daljen log-odds të modelit të trajnuar sipas rregullave",
+        xaxis_title="Kontributi në vlerën e modelit të trajnuar sipas rregullave (log-shanse)",
         separators=", ",
     )
     for trace in fig.data:
         trace.text = [f"{'+' if value >= 0 else ''}{fmt_number(value, 3)}" for value in trace.x]
     return fig
+
+
+def registration_contribution_bar(contributions: pd.Series, *, top: int = 8) -> go.Figure:
+    """Largest contributions to one tender's complaint-model log-odds; the rest are pooled."""
+    shown = contributions.iloc[:top]
+    rest = contributions.iloc[top:]
+    if len(rest):
+        shown = pd.concat(
+            [shown, pd.Series({f"Të tjerat ({len(rest)} veçori)": float(rest.sum())})]
+        )
+    shown = shown.iloc[::-1]
+    fig = go.Figure(
+        go.Bar(
+            x=shown.to_numpy(),
+            y=shown.index.tolist(),
+            orientation="h",
+            marker_color=[PALETTE["bad"] if value > 0 else PALETTE["primary"] for value in shown],
+            text=[f"{'+' if value >= 0 else '−'}{fmt_number(abs(value), 2)}" for value in shown],
+            textposition="outside",
+            cliponaxis=False,
+            hovertemplate="%{y}<br>Kontributi: %{x:.3f}<extra></extra>",
+        )
+    )
+    fig.update_layout(
+        xaxis_title="Kontributi në vlerësimin e modelit (log-shanse); djathtas e ngre, majtas e ul",
+        yaxis_title="",
+        showlegend=False,
+    )
+    fig.add_vline(x=0, line_width=1, line_color=PALETTE["neutral"])
+    # Room at both ends, so that a value written beside its bar never runs into the feature names.
+    low, high = min(float(shown.min()), 0.0), max(float(shown.max()), 0.0)
+    room = 0.16 * ((high - low) or 1.0)
+    fig.update_xaxes(range=[low - room, high + room])
+    return style_chart(fig, height=90 + 34 * len(shown))
+
+
+def municipality_map(
+    shapes: dict[str, list[np.ndarray]],
+    values: pd.Series,
+    *,
+    title: str,
+    decimals: int = 1,
+    suffix: str = "",
+) -> go.Figure:
+    """Municipalities shaded by ``values``; drawn as plain polygons, with no map service.
+
+    A municipality without a value is left grey. Longitude is scaled by the
+    cosine of the mean latitude so that shapes keep their proportions.
+    """
+    from plotly.colors import sample_colorscale
+
+    known = values.dropna().astype(float)
+    low, high = (float(known.min()), float(known.max())) if len(known) else (0.0, 1.0)
+    span = (high - low) or 1.0
+    latitude = np.mean([ring[:, 1].mean() for rings in shapes.values() for ring in rings])
+    squeeze = float(np.cos(np.radians(latitude)))
+    fig = go.Figure()
+    for name, rings in shapes.items():
+        value = values.get(name)
+        missing = value is None or pd.isna(value)
+        colour = (
+            "#e3e6e8"
+            if missing
+            else sample_colorscale("Blues", [0.15 + 0.85 * (float(value) - low) / span])[0]
+        )
+        label = "pa të dhëna" if missing else f"{fmt_number(float(value), decimals)}{suffix}"
+        for ring in rings:
+            fig.add_trace(
+                go.Scatter(
+                    x=ring[:, 0] * squeeze,
+                    y=ring[:, 1],
+                    mode="lines",
+                    fill="toself",
+                    fillcolor=colour,
+                    line={"color": "white", "width": 0.8},
+                    name=name,
+                    text=f"{name}: {label}",
+                    hoverinfo="text",
+                    hoveron="fills",
+                    showlegend=False,
+                )
+            )
+    fig.add_trace(
+        go.Scatter(
+            x=[None],
+            y=[None],
+            mode="markers",
+            showlegend=False,
+            hoverinfo="skip",
+            marker={
+                "colorscale": [
+                    [0.0, sample_colorscale("Blues", [0.15])[0]],
+                    [1.0, sample_colorscale("Blues", [1.0])[0]],
+                ],
+                "cmin": low,
+                "cmax": high,
+                "color": [low],
+                "showscale": True,
+                "colorbar": {
+                    "title": {"text": title, "side": "right"},
+                    "thickness": 14,
+                    "tickformat": ",~f",
+                },
+            },
+        )
+    )
+    fig.update_xaxes(visible=False)
+    fig.update_yaxes(visible=False, scaleanchor="x", scaleratio=1)
+    fig.update_layout(plot_bgcolor="rgba(0,0,0,0)")
+    return style_chart(fig, height=560)
 
 
 SIGNAL_TYPE_LABELS = {
@@ -234,7 +476,7 @@ def time_series_volume(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["tenders"],
             name="Tenderë",
             marker_color=PALETTE["primary"],
-            hovertemplate="%{x|%m/%Y}<br>%{y:,.0f} tenderë<extra></extra>",
+            hovertemplate="%{x|%m.%Y}<br>%{y:,.0f} tenderë<extra></extra>",
         )
     )
     fig.update_layout(
@@ -243,7 +485,7 @@ def time_series_volume(monthly: pd.DataFrame) -> go.Figure:
         xaxis_title=None,
     )
     fig.update_yaxes(tickformat=",~f")
-    return style_chart(fig)
+    return numeric_date_axis(style_chart(fig))
 
 
 def time_series_value(monthly: pd.DataFrame) -> go.Figure:
@@ -253,13 +495,13 @@ def time_series_value(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["value_mn"],
             name="Vlera e parashikuar",
             marker_color="#13877b",
-            hovertemplate="%{x|%m/%Y}<br>%{y:,.2f} milionë €<extra></extra>",
+            hovertemplate="%{x|%m.%Y}<br>%{y:,.2f} milionë €<extra></extra>",
         )
     )
     fig.update_layout(
         title="Sa është vlera e parashikuar çdo muaj?", yaxis_title="Milionë euro", xaxis_title=None
     )
-    return style_chart(fig)
+    return numeric_date_axis(style_chart(fig))
 
 
 def category_bar(df: pd.DataFrame, value_col: str, title: str) -> go.Figure:
@@ -269,11 +511,17 @@ def category_bar(df: pd.DataFrame, value_col: str, title: str) -> go.Figure:
 
 def method_bar(df: pd.DataFrame, value_col: str, title: str) -> go.Figure:
     view = df.assign(procedure=classify_procedure_series(df).map(procedure_label))
-    return top_n_bar(view, "procedure", value_col, n=12, title=title)
+    # The official procedure names are long; they are shown in full.
+    return top_n_bar(view, "procedure", value_col, n=12, title=title, max_label=64)
 
 
 def top_n_bar(
-    df: pd.DataFrame, name_col: str, value_col: str, n: int = 15, title: str = ""
+    df: pd.DataFrame,
+    name_col: str,
+    value_col: str,
+    n: int = 15,
+    title: str = "",
+    max_label: int = 42,
 ) -> go.Figure:
     view = df.assign(
         **{name_col: df[name_col].fillna("E papërcaktuar").replace("", "E papërcaktuar")}
@@ -283,7 +531,9 @@ def top_n_bar(
     scale = 1e6 if currency and not grouped.empty and grouped.max() >= 1e6 else 1
     unit = "Milionë euro" if scale == 1e6 else ("Euro" if currency else "Numri i tenderëve")
     names = [str(name) for name in grouped.index]
-    display_names = [name if len(name) <= 42 else name[:39] + "…" for name in names]
+    display_names = [
+        name if len(name) <= max_label else name[: max_label - 3] + "…" for name in names
+    ]
     # Numeric positions keep distinct long names separate even when their prefixes match.
     fig = go.Figure(
         go.Bar(
@@ -298,7 +548,7 @@ def top_n_bar(
         )
     )
     fig.update_layout(title=title, xaxis_title=unit, yaxis_title=None)
-    fig.update_xaxes(tickformat=",.0f")
+    fig.update_xaxes(tickformat=",~f")
     fig.update_yaxes(tickmode="array", tickvals=list(range(len(grouped))), ticktext=display_names)
     return style_chart(fig, height=max(280, 32 * len(grouped) + 90))
 
@@ -381,5 +631,6 @@ def anomaly_score_hist(scores: pd.Series, threshold: float | None = None) -> go.
         yaxis_title="Numri i tenderëve",
         showlegend=False,
     )
+    fig.update_traces(hovertemplate="Pikët: %{x}<br>%{y:,.0f} tenderë<extra></extra>")
     fig.update_yaxes(tickformat=",~f")
     return style_chart(fig)
