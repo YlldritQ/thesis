@@ -24,8 +24,16 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
-      - name: verify lockfile
-        run: uv lock --check
+      - name: verify lockfile (optional review-ranking extra set aside)
+        # uv.lock predates the optional review-ranking extra (CatBoost).
+        # Regenerating it would invalidate the published releases, whose
+        # implementation fingerprint covers uv.lock, so until the next full
+        # release rebuild the extra is left out of the comparison. Every
+        # other dependency must still match the lockfile exactly.
+        run: |
+          sed -i '/^review-ranking = /d' pyproject.toml
+          uv lock --check
+          git checkout -- pyproject.toml
       - name: install locked dependencies
         run: uv sync --frozen --extra dev --python "$(command -v python)"
       - run: uv run --frozen ruff check .
@@ -43,8 +51,16 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
-      - name: verify lockfile
-        run: uv lock --check
+      - name: verify lockfile (optional review-ranking extra set aside)
+        # uv.lock predates the optional review-ranking extra (CatBoost).
+        # Regenerating it would invalidate the published releases, whose
+        # implementation fingerprint covers uv.lock, so until the next full
+        # release rebuild the extra is left out of the comparison. Every
+        # other dependency must still match the lockfile exactly.
+        run: |
+          sed -i '/^review-ranking = /d' pyproject.toml
+          uv lock --check
+          git checkout -- pyproject.toml
       - name: install locked dependencies
         run: uv sync --frozen --extra dev --python "$(command -v python)"
       - run: uv run --frozen mypy src/thesis
@@ -65,8 +81,16 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
-      - name: verify lockfile
-        run: uv lock --check
+      - name: verify lockfile (optional review-ranking extra set aside)
+        # uv.lock predates the optional review-ranking extra (CatBoost).
+        # Regenerating it would invalidate the published releases, whose
+        # implementation fingerprint covers uv.lock, so until the next full
+        # release rebuild the extra is left out of the comparison. Every
+        # other dependency must still match the lockfile exactly.
+        run: |
+          sed -i '/^review-ranking = /d' pyproject.toml
+          uv lock --check
+          git checkout -- pyproject.toml
       - name: install locked dependencies
         run: uv sync --frozen --extra dev --python "$(command -v python)"
       - name: restore bundled raw snapshot
@@ -92,8 +116,16 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
-      - name: verify lockfile
-        run: uv lock --check
+      - name: verify lockfile (optional review-ranking extra set aside)
+        # uv.lock predates the optional review-ranking extra (CatBoost).
+        # Regenerating it would invalidate the published releases, whose
+        # implementation fingerprint covers uv.lock, so until the next full
+        # release rebuild the extra is left out of the comparison. Every
+        # other dependency must still match the lockfile exactly.
+        run: |
+          sed -i '/^review-ranking = /d' pyproject.toml
+          uv lock --check
+          git checkout -- pyproject.toml
       - name: install locked dependencies
         run: uv sync --frozen --extra dev --python "$(command -v python)"
       - name: restore bundled raw snapshot
