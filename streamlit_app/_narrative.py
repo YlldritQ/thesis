@@ -27,9 +27,9 @@ METRIC_HELP = {
     "operator ekonomik ose grup operatorësh. Shenja — tregon se numri mungon, jo se është zero.",
     "n_awards": "Numri i vendimeve për dhënien e kontratës ose i rreshtave përkatës të regjistruar për tenderin. "
     "Nuk është numri i kontratave të nënshkruara ose i pagesave.",
-    "winner_top_share": "Pjesa e vlerës sipas vendimeve që i takon furnizuesit "
-    "kryesor. Një vlerë prej 100% tregon se e gjithë shuma lidhet me të njëjtin furnizues, "
-    "sipas identifikimit në burim.",
+    "winner_top_share": "Pjesa e vlerës sipas vendimeve që i takon operatorit ekonomik "
+    "kryesor. Një vlerë prej 100% tregon se e gjithë shuma lidhet me të njëjtin operator "
+    "ekonomik, sipas identifikimit në burim.",
     "days_tender_open": "Numri i ditëve nga fillimi deri në përfundimin e afatit për dorëzimin e ofertave, "
     "sipas datave të publikuara. Interpretimi varet nga procedura dhe korrigjimet e mundshme.",
     "days_to_first_award": "Ditët nga afati për dorëzimin e ofertave deri te vendimi i parë "
@@ -44,9 +44,10 @@ METRIC_HELP = {
     "context_score": "Sa ndryshon tenderi nga tenderë të ngjashëm të të njëjtit autoritet, "
     "në të njëjtën kategori dhe me të njëjtën procedurë. Dallimi statistikor duhet interpretuar "
     "duke marrë parasysh rrethanat e tenderit.",
-    "supplier_hhi": "Tregues i përqendrimit të vlerës sipas vendimeve ndërmjet furnizuesve, nga "
-    "afër 0 deri në 10 000. Vlera më të larta tregojnë përqendrim te më pak furnizues. "
-    "Varet nga identifikimi i furnizuesve dhe nuk mat drejtpërdrejt konkurrencën në treg.",
+    "supplier_hhi": "Tregues i përqendrimit të vlerës sipas vendimeve ndërmjet operatorëve "
+    "ekonomikë, nga afër 0 deri në 10\u00a0000. Vlera më të larta tregojnë përqendrim te më pak "
+    "operatorë ekonomikë. Varet nga identifikimi i operatorëve ekonomikë në burim dhe nuk mat "
+    "drejtpërdrejt konkurrencën në treg.",
     "single_bidder_pct": "Përqindja e tenderëve me vetëm një ofertues, ndër tenderët ku "
     "numri i ofertuesve është publikuar. Tenderët me numër të panjohur nuk përfshihen në llogaritje.",
 }
@@ -92,7 +93,7 @@ FLAG_NARRATIVE = {
         1,
     ),
     "NEGATIVE_DAYS_TO_AWARD": (
-        "Vendimi daton para afatit për oferta",
+        "Vendimi daton para afatit për dorëzimin e ofertave",
         "Data e vendimit për dhënien e kontratës është para afatit për dorëzimin e ofertave. "
         "Verifikoni kuptimin dhe saktësinë e të dy datave në dokumentet burimore.",
         1,
@@ -106,14 +107,15 @@ FLAG_NARRATIVE = {
     ),
     "PRICE_QUOTATION_VALUE_BAND_CONFLICT": (
         "Vlerë e pazakontë për kuotim të çmimeve",
-        "Procedura është koduar si kuotim i çmimeve, por vlera e parashikuar është së paku "
-        "10 000 €. Kontrolloni kodimin, lotet dhe ndryshimet në dokumentet burimore.",
+        "Procedura është koduar si kuotim i çmimeve, por vlera e parashikuar është të paktën "
+        "10\u00a0000\u00a0€. Kontrolloni kodimin, lotet dhe ndryshimet në dokumentet burimore.",
         1,
     ),
     "BUYER_NAME_ID_COLLISION": (
-        "I njëjti emër autoriteti me disa identifikues",
-        "Emri i autoritetit shfaqet me më shumë se një identifikues. Mund të jetë ndryshim "
-        "identifikuesi ose institucione me emra të njëjtë. Ato mbahen të ndara derisa të verifikohen.",
+        "I njëjti emër autoriteti kontraktues me disa identifikues",
+        "Emri i autoritetit kontraktues shfaqet në burim me më shumë se një identifikues. "
+        "Mund të jetë ndryshim i identifikuesit ose institucione të ndryshme me emër të njëjtë. "
+        "Identifikuesit trajtohen si autoritete të veçanta derisa rasti të verifikohet.",
         1,
     ),
     "HIGH_VALUE_SINGLE": (
@@ -123,7 +125,7 @@ FLAG_NARRATIVE = {
         2,
     ),
     "END_BEFORE_START_OPEN": (
-        "Afati për oferta është para datës së fillimit",
+        "Afati për dorëzimin e ofertave është para datës së fillimit",
         "Në procedurën e hapur, data e regjistruar e përfundimit është më e hershme se data e fillimit. "
         "Kjo mospërputhje kërkon kontroll të datave në burim.",
         1,
@@ -135,9 +137,9 @@ FLAG_NARRATIVE = {
         1,
     ),
     "WINNER_TAKES_ALL_LARGE": (
-        "Së paku 95% e vlerës lidhet me një furnizues",
-        "Tenderi ka vlerë të parashikuar të paktën 100 000 €, disa lote dhe vendime për dhënien e kontratës. "
-        "Të paktën 95% e vlerës lidhet me të njëjtin furnizues, sipas identifikimit në burim. "
+        "Të paktën 95% e vlerës lidhet me një operator ekonomik",
+        "Tenderi ka vlerë të parashikuar të paktën 100\u00a0000\u00a0€, disa lote dhe vendime për dhënien e kontratës. "
+        "Të paktën 95% e vlerës lidhet me të njëjtin operator ekonomik, sipas identifikimit në burim. "
         "Lidhja ndërmjet loteve dhe vendimeve mbështetet "
         "vetëm në tituj; verifikoni dokumentet para interpretimit.",
         2,
@@ -164,7 +166,17 @@ def explain_flags(row: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+REVIEW_SCREEN = {
+    "review": {"emoji": "🟠", "label": "Përparësi për shqyrtim"},
+    "source_check": {"emoji": "🔎", "label": "Për verifikim në burim"},
+    "routine_screen": {"emoji": "⚪", "label": "Përparësi e ulët sipas të dhënave të shqyrtuara"},
+    "no_trigger": {"emoji": "⚪", "label": "Pa sinjal për përparësi"},
+}
+
+
 def contract_severity(row_or_score: Any) -> dict[str, Any]:
+    if isinstance(row_or_score, dict) and row_or_score.get("screen_status") in REVIEW_SCREEN:
+        return REVIEW_SCREEN[row_or_score["screen_status"]].copy()
     if isinstance(row_or_score, dict):
         row_or_score = {
             key: False if key in FLAG_NARRATIVE and pd.isna(value) else value
@@ -172,6 +184,8 @@ def contract_severity(row_or_score: Any) -> dict[str, Any]:
         }
     result = _source_severity(row_or_score)
     labels = {
+        "Prioritet i lartë — kombinim sinjalesh": "Përparësi e lartë — kombinim sinjalesh",
+        "Prioritet i mesëm — sinjal për rishikim": "Përparësi e mesme — sinjal për shqyrtim",
         "Vëmendje — sinjal i lehtë": "Sinjal për verifikim",
         "I pazakontë statistikisht — pa arsye të qartë (kërkon ekspert)": "I pazakontë sipas modeleve — pa sinjal nga rregullat",
         "Pak i pazakontë — vëmendje": "Dallime statistikore për shqyrtim",
@@ -214,9 +228,10 @@ def plain_summary(row: dict[str, Any]) -> str:
 
 
 DATA_LIMITATION_BIDS = (
-    "Burimi nuk jep çmimin e secilës ofertë. Prandaj nuk mund të krahasojmë çmimin e "
-    "fituesit me ofertat e tjera. Krahasimi me vlerën e parashikuar mund të përfshijë lote "
-    "ose vendime të pjesshme dhe nuk mat mbiçmimin, kursimin apo pagesat. "
-    "Vendimi për dhënien e kontratës nuk dëshmon se ajo është nënshkruar apo zbatuar, "
-    "ose se janë kryer pagesa."
+    "Burimi kryesor nuk përmban çmimin e secilës ofertë. Çmimet e ofertave janë marrë nga "
+    "KRPP-ja vetëm për një pjesë të tenderëve (vitet 2023–2026, vlerë e parashikuar të paktën "
+    "100\u00a0000\u00a0€); vetëm për ta oferta fituese krahasohet me ofertat e tjera, te faqja Anomalitë. "
+    "Krahasimi me vlerën e parashikuar mund të përfshijë lote ose vendime të pjesshme dhe nuk "
+    "mat mbiçmimin, kursimin apo pagesat. Vendimi për dhënien e kontratës nuk dëshmon se ajo "
+    "është nënshkruar apo zbatuar, ose se janë kryer pagesa."
 )

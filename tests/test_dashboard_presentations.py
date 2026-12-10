@@ -293,7 +293,12 @@ def test_missing_numeric_values_use_dash_instead_of_zero(missing):
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [(0, "0 €"), (1234, "1,2 mijë €"), (1_250_000, "1,25 milionë €"), (2e9, "2,00 miliardë €")],
+    [
+        (0, "0\u00a0€"),
+        (1234, "1,2\u00a0mijë\u00a0€"),
+        (1_250_000, "1,25\u00a0milionë\u00a0€"),
+        (2e9, "2,00\u00a0miliardë\u00a0€"),
+    ],
 )
 def test_euro_labels_include_readable_scale_and_currency(value, expected):
     assert _charts.fmt_eur(value) == expected
@@ -309,9 +314,9 @@ def test_plain_summary_distinguishes_missing_bidders_and_absent_award_from_zero(
 
     assert "Numri i ofertuesve nuk është publikuar" in missing
     assert "Nuk ka vendim për dhënien e kontratës" in missing
-    assert "**0 €**" not in missing
+    assert "**0\u00a0€**" not in missing
     assert "zero ofertues" in recorded_zero
-    assert "**0 €**" in recorded_zero
+    assert "**0\u00a0€**" in recorded_zero
 
 
 def test_nullable_rule_flags_do_not_invent_signals_or_change_published_registry():
@@ -359,7 +364,7 @@ def test_overview_category_widget_changes_monthly_charts_and_headline_totals(
     assert monthly["tenders"].sum() == 3
     assert monthly["value_mn"].sum() == pytest.approx(0.6)
     assert app.metric[0].value == "3"
-    assert app.metric[1].value == "600,0 mijë €"
+    assert app.metric[1].value == "600,0\u00a0mijë\u00a0€"
 
     app.multiselect(key="filter_cats").set_value(["services"]).run()
     assert not app.exception
@@ -381,4 +386,4 @@ def test_overview_unknown_year_keeps_headlines_but_has_no_invented_monthly_data(
     assert selected["release_date"].isna().all()
     assert monthly.empty
     assert app.metric[0].value == "1"
-    assert app.metric[1].value == "70,0 mijë €"
+    assert app.metric[1].value == "70,0\u00a0mijë\u00a0€"

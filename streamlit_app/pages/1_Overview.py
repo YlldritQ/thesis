@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from _bootstrap import cached_gold, fmt_eur, fmt_number, page_header, sidebar_filters
@@ -15,6 +16,7 @@ from _charts import (
     category_bar,
     method_bar,
     monthly_summary,
+    numeric_date_axis,
     style_chart,
     time_series_value,
     time_series_volume,
@@ -24,14 +26,14 @@ from _charts import (
 
 st.set_page_config(page_title="Përmbledhja · Prokurimi në Kosovë", page_icon="📊", layout="wide")
 page_header(
-    "📊 Përmbledhja e prokurimit",
+    "Përmbledhja e prokurimit",
     "Si ndryshojnë numri dhe vlera e tenderëve të përzgjedhur dhe sa konkurrencë ka mes ofertuesve?",
 )
 
 gold = cached_gold()
 filtered = sidebar_filters(gold)
 st.caption(
-    f"REZULTATET E FILTRIMIT · {fmt_number(len(filtered))} nga {fmt_number(len(gold))} tenderë · Të gjithë grafikët më poshtë pasqyrojnë filtrat e zgjedhur."
+    f"Rezultatet e filtrimit: {fmt_number(len(filtered))} nga {fmt_number(len(gold))} tenderë. Të gjithë grafikët më poshtë pasqyrojnë filtrat e zgjedhur."
 )
 if filtered.empty:
     st.info(
@@ -59,7 +61,7 @@ st.caption(
 
 monthly = monthly_summary(filtered)
 activity, competition, distribution = st.tabs(
-    ["Ecuria dhe kategoritë", "Konkurrenca", "Vlerat dhe autoritetet"]
+    ["Ecuria dhe kategoritë", "Konkurrenca", "Vlerat dhe autoritetet kontraktuese"]
 )
 with activity:
     left, right = st.columns(2)
@@ -67,8 +69,13 @@ with activity:
     right.plotly_chart(time_series_value(monthly), use_container_width=True)
     unknown_dates = int(filtered["release_date"].isna().sum())
     st.caption(
-        f"Grafikët bazohen në datën e publikimit; muajt pa të dhëna shfaqen bosh. {fmt_number(unknown_dates)} tenderë pa datë publikimi përfshihen në treguesit kryesorë, por jo në grafikët kohorë."
+        f"Grafikët bazohen në datën e publikimit; muajt pa të dhëna shfaqen bosh. Tenderët pa datë publikimi ({fmt_number(unknown_dates)}) përfshihen në treguesit kryesorë, por jo në grafikët kohorë."
     )
+    latest_release = pd.to_datetime(filtered["release_date"], errors="coerce").max()
+    if pd.notna(latest_release) and latest_release.day < latest_release.days_in_month:
+        st.caption(
+            f"Muaji i fundit ({latest_release:%m.%Y}) është i pjesshëm: të dhënat përfundojnë më {latest_release:%d.%m.%Y}, ndaj shtylla e tij mund të duket më e ulët se muajt e tjerë."
+        )
     left, right = st.columns(2)
     left.plotly_chart(
         category_bar(
@@ -77,7 +84,9 @@ with activity:
         use_container_width=True,
     )
     right.plotly_chart(
-        method_bar(filtered, "estimated_value_eur", "Cilat procedura përdoren?"),
+        method_bar(
+            filtered, "estimated_value_eur", "Si ndahet vlera e parashikuar sipas procedurës?"
+        ),
         use_container_width=True,
     )
     st.caption(
@@ -120,12 +129,12 @@ with competition:
                 line={"color": PALETTE["secondary"]},
                 connectgaps=False,
                 customdata=monthly["observed_bidders"],
-                hovertemplate="%{x|%m/%Y}<br>%{y:.1f}% me një ofertues<br>Llogaritur mbi %{customdata:,.0f} tenderë me të dhëna<extra></extra>",
+                hovertemplate="%{x|%m.%Y}<br>%{y:.1f}% me një ofertues<br>Llogaritur mbi %{customdata:,.0f} tenderë me të dhëna<extra></extra>",
             )
         )
         fig.update_layout(xaxis_title=None, yaxis_title="% e tenderëve me të dhëna për ofertuesit")
         fig.update_yaxes(range=[0, 100], ticksuffix="%")
-        st.plotly_chart(style_chart(fig), use_container_width=True)
+        st.plotly_chart(numeric_date_axis(style_chart(fig)), use_container_width=True)
     else:
         st.info(
             "Për tenderët e filtruar mungojnë të dhënat për ofertuesit. Pjesëmarrja nuk mund të llogaritet."
@@ -138,7 +147,7 @@ with competition:
             x=monthly["release_date"],
             y=monthly["bidder_data_coverage_pct"],
             marker_color=PALETTE["primary"],
-            hovertemplate="%{x|%m/%Y}<br>%{y:.1f}% me të dhëna<extra></extra>",
+            hovertemplate="%{x|%m.%Y}<br>%{y:.1f}% me të dhëna<extra></extra>",
         )
     )
     coverage_fig.update_layout(
@@ -146,7 +155,9 @@ with competition:
         yaxis_title="% e të gjithë tenderëve të muajit",
     )
     coverage_fig.update_yaxes(range=[0, 100], ticksuffix="%")
-    st.plotly_chart(style_chart(coverage_fig, height=280), use_container_width=True)
+    st.plotly_chart(
+        numeric_date_axis(style_chart(coverage_fig, height=280)), use_container_width=True
+    )
 
 with distribution:
     left, right = st.columns([2, 1])
@@ -155,27 +166,29 @@ with distribution:
         st.plotly_chart(value_histogram(filtered["estimated_value_eur"]), use_container_width=True)
         missing_values = int(filtered["estimated_value_eur"].isna().sum())
         st.caption(
-            f"Tenderët grupohen sipas intervaleve të vlerës së parashikuar, në euro. {fmt_number(missing_values)} tenderë pa vlerë të publikuar nuk përfshihen në grafik."
+            f"Tenderët grupohen sipas intervaleve të vlerës së parashikuar, në €. Nuk përfshihen në grafik tenderët pa vlerë të publikuar ({fmt_number(missing_values)})."
         )
     with right:
         median = filtered["estimated_value_eur"].median()
         p90 = filtered["estimated_value_eur"].quantile(0.9)
         st.metric("Vlera mediane", fmt_eur(median))
         st.caption("Të paktën gjysma e vlerave janë më të vogla ose të barabarta me këtë shumë.")
-        st.metric("Kufiri i 90% të vlerave", fmt_eur(p90))
-        st.caption("Rreth 90% e vlerave nuk e kalojnë këtë kufi.")
+        st.metric("Vlera nën të cilën është 90% e tenderëve", fmt_eur(p90))
+        st.caption(
+            "Percentili i 90-të i vlerës së parashikuar: 90% e tenderëve me vlerë të publikuar kanë vlerë më të vogël ose të barabartë me këtë shumë."
+        )
     st.plotly_chart(
         top_n_bar(
             filtered,
             "procuring_entity_name",
             "estimated_value_eur",
             n=10,
-            title="10 autoritetet me vlerën më të lartë të parashikuar",
+            title="10 autoritete kontraktuese me vlerën më të lartë të parashikuar",
         ),
         use_container_width=True,
     )
     st.caption(
-        "Renditja bazohet në vlerën e parashikuar të tenderëve të filtruar; nuk mat performancën e institucioneve."
+        "Renditja bazohet në vlerën e parashikuar të tenderëve të filtruar; nuk mat performancën e autoriteteve kontraktuese."
     )
 
 with st.expander("Shkarko të dhënat e filtruara"):
@@ -194,7 +207,7 @@ with st.expander("Shkarko të dhënat e filtruara"):
     st.download_button(
         "Shkarko tenderët (CSV)",
         exported.to_csv(index=False).encode("utf-8-sig"),
-        file_name="tenderet_e_perzgjedhur.csv",
+        file_name="tenderet_e_zgjedhur.csv",
         mime="text/csv",
         use_container_width=True,
     )
