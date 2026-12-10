@@ -7,7 +7,7 @@
   "inputs": [
     {
       "path": "raw/bronze.release.json",
-      "sha256": "0fd144b968795c2b1b60f6a1955ef0cee9e0ba6227f1a2733d0294608e1325f9",
+      "sha256": "6a0ca6dcd275064f7aaf7cf4941c89416bdd5da441345b31d9f1f2882b9e1daf",
       "rows": null,
       "size_bytes": 8519
     },
@@ -21,12 +21,12 @@
   "output_path": "silver/tenders.parquet",
   "output_sha256": "c4139e1313e612494b4e445c9dce561cdaeb07dffb2ab6e3197033e81968323f",
   "output_size_bytes": 7816358,
-  "build_started_at": "2026-07-19T12:19:22.048644+00:00",
-  "build_completed_at": "2026-07-19T12:19:22.103778+00:00",
-  "duration_seconds": 0.161,
-  "git_sha": "unknown",
+  "build_started_at": "2026-11-12T13:23:42.325737+00:00",
+  "build_completed_at": "2026-11-12T13:23:42.404060+00:00",
+  "duration_seconds": 0.184,
+  "git_sha": "984d870",
   "code_version": "1.3.0",
-  "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+  "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
   "configuration_fingerprint": "a7e3c914421adf51649fe580583749cb0ac522e301967ddab6a7aecff8a6ba0c",
   "runtime": {
     "python": "3.9.6",
@@ -44,6 +44,6 @@
     }
   },
   "runtime_fingerprint": "81f5e8828e90d85a27aca5a3bfa08b0c9c90071a85f88ca78261113da850f2bc",
-  "pipeline_run_id": "run-20260719T121903-10fc4e60",
+  "pipeline_run_id": "run-20261112T132331-55c383b4",
   "parameters": {}
 }

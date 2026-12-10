@@ -7,32 +7,32 @@
   "inputs": [
     {
       "path": "silver/silver.release.json",
-      "sha256": "9de7228be7eedf2558dabd4cbacc024c8cd7b14af9b3f0eeaa2afc0e9491ea6f",
+      "sha256": "2664b8ecbf57eff0db4c321a16958fc924a5b32126c92917866eb301a3acc09f",
       "rows": null,
       "size_bytes": 8968
     },
     {
       "path": "silver/awards.parquet",
-      "sha256": "3498ec4d4157b81db443e41d63d45d88e4d254d47d369196fd63860c6179ffb9",
+      "sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
       "rows": null,
-      "size_bytes": 12586172
+      "size_bytes": 12659008
     },
     {
       "path": "gold/tender_features.parquet",
-      "sha256": "6f776a40a2bd6b71d38e3b683992152fb53f751a11803b107ab77ebf5d95a10e",
+      "sha256": "e517948408a9da20297c23fb46c1eba913daed189a22685fe205bd26e6041603",
       "rows": null,
-      "size_bytes": 14022508
+      "size_bytes": 14247903
     }
   ],
   "output_path": "gold/supplier_summary.parquet",
-  "output_sha256": "7a2811d4c682299f3a9daa76875c65d710c06cf384be619acdec240d6f3ef1a4",
-  "output_size_bytes": 1354410,
-  "build_started_at": "2026-07-19T12:19:44.451930+00:00",
-  "build_completed_at": "2026-07-19T12:19:44.501590+00:00",
-  "duration_seconds": 0.064,
-  "git_sha": "unknown",
+  "output_sha256": "c74a277294582b7cb43b81fddce92009e0ad96b4ea4140ecf96bf280d792c3e0",
+  "output_size_bytes": 1372568,
+  "build_started_at": "2026-11-12T13:24:05.123328+00:00",
+  "build_completed_at": "2026-11-12T13:24:05.181588+00:00",
+  "duration_seconds": 0.072,
+  "git_sha": "984d870",
   "code_version": "1.3.0",
-  "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+  "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
   "configuration_fingerprint": "a7e3c914421adf51649fe580583749cb0ac522e301967ddab6a7aecff8a6ba0c",
   "runtime": {
     "python": "3.9.6",
@@ -50,6 +50,6 @@
     }
   },
   "runtime_fingerprint": "81f5e8828e90d85a27aca5a3bfa08b0c9c90071a85f88ca78261113da850f2bc",
-  "pipeline_run_id": "run-20260719T121903-10fc4e60",
+  "pipeline_run_id": "run-20261112T132331-55c383b4",
   "parameters": {}
 }

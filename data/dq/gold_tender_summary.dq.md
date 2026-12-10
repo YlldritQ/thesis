@@ -1,10 +1,10 @@
 # DQ — gold_tender_summary
 
-_Run at_: `2026-07-19T12:32:46.388479+00:00`  ·  _table_: `gold.tender_summary`
+_Run at_: `2026-11-12T13:24:54.297955+00:00`  ·  _table_: `gold.tender_summary`
 
-_shape_: `75710 × 99`  ·  _data fingerprint_: `239cdb97817ef068d880e5ead520a8800d4a498641686611c1cdf24889e98089`
+_shape_: `75710 × 99`  ·  _data fingerprint_: `6912be5948c0cb26a915e567467c51843b85fd6127c6b3708fb31de92f578161`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=86.7
+**Result:** ✅ PASS  ·  errors=0  warnings=0  infos=0  passed=7  failed=0  duration_ms=76.3
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

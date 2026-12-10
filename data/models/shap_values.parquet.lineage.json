@@ -7,50 +7,50 @@
   "inputs": [
     {
       "path": "gold/gold.release.json",
-      "sha256": "d893acf1204f38fe6063bc8609a844783941a59c233b06508b4432c40e4fd5f2",
+      "sha256": "a3f51f5f0027ed096d206dc25993df2d47ad04c9832b95f38a5dcfec301dbc11",
       "rows": null,
       "size_bytes": 10366
     },
     {
       "path": "gold/tender_features.parquet",
-      "sha256": "6f776a40a2bd6b71d38e3b683992152fb53f751a11803b107ab77ebf5d95a10e",
+      "sha256": "e517948408a9da20297c23fb46c1eba913daed189a22685fe205bd26e6041603",
       "rows": null,
-      "size_bytes": 14022508
+      "size_bytes": 14247903
     },
     {
       "path": "models/benchmark/benchmark.release.json",
-      "sha256": "12a9ca82afc585044f36ffe17f6dcbbb243b6d7b2ab958e24f51fb5e7fbf51b3",
+      "sha256": "fc6856cbe98526ff11e27f5711a53b61c55bd815081a6688c80942d308d20d6e",
       "rows": null,
       "size_bytes": 9227
     },
     {
       "path": "models/benchmark/results.jsonl",
-      "sha256": "7848f2d8e4acab8428b0ead2566c2fafeeb4f067df66371d761e37957a99417b",
+      "sha256": "a65b95e63bfc32a7942cf5f1e60b1a6ceca012ab9228b496fd0a48e7adc7d0c0",
       "rows": null,
-      "size_bytes": 64605
+      "size_bytes": 64612
     },
     {
       "path": "models/benchmark/leaderboard.parquet",
-      "sha256": "7a0d827354df609260be01f1148e9d1c899705bb5809dd26ff18fb38e53553bc",
+      "sha256": "4d39c60f37a844f2ac802d05a85d7f5478c132ee204e68027c380cfa3584a249",
       "rows": null,
-      "size_bytes": 32910
+      "size_bytes": 32933
     },
     {
       "path": "models/benchmark/champions.json",
-      "sha256": "733b592ab098315ece756e20bc82511d3b7ab20f79043fb453ca53bff6f39571",
+      "sha256": "5c5704bfd2fb834ef4480cc0787130635006325a8ebdc63f3a803b15d5eac85a",
       "rows": null,
-      "size_bytes": 17407
+      "size_bytes": 17404
     }
   ],
   "output_path": "models/shap_values.parquet",
-  "output_sha256": "e0772d332e59c97276a7a7de8c4a3f32bfc23777ca7ae5025fa18f2f7ac19104",
-  "output_size_bytes": 3420891,
-  "build_started_at": "2026-07-19T12:29:54.087018+00:00",
-  "build_completed_at": "2026-07-19T12:29:54.146006+00:00",
-  "duration_seconds": 0.067,
-  "git_sha": "unknown",
+  "output_sha256": "f7ac05fb0a249370da1381608c127be62175a52962cdb18071ba944af4600d3b",
+  "output_size_bytes": 3709855,
+  "build_started_at": "2026-11-12T13:26:01.324447+00:00",
+  "build_completed_at": "2026-11-12T13:26:01.393345+00:00",
+  "duration_seconds": 0.078,
+  "git_sha": "984d870",
   "code_version": "1.3.0",
-  "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+  "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
   "configuration_fingerprint": "a7e3c914421adf51649fe580583749cb0ac522e301967ddab6a7aecff8a6ba0c",
   "runtime": {
     "python": "3.9.6",
@@ -68,6 +68,6 @@
     }
   },
   "runtime_fingerprint": "81f5e8828e90d85a27aca5a3bfa08b0c9c90071a85f88ca78261113da850f2bc",
-  "pipeline_run_id": "run-20260719T121903-10fc4e60",
+  "pipeline_run_id": "run-20261112T132331-55c383b4",
   "parameters": {}
 }

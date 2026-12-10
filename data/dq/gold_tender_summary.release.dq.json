@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 7,
   "fail_count": 0,
-  "duration_ms": 82.5800895690918,
-  "timestamp": "2026-07-19T12:28:49.226338+00:00",
+  "duration_ms": 76.33805274963379,
+  "timestamp": "2026-11-12T13:24:54.297955+00:00",
   "rows": 75710,
   "columns": 99,
-  "data_fingerprint": "239cdb97817ef068d880e5ead520a8800d4a498641686611c1cdf24889e98089",
+  "data_fingerprint": "6912be5948c0cb26a915e567467c51843b85fd6127c6b3708fb31de92f578161",
   "expectations": [
     {
       "name": "ocid_unique",
@@ -19,7 +19,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 11.430025100708008
+      "duration_ms": 12.877941131591797
     },
     {
       "name": "rule_score_in_unit_interval",
@@ -27,7 +27,7 @@
       "severity": "error",
       "passed": true,
       "observed": "min=0.0 max=1.0",
-      "duration_ms": 0.331878662109375
+      "duration_ms": 0.29087066650390625
     },
     {
       "name": "expected_score_columns",
@@ -35,7 +35,7 @@
       "severity": "error",
       "passed": true,
       "observed": [],
-      "duration_ms": 0.02193450927734375
+      "duration_ms": 0.027894973754882812
     },
     {
       "name": "score_values_non_null",
@@ -43,7 +43,7 @@
       "severity": "error",
       "passed": true,
       "observed": {},
-      "duration_ms": 4.576206207275391
+      "duration_ms": 3.387928009033203
     },
     {
       "name": "score_values_finite",
@@ -51,7 +51,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 4.335880279541016
+      "duration_ms": 3.0488967895507812
     },
     {
       "name": "score_values_in_unit_interval",
@@ -59,7 +59,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 5.734920501708984
+      "duration_ms": 3.9169788360595703
     },
     {
       "name": "ensemble_xai_exact_reconstruction",
@@ -85,14 +85,14 @@
           "model_agreement_count": 0,
           "high_confidence": 0
         },
-        "baseline_score": 0.43699591144885175
+        "baseline_score": 0.4369959114488517
       },
-      "duration_ms": 56.101083755493164
+      "duration_ms": 52.722930908203125
     }
   ],
   "release_binding": {
     "artifact_path": "gold/tender_summary.parquet",
-    "artifact_sha256": "1dfdb7155539dfec815ab6ffce067db76209c806c4ef286d1854b87d42f4b510",
-    "artifact_size_bytes": 24190992
+    "artifact_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "artifact_size_bytes": 24393481
   }
 }

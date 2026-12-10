@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "stage": "gold",
-  "release_id": "run-20260719T121903-10fc4e60",
-  "generation_fingerprint": "7ed54f097a4ea3a04a3210e452da81fa4856aa83e5effb410c6af554876ebc81",
-  "created_at": "2026-07-19T12:19:47.260966+00:00",
+  "release_id": "run-20261112T132331-55c383b4",
+  "generation_fingerprint": "aed49e931db98063eb2291043f6abd4c29319df0fd43a21721fa544880187bc6",
+  "created_at": "2026-11-12T13:24:07.962111+00:00",
   "inputs": [
     {
       "path": "silver/silver.release.json",
-      "sha256": "9de7228be7eedf2558dabd4cbacc024c8cd7b14af9b3f0eeaa2afc0e9491ea6f",
+      "sha256": "2664b8ecbf57eff0db4c321a16958fc924a5b32126c92917866eb301a3acc09f",
       "size_bytes": 8968
     },
     {
@@ -17,20 +17,20 @@
     },
     {
       "path": "silver/awards.parquet",
-      "sha256": "3498ec4d4157b81db443e41d63d45d88e4d254d47d369196fd63860c6179ffb9",
-      "size_bytes": 12586172
+      "sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+      "size_bytes": 12659008
     }
   ],
   "artifacts": [
     {
       "path": "gold/tender_features.parquet",
-      "sha256": "6f776a40a2bd6b71d38e3b683992152fb53f751a11803b107ab77ebf5d95a10e",
-      "size_bytes": 14022508
+      "sha256": "e517948408a9da20297c23fb46c1eba913daed189a22685fe205bd26e6041603",
+      "size_bytes": 14247903
     },
     {
       "path": "gold/supplier_summary.parquet",
-      "sha256": "7a2811d4c682299f3a9daa76875c65d710c06cf384be619acdec240d6f3ef1a4",
-      "size_bytes": 1354410
+      "sha256": "c74a277294582b7cb43b81fddce92009e0ad96b4ea4140ecf96bf280d792c3e0",
+      "size_bytes": 1372568
     },
     {
       "path": "gold/procuring_entity_summary.parquet",
@@ -44,47 +44,47 @@
     },
     {
       "path": "gold/tender_features.parquet.lineage.json",
-      "sha256": "5e93ec8a3198b2050f543b55a530f263c57470fc7bbf7586ea950da9c0ab7246",
+      "sha256": "4fc0af6d833e4795f7c11dd75bc9215cf337455d07881567f0dbb86384876c5e",
       "size_bytes": 1779
     },
     {
       "path": "gold/supplier_summary.parquet.lineage.json",
-      "sha256": "de2d8c319ade661315962b631abe8357e7e1bffae62ab69ffb36d3d7b9c78687",
+      "sha256": "d0a755bdf3c5f54f34c364e89f1dcee120f0eb12f2d574a6757b642ee5572963",
       "size_bytes": 1786
     },
     {
       "path": "gold/procuring_entity_summary.parquet.lineage.json",
-      "sha256": "2b9ed44644baceb519d06d26eb6cf7f8a8e5c354fac1b5fef616f85a3123aebc",
+      "sha256": "e76a9ce0535f83751bcdfb771ca4a81c0dc9d8e0c6750621571e6467ee8f3777",
       "size_bytes": 1799
     },
     {
       "path": "gold/monthly_metrics.parquet.lineage.json",
-      "sha256": "e082e17cafc60b7672335c5a13247dcdcbdb15764830053c073477b7e9b766a4",
+      "sha256": "f66b33df040386ab0ad855c61fd72c77c73ca9d04e9c89d0fce273d097f968ad",
       "size_bytes": 1410
     }
   ],
   "checks": [
     {
       "path": "dq/gold_tender_features.release.dq.json",
-      "sha256": "9f6e4c703d609b643963cdb10f5dec74c0d6417d7204ef24423d31558befd9ab",
-      "size_bytes": 3974,
+      "sha256": "c3481928cf06234f42df86a1a685707dc98a7aecf7f66e5cf45fbe95c9d801c0",
+      "size_bytes": 3972,
       "passed": true
     },
     {
       "path": "dq/gold_supplier_summary.release.dq.json",
-      "sha256": "789a34e685a680610f7af6a6b265b411c4e1805ac94d696fca4533fb05123b3d",
-      "size_bytes": 3420,
+      "sha256": "19779c87990b571055d27e95bb6bc4bf112892dd355173173dcbe4fdb3f6b770",
+      "size_bytes": 3418,
       "passed": true
     },
     {
       "path": "dq/gold_entity_summary.release.dq.json",
-      "sha256": "c16cd0fb92474150f0657d2f872347d214a6e83447fbffd3af639f23ae09d3e2",
-      "size_bytes": 3334,
+      "sha256": "7b95bc3d6bc9ce744288b6fc89b03d5b2f68bb07fc42b5aff99d02a294b3a251",
+      "size_bytes": 3338,
       "passed": true
     },
     {
       "path": "dq/gold_monthly_metrics.release.dq.json",
-      "sha256": "4142600799861584580c275523ce8375655ad0cb1c3318c342b51adbb25efd56",
+      "sha256": "db22dc0bdccffcabb6d40e5d59fb68f7fee39a2b95168c28ade50d15e8284abf",
       "size_bytes": 3474,
       "passed": true
     }
@@ -96,9 +96,9 @@
     "monthly_metrics": 122,
     "lineage_sidecars": true,
     "provenance": {
-      "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+      "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
       "implementation_manifest": {
-        "pyproject.toml": "bca10d361c7efe6b83d666d95f69ea1e6096b44e52c4779ae68184b867ac4159",
+        "pyproject.toml": "45eaac9f418c8a083bb9cd00f43a883c0535fa24d3a8be1b88f247628041c311",
         "requirements-lock.txt": "2b40d619a3834d2f596cdcc6dd9aa2dfd0d3bc4678017b9cae21f842e34e60fc",
         "requirements.txt": "a84da885dd594d0923536e1ca048329bd2f289aafdd0b687b3621f8926bb0ca0",
         "src/thesis/__init__.py": "e6a4e4a7b8bdd4103d6d0473a45ea12e4c90cb39d8a005800f8f6a5eec56240c",
@@ -141,7 +141,7 @@
         "src/thesis/pipeline/dag.py": "2282a8843ef5ace1393844c87e224a0aef6cacb33edfab7899efb8a21a4baaa7",
         "src/thesis/pipeline/gold.py": "3402ba1215fbb246a7d468f9f030fd7ef815074265b25c9455dc5d16729d079c",
         "src/thesis/pipeline/ml.py": "cbea959876d2188aebb4a7e303d27d800e59befd2fe60a78cfda19e6d5430432",
-        "src/thesis/pipeline/silver.py": "645e9a39362d4a370426cfe86d7e2a3d5c7c7ff04983f0c958fbc9165b0fd059",
+        "src/thesis/pipeline/silver.py": "79ca7a6eb2c2502902185effe4cf24bbdb228ad2c406e99d66ab571068f70b3e",
         "src/thesis/provenance.py": "c438f9462b9447e17e4b7bffa40431fefa285f764c6452cf304fc8364d796785",
         "src/thesis/release.py": "1908288f58ec94df626a8f62d31f0c6d70f41c21fb1991ec948b8e8c776894a7",
         "src/thesis/reporting.py": "bd27394dce53b9628981cc51206e5521ba8b16d96b162f8db04aa65b4338675d",

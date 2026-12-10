@@ -7,8 +7,8 @@
   "info_count": 0,
   "pass_count": 13,
   "fail_count": 3,
-  "duration_ms": 448.5290050506592,
-  "timestamp": "2026-07-19T12:19:20.887518+00:00",
+  "duration_ms": 418.5061454772949,
+  "timestamp": "2026-11-12T13:23:41.084152+00:00",
   "rows": 75710,
   "columns": 28,
   "data_fingerprint": "e1ea81ac5f0a1254f8cfd328f6c4550944f5632e2e1ca928b6519053541f26a5",
@@ -27,7 +27,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 15.475749969482422
+      "duration_ms": 15.472173690795898
     },
     {
       "name": "ocid_non_null",
@@ -35,7 +35,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 6.21485710144043
+      "duration_ms": 5.975961685180664
     },
     {
       "name": "tender_id_unique",
@@ -43,7 +43,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 34.93213653564453
+      "duration_ms": 22.68695831298828
     },
     {
       "name": "category_in_set",
@@ -55,7 +55,7 @@
         "services": 20910,
         "works": 16981
       },
-      "duration_ms": 22.783994674682617
+      "duration_ms": 20.190954208374023
     },
     {
       "name": "estimated_value_non_negative",
@@ -63,7 +63,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 0.743865966796875
+      "duration_ms": 0.5099773406982422
     },
     {
       "name": "currency_eur_only",
@@ -73,7 +73,7 @@
       "observed": {
         "EUR": 75710
       },
-      "duration_ms": 16.083955764770508
+      "duration_ms": 14.229059219360352
     },
     {
       "name": "release_date_non_null",
@@ -81,7 +81,7 @@
       "severity": "warning",
       "passed": false,
       "observed": 31,
-      "duration_ms": 0.2422332763671875
+      "duration_ms": 0.1761913299560547
     },
     {
       "name": "release_date_in_window",
@@ -89,7 +89,7 @@
       "severity": "warning",
       "passed": true,
       "observed": "min=2016-03-25 12:59:00+00:00 max=2026-03-05 23:42:07+00:00",
-      "duration_ms": 0.9310245513916016
+      "duration_ms": 1.8191337585449219
     },
     {
       "name": "method_known_or_null",
@@ -102,7 +102,7 @@
         "limited": 4611,
         "selective": 6
       },
-      "duration_ms": 15.959739685058594
+      "duration_ms": 14.892101287841797
     },
     {
       "name": "num_bidders_non_negative",
@@ -110,7 +110,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 1.3780593872070312
+      "duration_ms": 1.1851787567138672
     },
     {
       "name": "bidder_observation_matches_nullable_count",
@@ -118,7 +118,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 0.2429485321044922
+      "duration_ms": 0.20813941955566406
     },
     {
       "name": "bidder_data_coverage",
@@ -126,7 +126,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 0.9193,
-      "duration_ms": 0.13184547424316406
+      "duration_ms": 0.11706352233886719
     },
     {
       "name": "price_quotation_value_band_conflicts",
@@ -134,7 +134,7 @@
       "severity": "warning",
       "passed": false,
       "observed": 7,
-      "duration_ms": 13.470888137817383
+      "duration_ms": 5.100011825561523
     },
     {
       "name": "buyer_name_id_collisions",
@@ -145,7 +145,7 @@
         "normalized_names_with_multiple_ids": 2,
         "affected_source_ids": 4
       },
-      "duration_ms": 318.7718391418457
+      "duration_ms": 314.9828910827637
     },
     {
       "name": "no_future_release",
@@ -153,7 +153,7 @@
       "severity": "warning",
       "passed": true,
       "observed": 0,
-      "duration_ms": 1.0700225830078125
+      "duration_ms": 0.8740425109863281
     }
   ]
 }

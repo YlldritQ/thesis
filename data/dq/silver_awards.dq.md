@@ -1,10 +1,10 @@
 # DQ — silver_awards
 
-_Run at_: `2026-07-19T12:19:21.554529+00:00`  ·  _table_: `silver.awards`
+_Run at_: `2026-11-12T13:23:41.773939+00:00`  ·  _table_: `silver.awards`
 
-_shape_: `62129 × 28`  ·  _data fingerprint_: `2f39dbd63b93976c8f6097069911edab682b2ec1632ab7585d5698992995b943`
+_shape_: `62129 × 28`  ·  _data fingerprint_: `848f48c402b00933b838960281325b6456e7335be59c2a1f5fc28ca28625fb5b`
 
-**Result:** ✅ PASS  ·  errors=0  warnings=1  infos=0  passed=11  failed=1  duration_ms=388.6
+**Result:** ✅ PASS  ·  errors=0  warnings=1  infos=0  passed=11  failed=1  duration_ms=413.6
 
 | status | severity | name | description | observed |
 |---|---|---|---|---|

@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 6,
   "fail_count": 0,
-  "duration_ms": 427.2582530975342,
-  "timestamp": "2026-07-19T12:19:44.081999+00:00",
+  "duration_ms": 472.0888137817383,
+  "timestamp": "2026-11-12T13:24:04.782634+00:00",
   "rows": 9940,
   "columns": 23,
-  "data_fingerprint": "ec82b37eb4eb90540c20d4f65a8021a82720eb35c99e0c021d41720eb45bcff1",
+  "data_fingerprint": "d9d4771d6457749a3609364d033e37250438c5c16b89c923dcc29d64a6c7b7c8",
   "expectations": [
     {
       "name": "row_count_positive",
@@ -19,7 +19,7 @@
       "severity": "error",
       "passed": true,
       "observed": 9940,
-      "duration_ms": 0.0030994415283203125
+      "duration_ms": 0.003814697265625
     },
     {
       "name": "supplier_key_unique_non_null",
@@ -30,7 +30,7 @@
         "null": 0,
         "duplicates": 0
       },
-      "duration_ms": 2.81524658203125
+      "duration_ms": 2.991914749145508
     },
     {
       "name": "counts_and_values_non_negative",
@@ -38,7 +38,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 2.397298812866211
+      "duration_ms": 2.1240711212158203
     },
     {
       "name": "percentage_columns_in_range",
@@ -46,7 +46,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 1.3990402221679688
+      "duration_ms": 1.4681816101074219
     },
     {
       "name": "identity_source_declared",
@@ -58,7 +58,7 @@
         "business_id": 4576,
         "source_party_id_fallback": 513
       },
-      "duration_ms": 1.5590190887451172
+      "duration_ms": 1.7421245574951172
     },
     {
       "name": "source_award_reconciliation",
@@ -91,7 +91,7 @@
         "actual_identified_award_rows": 62129.0,
         "actual_identified_awarded_eur": 4765544184.67
       },
-      "duration_ms": 419.06023025512695
+      "duration_ms": 463.7329578399658
     }
   ]
 }

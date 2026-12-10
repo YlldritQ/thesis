@@ -7,11 +7,11 @@
   "info_count": 0,
   "pass_count": 6,
   "fail_count": 0,
-  "duration_ms": 25.748014450073242,
-  "timestamp": "2026-07-19T12:29:54.826589+00:00",
+  "duration_ms": 23.03600311279297,
+  "timestamp": "2026-11-12T13:26:02.108444+00:00",
   "rows": 75710,
   "columns": 22,
-  "data_fingerprint": "7c2bd268ce3592eb695b3fa6056e511842c35ab2acc1dc1a298d35b703477b70",
+  "data_fingerprint": "7bbfec5897b7ef5884bc23bf0ef2c0a09af884b86cdc4a4cba08e57d85ebe773",
   "expectations": [
     {
       "name": "exact_columns",
@@ -42,7 +42,7 @@
         "lot_value_mismatch",
         "end_before_start"
       ],
-      "duration_ms": 0.019073486328125
+      "duration_ms": 0.017881393432617188
     },
     {
       "name": "row_parity_with_gold",
@@ -53,7 +53,7 @@
         "shap": 75710,
         "gold": 75710
       },
-      "duration_ms": 0.0057220458984375
+      "duration_ms": 0.006198883056640625
     },
     {
       "name": "exact_ocid_order",
@@ -64,7 +64,7 @@
         "mismatches": 0,
         "rows": 75710
       },
-      "duration_ms": 15.084028244018555
+      "duration_ms": 14.821767807006836
     },
     {
       "name": "numeric_shap_values",
@@ -72,7 +72,7 @@
       "severity": "error",
       "passed": true,
       "observed": [],
-      "duration_ms": 0.3287792205810547
+      "duration_ms": 0.30493736267089844
     },
     {
       "name": "finite_shap_values",
@@ -80,7 +80,7 @@
       "severity": "error",
       "passed": true,
       "observed": 0,
-      "duration_ms": 2.4900436401367188
+      "duration_ms": 1.5680789947509766
     },
     {
       "name": "rule_proxy_raw_output_additivity",
@@ -93,21 +93,21 @@
         "output_space": "raw_log_odds",
         "does_not_explain": "ensemble_score"
       },
-      "duration_ms": 7.776021957397461
+      "duration_ms": 6.274938583374023
     }
   ],
   "release_binding": {
     "artifact_path": "models/shap_values.parquet",
-    "artifact_sha256": "e0772d332e59c97276a7a7de8c4a3f32bfc23777ca7ae5025fa18f2f7ac19104",
-    "artifact_size_bytes": 3420891
+    "artifact_sha256": "f7ac05fb0a249370da1381608c127be62175a52962cdb18071ba944af4600d3b",
+    "artifact_size_bytes": 3709855
   },
   "gold_reference_binding": {
     "artifact_path": "gold/tender_summary.parquet",
-    "artifact_sha256": "1dfdb7155539dfec815ab6ffce067db76209c806c4ef286d1854b87d42f4b510",
-    "artifact_size_bytes": 24190992,
+    "artifact_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "artifact_size_bytes": 24393481,
     "rows": 75710,
     "columns": 99,
-    "data_fingerprint": "239cdb97817ef068d880e5ead520a8800d4a498641686611c1cdf24889e98089"
+    "data_fingerprint": "6912be5948c0cb26a915e567467c51843b85fd6127c6b3708fb31de92f578161"
   },
   "expected_columns": [
     "ocid",

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "stage": "silver",
-  "release_id": "run-20260719T121903-10fc4e60",
-  "generation_fingerprint": "60adb07e51d573e48c7828da743eb5812daecefd159596d12db0b62609bd800d",
-  "created_at": "2026-07-19T12:19:24.869724+00:00",
+  "release_id": "run-20261112T132331-55c383b4",
+  "generation_fingerprint": "b32b2e4b4c82938b79cf5ed8c1aa370d9c6a8bd40fad738782f4c88b83c7518d",
+  "created_at": "2026-11-12T13:23:45.209386+00:00",
   "inputs": [
     {
       "path": "raw/bronze.release.json",
-      "sha256": "0fd144b968795c2b1b60f6a1955ef0cee9e0ba6227f1a2733d0294608e1325f9",
+      "sha256": "6a0ca6dcd275064f7aaf7cf4941c89416bdd5da441345b31d9f1f2882b9e1daf",
       "size_bytes": 8519
     },
     {
@@ -24,31 +24,31 @@
     },
     {
       "path": "silver/awards.parquet",
-      "sha256": "3498ec4d4157b81db443e41d63d45d88e4d254d47d369196fd63860c6179ffb9",
-      "size_bytes": 12586172
+      "sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+      "size_bytes": 12659008
     },
     {
       "path": "silver/tenders.parquet.lineage.json",
-      "sha256": "312cf500f9cf4a003dac04b50d1917409273f5ca237c49234bf371be741fb9a9",
+      "sha256": "3d0e92030d8c416b0eece72d2e287ae4f0e7c01d93d684f3f52d28959135441d",
       "size_bytes": 1581
     },
     {
       "path": "silver/awards.parquet.lineage.json",
-      "sha256": "26c199899903564ac5bbff3e27de1aea23d32ebb6a50f2d4ade5967a2a7dc70c",
-      "size_bytes": 1580
+      "sha256": "014faa837a57117bb72ee128865afc01fbe9b0457b7c06a812199215f2d0a0df",
+      "size_bytes": 1579
     }
   ],
   "checks": [
     {
       "path": "dq/silver_tenders.release.dq.json",
-      "sha256": "bb904c077becdf8ee63ac5de1e69e192943aaed3b8afea257f5b9eadb3216cbb",
+      "sha256": "a00c418d211d6943cc14faf3be6891c318f96e47e0a2116977df5c436a837dbd",
       "size_bytes": 4708,
       "passed": true
     },
     {
       "path": "dq/silver_awards.release.dq.json",
-      "sha256": "540765fde5a20b389e1969afad7287d7232aa1676aa63d9d875ca4d03cc01a62",
-      "size_bytes": 4072,
+      "sha256": "e604f252a09bdd0f117a9a4ff34d22ab0637663c06506124579b13d4a3f22447",
+      "size_bytes": 4075,
       "passed": true
     }
   ],
@@ -57,9 +57,9 @@
     "awards": 62129,
     "lineage_sidecars": true,
     "provenance": {
-      "implementation_fingerprint": "08b5b2ff559bb39a2477163aa9b97e1ea03418dc13e46c466dfee065715d513d",
+      "implementation_fingerprint": "626789880c3abd9047ea508441685ab8664422c41076b9c8d79a2b4a77507607",
       "implementation_manifest": {
-        "pyproject.toml": "bca10d361c7efe6b83d666d95f69ea1e6096b44e52c4779ae68184b867ac4159",
+        "pyproject.toml": "45eaac9f418c8a083bb9cd00f43a883c0535fa24d3a8be1b88f247628041c311",
         "requirements-lock.txt": "2b40d619a3834d2f596cdcc6dd9aa2dfd0d3bc4678017b9cae21f842e34e60fc",
         "requirements.txt": "a84da885dd594d0923536e1ca048329bd2f289aafdd0b687b3621f8926bb0ca0",
         "src/thesis/__init__.py": "e6a4e4a7b8bdd4103d6d0473a45ea12e4c90cb39d8a005800f8f6a5eec56240c",
@@ -102,7 +102,7 @@
         "src/thesis/pipeline/dag.py": "2282a8843ef5ace1393844c87e224a0aef6cacb33edfab7899efb8a21a4baaa7",
         "src/thesis/pipeline/gold.py": "3402ba1215fbb246a7d468f9f030fd7ef815074265b25c9455dc5d16729d079c",
         "src/thesis/pipeline/ml.py": "cbea959876d2188aebb4a7e303d27d800e59befd2fe60a78cfda19e6d5430432",
-        "src/thesis/pipeline/silver.py": "645e9a39362d4a370426cfe86d7e2a3d5c7c7ff04983f0c958fbc9165b0fd059",
+        "src/thesis/pipeline/silver.py": "79ca7a6eb2c2502902185effe4cf24bbdb228ad2c406e99d66ab571068f70b3e",
         "src/thesis/provenance.py": "c438f9462b9447e17e4b7bffa40431fefa285f764c6452cf304fc8364d796785",
         "src/thesis/release.py": "1908288f58ec94df626a8f62d31f0c6d70f41c21fb1991ec948b8e8c776894a7",
         "src/thesis/reporting.py": "bd27394dce53b9628981cc51206e5521ba8b16d96b162f8db04aa65b4338675d",
