@@ -2,13 +2,36 @@
 
 ## Scope
 
-The submitted system is a **static retrospective snapshot** of Open
-Contracting Partnership Publication 115. It contains 75,710 procurement
-records and 118 populated months out of the 121-month calendar span from
-2016-03 through 2026-03. It is not a live monitor or a claim to contain
-every procurement procedure conducted in Kosovo.
+The project has one scheduled ingestion workflow, a reproducible study and a
+dashboard demonstration. Airflow manages ingestion and processing. The study
+uses a fixed snapshot of Open Contracting Partnership Publication 115 so
+results can be reproduced. The snapshot contains 75,710 procurement records
+and 118 populated months out of the 121-month span from March 2016 through
+March 2026. Streamlit reads that version and uses the shared review policy.
 
-## Pipeline diagram
+```mermaid
+flowchart LR
+    KRPP[Official KRPP API] --> Airflow
+    OCP[OCP mirror] --> Airflow
+    Airflow --> Evidence[Versioned evidence and review tables]
+    Snapshot[Frozen thesis snapshot] --> Study[Reproducible model study]
+    Study --> Demo[Streamlit demonstration]
+```
+
+The daily DAG collects KRPP releases for observed deadline windows and checks
+the OCP mirror independently. When the mirror changes, Airflow runs Bronze,
+Silver, Gold and review export in order. The verified marker advances after
+the export. Scientific model fitting is an explicit study run on a recorded
+dataset version. The portable Parquet tables can be used by a later Spark or
+Databricks implementation if data scale or deployment requirements change.
+
+The same DAG also revisits stored tenders for bid and award responses. Raw
+bytes and observation histories share the existing SQLite evidence store.
+`procurement_review.bids` evaluates explicitly reviewed facts about lot scope,
+price basis, qualification and evaluation rounds. Capture and assessment are
+separate steps: an unavailable source never becomes evidence of zero bids.
+
+## Frozen study pipeline
 
 ```text
 Open Contracting Partnership — Publication 115
@@ -39,6 +62,12 @@ python -m thesis pipeline ml
                               |
                               v
                  Streamlit research dashboard (static snapshot)
+                              ^
+                              |
+scripts/train_registration_history_ranker.py   (manual; not run by Airflow)
+scripts/explain_registration_history.py
+  data/models/review_registration_v2/                frozen complaint ranker
+  data/models/review_registration_v2_explanations/   per-tender contributions
 ```
 
 ## Medallion layers
@@ -119,6 +148,24 @@ python -m thesis pipeline ml
   sensitivity at q=0.90/0.95/0.99 and deployed-model feature-subset refits as
   rank-stability diagnostics only.
 
+### Review ranking — external complaint target
+
+* `src/procurement_review/` is separate from the frozen study pipeline and is
+  not part of its release fingerprint. Inputs are the gold tender table, the
+  raw OCDS archive (tenderers and past awards) and the OSHP register census
+  under `data/external/review_evaluation/registration/`.
+* `registration_ranker.py` (v1) and `registration_history.py` (v2) build the
+  features; every historical event enters only from the day it became known
+  and a tender never sees its own complaint, bidders or award.
+* Protocols, audits, frozen scores and results are stored under
+  `data/external/review_evaluation/registration_v2/`; the published model,
+  scores and manifest under `data/models/review_registration_v2/`; per-tender
+  contributions under `data/models/review_registration_v2_explanations/`
+  (`registration_explain.py`). The v1 artifacts are preserved unchanged.
+* The dashboard loads these files only when their hashes match the manifest
+  and the current gold and awards tables. Airflow does not retrain, refresh
+  or promote the ranker.
+
 ## Why Parquet, not Postgres / DuckDB / Spark?
 
 For a thesis-scale dataset (about 75 k rows and tens of columns), Parquet
@@ -140,10 +187,14 @@ bind relative logical paths, full file hashes/sizes, Parquet shape/schema,
 release-owned DQ fingerprints, source/config/runtime provenance, and the exact
 upstream manifest bytes. Coupled tables are loaded under one before/after
 manifest token; Streamlit caches are keyed by that validated token. The
-single-writer lock prevents two canonical publishers from interleaving. These
-controls make mixed generations fail closed, but they are not a substitute for
-transactional, continuously available publication in a live multi-reader
-service.
+dashboard runs the full validation when it first reads a release and again
+as soon as the size or modification time of any file under the data folder,
+in the package source or among the dependency files changes; between such
+changes the validated token is reused, so a page rerun does not hash the
+files again. The single-writer lock prevents two canonical publishers from
+interleaving. These controls make mixed generations fail closed, but they are
+not a substitute for transactional, continuously available publication in a
+live multi-reader service.
 
 ## Rebuild contract
 

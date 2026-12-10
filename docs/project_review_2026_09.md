@@ -1,5 +1,24 @@
 # Project review — 18 September 2026
 
+> **Update, 14 November 2026.** The assessment below predates the external
+> evaluation. Since then the project has an independent target: 9,533
+> complaints registered at the review body OSHP, linked to 57,558 covered
+> tenders. A complaint ranker is selected under a frozen protocol on rolling
+> folds 2022–2024 and confirmed once on 2025 (688 of 723 complaint tenders in
+> the list where the earlier ranker finds 680; 645 against 449 for the
+> rule-and-detector combination at 3,009 tenders). It publishes per-tender
+> feature contributions. The statements below that no independent labels
+> exist, that OSHP validation is withdrawn, and the same statements in the
+> generated [findings](findings.md) (§7b and the CAN/CANNOT list), now apply
+> only to the rule layer, the unsupervised detectors and their combined score.
+> They remain true for those layers. A complaint is not a finding of
+> wrongdoing, 2025 had been inspected before it was used for confirmation, and
+> no fresh cohort was obtained; see the
+> [ranking study](review-ranking-experiment.md). The findings file is
+> generated from the frozen study pipeline and is not hand-edited. A
+> submission-readiness review on this date (526 tests passing before the
+> changes it triggered) is summarised in the changelog.
+
 > **Update, 22 October 2026.** The final pre-submission review verified the
 > full 378-test suite and two subsequently added date regressions: **380 passing
 > tests in total** (303 unit/contract, 12 integration, 65 dashboard). Ruff and

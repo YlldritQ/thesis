@@ -4,8 +4,10 @@ The dashboard explains how each tender's review-priority score was calculated.
 It provides an exact decomposition of `ensemble_score`, transparent rule
 arithmetic, and the contextual measurements that contribute to that score.
 A separate SHAP explanation describes a classifier trained to reproduce the
-rules. These explanations establish the system's arithmetic, not whether a
-procurement involves wrongdoing.
+rules. The complaint ranker, which has its own review view, has its own
+per-tender explanation, described in
+[the last section](#the-complaint-ranker-v2). These explanations establish
+the system's arithmetic, not whether a procurement involves wrongdoing.
 
 ## What each explanation means
 
@@ -17,6 +19,7 @@ procurement involves wrongdoing.
 | Contextual drivers | `context_score` | Which contextual z-score has the greatest absolute value |
 | Feature percentiles and missingness | Input features | Descriptive context; not feature attribution inside an anomaly detector |
 | HGB SHAP | Rule-proxy classifier's raw log-odds | How input features contribute to the classifier output; does not explain `ensemble_score` |
+| Complaint-ranker contributions | Mean log-odds of the five fits of ranker v2 | How each of 62 inputs, in nine named groups, moved this model's ranking of a tender; not a cause of a complaint |
 
 The project does not claim causal explanations or feature-level attribution
 inside each unsupervised detector. See [methodology](methodology.md) and
@@ -206,3 +209,77 @@ These commands require the original snapshot and its complete publication chain.
 [operations guide](operations.md) for the compatible read-only dashboard policy.
 Artifact integrity and score reconstruction establish reproducibility; external
 outcome evaluation still requires the [manual audit](manual_audit_protocol.md).
+
+## The complaint ranker (v2)
+
+The complaint-model review view ranks tenders with the complaint ranker
+`history_d8_s5` (see the [ranking study](review-ranking-experiment.md)). Its
+score is the mean of the probabilities of five CatBoost fits. The dashboard
+shows, for every scored tender, which inputs raised or lowered that ranking.
+
+**Method.** [`scripts/explain_registration_history.py`](../scripts/explain_registration_history.py)
+loads the frozen model, rebuilds the features, checks that they reproduce all
+75,679 published scores exactly, and computes TreeSHAP values
+(Lundberg et al., 2020) for each of the five fits. The stored contribution of
+a feature is the mean over the five fits:
+
+```text
+base_value + sum(feature contributions) = mean raw log-odds of the five fits
+```
+
+The largest additivity error over all tenders is `9.8e-15`. Because the
+published score averages probabilities and not log-odds, the contributions
+are not an exact decomposition of the score itself; the two quantities order
+tenders almost identically (mean within-year Spearman correlation 0.99994).
+Stored values are rounded to 0.001 log-odds.
+
+**Example.** The highest-ranked tender of the 2025 cohort,
+`ocds-uhzcmx-203-25-8175-5-1-1`, has the published score `0.9853`. The base
+value is `-4.182` and the stored contributions sum to `8.431`, giving a mean
+log-odds of `4.249`, whose logistic transform is `0.9859`. Its largest
+contributions are the estimated value relative to earlier tenders of the
+category (`+0.934`), the estimated value itself (`+0.814`), the value gap to
+earlier similar tenders (`+0.690`), the open period (`+0.493`), the value
+relative to the buyer's earlier tenders (`+0.426`) and bids from consortia
+(`+0.409`).
+
+**What drives the model overall.** Share of the mean absolute contribution on
+the 9,049 tenders of the 2025 cohort
+([`group-importance-2025.csv`](../data/models/review_registration_v2_explanations/group-importance-2025.csv)):
+
+| Feature group | Features | Share |
+|---|---:|---:|
+| Tender: value, procedure and deadline | 13 | 30.7% |
+| Earlier complaints of the bidders | 13 | 12.1% |
+| History of the category and procedure | 4 | 12.1% |
+| Earlier similar tenders | 8 | 11.2% |
+| Title words (score of the text model) | 1 | 8.8% |
+| Number of bidders | 4 | 7.3% |
+| Contracting authority and its history | 8 | 6.6% |
+| Markets the bidders work in | 3 | 5.9% |
+| Experience of the bidders | 8 | 5.3% |
+
+The single most influential inputs are the procedure type (9.0%), the number
+of bidders relative to the category (8.2%), the value relative to the
+category (7.0%), the title score (6.4%) and the value gap to similar tenders
+(6.3%). The Albanian label of every feature is defined once in
+[`registration_explain.py`](../src/procurement_review/registration_explain.py).
+
+**Limits.** A contribution describes the model, not the tender: it shows what
+moved the ranking, not why a complaint was or would be filed. Correlated
+history features share credit, so a single feature should be read with its
+group. The title contribution is the effect of one stacked input (the score
+of a separate text model) and is not broken down into words. Scores of
+2020–2024 tenders are in-sample after the refit. Bidder features exist only
+after bid opening.
+
+```bash
+.venv/bin/python scripts/explain_registration_history.py \
+  --gold data/gold/tender_summary.parquet \
+  --raw data/raw/kosovo_ocds.jsonl \
+  --labels data/external/review_evaluation/registration/labels.csv \
+  --cases data/external/review_evaluation/registration/linked-cases.csv \
+  --model-dir data/models/review_registration_v2 \
+  --output /tmp/registration-v2-explanations
+.venv/bin/python -m pytest tests/unit/test_registration_explain.py -q
+```

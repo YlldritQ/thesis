@@ -1,7 +1,7 @@
 # Findings — Kosovo Public Procurement
 
-> **Auto-generated from the live gold layer** at `2026-07-19T12:30:35.687388+00:00` by `thesis report findings`. Numbers are recomputed from the declared gold, silver and model inputs; do not hand-edit.
-> Input hashes: `tender_summary.parquet:1dfdb7155539` · `awards.parquet:3498ec4d4157` · `supplier_summary.parquet:7a2811d4c682` · `validation_report.json:f22db44cfe82` · `champions.json:733b592ab098` · `gold.release.json:d893acf1204f` · `benchmark.release.json:12a9ca82afc5` · `ml.release.json:fa0b3834c5b6` · `manual_audit_sample.metadata.json:4b375b85ef45`
+> **Auto-generated from the live gold layer** at `2026-11-12T13:26:12.757204+00:00` by `thesis report findings`. Numbers are recomputed from the declared gold, silver and model inputs; do not hand-edit.
+> Input hashes: `tender_summary.parquet:ca5ac30f2d98` · `awards.parquet:ba9784d46f1c` · `supplier_summary.parquet:c74a27729458` · `validation_report.json:7c5522219a92` · `champions.json:5c5704bfd2fb` · `gold.release.json:a3f51f5f0027` · `benchmark.release.json:fc6856cbe985` · `ml.release.json:cc621db0bbbc` · `manual_audit_sample.metadata.json:4b375b85ef45`
 
 > ⚠️ **This is a bachelor-thesis research project, not an official government tool.** Anomaly flags are signals for review, never proof of wrongdoing. See `docs/responsible_use.md`.
 
@@ -86,17 +86,17 @@ There are **15** visible indicators; only **4** contribute author-selected prior
 | `ULTRA_SHORT_OPEN` | operational | no | 0.0 | 41 | 0.05% |
 | `IMPLAUSIBLE_ESTIMATE` | data_quality | no | 0.0 | 25 | 0.03% |
 | `END_BEFORE_START_OPEN` | data_quality | no | 0.0 | 9 | 0.01% |
+| `NEGATIVE_DAYS_TO_AWARD` | data_quality | no | 0.0 | 7 | 0.01% |
 | `PRICE_QUOTATION_VALUE_BAND_CONFLICT` | data_quality | no | 0.0 | 7 | 0.01% |
-| `NEGATIVE_DAYS_TO_AWARD` | data_quality | no | 0.0 | 6 | 0.01% |
 | `ZERO_BIDDER` | operational | no | 0.0 | 0 | 0.00% |
 
 ## 5. Triage populations (each clearly labelled)
 
 - `rule_score_ge_0.5`: **235** (0.3% of tenders)
 - `rule_score_ge_0.7`: **77** (0.1% of tenders)
-- `ensemble_ge_0.5`: **24,690** (32.6% of tenders)
-- `ensemble_ge_0.7`: **6,505** (8.6% of tenders)
-- `high_confidence`: **2,453** (3.2% of tenders)
+- `ensemble_ge_0.5`: **25,065** (33.1% of tenders)
+- `ensemble_ge_0.7`: **6,461** (8.5% of tenders)
+- `high_confidence`: **2,388** (3.2% of tenders)
 
 ### Rule layer × ensemble — they substantially DISAGREE
 
@@ -104,7 +104,7 @@ The rule layer is the auditable heuristic baseline. The layered ensemble is expl
 
 - both flagged: **235**
 - rule-flagged but ensemble demoted it: **0** (0.0% of rule flags)
-- ensemble-only (ML, unvalidated, no rule support): **24,455** (99.1% of ensemble flags)
+- ensemble-only (ML, unvalidated, no rule support): **24,830** (99.1% of ensemble flags)
 
 ## 6. Award value ratio (awarded ÷ estimated)
 
