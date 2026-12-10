@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-11-12T14:15:36.918379+00:00",
+  "records": 371,
+  "outcomes": {
+    "no_order_found": 320,
+    "corrective": 37,
+    "unresolved": 14
+  },
+  "files_sha256": {
+    "reviews.csv": "52ebecf3b87e4b5337c0f4e84050804cb88df84e946b79a10c4618c09c1cb4ef",
+    "evidence.jsonl": "f0bda479fb5ad58b323efc145173858066ae5983c04c8b6c2865e6b84f5bbe6a",
+    "manual-shard-0.csv": "2f5e7459966c1d732baecbf55f3052a5d2092b7114f89a63d23870f521e6f820",
+    "manual-shard-1.csv": "6fa6cec9a2c5ff85fc44138a7882d6d49ab6173196ebc1ce912e610ff344ab35",
+    "manual-shard-2.csv": "7e29c18c65d5613dc71a37ba8d27acb53cb6b512ada6dbc63b5283715442108b"
+  },
+  "rank_results_not_yet_compared": true,
+  "adjudication": "AI-assisted manual source review, not independently human-certified"
+}

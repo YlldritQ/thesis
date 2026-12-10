@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "amends": "plan.json",
+  "plan_sha256": "0cfc5c74da29ab060b4dbb8e69d46b2d0368256dc46aa7f6b2496da894f60008",
+  "written_at": "2026-11-27T18:02:07+00:00",
+  "written_when": "during the capture, after 98 of 4,078 tenders had an answer. Before this addendum, independent reviewers ran the comparison code on the first 42 answers (8 compared) to check it; nobody looked at which population tenders the rule lists, and the rule's thresholds are unchanged.",
+  "unchanged": {
+    "population": "4,078 tenders of plan.json",
+    "rule": "winning bid at least 20% and at least EUR 20,000 above the lowest comparable bid"
+  },
+  "corrections": [
+    {
+      "plan_said": "none uses quality criteria",
+      "correct": "74,304 of 75,710 tenders say priceOnly with the detail 'Tenderi i pergjegjshem me cmimin me te lire'; the other 1,406 say costOnly with the detail 'Tenderi ekonomikisht me i favorshem ...' (most economically advantageous tender), where a dearer bid may win lawfully. 304 tenders of the population are of that kind.",
+      "consequence": "Only lowest-price tenders are compared; the others get the status best_value_criterion and are never listed."
+    },
+    {
+      "plan_said": "137 of 333 comparable pilot tenders were won by a bid that was not the lowest, median difference 15%; 16 of 90 pilot tenders of at least EUR 100,000 listed",
+      "correct": "Those figures came from an earlier ad-hoc count. With this module's comparison (lots compared one by one, best-value tenders left out) the pilot gives: 375 compared, 169 not won by the lowest bid, median difference 13.7%, 17 listed; of the 105 compared pilot tenders of at least EUR 100,000, 14 listed.",
+      "sample": "The pilot was not a random sample: half of its tenders had a registered complaint and the other half were matched to them by model score, so 169 of 375 is not a population rate. The listing rate is similar in both halves (6 of 53 tenders with a complaint, 8 of 52 without, at least EUR 100,000).",
+      "overlap": "100 pilot tenders (from 2023) are also in the population; the thresholds were chosen with them in view.",
+      "validation": "The thresholds express the thesis author's request to list large differences only. They are not validated against any outcome: no record says whether a rejection was justified."
+    }
+  ],
+  "method_changes": [
+    "Tenders with several lots are compared lot by lot: bids are matched to the lot's award by normalised lot title (357 of 360 pilot award lots matched). A tender is listed when any lot meets the rule and is shown with the lot of the largest difference. The plan had left such tenders out.",
+    "Comparable prices are judged bid by bid: in a single-lot tender a bid outside 30%-300% of the estimate is left out (counted in bids_left_out) instead of setting the whole tender aside; in a lot, whose own estimate is not published, the winning bid must be below five times the lowest. The archive's award value must equal the winning bid within 2% (it did exactly in every pilot comparison).",
+    "Amounts are rounded to cents before the rule is applied.",
+    "Shown beside each listed tender, for reading only: the second-lowest bid and the lowest bid as a share of the estimate (an abnormally low lowest bid is the commonest lawful reason for it to lose), and how many of the buyer's awarded tenders the same winner won."
+  ],
+  "capture_changes": "The capture script changed after the plan was written, in pacing and order only: four parallel requests overloaded the service (time-outs, then HTTP 500), so the capture now runs one or two requests at a time, pauses five minutes after five failures in a row, and asks for the largest estimates first; a lint comment was removed. Population and stored responses are unaffected.",
+  "capture_script_sha256": "f7936c0cf25a1381ae2782d4c87669e231d1466172e940ee0ee7e6c3a51a9803"
+}

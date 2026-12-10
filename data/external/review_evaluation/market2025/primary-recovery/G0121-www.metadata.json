@@ -1,0 +1,14 @@
+{
+  "review_id": "G0121",
+  "ocid": "ocds-uhzcmx-214-25-2476-2-1-1",
+  "original_url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ae7b6ed1-a84a-f011-b5d3-005056ba09d5",
+  "url": "https://www.oshp.rks-gov.net/sq/ProcurementActivities/Download/ae7b6ed1-a84a-f011-b5d3-005056ba09d5",
+  "observed_at": "2026-11-12T14:15:53.065879+00:00",
+  "http_status": "000",
+  "curl_code": 6,
+  "error": "curl: (6) Could not resolve host: www.oshp.rks-gov.net\n",
+  "bytes": 0,
+  "sha256": null,
+  "pdf": false,
+  "artifact": null
+}

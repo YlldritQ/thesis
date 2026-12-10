@@ -1,0 +1,7 @@
+{
+  "stage": "before fitting or development predictions",
+  "reason": "User emphasizes broad review coverage; root requests explicit capacity tradeoff",
+  "development_recall_targets": [0.8,0.9,0.95],
+  "rule": "For the sole selected model, minimum score among the highest-scoring ceil(target*n_positive) development positives; ties included, actual workload reported. Apply exactly unchanged cutoffs to heldout scores. Never retune cutoff against heldout labels.",
+  "primary_selection_unchanged": "2024 recall@5%, then average precision"
+}

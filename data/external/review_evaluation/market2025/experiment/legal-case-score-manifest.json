@@ -1,0 +1,7 @@
+{
+  "input_feature_sha256": "3d484e76b652a76300a76ab4bb4da3d76761a9ccab986a8abb158c21924d24b9",
+  "model_freeze_sha256": "2470314853b3e4b2372091038a9056bd63bb78061b918dc86906bac05917bfbf",
+  "output_sha256": "ccbd1dad1d92cd67b16d748fd57596c19f462e1311ad7b63c8f53c59a94900c1",
+  "new_legal_labels_used_for_training": false,
+  "legacy_OSHP_training_overlap_explicit": true
+}

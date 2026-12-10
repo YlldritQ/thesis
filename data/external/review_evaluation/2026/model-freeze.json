@@ -1,0 +1,314 @@
+{
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "development_sha256": "6a564db6e2be41db379b5c4ed8a3fbd443ba9029b8c0dcc24344ae81d3ab92b8",
+  "features_manifest_sha256": "c85ba0c3f11893c4fa4672fe59e7ad7913a54c0349edd1d9fcab92e78b47ff49",
+  "script_sha256": "a21f85356cb88ac72860f391ec674f8f427e2f077630558cd08dc5e78c149a97",
+  "candidate": "retrospective_catboost_auxiliary_old",
+  "notice_ablation": "notice_logistic_text",
+  "primary_budget": 30,
+  "secondary_budgets": [
+    15,
+    60
+  ],
+  "selection_rule": "Max buyer-grouped OOF known corrective hits at ceil(n*30/575); AP tie-break. Eight predefined configs; no 2026 outcomes consulted.",
+  "development_n": 546,
+  "development_positive": 75,
+  "development_buyers": 96,
+  "configs": {
+    "notice_logistic_text": {
+      "kind": "logit",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate"
+      ],
+      "text": true,
+      "old": false
+    },
+    "notice_catboost": {
+      "kind": "cat",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate"
+      ],
+      "text": false,
+      "old": false
+    },
+    "close_catboost": {
+      "kind": "cat",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing"
+      ],
+      "text": false,
+      "old": false
+    },
+    "retrospective_logistic": {
+      "kind": "logit",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share"
+      ],
+      "text": false,
+      "old": false
+    },
+    "retrospective_hgb": {
+      "kind": "hgb",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share"
+      ],
+      "text": false,
+      "old": false
+    },
+    "retrospective_catboost": {
+      "kind": "cat",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share"
+      ],
+      "text": false,
+      "old": false
+    },
+    "retrospective_catboost_auxiliary_old": {
+      "kind": "cat",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share"
+      ],
+      "text": false,
+      "old": true
+    },
+    "retrospective_simple_logistic": {
+      "kind": "simple",
+      "features": [
+        "log_estimated_eur",
+        "was_awarded",
+        "log_award_delay"
+      ],
+      "text": false,
+      "old": false
+    }
+  },
+  "metrics": {
+    "notice_logistic_text": {
+      "selected_n": 29,
+      "confirmed_top_budget": 6,
+      "precision_top_budget": 0.20689655172413793,
+      "ap": 0.16514517367634524,
+      "positives_top_decile": 11
+    },
+    "notice_catboost": {
+      "selected_n": 29,
+      "confirmed_top_budget": 4,
+      "precision_top_budget": 0.13793103448275862,
+      "ap": 0.16504094198445182,
+      "positives_top_decile": 10
+    },
+    "close_catboost": {
+      "selected_n": 29,
+      "confirmed_top_budget": 10,
+      "precision_top_budget": 0.3448275862068966,
+      "ap": 0.2738566077193962,
+      "positives_top_decile": 18
+    },
+    "retrospective_logistic": {
+      "selected_n": 29,
+      "confirmed_top_budget": 6,
+      "precision_top_budget": 0.20689655172413793,
+      "ap": 0.29539133893483394,
+      "positives_top_decile": 19
+    },
+    "retrospective_hgb": {
+      "selected_n": 29,
+      "confirmed_top_budget": 8,
+      "precision_top_budget": 0.27586206896551724,
+      "ap": 0.25881240316456644,
+      "positives_top_decile": 14
+    },
+    "retrospective_catboost": {
+      "selected_n": 29,
+      "confirmed_top_budget": 7,
+      "precision_top_budget": 0.2413793103448276,
+      "ap": 0.34344628503968494,
+      "positives_top_decile": 20
+    },
+    "retrospective_catboost_auxiliary_old": {
+      "selected_n": 29,
+      "confirmed_top_budget": 14,
+      "precision_top_budget": 0.4827586206896552,
+      "ap": 0.41271287056415873,
+      "positives_top_decile": 23
+    },
+    "retrospective_simple_logistic": {
+      "selected_n": 29,
+      "confirmed_top_budget": 11,
+      "precision_top_budget": 0.3793103448275862,
+      "ap": 0.2969085558369353,
+      "positives_top_decile": 17
+    },
+    "baseline_iso_90_exposure_10": {
+      "selected_n": 29,
+      "confirmed_top_budget": 7,
+      "precision_top_budget": 0.2413793103448276,
+      "ap": 0.20217941533448552,
+      "positives_top_decile": 10
+    },
+    "baseline_value": {
+      "selected_n": 29,
+      "confirmed_top_budget": 10,
+      "precision_top_budget": 0.3448275862068966,
+      "ap": 0.22006496579842116,
+      "positives_top_decile": 13
+    }
+  },
+  "limitations": [
+    "Reviewed modern development examples are selectively audited, not random. OOF precision is not population accuracy.",
+    "No-found denotes no qualifying order found, not known absence of wrongdoing.",
+    "Modern development labels describe orders found through November 2026; final test uses fixed 180-day horizon.",
+    "Gold compiled metadata includes revisions. Close and retrospective features are not demonstrated pre-decision predictions.",
+    "Scores are retrieval scores, not calibrated fraud probabilities."
+  ],
+  "holdout_scores_sha256": "b24fd93fa388467ba8ce541b513265e049ae9d679e1f5f683334956b9c24853a",
+  "holdout_rankings_sha256": "9f759e7b19ee07904924c8a2effc916a56f50e07c52fec8ba78c40229a851bc6",
+  "models": {
+    "notice_ablation-seed-7.joblib": "73abab68f519992fb263b1e3ad26be73c318180760601ea5ae8a702821c6030c",
+    "notice_ablation-seed-19.joblib": "73abab68f519992fb263b1e3ad26be73c318180760601ea5ae8a702821c6030c",
+    "candidate-seed-7.joblib": "7052171b02e789b7e8cfc41b27e55bec29b089259a6a4604b939a295c897db2b",
+    "candidate-seed-19.joblib": "20a3e412f81aa2b6fbb6725e836eeae01d7056243890aa8cdc6f2beceb430834"
+  },
+  "package_versions": {
+    "catboost": "1.2.10"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "endpoint": "documented_OSHP_corrective_order_within_fixed_horizon",
+  "cohort_size": 282,
+  "verified_corrective": 33,
+  "no_order_found": 229,
+  "unresolved": 20,
+  "baseline": "baseline_iso_90_exposure_10",
+  "calendar_timezone": "Etc/GMT-1",
+  "strategies": {
+    "baseline_iso_90_exposure_10": {
+      "100": {
+        "review_budget": 100,
+        "verified_corrective": 16,
+        "no_order_found": 84,
+        "unresolved": 0,
+        "verified_yield": 0.16,
+        "yield_bounds": [
+          0.16,
+          0.16
+        ],
+        "share_of_all_verified_orders_retrieved": 0.48484848484848486,
+        "recorded_order_recall_bounds": [
+          0.3018867924528302,
+          0.48484848484848486
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          0
+        ]
+      }
+    },
+    "baseline_value": {
+      "100": {
+        "review_budget": 100,
+        "verified_corrective": 4,
+        "no_order_found": 90,
+        "unresolved": 6,
+        "verified_yield": 0.04,
+        "yield_bounds": [
+          0.04,
+          0.1
+        ],
+        "share_of_all_verified_orders_retrieved": 0.12121212121212122,
+        "recorded_order_recall_bounds": [
+          0.0851063829787234,
+          0.2564102564102564
+        ],
+        "confirmed_difference_from_baseline": -12,
+        "difference_bounds_from_baseline": [
+          -12,
+          -6
+        ]
+      }
+    },
+    "candidate": {
+      "100": {
+        "review_budget": 100,
+        "verified_corrective": 16,
+        "no_order_found": 70,
+        "unresolved": 14,
+        "verified_yield": 0.16,
+        "yield_bounds": [
+          0.16,
+          0.3
+        ],
+        "share_of_all_verified_orders_retrieved": 0.48484848484848486,
+        "recorded_order_recall_bounds": [
+          0.41025641025641024,
+          0.6382978723404256
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          14
+        ]
+      }
+    }
+  },
+  "interpretation": "Census of this frozen cohort and public registry endpoint. Missing outcomes remain unknown. No-order-found is not a clean-fraud label. Bounds describe unresolved records, not generalization uncertainty. Archive fields may postdate the outcome; this does not establish prospective detection accuracy.",
+  "inputs_sha256": {
+    "cohort": "9d014c289f81e03310e51a9125f005b6403c8af43631ebf80ebc61617be92c30",
+    "rankings": "4de7d8a57472064c0f5bee6f35412d63b70b535162fcba992508a0a4c75cfaa6",
+    "reviews": "cdbfea654d84af6b052965b778a7a322c0cdcd96d3d17f8cd7fc620ee7daca5b",
+    "freeze": "88c6ced16c336b1ba950f3072bf056173002cb3c083bd5a1f08e61d116ab3dad"
+  }
+}

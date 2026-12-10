@@ -1,0 +1,119 @@
+{
+  "winner": "fin_core_d8s5",
+  "winner_model": "history_d8_s5",
+  "protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+  "score_cutoffs_from_fold_2024": {
+    "0.8": 0.09122760645313532,
+    "0.9": 0.047856876964286636,
+    "0.95": 0.028182182921596965
+  },
+  "flagged_share_on_fold_2024": {
+    "0.8": 0.222830118694362,
+    "0.9": 0.3333642433234421,
+    "0.95": 0.4297106824925816
+  },
+  "cutoff_transfer": {
+    "table": [
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.8,
+        "raw_recall": 0.8862068965517241,
+        "raw_workload": 0.2673056443024494,
+        "quantile_recall": 0.8913793103448275,
+        "quantile_workload": 0.27866524671636494
+      },
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.9,
+        "raw_recall": 0.946551724137931,
+        "raw_workload": 0.3733581824636138,
+        "quantile_recall": 0.9586206896551724,
+        "quantile_workload": 0.40850195243166487
+      },
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.95,
+        "raw_recall": 0.9672413793103448,
+        "raw_workload": 0.4513667021654242,
+        "quantile_recall": 0.9793103448275862,
+        "quantile_workload": 0.513400780972666
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.8,
+        "raw_recall": 0.7899280575539568,
+        "raw_workload": 0.22596070248652408,
+        "quantile_recall": 0.762589928057554,
+        "quantile_workload": 0.21170231264127978
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.9,
+        "raw_recall": 0.8647482014388489,
+        "raw_workload": 0.30559902625630325,
+        "quantile_recall": 0.8503597122302158,
+        "quantile_workload": 0.28681968353329856
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.95,
+        "raw_recall": 0.9309352517985612,
+        "raw_workload": 0.398452443053382,
+        "quantile_recall": 0.9179856115107914,
+        "quantile_workload": 0.3828029907842114
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.8,
+        "raw_recall": 0.8437086092715231,
+        "raw_workload": 0.25918026706231456,
+        "quantile_recall": 0.8211920529801324,
+        "quantile_workload": 0.23265949554896143
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.9,
+        "raw_recall": 0.9271523178807947,
+        "raw_workload": 0.38362388724035607,
+        "quantile_recall": 0.919205298013245,
+        "quantile_workload": 0.3571958456973294
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.95,
+        "raw_recall": 0.9668874172185431,
+        "raw_workload": 0.4775593471810089,
+        "quantile_recall": 0.9562913907284768,
+        "quantile_workload": 0.453356824925816
+      }
+    ],
+    "mean_abs_deviation": {
+      "raw": 0.033570759286610435,
+      "quantile": 0.03834042608343102
+    },
+    "chosen": "raw"
+  },
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "confirmation_scores_sha256": "313390873948b68b84e5305923e403cb72dc1b87d8a0f74a9e7111ba6244480e",
+  "inputs_sha256": {
+    "gold": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "raw": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4",
+    "labels": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+    "cases": "a3b38f282ab8445450d0c61b52884a70c0bc4e69c1cf75b18b574cb9e006a948"
+  }
+}

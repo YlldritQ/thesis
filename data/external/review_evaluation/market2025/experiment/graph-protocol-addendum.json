@@ -1,0 +1,38 @@
+{
+  "declared_utc": "2026-11-12T14:03:31.783010+00:00",
+  "motivation": "69,603 tenderer lists/211,313 observed participants; all75 previously audited single-lot B52 received-offer counts match lists. No independent numberOfTenderers field; no claim of universally complete lists.",
+  "status": "Separate development-only addendum. Original market-only results preserved. No new holdout outcome collection has started.",
+  "reference": "Prior3calendar years, single-lot, known recorded award date and closing date before Jan1 targetyear. Observed participant identifiers only; no fuzzy legal identity or current/future tender participants in historical counts.",
+  "features": [
+    "current observed participant count",
+    "fraction with historical participation",
+    "median/max historical appearances",
+    "pair overlap/Jaccard and conditional co-participation",
+    "pair historical buyer concentration",
+    "recorded winner participation-to-win ratio",
+    "regular other participants never recorded winning",
+    "alternation among recorded pair winners with>=3observations"
+  ],
+  "interpretation": "Observed co-participation and recorded-winner context, not evidence of collusion, verified complete competition, or established illegal conduct. Operator IDs may fragment or pool legal entities.",
+  "candidates": {
+    "graph_market_catboost": "StageA market/context features+graph, same250iterations/depth4/Ordered/lr.035/l2.10/SqrtBalanced",
+    "graph_market_logistic": "Same numerical features+CATEGORICAL, C.1 balanced, imputation+missing indicators+scaling+onehot",
+    "graph75_iso25": "Fixed empirical-rank blend .75graph_market_catboost+.25legacyIF90/10"
+  },
+  "validation": "Exactly same two StratifiedGroupKFold5 repetitions by canonicalbuyer,seeds7/19, same auxiliary weight.25 and exclude fold-testbuyers from auxiliary.",
+  "final_selection": "Compare StageA and addendum candidates by maximum worst-repetition top-budget hits, then meanAP; freeze one combined winner before any new holdout outcome collection. Primary100budget on sameeligible2025 population.",
+  "final_comparators": [
+    "prior_frozen_catboost",
+    "legacy_iso90_exposure10",
+    "estimated_value"
+  ],
+  "input_hashes": {
+    "eligible-2025.csv": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d",
+    "population-freeze.json": "198111e910e8c16a29a39b916ed0b91546ce519d27143070a51c215ab69897d0",
+    "protocol.json": "c20c3656deb01688b0276f8ea1c2dfb6ae18583259fccd3cf6aeaa58a33ae9e9",
+    "development-outcomes.csv": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2",
+    "features.parquet": "ab29bee52234b675c6e3c732d9484a412213401b9f4db17368006e2335a81c2b",
+    "queue-freeze.json": "face888107cb8838057bb56d81428aeed482f9d2c9e153537beb4c947730c97b"
+  },
+  "source_reference": "https://www.oecd.org/en/publications/2025/09/oecd-guidelines-for-fighting-bid-rigging-in-public-procurement-2025-update_127880ea/full-report/component-5.html"
+}

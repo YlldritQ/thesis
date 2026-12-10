@@ -1,0 +1,63 @@
+feature,mean_abs_contribution,group,label_sq,share
+procedure_subtype,0.3368310602479178,tender,Lloji i procedurës,0.0903334430648097
+category_bidders_percentile,0.3044449429593813,category,Numri i ofertuesve krahasuar me kategorinë,0.08164793324270193
+category_value_percentile,0.2610293184630889,tender,Vlera krahasuar me tenderët e mëparshëm të kategorisë,0.07000446176274887
+tx_title_logit,0.23865237657353647,title,Fjalët e titullit (vlerësuar nga modeli i tekstit),0.06400327468499944
+sim_value_gap,0.23363871442945333,similar,Dallimi i vlerës nga tenderët e ngjashëm,0.062658679671982
+log_open_days,0.15385303103150108,tender,Ditët e hapura për oferta (më së shumti 45),0.04126126019614433
+log_estimated_eur,0.14518427194379155,tender,Vlera e parashikuar,0.03893641861260452
+log_bidders,0.13467869898084328,competition,Numri i ofertave,0.036118968890440556
+buyer_bidders_percentile,0.11568028528524021,buyer,Numri i ofertuesve krahasuar me tenderët e autoritetit,0.03102385646039835
+sim_rate,0.11199136358580489,similar,Shkalla e ankesave te tenderët e ngjashëm,0.03003453855705175
+sim_bidders_ratio,0.11164173400562653,similar,Numri i ofertave krahasuar me tenderët e ngjashëm,0.02994077272752413
+bd_consortium_bids,0.09412144074724163,competition,Oferta nga grupe operatorësh,0.025242071804960187
+bd_rate_max,0.08929489157120289,bidder_complaints,Shkalla më e lartë e ankesave për pjesëmarrje,0.023947657908354892
+bd_rate_mean,0.07119286617714113,bidder_complaints,Shkalla mesatare e ankesave për pjesëmarrje,0.01909294445322208
+b2_market_rate_mean,0.07076041549234761,bidder_markets,Pjesa mesatare e tenderëve me ankesë ku kanë marrë pjesë ofertuesit,0.01897696714612819
+b2_market_rate_max,0.06554178844730964,bidder_markets,Pjesa më e lartë e tenderëve me ankesë ku kanë marrë pjesë ofertuesit,0.017577403374597036
+buyer_value_percentile,0.06377576733263061,buyer,Vlera krahasuar me tenderët e mëparshëm të autoritetit,0.017103780877619795
+procedure_review_rate,0.06333379140857726,category,Shkalla e ankesave për llojin e procedurës,0.01698524903277715
+category_historical_single_share,0.057715790436079224,category,Pjesa e tenderëve me një ofertues në kategori,0.015478578684105427
+bd_part_mean,0.057142952279154155,bidder_experience,Pjesëmarrjet mesatare të ofertuesve (3 vjet),0.015324951393926622
+buyer_historical_single_share,0.0489637286129683,buyer,Pjesa e tenderëve me një ofertues te autoriteti,0.013131396456267598
+bd_cases_365_sum,0.0483162383119117,bidder_complaints,Ankesat e ofertuesve në 12 muajt e fundit,0.012957748491016228
+bd_cases_buyer_sum,0.04216739120069737,bidder_complaints,Ankesat e ofertuesve për tenderë të këtij autoriteti,0.011308712532080985
+b2_market_rate_min,0.03944797997760715,bidder_markets,Pjesa më e ulët e tenderëve me ankesë ku kanë marrë pjesë ofertuesit,0.010579403962051795
+category,0.03846575368792254,tender,"Kategoria (mallra, shërbime, punë)",0.010315984423038148
+buyer,0.037861615772870935,buyer,Autoriteti kontraktues,0.010153962969575873
+bd_win_rate_max,0.035127730739399204,bidder_experience,Shkalla më e lartë e fitoreve ndër ofertuesit,0.009420772723299052
+bd_operators,0.034833517747683174,competition,Numri i operatorëve ofertues,0.009341868858208506
+bd_part_min,0.03423424562093137,bidder_experience,Pjesëmarrjet e ofertuesit më pak aktiv (3 vjet),0.009181152342034442
+bd_incumbents,0.03167937938987255,bidder_experience,Ofertues që kanë fituar më parë te ky autoritet,0.008495972468623455
+buyer_review_rate,0.03129458645782153,buyer,Shkalla e ankesave te tenderët e mëparshëm të autoritetit,0.008392776313276059
+sim_reviewed,0.029634503261633208,similar,Tenderë shumë të ngjashëm që kishin ankesë,0.007947564904401388
+b2_cases_category_sum,0.027190927358484496,bidder_complaints,Ankesat e ofertuesve në të njëjtën kategori (3 vjet),0.0072922315614514935
+bd_complainers,0.026908766634326745,bidder_complaints,Ofertues që kanë paraqitur ankesë më parë,0.00721655994823367
+buyer_log_review_count,0.0267577631217355,buyer,Numri i ankesave të mëparshme te autoriteti,0.007176062889568097
+num_lots,0.026389227831367778,tender,Numri i loteve,0.007077226809411763
+b2_cases_90_sum,0.025760584726354202,bidder_complaints,Ankesat e ofertuesve në 90 ditët e fundit,0.006908633402102379
+bd_cases_second,0.02510060240710477,bidder_complaints,Ankesat e ofertuesit të dytë sipas numrit të ankesave,0.006731635249925384
+sim_label_neighbours,0.02368368457604525,similar,Tenderë shumë të ngjashëm me përfundim të njohur,0.006351637437000054
+buyer_log_mean_value,0.02338121751774432,buyer,Vlera mesatare e tenderëve të mëparshëm të autoritetit,0.0062705199451336645
+buyer_log_count,0.02229973928320366,buyer,Numri i tenderëve të mëparshëm të autoritetit,0.005980482403899184
+b2_cases_category_max,0.022272930309714584,bidder_complaints,Ankesat në të njëjtën kategori të një ofertuesi (3 vjet),0.00597329260709565
+sim_mean,0.02207274402722952,similar,Ngjashmëria mesatare me tenderët e ngjashëm,0.0059196054081244185
+bd_cases_max,0.021388016812317015,bidder_complaints,Ankesat e ofertuesit me më shumë ankesa (3 vjet),0.005735971016338525
+bd_cases_sum,0.02065289142132637,bidder_complaints,Ankesat e të gjithë ofertuesve (3 vjet),0.005538820529077426
+bd_part_max,0.019842854456235966,bidder_experience,Pjesëmarrjet e ofertuesit më aktiv (3 vjet),0.005321579791205665
+bd_wins_max,0.017472884861363544,bidder_experience,Fitoret e ofertuesit me më shumë fitore (3 vjet),0.004685986644581469
+sim_same_buyer_share,0.01734902260200623,similar,Pjesa e tenderëve të ngjashëm nga i njëjti autoritet,0.004652768495562501
+month_cos,0.01721272394053553,tender,Muaji i publikimit,0.004616215075083074
+b2_days_since_complaint_min,0.016753478385380396,bidder_complaints,Ditët nga ankesa e fundit e një ofertuesi,0.0044930517534498525
+month_sin,0.01328287947771295,tender,Muaji i publikimit,0.0035622850106328025
+open_days_missing,0.013163813782124886,tender,Afati i ofertimit mungon,0.00353035323383805
+category_review_rate,0.012843785255312674,category,Shkalla e ankesave në kategori në vitet e mëparshme,0.0034445259984143698
+title_chars,0.011969402127054158,tender,Gjatësia e titullit,0.0032100285073717242
+bd_cases_all_max,0.011343170093799149,bidder_complaints,Ankesat e ofertuesit me më shumë ankesa (gjithë periudha),0.0030420817162421757
+sim_top1,0.010536560480955548,similar,Ngjashmëria me tenderin më të ngjashëm të mëparshëm,0.002825760146955467
+bd_buyer_known,0.00899448541454244,bidder_experience,Ofertues që kanë ofertuar më parë te ky autoritet,0.002412196890315888
+title_words,0.004230326460503383,tender,Numri i fjalëve në titull,0.0011345151904464327
+retender,0.003316462119694318,tender,Titulli tregon rishpallje,0.0008894293829241857
+bd_newcomers,0.002798561128900247,bidder_experience,Ofertues pa pjesëmarrje të mëparshme,0.0007505354827278366
+bidders_missing,0.0006375448650647779,competition,Numri i ofertave mungon,0.00017098073653659413
+award_criteria,0.0006133713949644275,tender,Kriteri i dhënies së kontratës,0.000164497745379598

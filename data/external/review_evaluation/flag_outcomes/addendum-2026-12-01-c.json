@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "amends": "plan.json",
+  "plan_sha256": "538d9e36ad50e9c6e75529511cc43777e6a1accfa305ea2172ecfc116f4a2f6b",
+  "written_at": "2026-12-01T01:58:40+00:00",
+  "written_when": "after the 396 decision PDFs were read automatically and 113 of them read blind by assistants (all 54 unclear ones and a random 59 of the automatic readings), before any share was computed from the PDF readings. The category-only figures of addendum b had been seen.",
+  "observation": "Many decisions approve a complaint in part while the authority's decision stays in force ('Mbetet në fuqi B58 Njoftimi mbi Vendimin e AK'); 32 of the 113 blind readings were such partial approvals. Under the plan they count as successful, although nothing in the procedure changed.",
+  "added_measure": {
+    "name": "changed_procedure",
+    "definition": "a successful complaint whose ruling changes the procedure: it cancels or annuls a notice or decision, returns the matter to re-evaluation, orders a re-tender, changes the tender dossier or extends the deadline, orders enforcement of an earlier decision or fines the authority. Read from the operative part of the decision; from the register categories 1 (full approval, unless 4 confirmation is also recorded), 3, 6, 8, 9, 10, 12, 14, 15 and 16.",
+    "status": "secondary, added after the observation above; the plan's 'successful' stays the primary measure"
+  },
+  "blind_reading": {
+    "audit_agreement_exact": "54 of 59",
+    "audit_agreement_successful_vs_not": "57 of 59",
+    "unclear_resolved": "54: 38 dismissed on procedure, 10 partly upheld, 4 rejected, 1 upheld, 1 settled",
+    "disagreements_resolved_by_a_third_reading": 5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?id=3515156",
+  "checked_at": "2026-11-12T14:19:27+00:00",
+  "status": "timeout",
+  "source_notice_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?id=3515156",
+  "review_id": "G0197",
+  "decision": "0278",
+  "control": "uiDokumentPodaci$uiDokumentacijaZaNadmetanjeCtl$uiDocuments$ctl00$DocumentCtl21$uiOpenDocumentPdf",
+  "observed_at": "2026-11-12T14:19:37.753240+00:00"
+}

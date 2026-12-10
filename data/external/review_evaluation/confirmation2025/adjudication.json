@@ -1,0 +1,11 @@
+{
+  "review_count": 282,
+  "method": "Assistant-assisted reading of official PDF operative sections, blind to queue membership; not an independent human expert audit. Empty exact-registry searches retained as no_order_found, unavailable qualifying evidence unresolved.",
+  "files": {
+    "empty-search-reviews.csv": "946c6d1ab61538d6b2191252c42051082ab3d34773caee8d9b890f4f2ec7325b",
+    "manual-shard-0.csv": "5f6a3b747df1e2f828c256a8d82fd33b439d47a3cddf15f857a1e8991006b2d2",
+    "manual-shard-1.csv": "56f799dbba208f94f003ab6ac27bf2c24e69568bc482299ec2c296c81678c507",
+    "manual-shard-2.csv": "ffc42901f6c12a0967af719cf543841ab218d015f377f263d40de3e0a4adcaf3",
+    "reviews.csv": "cdbfea654d84af6b052965b778a7a322c0cdcd96d3d17f8cd7fc620ee7daca5b"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "created_at": "2026-11-12T14:32:26.591312+00:00",
+  "target": "any formally registered OSHP tender complaint, regardless disposition",
+  "scope": "Historical documented review retrieval; not fraud confirmation or all possible investigation sources",
+  "required_positive_evidence": [
+    "exact tender/procurement identifier",
+    "unique complaint/case identifier",
+    "receipt/filing date if available",
+    "official registry source URL and captured content hash",
+    "complaint status kept but not used to filter positive target"
+  ],
+  "sources": [
+    {
+      "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Search",
+      "finding": "Page describes complaints with protocol number, procurement identity, receipt date and status. Pending cases have no panel decision yet. Explicit search coverage startsDecember2019.",
+      "observed_total_complaints": 9536
+    },
+    {
+      "url": "https://oshp.rks-gov.net/sq",
+      "finding": "Homepage describes complaints as list of complaint cases; current database launched12Dec2019 and older documents linked to separate archive. Filing notice distinct from later review decision."
+    },
+    {
+      "url": "http://arkivaoshp.rks-gov.net",
+      "finding": "Officially linked older archive; web fetch failed502 in this audit. No assumption of complete earlier coverage."
+    }
+  ],
+  "baseline_counts": {
+    "source_check": 39879,
+    "no_trigger": 32093,
+    "routine_screen": 2483,
+    "review": 1255
+  },
+  "by_year": {
+    "2016": {
+      "no_trigger": 65,
+      "review": 0,
+      "routine_screen": 0,
+      "source_check": 122
+    },
+    "2017": {
+      "no_trigger": 1364,
+      "review": 101,
+      "routine_screen": 93,
+      "source_check": 2054
+    },
+    "2018": {
+      "no_trigger": 3344,
+      "review": 158,
+      "routine_screen": 125,
+      "source_check": 3229
+    },
+    "2019": {
+      "no_trigger": 3821,
+      "review": 123,
+      "routine_screen": 207,
+      "source_check": 3299
+    },
+    "2020": {
+      "no_trigger": 3224,
+      "review": 75,
+      "routine_screen": 123,
+      "source_check": 3192
+    },
+    "2021": {
+      "no_trigger": 3653,
+      "review": 132,
+      "routine_screen": 237,
+      "source_check": 3749
+    },
+    "2022": {
+      "no_trigger": 4668,
+      "review": 224,
+      "routine_screen": 360,
+      "source_check": 6017
+    },
+    "2023": {
+      "no_trigger": 4346,
+      "review": 192,
+      "routine_screen": 438,
+      "source_check": 6528
+    },
+    "2024": {
+      "no_trigger": 3877,
+      "review": 162,
+      "routine_screen": 481,
+      "source_check": 6265
+    },
+    "2025": {
+      "no_trigger": 3490,
+      "review": 85,
+      "routine_screen": 417,
+      "source_check": 5064
+    },
+    "2026": {
+      "no_trigger": 234,
+      "review": 3,
+      "routine_screen": 2,
+      "source_check": 336
+    }
+  },
+  "separate_legacy_baselines": {
+    "rule_score_ge_0_5": 235,
+    "ensemble_score_ge_0_5": 25065
+  },
+  "policy_fingerprint": "9c8d90c061804fd95128a4f90bd3c386dc8aa0dc345cfb37cc7ce526e42647a3",
+  "source_hashes": {
+    "data/gold/tender_summary.parquet": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "data/silver/awards.parquet": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152"
+  },
+  "recommended_evaluation": [
+    "Deduplicate complaints at tender level; many complainants/rounds count as one reviewed tender.",
+    "Report all registry cases, uniquelymatched tender cases, uncertain matches and absentarchive separately.",
+    "Evaluate labels only over source-covered receipt periods; absence in preDec2019 registry is unknown, not negative.",
+    "Freeze a mature time-cohort test and retain later partial cohort as provisional audit.",
+    "Do not feed current complaint status, number, tags, decision, registryreported price, expert outcome or reviewer annotations into model.",
+    "Historical complaint features require strictly earlier verified filing dates, exclude current tender and future filings.",
+    "No source age/availability or postcomplaint awarded/cancelled states in primary pre-review feature variant.",
+    "Compiled snapshot prevents proof of when corrected fields were publicly available; describe as retrospective even with date split.",
+    "Report known-review recall at explicit work budgets and flagged fractions, precision as knownreview yield, and averageprecision.",
+    "No registry match is not proven clean; learned target also reflects whether firms choose/areable tocomplain.",
+    "Evaluate all applicable tenders, not only flagged/rankedunion; coveragegap is separate from model false negative.",
+    "Keep outcome strata for audit; upheld/dismissed/withdrawn/pending countpositive withregisteredcomplaint identity."
+  ],
+  "flags_baseline_file_sha256": "5982f133f0faa1aa1aa893d3bf9c0f009a5f0e9805395fafaa1f92df19183b93"
+}

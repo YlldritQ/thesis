@@ -1,0 +1,8 @@
+{
+  "no_metric_change": true,
+  "calendar_timezones": [
+    "UTC",
+    "Etc/GMT-1"
+  ],
+  "note": "Independent post-audit calendar-boundary sensitivity; originalUTCfrozenresult retained."
+}

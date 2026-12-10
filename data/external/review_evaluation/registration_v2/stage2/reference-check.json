@@ -1,0 +1,6 @@
+{
+  "check": "reference_equals_frozen_v1_development_scores",
+  "n": 10784,
+  "max_abs_difference": 0.0,
+  "exactly_equal": 10784
+}

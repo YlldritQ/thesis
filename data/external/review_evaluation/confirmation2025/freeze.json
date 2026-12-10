@@ -1,0 +1,17 @@
+{
+  "cohort_sha256": "9d014c289f81e03310e51a9125f005b6403c8af43631ebf80ebc61617be92c30",
+  "rankings_sha256": "4de7d8a57472064c0f5bee6f35412d63b70b535162fcba992508a0a4c75cfaa6",
+  "strategies": [
+    "baseline_iso_90_exposure_10",
+    "baseline_value",
+    "candidate"
+  ],
+  "baseline": "baseline_iso_90_exposure_10",
+  "budgets": [
+    100
+  ],
+  "primary_budget": 100,
+  "calendar_timezone": "Etc/GMT-1",
+  "scope": "Full union of100from each fixed ranking. Universe8371,282audited. No population recall or FPR can be inferred. Exact180source-calendar-day horizon. Protocol frozen before root inspected2025outcomes.",
+  "source_manifest_sha256": "558625b42c7842b1f5f268271e54755ac97c70f528d342687fd5303d21164c36"
+}

@@ -1,0 +1,54 @@
+{
+  "study": "anomaly-signals-against-registered-complaints",
+  "written": "2026-11-26",
+  "status": "Written before any detector was refitted on rolling years and before any combination below was scored. The complaint labels of every year, 2025 included, had been read in earlier rounds; the published anomaly scores had been compared with complaints once, on the same day, to decide that this study was needed.",
+  "questions": [
+    "Q1: Which of the project's anomaly signals (rules, the eight unsupervised detector families, their combinations) select tenders that later receive a registered OSHP complaint, using only information available before the award?",
+    "Q2: Does an ensemble of detectors select complaint tenders better than one detector, and better than the single detector a user would have picked from the previous year?",
+    "Q3: How much better do the signals become when their weights are learned from earlier years' complaints, and how far is that from the supervised complaint ranker v2?"
+  ],
+  "target": "label_any_review of data/external/review_evaluation/registration/labels.csv, covered tenders only (coverage_status == covered). A complaint is a registered OSHP complaint regardless of outcome; no complaint is not evidence of a regular procurement.",
+  "feature_sets": {
+    "notice_time": {
+      "columns": ["log_estimated_eur", "num_lots", "num_bidders", "is_single_bidder", "is_zero_bidder", "days_tender_open", "value_rank_within_category", "value_rank_within_method", "value_rank_within_entity", "entity_tender_count", "lot_value_mismatch", "end_before_start"],
+      "notes": "days_tender_open is capped at 45 days (amendment A1 of protocol registration-high-recall-v2: archived deadlines before about January 2023 include later extensions). num_bidders and the single and zero bidder flags are known at bid opening, after some complaints. Rank and count features are computed by the gold stage over the whole snapshot from estimated values and tender counts, never from outcomes."
+    },
+    "with_after_award": {
+      "columns": "the 20 ML_FEATURES of the published release, open period uncapped",
+      "notes": "Contains number of awards, awarded value, awarded-to-estimate ratio, days to first award, winner share, award status and supplier count. Reported only to measure how much apparent agreement with complaints comes from fields a complaint itself changes. Never a candidate."
+    }
+  },
+  "context_signal": "notice-time context = tanh(max |z| / 2) over log_value_z_within_entity, log_value_z_within_category, log_value_z_within_method, bidders_z_within_entity, bidders_z_within_category (the published context score without its award-ratio term).",
+  "rules": {
+    "notice_or_bid_opening": ["SINGLE_BIDDER", "SINGLE_BIDDER_OPEN", "HIGH_VALUE_SINGLE", "ULTRA_SHORT_OPEN", "PRICE_QUOTATION_VALUE_BAND_CONFLICT", "BUYER_NAME_ID_COLLISION", "END_BEFORE_START_OPEN", "LOT_VALUE_MISMATCH"],
+    "after_award": ["ZERO_BIDDER", "RATIO_BELOW_50", "RATIO_ABOVE_ESTIMATE", "IMPLAUSIBLE_ESTIMATE", "NEGATIVE_DAYS_TO_AWARD", "WINNER_TAKES_ALL_LARGE", "UNAWARDED_HIGH_VALUE"]
+  },
+  "time_rule": "For each year Y in 2020-2026 every detector is fitted, without labels, on all archive tenders with a known year earlier than Y and scores the tenders of year Y. Detector settings are the published champion settings (data/models/benchmark/champions.json), random seed 7. A score becomes a within-year percentile rank (pandas average method). Any weight learned from complaints for year Y uses only covered tenders of years 2020 to Y-1 with their rolling scores.",
+  "candidates": {
+    "single_detectors": ["iso", "lof", "ee", "ocsvm", "pca", "gmm", "knn", "hbos"],
+    "unsupervised_combinations": {
+      "published_formula": "mean of the ranks of ocsvm, iso, hbos and knn, the notice-time rule score and the notice-time context score (the published ensemble formula on notice-time inputs)",
+      "mean4": "mean of the ranks of the four published families (ocsvm, iso, hbos, knn)",
+      "vote4": "number of the four published families that place the tender in the top 5% of its year; ties broken by mean4",
+      "mean8": "mean of the ranks of all eight families"
+    },
+    "chosen_on_previous_year": "best_previous: the single detector with the highest average precision on year Y-1",
+    "learned_from_complaints": {
+      "weighted_detectors": "logistic regression (inputs standardised, C = 1.0, no class weights) on the eight detector ranks and the notice-time context score",
+      "weighted_all": "the same with the eight notice-time rule flags added",
+      "weighted_all_after_award": "weighted_all built on detectors fitted with the after-award feature set and all fifteen rule flags; reported only as the leakage contrast, never a candidate"
+    },
+    "reference": "complaint ranker v2 out-of-sample fold scores for 2022-2024 (data/external/review_evaluation/registration_v2_accuracy/folds) and its published refit scores for 2025-2026"
+  },
+  "metrics": {
+    "primary": "average precision per year",
+    "secondary": ["share of flagged tenders with a complaint when the top 5% of the year is flagged (precision), with its lift over the year's complaint rate", "share of the year's complaints inside that top 5% (recall)", "ROC AUC", "true and false positives and negatives of the top 5% list"]
+  },
+  "years": {"development": [2022, 2023, 2024], "reused": [2025], "descriptive_only": [2026]},
+  "uncertainty": "Paired bootstrap of the difference in average precision, tenders resampled within year, 2000 draws, seed 20261126; the macro mean over 2022-2024 is the decision quantity.",
+  "decision_rules": [
+    "D1: 'An ensemble selects complaint tenders better than a single detector' is stated only if mean4 or mean8 beats best_previous on the macro average precision of 2022-2024 with the 95% interval above zero. Otherwise the thesis states that no advantage was shown.",
+    "D2: A complaint-weighted anomaly view is added to the dashboard only if weighted_all or weighted_detectors beats the best unsupervised combination on the same quantity with the 95% interval above zero. The better of the two by the point estimate is the one shown.",
+    "D3: The published release, its ensemble, the rule weights and the dashboard's default list are not changed by this study. Learned rule weights are reported, not applied."
+  ]
+}

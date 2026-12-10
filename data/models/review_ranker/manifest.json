@@ -1,0 +1,93 @@
+{
+  "status": "experimental_reference_not_default_queue",
+  "target": "retrieval of documented official corrective orders",
+  "score_interpretation": "uncalibrated retrospective retrieval score, not fraud probability",
+  "parameters": {
+    "iterations": 250,
+    "depth": 4,
+    "learning_rate": 0.035,
+    "l2_leaf_reg": 10,
+    "boosting_type": "Ordered",
+    "auto_class_weights": "SqrtBalanced",
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "seeds": [
+    7,
+    19
+  ],
+  "features": [
+    "log_estimated_eur",
+    "num_lots",
+    "title_words",
+    "title_chars",
+    "retender",
+    "buyer_log_count",
+    "buyer_log_mean_value",
+    "buyer_value_percentile",
+    "category_value_percentile",
+    "buyer_log_corrective_count",
+    "buyer_corrective_rate",
+    "buyer_log_adjudicated_count",
+    "buyer_adjudicated_corrective_rate",
+    "log_open_days",
+    "log_bidders",
+    "bidders_missing",
+    "was_awarded",
+    "log_n_awards",
+    "log_award_delay",
+    "log_awarded_eur",
+    "same_scope_log_ratio",
+    "strong_price_excess",
+    "historical_pair_log_count",
+    "historical_supplier_buyer_share",
+    "historical_buyer_supplier_share",
+    "historical_buyer_supplier_value_share"
+  ],
+  "categorical": [
+    "buyer",
+    "category",
+    "procedure_subtype",
+    "award_criteria"
+  ],
+  "development_cases": 546,
+  "development_positive": 75,
+  "auxiliary_cases": 885,
+  "auxiliary_positive": 606,
+  "auxiliary_weight": 0.25,
+  "score_year": 2026,
+  "scored_cases": 575,
+  "limitations": [
+    "Development cases were selectively reviewed, not sampled from the population at random.",
+    "No-found labels are not proof of the absence of misconduct.",
+    "Training outcomes have an any-time audit horizon, unlike the 180-day heldout endpoint.",
+    "Compiled current-tender fields can reflect changes after a remedy; this is not a prospective prediction."
+  ],
+  "inputs": {
+    "gold": {
+      "path": "data/gold/tender_summary.parquet",
+      "sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e"
+    },
+    "awards": {
+      "path": "data/silver/awards.parquet",
+      "sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152"
+    },
+    "feature_decisions": {
+      "path": "data/external/review_labels/feature-decisions.csv",
+      "sha256": "6e5b1b9be9bb4bc0fd7ab8ffe74a49ace2c9e163a817bbe4bcf13d76f08ef921"
+    },
+    "auxiliary_decisions": {
+      "path": "data/external/review_labels/auxiliary-decisions.csv",
+      "sha256": "321db573f968d0363ab09ca902954613038ab154a8123bc84dd0919933a058e7"
+    },
+    "development": {
+      "path": "data/external/review_labels/development-outcomes.csv",
+      "sha256": "6a564db6e2be41db379b5c4ed8a3fbd443ba9029b8c0dcc24344ae81d3ab92b8"
+    }
+  },
+  "outputs": {
+    "scores.csv": "f3947c3e3f2cba7911cdc418fda50e01c26fcd308cd93a03ddc04e81c1c9046e",
+    "review_ranker.joblib": "4c808bea78e94bae10289af0c6df482c4f200046ceee8b06f19f42d21ea6e89c"
+  }
+}

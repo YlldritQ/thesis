@@ -1,0 +1,10 @@
+{
+  "exact_feature_equivalence": true,
+  "feature_rows": 10356,
+  "feature_columns": 48,
+  "exact_scores": true,
+  "exact_ranks": true,
+  "scored_rows": 8087,
+  "max_score_difference": 0.0,
+  "statement": "Fresh feature extraction and fixed training reproduce all frozen candidate scores/ranks exactly; no new holdout labels used."
+}

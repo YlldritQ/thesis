@@ -1,0 +1,20 @@
+{
+  "review_ids": [
+    "C0249",
+    "C0255",
+    "C0270",
+    "C0273"
+  ],
+  "changes": 0,
+  "reviewer": "root assistant",
+  "queries": [
+    "\"651-25-644-5-1-1\" \"0237\"",
+    "\"701-25-4308-5-1-1\" \"0580\"",
+    "\"KMDK-25-590-1-2-1\" \"0292\"",
+    "\"2025/0169\" \"Kastrioti\""
+  ],
+  "files": {
+    "revised-judgments.csv": "64558e11152e215af353ab8ad733915ad5e1cc42df2327a5d28cc666a325d1c9",
+    "download-attempts.json": "13c4404b27977ae2214f3d074fde61e2a4a5bb4825801d75f052d18c32716349"
+  }
+}

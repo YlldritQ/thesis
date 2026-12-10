@@ -1,0 +1,89 @@
+[
+  {
+    "ocid": "ocds-uhzcmx-205-25-6248-5-2-1",
+    "mean_prediction": 0.033560501521274745,
+    "per_seed": [
+      {
+        "base_logit": -4.043865527669927,
+        "probability": 0.030281632876231642
+      },
+      {
+        "base_logit": -4.058492804253884,
+        "probability": 0.036839370166317845
+      }
+    ],
+    "largest_downward_average_logodds_contributions": {
+      "buyer_log_mean_value": -0.11794893360372863,
+      "category_historical_single_share": -0.0641027192130855,
+      "buyer_historical_single_share": -0.05054257178753795,
+      "category_bidders_percentile": -0.045845409753823674,
+      "category_value_percentile": -0.039771047549811735
+    },
+    "largest_upward_average_logodds_contributions": {
+      "procedure_subtype": 0.47179724133988066,
+      "buyer": 0.12104293668223493,
+      "log_bidders": 0.10496636700234274,
+      "log_estimated_eur": 0.09916491685453596,
+      "procedure_review_rate": 0.08055759167626389
+    },
+    "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+  },
+  {
+    "ocid": "ocds-uhzcmx-210-25-8078-1-2-1",
+    "mean_prediction": 0.02274290421579711,
+    "per_seed": [
+      {
+        "base_logit": -4.043865527669927,
+        "probability": 0.023581519490215478
+      },
+      {
+        "base_logit": -4.058492804253884,
+        "probability": 0.021904288941378747
+      }
+    ],
+    "largest_downward_average_logodds_contributions": {
+      "category_bidders_percentile": -0.3578062325654717,
+      "log_bidders": -0.29866722517748945,
+      "buyer_bidders_percentile": -0.26009736277155443,
+      "buyer_value_percentile": -0.05801220408175183,
+      "month_sin": -0.03375916988037929
+    },
+    "largest_upward_average_logodds_contributions": {
+      "procedure_subtype": 0.4787744283614299,
+      "category_value_percentile": 0.21263755481352686,
+      "procedure_review_rate": 0.14495264658826373,
+      "category_historical_single_share": 0.12902040229711434,
+      "buyer": 0.1284384354511245
+    },
+    "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+  },
+  {
+    "ocid": "ocds-uhzcmx-320-25-6642-1-3-6",
+    "mean_prediction": 0.014412909740509277,
+    "per_seed": [
+      {
+        "base_logit": -4.043865527669927,
+        "probability": 0.016284473939678384
+      },
+      {
+        "base_logit": -4.058492804253884,
+        "probability": 0.01254134554134017
+      }
+    ],
+    "largest_downward_average_logodds_contributions": {
+      "category_value_percentile": -0.4806262050647486,
+      "log_estimated_eur": -0.32327871164469296,
+      "procedure_subtype": -0.27503639258821505,
+      "buyer_value_percentile": -0.11132348329114107,
+      "buyer_historical_single_share": -0.08663413845848426
+    },
+    "largest_upward_average_logodds_contributions": {
+      "category_bidders_percentile": 0.5755310290516837,
+      "log_bidders": 0.4345933529827446,
+      "buyer_bidders_percentile": 0.2520667582307098,
+      "category_historical_single_share": 0.18204052188048647,
+      "num_lots": 0.02374258793903551
+    },
+    "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+  }
+]

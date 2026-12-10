@@ -1,0 +1,229 @@
+{
+  "scope": "Three deliberately contrasting 2025 residual misses after the model and all thresholds were frozen. Descriptive case audit, not a random sample or a merits adjudication; no model retuning followed these documents.",
+  "target": "Registration of a formal OSHP complaint, regardless of outcome.",
+  "independently_verified_registry_identity": true,
+  "cases": [
+    {
+      "ocid": "ocds-uhzcmx-205-25-6248-5-2-1",
+      "case_id": "7f3d7e6e-1d75-4e14-8882-6718d4f270a5",
+      "case_number": "901/25",
+      "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/9474e6f5-0092-f011-b5d6-005056ba09d5",
+      "fetched_at": "2026-11-12T14:56:35.623325+00:00",
+      "status": "downloaded",
+      "sha256": "31693c2e248475f8190115e31433a446fdeb00aee1b32b7777edb8cdcf9608af",
+      "pdf": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/31693c2e248475f8190115e31433a446fdeb00aee1b32b7777edb8cdcf9608af.pdf",
+      "text": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/31693c2e248475f8190115e31433a446fdeb00aee1b32b7777edb8cdcf9608af.txt",
+      "pdfinfo": "Title:           Untitled\nAuthor:          User\nProducer:        Foxit PDF Reader - Foxit Software Inc.\nCreationDate:    Sat Sep 13 11:42:14 2025 CEST\nModDate:         Sat Sep 13 10:43:16 2025 CEST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           5\nEncrypted:       no\nPage size:       612 x 1008 pts\nPage rot:        0\nFile size:       5310505 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "ocr_text": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/31693c2e248475f8190115e31433a446fdeb00aee1b32b7777edb8cdcf9608af.ocr.txt",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_page": 4,
+      "complaint_summary": "The complainant disputes whether the successful bidder’s project manager and electrical staff satisfy the specified engineering qualifications and experience. It asks for reevaluation. This is a qualification-document dispute, not a claim established by bidder count or a budget overrun.",
+      "data_gap": "Staff credentials, the tender qualification clause, and evaluators’ reasoning are absent from the structured feature set.",
+      "interpretation": "Two recorded bidders, ordinary timing, and an award below estimate explain why the older narrow policy has no trigger; they do not establish absence of a reviewable qualification issue.",
+      "additional_note": "The low model score is not dominated by one large downward feature: a low baseline registration rate plus the available structured signals remain below the frozen threshold.",
+      "structured_metadata": {
+        "num_bidders": 2,
+        "days_tender_open": 21.57,
+        "estimated_value_eur": 40000.0,
+        "recorded_award_eur": 34345.08,
+        "comparable_award_ratio": 0.858627,
+        "screen_status": "no_trigger",
+        "value_status": "comparable_at_or_below_estimate",
+        "timing_status": "at_or_above_ordinary_reference",
+        "procedure_subtype": "standard_open"
+      },
+      "frozen_model_score": 0.033560501521274745,
+      "flagged_at_frozen_80_90_95_cutoffs": false,
+      "model_explanation": {
+        "ocid": "ocds-uhzcmx-205-25-6248-5-2-1",
+        "mean_prediction": 0.033560501521274745,
+        "per_seed": [
+          {
+            "base_logit": -4.043865527669927,
+            "probability": 0.030281632876231642
+          },
+          {
+            "base_logit": -4.058492804253884,
+            "probability": 0.036839370166317845
+          }
+        ],
+        "largest_downward_average_logodds_contributions": {
+          "buyer_log_mean_value": -0.11794893360372863,
+          "category_historical_single_share": -0.0641027192130855,
+          "buyer_historical_single_share": -0.05054257178753795,
+          "category_bidders_percentile": -0.045845409753823674,
+          "category_value_percentile": -0.039771047549811735
+        },
+        "largest_upward_average_logodds_contributions": {
+          "procedure_subtype": 0.47179724133988066,
+          "buyer": 0.12104293668223493,
+          "log_bidders": 0.10496636700234274,
+          "log_estimated_eur": 0.09916491685453596,
+          "procedure_review_rate": 0.08055759167626389
+        },
+        "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+      }
+    },
+    {
+      "ocid": "ocds-uhzcmx-210-25-8078-1-2-1",
+      "case_id": "3e65a83e-6b5d-47f6-958b-1b3deda339fa",
+      "case_number": "940/25",
+      "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5e49a673-4898-f011-b5d6-005056ba09d5",
+      "fetched_at": "2026-11-12T14:56:36.307894+00:00",
+      "status": "downloaded",
+      "sha256": "7c7282e55f9e164cc28baf8c60b0b360b4b14fc5d3b393bc8ac87d5edcf82e30",
+      "pdf": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/7c7282e55f9e164cc28baf8c60b0b360b4b14fc5d3b393bc8ac87d5edcf82e30.pdf",
+      "text": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/7c7282e55f9e164cc28baf8c60b0b360b4b14fc5d3b393bc8ac87d5edcf82e30.txt",
+      "pdfinfo": "Creator:         RICOH MP C3003\nProducer:        RICOH MP C3003\nCreationDate:    Mon Sep 22 11:23:14 2025 CEST\nModDate:         Mon Sep 22 11:23:14 2025 CEST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           8\nEncrypted:       no\nPage size:       842.04 x 595.44 pts (A4)\nPage rot:        270\nFile size:       2312948 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "ocr_text": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/7c7282e55f9e164cc28baf8c60b0b360b4b14fc5d3b393bc8ac87d5edcf82e30.ocr.txt",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "visual_page": 4,
+      "complaint_summary": "The complainant challenges the requirement for experience installing or maintaining air-monitoring equipment in a transformer supply/installation procurement, arguing that it restricts qualified transformer suppliers. The document reproduces the buyer’s explanation that specialized monitoring-station experience is necessary. No merits conclusion is made in this audit.",
+      "data_gap": "Qualification requirements and their relationship to the subject matter are absent from the structured feature set.",
+      "interpretation": "One recorded bidder, ordinary timing, and no excess over estimate can coexist with a formally registered pre-bid specification complaint. The old routine_screen status therefore does not mean no review was warranted.",
+      "additional_note": "The registered filing is 2025-09-22; the complaint states a 2025-09-26 bid deadline. Eventual recorded bidder and award values were not available at complaint opening. Actual TreeSHAP explanations show low bidder count and its historical percentiles reduce the registration score, reflecting complaint-filing patterns rather than a general guarantee of sound procurement.",
+      "structured_metadata": {
+        "num_bidders": 1,
+        "days_tender_open": 22.2,
+        "estimated_value_eur": 16500.0,
+        "recorded_award_eur": 16496.4,
+        "comparable_award_ratio": 0.9997818181818182,
+        "screen_status": "routine_screen",
+        "value_status": "comparable_at_or_below_estimate",
+        "timing_status": "at_or_above_ordinary_reference",
+        "procedure_subtype": "standard_open"
+      },
+      "frozen_model_score": 0.02274290421579711,
+      "flagged_at_frozen_80_90_95_cutoffs": false,
+      "model_explanation": {
+        "ocid": "ocds-uhzcmx-210-25-8078-1-2-1",
+        "mean_prediction": 0.02274290421579711,
+        "per_seed": [
+          {
+            "base_logit": -4.043865527669927,
+            "probability": 0.023581519490215478
+          },
+          {
+            "base_logit": -4.058492804253884,
+            "probability": 0.021904288941378747
+          }
+        ],
+        "largest_downward_average_logodds_contributions": {
+          "category_bidders_percentile": -0.3578062325654717,
+          "log_bidders": -0.29866722517748945,
+          "buyer_bidders_percentile": -0.26009736277155443,
+          "buyer_value_percentile": -0.05801220408175183,
+          "month_sin": -0.03375916988037929
+        },
+        "largest_upward_average_logodds_contributions": {
+          "procedure_subtype": 0.4787744283614299,
+          "category_value_percentile": 0.21263755481352686,
+          "procedure_review_rate": 0.14495264658826373,
+          "category_historical_single_share": 0.12902040229711434,
+          "buyer": 0.1284384354511245
+        },
+        "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+      }
+    },
+    {
+      "ocid": "ocds-uhzcmx-320-25-6642-1-3-6",
+      "case_id": "90256fab-0880-4c0f-be2f-642586f033cf",
+      "case_number": "817/25",
+      "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ff16c1fc-1183-f011-b5d5-005056ba09d5",
+      "fetched_at": "2026-11-12T14:56:36.702005+00:00",
+      "status": "downloaded",
+      "sha256": "dd718af48fe33a8fab51b4895409e890869464e295065277a013983d3e8d1da2",
+      "pdf": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/dd718af48fe33a8fab51b4895409e890869464e295065277a013983d3e8d1da2.pdf",
+      "text": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/audit/missed-case-documents/dd718af48fe33a8fab51b4895409e890869464e295065277a013983d3e8d1da2.txt",
+      "pdfinfo": "Author:          user\nCreator:         Microsoft® Word 2010\nProducer:        Microsoft® Word 2010\nCreationDate:    Tue Aug 26 23:40:24 2025 CEST\nModDate:         Tue Aug 26 23:40:24 2025 CEST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           12\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       1575967 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "visual_page": 6,
+      "complaint_summary": "The complainant contests technical-specification interpretation and bidder eligibility and alleges selection of a higher-priced offer. Its reproduced opening table lists six bids, including EUR850.00, its EUR831.20 offer, and EUR769.01. It argues the lowest bidder was nonresponsive and that its own offer should win. These are allegations, not findings.",
+      "data_gap": "All individual bid prices, product specifications/catalogues, qualification decisions, and exclusion reasons are absent from this model’s input.",
+      "interpretation": "The structured record has six bidders and a low estimated value. In the model, low value/value percentiles and price-quotation procedure lower the score; multiple bidders actually raise it. The current policy marks source_check because EUR850/1789.50 falls below its plausibility bound, not because it has established improper award selection.",
+      "additional_note": "Comparing award to the estimated budget does not substitute for a comparison of responsive bids. Awarding above the lowest nominal bid can have a valid explanation; this audit only verifies that the complaint was opened.",
+      "structured_metadata": {
+        "num_bidders": 6,
+        "days_tender_open": 5.55,
+        "estimated_value_eur": 1789.5,
+        "recorded_award_eur": 850.0,
+        "comparable_award_ratio": null,
+        "screen_status": "source_check",
+        "value_status": "source_check_implausible_ratio",
+        "timing_status": "timing_not_comparable",
+        "procedure_subtype": "price_quotation"
+      },
+      "frozen_model_score": 0.014412909740509277,
+      "flagged_at_frozen_80_90_95_cutoffs": false,
+      "model_explanation": {
+        "ocid": "ocds-uhzcmx-320-25-6642-1-3-6",
+        "mean_prediction": 0.014412909740509277,
+        "per_seed": [
+          {
+            "base_logit": -4.043865527669927,
+            "probability": 0.016284473939678384
+          },
+          {
+            "base_logit": -4.058492804253884,
+            "probability": 0.01254134554134017
+          }
+        ],
+        "largest_downward_average_logodds_contributions": {
+          "category_value_percentile": -0.4806262050647486,
+          "log_estimated_eur": -0.32327871164469296,
+          "procedure_subtype": -0.27503639258821505,
+          "buyer_value_percentile": -0.11132348329114107,
+          "buyer_historical_single_share": -0.08663413845848426
+        },
+        "largest_upward_average_logodds_contributions": {
+          "category_bidders_percentile": 0.5755310290516837,
+          "log_bidders": 0.4345933529827446,
+          "buyer_bidders_percentile": 0.2520667582307098,
+          "category_historical_single_share": 0.18204052188048647,
+          "num_lots": 0.02374258793903551
+        },
+        "interpretation": "Average TreeSHAP log-odds contributions across the two seed models. Each seed reconstructs its prediction; average log-odds contributions are not additive explanations of the final mean probability and do not establish causality."
+      }
+    }
+  ],
+  "prospective_inference_limit": "Complaints may precede bid closing. Compiled end-of-process metadata and later review histories cannot establish real-time early detection; preserve as-of notice/bid/document snapshots for a future prospective study.",
+  "next_data_requirements": [
+    "Versioned tender qualification and technical specification documents",
+    "Bid opening prices with lots, units, VAT, responsiveness, and exclusion reasons",
+    "Auditable original publication and amendment timestamps"
+  ],
+  "artifacts": {
+    "residual-misses-2025.csv": "9950dd37255b7cf463052772f1e3077c2020775c3b6a1650644e46a6deb1e685",
+    "residual-miss-patterns.json": "835ac5b4a6aa9a664a458f0beeec71b9a6e35177060becdc7f5d5014775c4b37",
+    "missed-case-structured-features.csv": "f5388f938bebd7fa6bcb59ba6b9f85b8a7ad8dce037ac9db35404a123e9d2f32",
+    "missed-case-model-contributions.json": "b5f1253185a626349bc9fb245c418f55920426a020236bb7462061b2ce0e8a36"
+  }
+}

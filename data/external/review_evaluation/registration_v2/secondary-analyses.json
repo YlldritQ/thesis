@@ -1,0 +1,185 @@
+{
+  "cohort": "2025 confirmation cohort (inspected before this round)",
+  "S3_subgroups_at_4023_flags": {
+    "procedure": {
+      "price_quotation": {
+        "tenders": 1948,
+        "reviewed": 37,
+        "v1_found": 19,
+        "v2_found": 21,
+        "v1_flagged": 495,
+        "v2_flagged": 433
+      },
+      "standard_open": {
+        "tenders": 4446,
+        "reviewed": 663,
+        "v1_found": 642,
+        "v2_found": 648,
+        "v1_flagged": 3383,
+        "v2_flagged": 3423
+      }
+    },
+    "category": {
+      "goods": {
+        "tenders": 4566,
+        "reviewed": 296,
+        "v1_found": 272,
+        "v2_found": 273,
+        "v1_flagged": 1951,
+        "v2_flagged": 1868
+      },
+      "services": {
+        "tenders": 2851,
+        "reviewed": 229,
+        "v1_found": 220,
+        "v2_found": 224,
+        "v1_flagged": 1195,
+        "v2_flagged": 1197
+      },
+      "works": {
+        "tenders": 1632,
+        "reviewed": 198,
+        "v1_found": 188,
+        "v2_found": 191,
+        "v1_flagged": 877,
+        "v2_flagged": 958
+      }
+    },
+    "value_band": {
+      "10-30k": {
+        "tenders": 1449,
+        "reviewed": 71,
+        "v1_found": 62,
+        "v2_found": 65,
+        "v1_flagged": 780,
+        "v2_flagged": 805
+      },
+      "125-500k": {
+        "tenders": 1009,
+        "reviewed": 218,
+        "v1_found": 213,
+        "v2_found": 212,
+        "v1_flagged": 893,
+        "v2_flagged": 884
+      },
+      "30-125k": {
+        "tenders": 1896,
+        "reviewed": 238,
+        "v1_found": 227,
+        "v2_found": 231,
+        "v1_flagged": 1351,
+        "v2_flagged": 1386
+      },
+      "<=10k": {
+        "tenders": 4232,
+        "reviewed": 39,
+        "v1_found": 21,
+        "v2_found": 23,
+        "v1_flagged": 549,
+        "v2_flagged": 498
+      },
+      ">500k": {
+        "tenders": 463,
+        "reviewed": 157,
+        "v1_found": 157,
+        "v2_found": 157,
+        "v1_flagged": 450,
+        "v2_flagged": 450
+      }
+    },
+    "bidders": {
+      "1": {
+        "tenders": 3767,
+        "reviewed": 45,
+        "v1_found": 30,
+        "v2_found": 31,
+        "v1_flagged": 444,
+        "v2_flagged": 532
+      },
+      "2": {
+        "tenders": 1592,
+        "reviewed": 159,
+        "v1_found": 149,
+        "v2_found": 156,
+        "v1_flagged": 938,
+        "v2_flagged": 973
+      },
+      "3-4": {
+        "tenders": 1715,
+        "reviewed": 224,
+        "v1_found": 218,
+        "v2_found": 218,
+        "v1_flagged": 1268,
+        "v2_flagged": 1201
+      },
+      "5+": {
+        "tenders": 1406,
+        "reviewed": 256,
+        "v1_found": 252,
+        "v2_found": 249,
+        "v1_flagged": 1193,
+        "v2_flagged": 1129
+      },
+      "not recorded": {
+        "tenders": 569,
+        "reviewed": 39,
+        "v1_found": 31,
+        "v2_found": 34,
+        "v1_flagged": 180,
+        "v2_flagged": 188
+      }
+    }
+  },
+  "not_run": [
+    "S1 notice-time-only model",
+    "S4 30-day lag",
+    "S5 shuffled-label and post-outcome upper bound",
+    "S7 training-label maturity"
+  ],
+  "S2_first_complaint_after_recorded_deadline": {
+    "tenders": 8981,
+    "reviewed": 655,
+    "excluded_reviewed_with_earlier_filing": 68,
+    "v1": {
+      "mean_workload_recall_80_95": 0.3377853245741009,
+      "flags_for_recall80": 2282,
+      "flags_for_recall90": 3286,
+      "flags_for_recall95": 4117
+    },
+    "v2": {
+      "mean_workload_recall_80_95": 0.30989533459525664,
+      "flags_for_recall80": 2202,
+      "flags_for_recall90": 2976,
+      "flags_for_recall95": 3711
+    }
+  },
+  "S6_without_repeated_buyer_title": {
+    "tenders": 7331,
+    "reviewed": 557,
+    "v1": {
+      "mean_workload_recall_80_95": 0.34537138822245583,
+      "flags_for_recall80": 1918,
+      "flags_for_recall90": 2769,
+      "flags_for_recall95": 3352
+    },
+    "v2": {
+      "mean_workload_recall_80_95": 0.3160695515418007,
+      "flags_for_recall80": 1771,
+      "flags_for_recall90": 2492,
+      "flags_for_recall95": 3306
+    }
+  },
+  "misses_at_4023_flags": {
+    "v1": 43,
+    "v2": 35,
+    "missed_by_both": 23,
+    "recovered_by_v2": 20,
+    "newly_missed_by_v2": 12
+  },
+  "fresh_cohort_capture": {
+    "attempts": 62,
+    "days_captured": 49,
+    "releases_captured": 1014,
+    "cohort_2026B": "not obtained"
+  }
+}

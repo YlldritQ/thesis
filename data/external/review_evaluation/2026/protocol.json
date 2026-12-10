@@ -1,0 +1,16 @@
+{
+  "scope": "Complete previously unreviewed 2026 cohort; no outcomes read before cohort freeze. Retrospective compiled fields, not prospective fraud prediction.",
+  "primary_budget": 30,
+  "secondary_budgets": [
+    15,
+    60
+  ],
+  "horizon_days": 180,
+  "endpoint": "exact official OSHP corrective order; no_found means not found, not absence of fraud",
+  "n": 575,
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "reviewer_sha256": "92df1c986a61f8ac791e214d5f5681c38c70677da999ff3a340506c63256b4f5",
+  "outcome_cutoff": "2026-11-12",
+  "unresolved": "not counted as negative; report bounds",
+  "selection": "No tuning after reading heldout outcomes."
+}

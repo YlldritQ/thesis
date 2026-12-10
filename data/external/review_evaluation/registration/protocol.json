@@ -1,0 +1,125 @@
+{
+  "frozen_before_fitting": true,
+  "created_at": "2026-11-12T14:33:20.785451+00:00",
+  "target": "At least one formally registered OSHP complaint by the closed-day registry snapshot, regardless of pending, dismissed, withdrawn, upheld or corrective outcome",
+  "population": "All unique gold snapshot OCIDs dated2020\u20132026; registry completeness startsDecember2019; pre2020 excluded from negative labels",
+  "training_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "development_years": [
+    2024
+  ],
+  "heldout_years": [
+    2025
+  ],
+  "audit_years": [
+    2026
+  ],
+  "selection": "Maximum2024 recall at ceil(5%*n_dev), then2024 average precision, then lower model name lexicographically for exact ties; compare all declared candidates before selecting",
+  "test_policy": "Fit selected configuration once on2020\u20132024, freeze selected manifest and2025/2026 scores before root joins heldout labels. No retuning or alternate candidate promotion after test unblinding.",
+  "features": "Compiled notice and bidder fields; past-year procurement context and review history using filed dates strictly beforeJanuary1targetyear and only earlier-yearOCIDs. No current review indicators, award result/status, delay, winner, award price, archive age or global all-year aggregates. Text vectorizers fit training only.",
+  "candidates": [
+    "cat_notice_d4",
+    "cat_notice_d6",
+    "cat_close_d4",
+    "cat_close_d6",
+    "cat_close_d4_unweighted",
+    "cat_close_d6_unweighted",
+    "cat_close_no_history",
+    "cat_close_no_buyer",
+    "hgb_notice",
+    "hgb_close",
+    "extra_trees_close",
+    "random_forest_close",
+    "logit_notice",
+    "logit_close",
+    "logit_title_close",
+    "mlp_close",
+    "blend_cat_logit_75_25",
+    "blend_cat_logit_50_50",
+    "blend_cat_forest_75_25",
+    "blend_cat_hgb_75_25"
+  ],
+  "parameters": {
+    "catboost": {
+      "iterations": 450,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10,
+      "depths": [
+        4,
+        6
+      ],
+      "seeds": [
+        7,
+        19
+      ],
+      "auto_class_weights": "SqrtBalanced unless named unweighted",
+      "thread_count": 2
+    },
+    "hgb": {
+      "max_iter": 250,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 10,
+      "early_stopping": false,
+      "seed": 7
+    },
+    "extra_trees": {
+      "n_estimators": 300,
+      "min_samples_leaf": 8,
+      "max_features": 0.7,
+      "class_weight": "balanced",
+      "seed": 7
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 8,
+      "max_features": 0.7,
+      "class_weight": "balanced_subsample",
+      "seed": 7
+    },
+    "logit": {
+      "C": 0.3,
+      "max_iter": 1500,
+      "class_weight": "balanced",
+      "seed": 7
+    },
+    "text": {
+      "max_features": 15000,
+      "min_df": 3,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "alpha": 0.01,
+      "max_iter": 120,
+      "early_stopping": false,
+      "seed": 7
+    },
+    "blends": "Average component percentile ranks at indicated fixed weights; base cat_close_d4, logit_title_close, random_forest_close, hgb_close"
+  },
+  "report_budgets": [
+    100,
+    235,
+    "5%",
+    "10%",
+    "20%"
+  ],
+  "threshold_policy": "Choose score cutoff for80%2024recall if supported; evaluate unchanged cutoff on2025/2026 in addition to fixed workload curves. Report implied workload and precision, never flag-all as success.",
+  "limitations": [
+    "Retrospective compiled metadata is not a reconstruction of pre-complaint information.",
+    "Registry absence is unrecorded review, not proof of clean procurement.",
+    "Different years have different follow-up duration;2026audit is descriptive.",
+    "Target is formal review filing, not misconduct, fraud or validity of complaints."
+  ]
+}

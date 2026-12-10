@@ -1,0 +1,198 @@
+{
+  "created_at": "2026-11-12T14:03:42.153608+00:00",
+  "purpose": "Public source access and semantics feasibility pilot; not a model accuracy test.",
+  "cohort_size": 12,
+  "availability": {
+    "exact_public_B05_notice_matches": 11,
+    "linked_B08_notice_matches": 10,
+    "accessible_public_notice_PDFs": 11,
+    "accessible_B58_decision_PDFs": 0,
+    "B58_sign_in_required": 7,
+    "B58_control_absent": 4,
+    "missing_published_document_ID": 1,
+    "portal_raw_request_records": 57
+  },
+  "API_live_test": {
+    "transport": "curl -4; IPv4 explicitly used before concluding current source unavailability",
+    "Bid": "Timed out with zero bytes; no live raw payload",
+    "Award": "Timed out with zero bytes; no live raw payload",
+    "TenderRelease": "Timed out with zero bytes; no live raw payload",
+    "Help_and_Swagger": "Public paths tried; empty response/timeouts, no usable schema or status codelist",
+    "interpretation": "Unavailable evidence, never zero bidders/awards or proof of absent competition. Retry later; retain failures."
+  },
+  "legacy_cache": {
+    "path": "corroboration/official-bids relative to thesis-review-study",
+    "scope": "235 flagged queue cases plus 1 calibration case",
+    "raw_response_bodies_preserved": false,
+    "response_hashes_preserved": true,
+    "distinct_bidder_findings": "All235 flagged cases had one distinct recorded bidder despite multiple Bid rows/lots. Calibration624-25-933-5-2-1 had7 distinct recorded bidders and observed same-lot price gap14484.60EUR. These are known development observations, not new validation.",
+    "eligibility": "Unknown. Status labels absent; opaque numeric/GUID IDs not mapped. Price gap alone is not a misconduct label."
+  },
+  "cached_release_provenance": "12 exact existing raw JSON lines copied and hashed with copied_at. Original observed_at not asserted. No new Bid/Award payload captured.",
+  "notice_selection_limit": "Pilot follows normal public notice links and chooses one linked B08 by documentID for access checking; it does not establish that this is the latest legally operative award. Re-evaluation and cancellation chronology must be resolved separately.",
+  "field_schema_observations": {
+    "cached_TenderRelease": [
+      "id",
+      "tag",
+      "date",
+      "ocid",
+      "award (singular, optional)",
+      "tender",
+      "parties",
+      "initiationType"
+    ],
+    "cached_release_missing": "No full bids object in sampled releases. tender.tenderers lists identities, not eligibility or a complete price census.",
+    "legacy_Bid_adapter_paths": [
+      "id",
+      "tenderNumber",
+      "value.valueAmount",
+      "value.valueCurrency",
+      "tenderLot.uID",
+      "tenderLot.lotTitle",
+      "tenderLot.tenderNumber",
+      "tenderer.party.id",
+      "tenderer.party.name",
+      "tenderer.party.identity.identificationNumber"
+    ],
+    "legacy_Award_adapter_paths": [
+      "uID",
+      "tenderNumber",
+      "title",
+      "value.amount",
+      "value.currency",
+      "lotID",
+      "lotTitle",
+      "suppliers[].party"
+    ],
+    "verification_limit": "Legacy parser paths are implementation observations; live raw payload/status semantics were not recovered in this pilot. They are not an official codelist.",
+    "missing_ID_rule": "All-zero lot GUID denotes no usable exact lot identity. Do not join multi-lot prices by title or row position alone."
+  },
+  "safe_feasible_signals": [
+    "Capture versioned source payloads/documents, observation time, source URL, content hash and failure state through Airflow.",
+    "Public B08/B52 notices can provide explicit received/qualified bid counts and per-lot qualified-price ranges; parse price basis, dates and scope before deriving a signal.",
+    "Only compare a qualified lower bid with an explicit active winner under lowest-price criteria and matching lot, currency, tax and unit/total basis.",
+    "Rejected lower bids and all-other-bids-disqualified are requests to inspect reasons, not assertions that rejection was unlawful.",
+    "A single observed bidder and a below-budget award alone are insufficient evidence of misconduct.",
+    "Unit-price framework totals cannot be compared to the entire framework budget: new Viti2020 public B52 shows22.66EUR unit-price figure against840000EUR estimate."
+  ],
+  "infeasible_from_current_evidence": [
+    "Opaque API statusIDs do not establish qualification.",
+    "Missing or inaccessible B58 cannot be interpreted as no disqualified bids.",
+    "Generic award-minus-minimum-bid without responsiveness, comparable amounts and current legal status overflags valid decisions.",
+    "Shared bidders/price similarity alone do not establish collusion or criminal conduct."
+  ],
+  "primary_literature": [
+    {
+      "source": "OCP Cardinal R035 all except winner disqualified",
+      "url": "https://cardinal.readthedocs.io/en/latest/cli/indicators/R/035.html",
+      "requirements": "Explicit valid and disqualified bids; exactly one valid tenderer matching active award supplier; ignore pending or invalid awards; complete eligible scope."
+    },
+    {
+      "source": "OCP Cardinal R036 lowest bid disqualified",
+      "url": "https://cardinal.readthedocs.io/en/latest/cli/indicators/R/036.html",
+      "requirements": "Price-only award method, identifiable lowest bid with comparable prices, disqualification status and an active award. Do not use for predetermined price mechanisms."
+    },
+    {
+      "source": "OCP2024 guide R037 poorly supported disqualifications",
+      "url": "https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement.pdf",
+      "printed_page": 60,
+      "requirements": "Disqualification reasons, tender eligibility criteria and bid evaluation reports; amounts alone cannot establish poor justification."
+    },
+    {
+      "source": "OCDS bidStatus codelist",
+      "url": "https://standard.open-contracting.org/profiles/ppp/latest/en/reference/codelists/",
+      "requirements": "valid means qualification requirements met for evaluation; disqualified means requirements not met. This vocabulary does not map opaque KRPP codes automatically."
+    },
+    {
+      "source": "OECD2025 bid-rigging guidance",
+      "url": "https://www.oecd.org/en/publications/2025/09/oecd-guidelines-for-fighting-bid-rigging-in-public-procurement-2025-update_127880ea/full-report/component-5.html",
+      "requirements": "Assess repeated bid/pricing/document/withdrawal/subcontract patterns across comparable procedures. Signals motivate examination, not proof; require full bids and longitudinal context."
+    }
+  ],
+  "case_statuses": [
+    {
+      "tender_id": "00220-25-1293-1-3-6",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "00220-25-4912-1-3-6",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "651-21-7329-1-1-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "pdf_control_not_listed"
+    },
+    {
+      "tender_id": "657-21-1572-5-1-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "pdf_control_not_listed"
+    },
+    {
+      "tender_id": "701-25-1774-2-1-5",
+      "notice": "missing_published_notice_id",
+      "award_notice": null,
+      "notice_pdf": null,
+      "decision_pdf": null
+    },
+    {
+      "tender_id": "1020890500-25-2492-1-1-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "624-25-933-5-2-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "631-25-3709-2-2-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "657-20-5829-5-1-1",
+      "notice": "matched",
+      "award_notice": null,
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "pdf_control_not_listed"
+    },
+    {
+      "tender_id": "104-26-480-2-3-6",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "12054-26-244-1-2-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "sign_in_required"
+    },
+    {
+      "tender_id": "656-25-4978-2-1-1",
+      "notice": "matched",
+      "award_notice": "matched",
+      "notice_pdf": "pdf_accessible",
+      "decision_pdf": "pdf_control_not_listed"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "review_id": "C0198",
+  "label": "Official decision mirrored by Insajderi",
+  "variant": "mirror",
+  "url": "https://insajderi.org/wp-content/uploads/2025/07/Vendimi_2025-0230.pdf",
+  "observed_at": "2026-11-12T13:24:55.209313+00:00",
+  "http_status": "200",
+  "curl_exit": 0,
+  "curl_error": "",
+  "sha256": "7116bca781b0aec57265d3242fab8a2824692af1c010c3cd9b8f92067a72a72e",
+  "bytes": 902143,
+  "pdf": true,
+  "body_path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/fresh-models-2026-11-12/confirmation-2025/recovery/source_research/C0198-mirror-c8a205bd39.body",
+  "error_title": ""
+}

@@ -1,0 +1,473 @@
+{
+  "schema_version": 3,
+  "status": "signals_for_review_not_findings",
+  "signals": [
+    "expensive_bid_won",
+    "short_period",
+    "far_above_estimate",
+    "no_public_call",
+    "late_award",
+    "one_bidder_at_estimate",
+    "split_below_threshold",
+    "identical_bids",
+    "buyer_concentration",
+    "likely_complaint",
+    "unusual_for_models"
+  ],
+  "red_flags": [
+    "expensive_bid_won",
+    "short_period",
+    "far_above_estimate",
+    "no_public_call",
+    "late_award",
+    "one_bidder_at_estimate",
+    "split_below_threshold",
+    "identical_bids",
+    "buyer_concentration"
+  ],
+  "statistical_signals": [
+    "likely_complaint",
+    "unusual_for_models"
+  ],
+  "available_signals": [
+    "expensive_bid_won",
+    "short_period",
+    "far_above_estimate",
+    "no_public_call",
+    "late_award",
+    "one_bidder_at_estimate",
+    "split_below_threshold",
+    "identical_bids",
+    "buyer_concentration",
+    "likely_complaint",
+    "unusual_for_models"
+  ],
+  "definitions": {
+    "expensive_bid_won": "official bid records: in a lowest-price tender, the winning bid was at least the plan's share and amount above the lowest comparable bid; the KRPP abnormally-low test of the lowest bid is shown beside it",
+    "short_period": "open procedure or price quotation that took bids for less than half of the shortest lawful period (accelerated 10 days, or 15 for large value; 5 for a price quotation), with at least one bid or award; the law counts from the day the notice is sent and the data from the day it is published",
+    "far_above_estimate": "comparable award at least 30% and at least EUR 10,000 above the estimate",
+    "no_public_call": "negotiated procedure without a contract notice for a contract of large value (EUR 125,000 for supplies and services, EUR 500,000 for works)",
+    "late_award": "first award later after the bid deadline than the upper fence (Q3 + 1.5 IQR) of its procedure type, for an estimate of at least EUR 10,000",
+    "one_bidder_at_estimate": "standard open procedure, exactly one recorded bidder, awarded within 2% of the published estimate (comparable price)",
+    "split_below_threshold": "two or more tenders of one buyer and contract type with similar titles, starting within 90 days, each estimated within 2% below the same value-class threshold",
+    "identical_bids": "official bid records: two or more bidders offered exactly the same price, of at least EUR 10,000, for the same lot",
+    "buyer_concentration": "the winner holds more than 40% of the buyer's award value in the award year, with at least five awarded tenders of the buyer and two of the winner",
+    "likely_complaint": "complaint ranker score at or above the cut-off with the fewest wrong calls on the 2024 fold; the share with a complaint quoted in the evidence is the 2025 cohort at that cut-off, and tenders of the training years are scored in-sample",
+    "unusual_for_models": "at least the published number of unsupervised detectors place the tender among the most unusual of the archive"
+  },
+  "rules": {
+    "short_period": {
+      "open_ordinary_days": [
+        20,
+        40
+      ],
+      "open_accelerated_days": [
+        10,
+        15
+      ],
+      "price_quotation_days": 5,
+      "flagged_below_share_of_shortest": 0.5,
+      "needs_a_bid_or_award": true,
+      "periods_shorter_than_days_left_out": 1.0
+    },
+    "far_above_estimate": {
+      "share_at_least": 0.3,
+      "eur_at_least": 10000
+    },
+    "no_public_call": {
+      "procedure": "negotiated_without_notice",
+      "large_from_eur": {
+        "works": 500000,
+        "other": 125000
+      }
+    },
+    "late_award": {
+      "fence_iqr": 1.5,
+      "estimate_from_eur": 10000,
+      "periods_ending_before_they_start_left_out": true
+    },
+    "split_below_threshold": {
+      "awarded_tenders_only": true,
+      "band_below_threshold": 0.02,
+      "days": 90,
+      "title_word_overlap": 0.5,
+      "thresholds_eur": [
+        10000,
+        125000,
+        500000
+      ]
+    },
+    "buyer_concentration": {
+      "share_above": 0.4,
+      "also_without_the_largest_contract": true,
+      "buyer_tenders_at_least": 5,
+      "supplier_tenders_at_least": 2
+    }
+  },
+  "sources": {
+    "lpp": {
+      "label": "Ligji për Prokurimin Publik, Nr. 04/L-042",
+      "title": "Ligji Nr. 04/L-042 për Prokurimin Publik në Republikën e Kosovës (teksti i konsoliduar)",
+      "publisher": "Kuvendi i Kosovës; teksti i konsoliduar nga KRPP",
+      "year": "2011, i ndryshuar deri në 2016",
+      "kind": "ligj",
+      "url": "https://e-prokurimi.rks-gov.net/HOME/Documents/Legislation/Ligjet/shq/LPP%20i%20konsoliduar.pdf"
+    },
+    "krpp_regulation": {
+      "label": "Rregullorja e KRPP-së Nr. 001/2022",
+      "title": "Rregullorja Nr. 001/2022 për Prokurimin Publik (versioni i konsoliduar, e plotësuar dhe ndryshuar me Rregulloren Nr. 002/2024)",
+      "publisher": "Komisioni Rregullativ i Prokurimit Publik (KRPP)",
+      "year": "2022, e ndryshuar më 2024",
+      "kind": "rregullator",
+      "url": "https://e-prokurimi.rks-gov.net/HOME/Documents/Legislation/Rregulloret/shq/versioni%20i%20konsoliduar%20i%20Rregullores%20Nr.%20001%202022%20i%20plot%C3%ABsuar%20dhe%20ndryshuar%20me%20Rregulloren%20Nr.%20002%202024.pdf"
+    },
+    "krpp_guideline": {
+      "label": "Udhëzuesi i KRPP-së për prokurimin publik",
+      "title": "Udhëzuesi Nr. 002/2024 për plotësim-ndryshimin e Udhëzuesit Nr. 001/2023 për Prokurimin Publik",
+      "publisher": "Komisioni Rregullativ i Prokurimit Publik (KRPP)",
+      "year": "2023–2024",
+      "kind": "rregullator",
+      "url": "https://e-prokurimi.rks-gov.net/HOME/Documents/Legislation/Rregulloret/shq/Udh%C3%ABzues%20002%202024%20p%C3%ABr%20plot%C3%ABsim%20ndryshim%20t%C3%AB%20Udh%C3%ABzuesit%20%20001%202023%20p%C3%ABr%20prokurimin%20Publik.pdf"
+    },
+    "world_bank_2016": {
+      "label": "Banka Botërore, ofertat jo-normalisht të ulëta (2016)",
+      "title": "Procurement Guidance: Abnormally Low Bids and Proposals",
+      "publisher": "Banka Botërore",
+      "year": "2016",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://thedocs.worldbank.org/en/doc/780841478724671583-0290022017/original/ProcurementGuidanceidentificationandtreatmentofAbnormallyLowBidsandProposals.pdf"
+    },
+    "peck_2017": {
+      "label": "Këshilli i Evropës dhe BE, PECK II (2017)",
+      "title": "Corruption risk assessment of the public procurement area in Kosovo (PECK II)",
+      "publisher": "Këshilli i Evropës dhe Bashkimi Evropian",
+      "year": "2017",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://www.eeas.europa.eu/sites/default/files/20170503_corruption_risk_assessment_in_public_procurement.pdf"
+    },
+    "dplus": {
+      "label": "D+, Flamujt e Kuq (2021)",
+      "title": "Flamujt e Kuq: metodologjia",
+      "publisher": "Democracy Plus (D+)",
+      "year": "2021",
+      "kind": "organizatë e shoqërisë civile",
+      "url": "https://redflags.dplus.org/about/al"
+    },
+    "eu_scoreboard": {
+      "label": "Komisioni Evropian, Single Market Scoreboard (2025)",
+      "title": "Single Market Scoreboard: Public Procurement",
+      "publisher": "Komisioni Evropian",
+      "year": "2025",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://single-market-scoreboard.ec.europa.eu/node/264_en"
+    },
+    "eu_corrections_2013": {
+      "label": "Komisioni Evropian, korrigjimet financiare (2013)",
+      "title": "Guidelines for determining financial corrections for non-compliance with public procurement rules, Decision C(2013) 9527",
+      "publisher": "Komisioni Evropian",
+      "year": "2013",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://ec.europa.eu/regional_policy/sources/cocof/2013/cocof_13_9527_annexe_en.pdf"
+    },
+    "olaf_2017": {
+      "label": "OLAF, flamujt e kuq në prokurim (2017)",
+      "title": "Fraud in Public Procurement: A collection of Red Flags and Best Practices",
+      "publisher": "OLAF, Komisioni Evropian",
+      "year": "2017",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://sfc.ec.europa.eu/system/files/documents/sfc-files/fraud-public-procurement-final-20122017-ares20176254403.pdf"
+    },
+    "world_bank_2010": {
+      "label": "Banka Botërore, Kenny dhe Musatova (2010)",
+      "title": "'Red Flags of Corruption' in World Bank Projects (Policy Research Working Paper 5243)",
+      "publisher": "Banka Botërore (Kenny dhe Musatova)",
+      "year": "2010",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://openknowledge.worldbank.org/server/api/core/bitstreams/932903d3-dcb1-5daa-9bbf-bd97c6973476/content"
+    },
+    "oecd_2009": {
+      "label": "OECD, udhëzimet kundër marrëveshjeve në oferta (2009)",
+      "title": "Guidelines for Fighting Bid Rigging in Public Procurement",
+      "publisher": "OECD",
+      "year": "2009",
+      "kind": "organizatë ndërkombëtare",
+      "url": "https://uohs.gov.cz/download/Sekce_VZ/Metodiky/Bid_rigging_guidelines_OECD_en.pdf"
+    },
+    "ocp_2024": {
+      "label": "Open Contracting Partnership, Red Flags (2024)",
+      "title": "Red Flags in Public Procurement: A guide to using data to detect and mitigate risks",
+      "publisher": "Open Contracting Partnership",
+      "year": "2024",
+      "kind": "organizatë ndërkombëtare për standardin e të dhënave",
+      "url": "https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf"
+    },
+    "ocp_r028": {
+      "label": "Open Contracting Partnership, Cardinal R028",
+      "title": "Cardinal: R028 Identical bid prices",
+      "publisher": "Open Contracting Partnership",
+      "year": "2025",
+      "kind": "organizatë ndërkombëtare për standardin e të dhënave",
+      "url": "https://cardinal.readthedocs.io/en/latest/cli/indicators/R/028.html"
+    }
+  },
+  "flag_sources": {
+    "expensive_bid_won": [
+      {
+        "source": "krpp_regulation",
+        "where": "neni 41.3, kushtet për tenderin jo-normalisht të ulët"
+      },
+      {
+        "source": "krpp_guideline",
+        "where": "seksioni 11.1, shembulli 1: llogaritja e testit"
+      },
+      {
+        "source": "world_bank_2010",
+        "where": "tabela 2: ofertuesi më i lirë i shpallur i papërgjegjshëm"
+      },
+      {
+        "source": "world_bank_2016",
+        "where": "oferta 20% ose më shumë nën vlerën e parashikuar"
+      }
+    ],
+    "short_period": [
+      {
+        "source": "lpp",
+        "where": "neni 36.3, neni 44 dhe neni 46 (afatet minimale)"
+      },
+      {
+        "source": "eu_corrections_2013",
+        "where": "parregullsia 3: afat i shkurtuar për 50% ose më shumë"
+      },
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R003"
+      }
+    ],
+    "far_above_estimate": [
+      {
+        "source": "world_bank_2010",
+        "where": "tabela 2: dallim prej 30% ose më shumë ndërmjet vlerës së parashikuar dhe ofertës fituese (projekti shënon vetëm dallimin mbi vlerën)"
+      },
+      {
+        "source": "lpp",
+        "where": "neni 62.2.1 (përfundimi i aktivitetit të prokurimit kur të gjithë tenderët e përgjegjshëm e tejkalojnë buxhetin)"
+      },
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R031"
+      }
+    ],
+    "no_public_call": [
+      {
+        "source": "lpp",
+        "where": "neni 35 (rastet kur lejohet procedura e negociuar pa publikimin e njoftimit të kontratës)"
+      },
+      {
+        "source": "peck_2017",
+        "where": "tabela 2: procedurë jo e hapur"
+      },
+      {
+        "source": "eu_scoreboard",
+        "where": "treguesi «pa thirrje për oferta»"
+      }
+    ],
+    "late_award": [
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R062: Q3 + 1,5 × IQR sipas llojit të procedurës"
+      },
+      {
+        "source": "eu_scoreboard",
+        "where": "treguesi «shpejtësia e vendimit»: mbi 120 ditë"
+      },
+      {
+        "source": "krpp_regulation",
+        "where": "neni 30.2: periudha minimale e vlefshmërisë së tenderit"
+      }
+    ],
+    "one_bidder_at_estimate": [
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R018"
+      },
+      {
+        "source": "peck_2017",
+        "where": "tabela 2: një ofertues"
+      },
+      {
+        "source": "dplus",
+        "where": "çmimi shumë afër vlerës së parashikuar"
+      }
+    ],
+    "split_below_threshold": [
+      {
+        "source": "lpp",
+        "where": "nenet 16.4, 17.6 dhe 18.5 (ndalimi i ndarjes) dhe neni 19 (pragjet)"
+      },
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R011"
+      },
+      {
+        "source": "olaf_2017",
+        "where": "seksionet 1.4.3 dhe 1.4.4"
+      }
+    ],
+    "identical_bids": [
+      {
+        "source": "ocp_r028",
+        "where": "treguesi R028"
+      },
+      {
+        "source": "oecd_2009",
+        "where": "lista për zbulimin e marrëveshjeve, shenjat te çmimet"
+      }
+    ],
+    "buyer_concentration": [
+      {
+        "source": "ocp_2024",
+        "where": "treguesi R040 (40% e vlerës së kontratave të autoritetit kontraktues është pragu shembull i OCP-së; projekti e përdor si prag)"
+      },
+      {
+        "source": "olaf_2017",
+        "where": "numër i lartë i kontratave për të njëjtin ofertues"
+      }
+    ]
+  },
+  "interpretation": "A signal is a reason to open the tender file, never a finding. Red flags check recorded facts against published rules; the statistical signals rest on no published rule. Only the complaint list has been measured against an outcome (registered complaints).",
+  "counts": {
+    "expensive_bid_won": {
+      "tenders": 311,
+      "estimated_value_eur": 212191151.01999998
+    },
+    "short_period": {
+      "tenders": 65,
+      "estimated_value_eur": 856003.5
+    },
+    "far_above_estimate": {
+      "tenders": 152,
+      "estimated_value_eur": 42125430.36
+    },
+    "no_public_call": {
+      "tenders": 472,
+      "estimated_value_eur": 438863556.34000003
+    },
+    "late_award": {
+      "tenders": 2330,
+      "estimated_value_eur": 1438894412.6799998
+    },
+    "one_bidder_at_estimate": {
+      "tenders": 2669,
+      "estimated_value_eur": 413142425.18
+    },
+    "split_below_threshold": {
+      "tenders": 86,
+      "estimated_value_eur": 4060248.65
+    },
+    "identical_bids": {
+      "tenders": 102,
+      "estimated_value_eur": 69407657.44999999
+    },
+    "buyer_concentration": {
+      "tenders": 183,
+      "estimated_value_eur": 69685633.67
+    },
+    "likely_complaint": {
+      "tenders": 1380,
+      "estimated_value_eur": 3097895403.01
+    },
+    "unusual_for_models": {
+      "tenders": 2388,
+      "estimated_value_eur": 3412642744.51
+    },
+    "any_red_flag": {
+      "tenders": 6024,
+      "estimated_value_eur": 2505594978.0299997,
+      "by_number_of_red_flags": {
+        "1": 5683,
+        "2": 336,
+        "3": 5
+      }
+    },
+    "any": {
+      "tenders": 8524,
+      "estimated_value_eur": 5760853791.5199995,
+      "by_number_of_signals": {
+        "1": 7189,
+        "2": 1084,
+        "3": 225,
+        "4": 24,
+        "5": 2
+      }
+    }
+  },
+  "archive_tenders": 75710,
+  "complaint_cutoff": 0.5299857001898205,
+  "complaint_point": "fewest_errors",
+  "models_needed": 3,
+  "detector_families": [
+    "ocsvm",
+    "iso",
+    "hbos",
+    "knn"
+  ],
+  "evidence": {
+    "works_price_share_one_bidder": 0.9934314381270902,
+    "works_price_share_six_or_more": 0.7566069270674747,
+    "award_fences": {
+      "negotiated_with_notice": {
+        "awarded_tenders": 5,
+        "median_days": 97.46458333333334,
+        "fence_days": 303.98958333333337
+      },
+      "price_quotation": {
+        "awarded_tenders": 12721,
+        "median_days": 26.466666666666665,
+        "fence_days": 71.0306924826389
+      },
+      "restricted": {
+        "awarded_tenders": 24,
+        "median_days": 105.971875,
+        "fence_days": 422.82343750000007
+      },
+      "standard_open": {
+        "awarded_tenders": 24468,
+        "median_days": 38.46388888888889,
+        "fence_days": 119.3892361111111
+      }
+    },
+    "complaint_list_2025": {
+      "selected": 162,
+      "with_complaint": 99,
+      "share_with_complaint": 0.6111111111111112,
+      "share_of_all_tenders_with_complaint": 0.07989833130732678
+    },
+    "bid_comparison": {
+      "population": 4078,
+      "compared": 2543,
+      "winner_not_lowest": 1178,
+      "much_more_expensive": 311,
+      "listed_lowest_abnormally_low": 110,
+      "listed_lowest_not_abnormally_low": 132,
+      "listed_fewer_than_three_bids": 69,
+      "tenders_with_identical_prices": 102,
+      "share_at_least": 0.2,
+      "eur_at_least": 20000
+    }
+  },
+  "notice_links_found": 7720,
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "raw_sha256": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4",
+  "tenders_sha256": "1638567cb9b09809c76ee0837dc14e578c24d54c96f2233754a0da88924f8db0",
+  "inputs_sha256": {
+    "competition_cases": "a7338a0fa43cd5a6606e8fd5972fef1768e92089460202b9f279b1d72cb33ee8",
+    "complaint_scores": "9bc4fc7c8798676db10f631eb89a37cfed9afa566d862311f6937b28cb2cd459",
+    "operating_points": "a1301a5534c4140c7feae0cc3512f9031065517ff692107c7677115c32c723ce",
+    "champions": "5c5704bfd2fb834ef4480cc0787130635006325a8ebdc63f3a803b15d5eac85a",
+    "bid_comparison": "b8cb3208a9c078a2b89e8edaa7434d49e2046470c0ce542dac2ab194b2de50f9",
+    "complaint_register": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc"
+  },
+  "complaint_model": "history_d8_s5",
+  "policy_fingerprint": "9c8d90c061804fd95128a4f90bd3c386dc8aa0dc345cfb37cc7ce526e42647a3"
+}

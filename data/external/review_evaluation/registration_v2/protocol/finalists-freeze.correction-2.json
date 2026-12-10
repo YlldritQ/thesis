@@ -1,0 +1,14 @@
+{
+  "correction": 2,
+  "to_finalists_freeze_sha256": "81ba463448ffc3c912c6f7a3a13f1ea91623347ea07b28555de1ca8521a76edf",
+  "written_at": "2026-11-12T19:13:33.198425+00:00",
+  "found_by": "the protocol's own harness check: the v1 reference refitted for fold 2024 must equal the frozen v1 development scores",
+  "problem": "The harness passed training rows in label-file order; the frozen v1 experiment sorted them by OCID. CatBoost's ordered statistics depend on row order, so the reference scores differed (maximum absolute difference 0.135; fold-2024 MW80-95 0.3275 against 0.3264).",
+  "fix": "hr_run.py sorts the covered population by OCID before any fit. No candidate, feature, parameter or rule changed.",
+  "hr_run_sha256": {
+    "frozen": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d",
+    "corrected": "b3b885e9bb3af31bc4915999f88a4c0d1d6c23f09900babe4c063f7cc396ae34"
+  },
+  "first_pass": "The first Stage 2 pass (row order uncorrected) is preserved unchanged in runs/finalist-pass1-unsorted/. Its fold-2024 numbers had been read when the check failed. The winner is determined only from the corrected pass with the frozen rule; both passes are reported.",
+  "stage1": "Stage 1 runs used the same uncorrected order. They are kept as the exploration record; Stage 2 recomputes folds 2021-2023 with the corrected order."
+}

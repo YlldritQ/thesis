@@ -1,0 +1,25 @@
+{
+  "total": 1445,
+  "resolved": 1384,
+  "positive": 119,
+  "unknown": 61,
+  "by_scope": {
+    "anytime_prior_audit": {
+      "count": 546,
+      "sum": 75.0
+    },
+    "fixed180day": {
+      "count": 838,
+      "sum": 44.0
+    }
+  },
+  "input_hashes": {
+    "/Users/ylldrit/Desktop/thesis/data/external/review_labels/development-outcomes.csv": "6a564db6e2be41db379b5c4ed8a3fbd443ba9029b8c0dcc24344ae81d3ab92b8",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_evaluation/2026/reviews.csv": "31ad565472c9db7ef8cf108f7c739ef4f2650d84dcd3a2b5972f0d9a958a0946",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_evaluation/confirmation2025/reviews.csv": "9d8f3902b9bbbd7b550828b5108eb7384bb4061109aa279b9a9929958f9a8f29"
+  },
+  "outputs": {
+    "development-outcomes.csv": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2"
+  },
+  "protocol_sha256": "c20c3656deb01688b0276f8ea1c2dfb6ae18583259fccd3cf6aeaa58a33ae9e9"
+}

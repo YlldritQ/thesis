@@ -1,0 +1,226 @@
+{
+  "selected": "cat_close_d6_unweighted",
+  "selected_at": "2026-11-12T14:53:34.429466+00:00",
+  "protocol_sha256": "5e0408b5e453be9efb4b4dc5aeed572f66363b845c96e10797810f11acf23938",
+  "threshold_addendum_sha256": "00cd6bdccbc9fe15c3468df7727258ac77ee9a35c9f6d73b0d8bae85ad7d040e",
+  "identity_addendum_sha256": "b20ca56a9bf66422b0c86687db0e999a4af72ce4fa3e6c78b9a961046d4a4bc6",
+  "labels_sha256": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+  "features_sha256": "c71157a74eb26b1dce7a0f421e10d203c874f9138989301f8782007faa39acf0",
+  "development_results": {
+    "cat_notice_d4": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 222,
+      "recall": 0.29403973509933773,
+      "precision": 0.4111111111111111,
+      "average_precision": 0.3194194095364813,
+      "fit_seconds": 17.89
+    },
+    "cat_notice_d6": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 218,
+      "recall": 0.28874172185430463,
+      "precision": 0.40370370370370373,
+      "average_precision": 0.3154412872152674,
+      "fit_seconds": 27.79
+    },
+    "cat_close_d4": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 238,
+      "recall": 0.3152317880794702,
+      "precision": 0.44074074074074077,
+      "average_precision": 0.37385301342885124,
+      "fit_seconds": 24.35
+    },
+    "cat_close_d6": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 237,
+      "recall": 0.31390728476821195,
+      "precision": 0.4388888888888889,
+      "average_precision": 0.3761998451003845,
+      "fit_seconds": 35.39
+    },
+    "cat_close_d4_unweighted": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 242,
+      "recall": 0.3205298013245033,
+      "precision": 0.44814814814814813,
+      "average_precision": 0.38167499984860925,
+      "fit_seconds": 26.13
+    },
+    "cat_close_d6_unweighted": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 246,
+      "recall": 0.3258278145695364,
+      "precision": 0.45555555555555555,
+      "average_precision": 0.3785409600843576,
+      "fit_seconds": 25.7
+    },
+    "cat_close_no_history": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 240,
+      "recall": 0.31788079470198677,
+      "precision": 0.4444444444444444,
+      "average_precision": 0.37497654028354,
+      "fit_seconds": 27.18
+    },
+    "cat_close_no_buyer": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 242,
+      "recall": 0.3205298013245033,
+      "precision": 0.44814814814814813,
+      "average_precision": 0.3637305098729358,
+      "fit_seconds": 20.31
+    },
+    "hgb_notice": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 214,
+      "recall": 0.28344370860927154,
+      "precision": 0.3962962962962963,
+      "average_precision": 0.31422734331627217,
+      "fit_seconds": 25.94
+    },
+    "hgb_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 233,
+      "recall": 0.3086092715231788,
+      "precision": 0.43148148148148147,
+      "average_precision": 0.3648032120230369,
+      "fit_seconds": 7.42
+    },
+    "extra_trees_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 231,
+      "recall": 0.30596026490066225,
+      "precision": 0.42777777777777776,
+      "average_precision": 0.3603511879946636,
+      "fit_seconds": 72.19
+    },
+    "random_forest_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 230,
+      "recall": 0.304635761589404,
+      "precision": 0.42592592592592593,
+      "average_precision": 0.34960397448091696,
+      "fit_seconds": 55.47
+    },
+    "logit_notice": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 217,
+      "recall": 0.28741721854304636,
+      "precision": 0.40185185185185185,
+      "average_precision": 0.32207757244183666,
+      "fit_seconds": 0.31
+    },
+    "logit_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 237,
+      "recall": 0.31390728476821195,
+      "precision": 0.4388888888888889,
+      "average_precision": 0.37048261799725724,
+      "fit_seconds": 0.51
+    },
+    "logit_title_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 244,
+      "recall": 0.32317880794701986,
+      "precision": 0.45185185185185184,
+      "average_precision": 0.376093221984077,
+      "fit_seconds": 2.58
+    },
+    "mlp_close": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 168,
+      "recall": 0.22251655629139072,
+      "precision": 0.3111111111111111,
+      "average_precision": 0.24268743272236695,
+      "fit_seconds": 12.58
+    },
+    "blend_cat_logit_75_25": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 241,
+      "recall": 0.31920529801324504,
+      "precision": 0.4462962962962963,
+      "average_precision": 0.39108771913462514,
+      "fit_seconds": 0.02
+    },
+    "blend_cat_logit_50_50": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 243,
+      "recall": 0.3218543046357616,
+      "precision": 0.45,
+      "average_precision": 0.39439606073677613,
+      "fit_seconds": 0.02
+    },
+    "blend_cat_forest_75_25": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 241,
+      "recall": 0.31920529801324504,
+      "precision": 0.4462962962962963,
+      "average_precision": 0.37218166569801864,
+      "fit_seconds": 0.02
+    },
+    "blend_cat_hgb_75_25": {
+      "n": 10784,
+      "positive": 755,
+      "k": 540,
+      "hits": 240,
+      "recall": 0.31788079470198677,
+      "precision": 0.4444444444444444,
+      "average_precision": 0.37563222583505085,
+      "fit_seconds": 0.02
+    }
+  },
+  "thresholds": {
+    "0.8": 0.09057603404602306,
+    "0.9": 0.05316913810351587,
+    "0.95": 0.03501059867068896
+  },
+  "test_outcome_metrics_read": false,
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "script_sha256": "e300940b61bc75b3fc9f4316fe3303d2918993c93900789874a79ad03c60da49"
+}

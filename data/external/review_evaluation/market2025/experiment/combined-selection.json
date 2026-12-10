@@ -1,0 +1,259 @@
+{
+  "selected": "market_close_catboost",
+  "stage_a_selected": "market_close_catboost",
+  "all_development_summaries": {
+    "base_catboost": {
+      "worst_hits": 8,
+      "mean_ap": 0.2884304067889695,
+      "mean_hits": 8.0
+    },
+    "market_catboost_d4": {
+      "worst_hits": 8,
+      "mean_ap": 0.324619073085866,
+      "mean_hits": 8.5
+    },
+    "market_catboost_d6": {
+      "worst_hits": 5,
+      "mean_ap": 0.31453529766459576,
+      "mean_hits": 5.5
+    },
+    "market_hgb": {
+      "worst_hits": 4,
+      "mean_ap": 0.26784989659671,
+      "mean_hits": 4.5
+    },
+    "market_logistic": {
+      "worst_hits": 6,
+      "mean_ap": 0.25763777152726164,
+      "mean_hits": 7.0
+    },
+    "market_title_logistic": {
+      "worst_hits": 6,
+      "mean_ap": 0.25867255653432697,
+      "mean_hits": 7.0
+    },
+    "market_close_catboost": {
+      "worst_hits": 10,
+      "mean_ap": 0.24230256136635814,
+      "mean_hits": 10.0
+    },
+    "market75_iso25": {
+      "worst_hits": 7,
+      "mean_ap": 0.31310718676629135,
+      "mean_hits": 8.0
+    },
+    "market50_iso50": {
+      "worst_hits": 5,
+      "mean_ap": 0.27918338107543506,
+      "mean_hits": 6.0
+    },
+    "market75_value25": {
+      "worst_hits": 6,
+      "mean_ap": 0.31077414991307606,
+      "mean_hits": 6.0
+    },
+    "graph_market_catboost": {
+      "worst_hits": 7,
+      "mean_ap": 0.33512629376119496,
+      "mean_hits": 7.5
+    },
+    "graph_market_logistic": {
+      "worst_hits": 7,
+      "mean_ap": 0.27002338039127977,
+      "mean_hits": 7.5
+    },
+    "graph75_iso25": {
+      "worst_hits": 7,
+      "mean_ap": 0.32519505854821384,
+      "mean_hits": 8.0
+    }
+  },
+  "graph_metrics": {
+    "7": {
+      "graph_market_catboost": {
+        "k": 18,
+        "hits": 8,
+        "precision": 0.4444444444444444,
+        "average_precision": 0.3258436010602269,
+        "hits_top5pct": 29
+      },
+      "graph_market_logistic": {
+        "k": 18,
+        "hits": 7,
+        "precision": 0.3888888888888889,
+        "average_precision": 0.2680987375624647,
+        "hits_top5pct": 19
+      },
+      "graph75_iso25": {
+        "k": 18,
+        "hits": 9,
+        "precision": 0.5,
+        "average_precision": 0.3187604494312714,
+        "hits_top5pct": 27
+      }
+    },
+    "19": {
+      "graph_market_catboost": {
+        "k": 18,
+        "hits": 7,
+        "precision": 0.3888888888888889,
+        "average_precision": 0.34440898646216295,
+        "hits_top5pct": 30
+      },
+      "graph_market_logistic": {
+        "k": 18,
+        "hits": 8,
+        "precision": 0.4444444444444444,
+        "average_precision": 0.2719480232200948,
+        "hits_top5pct": 22
+      },
+      "graph75_iso25": {
+        "k": 18,
+        "hits": 7,
+        "precision": 0.3888888888888889,
+        "average_precision": 0.33162966766515634,
+        "hits_top5pct": 32
+      }
+    }
+  },
+  "graph_configs": {
+    "graph_market_catboost": {
+      "kind": "cat",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share",
+        "market_peer_n",
+        "market_title_based",
+        "market_mean_similarity",
+        "market_bid_observed_n",
+        "market_single_bid_rate",
+        "market_median_log_bidders",
+        "market_current_bid_percentile",
+        "market_single_bid_unusual",
+        "market_open_days_percentile",
+        "market_value_percentile",
+        "market_price_ratio_percentile",
+        "market_award_delay_percentile",
+        "market_unique_suppliers",
+        "market_hhi",
+        "market_current_supplier_share",
+        "minimum_archive_elapsed_log_days",
+        "unawarded_elapsed_log_days",
+        "graph_recorded_ids",
+        "graph_single_lot_scope",
+        "graph_known_participant_fraction",
+        "graph_median_log_appearances",
+        "graph_max_log_appearances",
+        "graph_mean_pair_jaccard",
+        "graph_max_pair_conditional",
+        "graph_max_log_pair_count",
+        "graph_frequent_pair_fraction",
+        "graph_max_pair_buyer_share",
+        "graph_current_winner_win_rate",
+        "graph_other_mean_win_rate",
+        "graph_regular_others_never_won",
+        "graph_max_pair_winner_rotation"
+      ]
+    },
+    "graph_market_logistic": {
+      "kind": "logit",
+      "features": [
+        "log_estimated_eur",
+        "num_lots",
+        "title_words",
+        "title_chars",
+        "retender",
+        "buyer_log_count",
+        "buyer_log_mean_value",
+        "buyer_value_percentile",
+        "category_value_percentile",
+        "buyer_log_corrective_count",
+        "buyer_corrective_rate",
+        "buyer_log_adjudicated_count",
+        "buyer_adjudicated_corrective_rate",
+        "log_open_days",
+        "log_bidders",
+        "bidders_missing",
+        "was_awarded",
+        "log_n_awards",
+        "log_award_delay",
+        "log_awarded_eur",
+        "same_scope_log_ratio",
+        "strong_price_excess",
+        "historical_pair_log_count",
+        "historical_supplier_buyer_share",
+        "historical_buyer_supplier_share",
+        "historical_buyer_supplier_value_share",
+        "market_peer_n",
+        "market_title_based",
+        "market_mean_similarity",
+        "market_bid_observed_n",
+        "market_single_bid_rate",
+        "market_median_log_bidders",
+        "market_current_bid_percentile",
+        "market_single_bid_unusual",
+        "market_open_days_percentile",
+        "market_value_percentile",
+        "market_price_ratio_percentile",
+        "market_award_delay_percentile",
+        "market_unique_suppliers",
+        "market_hhi",
+        "market_current_supplier_share",
+        "minimum_archive_elapsed_log_days",
+        "unawarded_elapsed_log_days",
+        "graph_recorded_ids",
+        "graph_single_lot_scope",
+        "graph_known_participant_fraction",
+        "graph_median_log_appearances",
+        "graph_max_log_appearances",
+        "graph_mean_pair_jaccard",
+        "graph_max_pair_conditional",
+        "graph_max_log_pair_count",
+        "graph_frequent_pair_fraction",
+        "graph_max_pair_buyer_share",
+        "graph_current_winner_win_rate",
+        "graph_other_mean_win_rate",
+        "graph_regular_others_never_won",
+        "graph_max_pair_winner_rotation"
+      ]
+    }
+  },
+  "selection_rule": "Maximum worst repetition hits at ceil(n_dev*100/n_eligible), then meanAP. Two buyer-disjoint repetitions, no unseen outcomes.",
+  "development_n": 1384,
+  "positive": 119,
+  "eligible_n": 8087,
+  "budget": 100,
+  "inputs": {
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/queue-freeze.json": "face888107cb8838057bb56d81428aeed482f9d2c9e153537beb4c947730c97b",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/population-freeze.json": "198111e910e8c16a29a39b916ed0b91546ce519d27143070a51c215ab69897d0",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/protocol-addendum.json": "12535666a5f9f625d26d22bd64c231a1b8eff35ace487e3cecb1d1f8310f75c2",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/features.parquet": "9c2f806366e97b732509197f3a61ee28d0439d0374e407d057487ffb37866ffa",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/development-outcomes.csv": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/compare_graph.py": "fa05b489d7053dc50e1214c5dac1954e34329915dc676be9ce761d7090130973"
+  },
+  "no_new_outcomes_read": true
+}

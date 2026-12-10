@@ -1,0 +1,19 @@
+{
+  "scored": 75679,
+  "unscored_missing_year": 31,
+  "no_refit": true,
+  "covered_overlap": 57558,
+  "covered_scores_exact": true,
+  "covered_flags_exact": true,
+  "maximum_delta": 0.0,
+  "split_counts": {
+    "train": 37150,
+    "outside_evaluation": 18105,
+    "development": 10784,
+    "heldout2025": 9049,
+    "audit2026": 575,
+    "identity_unresolved": 16
+  },
+  "demo_ranks_use_fullannualcohort": true,
+  "frozen_evaluation_unchanged": true
+}

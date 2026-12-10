@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+  "status": "validated_retrospective_demo",
+  "model": "history_d8_s5",
+  "loaded_frozen_model_sha256": "a5b8c8245761cff73db3fdba8c8479f236a64b78dd77d4291c3872f3a36ecea8",
+  "refitted": false,
+  "target": "Any formally registered OSHP review regardless of its outcome",
+  "score_interpretation": "Uncalibrated retrospective ranking score, not fraud probability",
+  "parameters": {
+    "iterations": 450,
+    "depth": 8,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 10,
+    "auto_class_weights": null,
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "seeds": [
+    7,
+    19,
+    31,
+    43,
+    59
+  ],
+  "features": [
+    "log_estimated_eur",
+    "num_lots",
+    "title_words",
+    "title_chars",
+    "retender",
+    "month_sin",
+    "month_cos",
+    "buyer_log_count",
+    "buyer_log_mean_value",
+    "buyer_value_percentile",
+    "category_value_percentile",
+    "buyer_review_rate",
+    "category_review_rate",
+    "procedure_review_rate",
+    "buyer_log_review_count",
+    "log_open_days",
+    "open_days_missing",
+    "log_bidders",
+    "bidders_missing",
+    "buyer_historical_single_share",
+    "category_historical_single_share",
+    "buyer_bidders_percentile",
+    "category_bidders_percentile",
+    "bd_operators",
+    "bd_consortium_bids",
+    "bd_cases_max",
+    "bd_cases_sum",
+    "bd_cases_365_sum",
+    "bd_cases_all_max",
+    "bd_complainers",
+    "bd_rate_max",
+    "bd_rate_mean",
+    "bd_cases_buyer_sum",
+    "bd_part_max",
+    "bd_part_mean",
+    "bd_part_min",
+    "bd_newcomers",
+    "bd_buyer_known",
+    "bd_incumbents",
+    "bd_wins_max",
+    "bd_win_rate_max",
+    "bd_cases_second",
+    "b2_market_rate_max",
+    "b2_market_rate_mean",
+    "b2_market_rate_min",
+    "b2_cases_90_sum",
+    "b2_cases_category_sum",
+    "b2_cases_category_max",
+    "b2_days_since_complaint_min",
+    "sim_top1",
+    "sim_mean",
+    "sim_rate",
+    "sim_reviewed",
+    "sim_label_neighbours",
+    "sim_same_buyer_share",
+    "sim_value_gap",
+    "sim_bidders_ratio",
+    "tx_title_logit"
+  ],
+  "categorical": [
+    "buyer",
+    "category",
+    "procedure_subtype",
+    "award_criteria"
+  ],
+  "open_days_cap": 45,
+  "thresholds": {
+    "0.8": 0.09122760645313532,
+    "0.9": 0.047856876964286636,
+    "0.95": 0.028182182921596965
+  },
+  "threshold_interpretation": "2024-fold cutoffs transferred unchanged after refit; their actual recall must be measured on each cohort",
+  "train_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "training_cases": 47934,
+  "scored_cases": 75679,
+  "unscored_cases": 31,
+  "scope": "all_dated_source_demonstration",
+  "split_counts": {
+    "train": 47934,
+    "outside_evaluation": 18105,
+    "confirmation2025": 9049,
+    "audit2026": 575,
+    "identity_unresolved": 16
+  },
+  "limitations": [
+    "Compiled metadata may reflect later revisions; this is not prospective validation.",
+    "No public registration found does not establish clean procurement.",
+    "Scores for 2020-2024 are in-sample after refit; 2025 was used once for confirmation and had been inspected before; 2026 is a short-follow-up audit.",
+    "Bidder histories require the list of tenderers, which is known only after bid opening.",
+    "Uncertain identities and periods without established register coverage are not negative labels."
+  ],
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "scores_sha256": "9bc4fc7c8798676db10f631eb89a37cfed9afa566d862311f6937b28cb2cd459",
+  "inputs": {
+    "gold": {
+      "path": "data/gold/tender_summary.parquet",
+      "sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e"
+    },
+    "raw": {
+      "path": "data/raw/kosovo_ocds.jsonl",
+      "sha256": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4"
+    },
+    "labels": {
+      "path": "data/external/review_evaluation/registration/labels.csv",
+      "sha256": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc"
+    },
+    "cases": {
+      "path": "data/external/review_evaluation/registration/linked-cases.csv",
+      "sha256": "a3b38f282ab8445450d0c61b52884a70c0bc4e69c1cf75b18b574cb9e006a948"
+    },
+    "selection": {
+      "path": "data/external/review_evaluation/registration_v2/selected-freeze.json",
+      "sha256": "4827b8e375f3034eb7205e3c8dd3c4d21506741b13a8015419ac3df511426aeb"
+    }
+  },
+  "implementation": {
+    "script": "04c063a18c7a7a7a8770916c7ac51ee6ea799954ac2c82cf5bbcaa26e71f0f55",
+    "history_module": "4b08e58b104f53930ec63bdf1c28bff36f0c5c25742fa28ed39dc973e97ef88e",
+    "v1_module": "d9cd929506d6cad9d59b7a2a466727021fcbff02d510e4f390d811ff4c3c6214"
+  },
+  "outputs": {
+    "scores.csv": "9bc4fc7c8798676db10f631eb89a37cfed9afa566d862311f6937b28cb2cd459",
+    "model.joblib": "66a62ef6f05ac39a98a563395201e0f7c51912ede993b25a54041fed41d2e22c",
+    "unscored.csv": "63d195de01492f9e3597ffcf03f59dea557e2792ed10ef16af5e87f57d0e6fdf"
+  },
+  "scope_sq": "Modeli rendit 75 679 tenderë me vit të njohur; 31 regjistrime pa vit mbeten pa vlerësim. Rezultatet për 2020–2024 përfshijnë të dhënat e trajnimit. Viti 2025 shërbeu për konfirmim; 2026 përfshin vetëm një grup të vogël. Historiku i ofertuesve njihet vetëm pas hapjes së ofertave. Vitet më të hershme dhe identitetet e pazgjidhura janë jashtë vlerësimit. Vlerësimi numerik nuk është probabilitet mashtrimi."
+}

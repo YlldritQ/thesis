@@ -1,0 +1,257 @@
+{
+  "reviewer": "evaluation_audit",
+  "review_date": "2026-11-12",
+  "scope": "Independent primary-document audit; rendered operative pages inspected; later appeal/finality not independently established. Court-status labels are distinct from OSHP corrective-order labels.",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "cases": [
+    {
+      "case_group": "prishtina-PKR166-22-obiliq",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/obiliq-2024-retry.pdf",
+        "sha256": "e633bc220617b19227aa09a16be458b94e080e972d14d764db11abc33375c9ee",
+        "source_url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2022-062192_SQ.pdf",
+        "observed_at": "2026-11-12T13:50:52.998022+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "status": "first_instance_acquittal",
+      "pronounced_date": "2024-04-24",
+      "written_date": "2024-06-11",
+      "finality_verified": false,
+      "binding": "literal_exact_procurement_id_in_operative_section",
+      "ocids": [
+        "ocds-uhzcmx-ob614-19-2077-5-2-1"
+      ],
+      "rationale": "Operative section acquits the official; pages9-11 find the criminal elements/intent unproved, while discussing failure to seek criminal-record documentation. Page12 permits appeal. Do not turn the prior conviction of a consortium member owner into a conviction of this procurement official or a clean-tender label. Other procurement IDs on pages9-10 are comparison evidence, not additional adjudicated tenders.",
+      "mechanism": "Alleged award despite consortium member owner criminal history; criminal intent was not proved.",
+      "archive_observability": "Gold has8recorded bidders and447833.03 award against499620.47 estimate. Neither price nor bidder count encodes ownership, a persons conviction, qualification declarations or officials knowledge. A dated ownership/eligibility-document link would be required.",
+      "predictor_restriction": "Judgment-derived ownership, criminal-history and knowledge assertions are retrospective evidence only; do not inject them into a predecision score.",
+      "gold_matches": [
+        {
+          "ocid": "ocds-uhzcmx-ob614-19-2077-5-2-1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case_group": "gjilan-PKR175-2021-viti",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/viti-2024-acquittal.pdf",
+        "sha256": "d0fba587392d96ac605de7bc0a0a85ae0d9408b42a568169f184ada05e915e7b",
+        "source_url": "https://www.gjyqesori-rks.org/wp-content/uploads/verdicts/GJ_PKR_2021-145097_SQ.pdf",
+        "observed_at": "2026-11-12T13:49:27.495197+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "status": "first_instance_acquittal",
+      "pronounced_date": "2024-03-28",
+      "written_date": "2024-05-27",
+      "header_date": "2024-06-25",
+      "finality_verified": false,
+      "binding": "mixed_composite_and_probable_candidates_ids_redacted",
+      "ocids": [],
+      "candidate_ocids": [
+        "ocds-uhzcmx-657-19-3100-5-2-1",
+        "ocds-uhzcmx-657-20-2096-5-1-1"
+      ],
+      "rationale": "All defendants acquitted under operative section and concluding reasoning. Printed procurement/internal identifiers are redacted; titles/year/buyer are consistent with candidates but do not independently establish exact links. Header, drafting and pronunciation dates differ and must remain distinct. The two activities and seven charge paragraphs belong to one case group, not independent fraud observations. Appeal permitted on page23.",
+      "mechanism": "Alleged false completion/payment, changed road scope, deficiencies and framework-procedure misuse. Court rejected criminal allegations after considering engineering/financial evidence and approvals.",
+      "archive_observability": "Tender totals/lot counts cannot show which road segments were built, certified or paid, whether substitutions were approved, or measured quantities. Candidate2019 totals are not a finding about alleged payment fraud.",
+      "predictor_restriction": "No training label or per-tender accuracy denominator until document identity is independently bound; acquittal does not supply a general clean label.",
+      "gold_matches": [
+        {
+          "ocid": "ocds-uhzcmx-657-19-3100-5-2-1",
+          "count": 1
+        },
+        {
+          "ocid": "ocds-uhzcmx-657-20-2096-5-1-1",
+          "count": 1
+        }
+      ],
+      "binding_update": "Independently inspected B52 pages3. Viti2020: samebuyer/title,840000estimate,21May2020initiation and3Sep2020signature strongly corroborate657-20-2096-5-1-1; this remains documented composite, not literal exact-ID. Viti2019 B52 gives19Jul2019 signatures while judgment repeatedly gives18Jul2019; preserve mismatch and probable-only status.",
+      "price_basis_caveat": "Viti2020 B52 shows7received and4responsive bids,22.66printed award price and840000estimate. Framework unit-price values must not be interpreted as total contract expenditure or suspicious cheapness.",
+      "additional_sources": [
+        {
+          "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/viti2019-b52.pdf",
+          "sha256": "dca9d26c3471a98f0ed04b414d5b741e83037447381e807786216955c7ff6220",
+          "pages_reviewed": [
+            3
+          ]
+        },
+        {
+          "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/viti2020-b52.pdf",
+          "sha256": "48369a999349229d332b7460f45759fe74e6dca571495a3a30568a79db5a9db2",
+          "pages_reviewed": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "case_group": "prishtina-PKR208-24-police-samples",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/prishtina-2024-sample.pdf",
+        "sha256": "7f6598e1e2f69536f52b89f417df577068f0ba6db3931bb4c1a4777d6f1888ca",
+        "source_url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2019-085768_SQ.pdf",
+        "observed_at": "2026-11-12T13:49:27.749819+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          10,
+          16,
+          17,
+          18
+        ]
+      },
+      "status": "first_instance_conviction_after_retrial",
+      "pronounced_date": "2025-09-12",
+      "written_date": "2025-10-28",
+      "finality_verified": false,
+      "binding": "exact_internal_to_public_id_bridge_in_official_B05",
+      "ocids": [
+        "ocds-uhzcmx-214-17-2601-1-1-1"
+      ],
+      "rationale": "Operative guilty finding references214/17/048/111. Official B05 page1 explicitly maps that internalID to214-17-2601-1-1-1. Page3 states appeal227/2024 of18Sep2024 annulled earlier21Jun2022 judgment; current2025 retrial judgment remains firstinstance with appeal rights. This is one case chain, not two convictions. Intended benefit506216.20 must not be called money paid: pages16-17 explain no realized damage was required and cancellation is discussed on page10.",
+      "mechanism": "Substitution of physical clothing samples and changes to technical evaluation to favor a supplier.",
+      "archive_observability": "Gold:8bidders,2lots,730800estimate,noawards. Physical sample custody, CCTV, witness testimony and altered evaluation worksheets are absent. B05 requires samples, but that requirement is not evidence of substitution. Later cancellation/noaward could support retrospective follow-up only.",
+      "predictor_restriction": "Do not encode sample substitution,8failed technical evaluations or intended benefit extracted from2025 judgment as2017 known predictors.",
+      "additional_sources": [
+        {
+          "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/police-b05.pdf",
+          "sha256": "5c65ef0221b48a1b23fbe8de86b1386fd40ab8f0eb983a04f49e08c6245363d6",
+          "source_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DocumentForDispositionFrm.aspx?id=e5fa0fba-0a22-4a34-8dba-5f06455db3c0&Extension=Pdf&fileName=B05 Njoftim per Kontrat.Pdf&DocumentIdMultiple=51185",
+          "pages_reviewed": [
+            1
+          ]
+        }
+      ],
+      "gold_matches": [
+        {
+          "ocid": "ocds-uhzcmx-214-17-2601-1-1-1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case_group": "supreme-Pml696-2024-mitrovica",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/supreme-2024-mitrovica.pdf",
+        "sha256": "593e42b450120f4930ef4d2b62782bf012db77f4fbda98bfc60b07185c2672d4",
+        "source_url": "https://supreme.gjyqesori-rks.org/wp-content/uploads/verdicts/SUP_PML_2021-222408_SQ.pdf",
+        "observed_at": "2026-11-12T13:49:27.953590+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "status": "convictions_annulled_remand_for_retrial",
+      "decision_date": "2024-12-05",
+      "header_date": "2024-12-17",
+      "finality_verified": false,
+      "binding": "unmatched_redacted_procurement_identity",
+      "ocids": [],
+      "rationale": "Supreme operative section annuls both PKR170/2023 dated7May2024 and appealPAKR505/2024 dated14Oct2024, remanding to firstinstance. Do not retain either lower judgment as a final fraud-positive label. Not an acquittal. Titles/operators redacted; no exact procurement identity verified. One procedural chain.",
+      "mechanism": "Disputed framework annex and funding reassignment; Supreme identifies deficient reasoning, scope-of-charge issues, missing procurement expertise and uncertain benefit/damage.",
+      "archive_observability": "Archive award totals cannot establish contract amendments, authorization chain, actual executed works or benefit. In particular220000contract allocation is not automatically criminal damage; Supreme explicitly disputes this.",
+      "predictor_restriction": "Exclude from confirmed-fraud benchmark; do not infer tender identity from vague road works/title or municipality.",
+      "gold_matches": []
+    },
+    {
+      "case_group": "prishtina-PKR223-22-termokos-training",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/termokos-training.pdf",
+        "sha256": "e8fce80e735f0987fed24f3ae01ac1deea69eea2e181d6c0a3c3d2085a325c68",
+        "source_url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2021-231923_SQ.pdf",
+        "observed_at": "2026-11-12T13:55:02.361750+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "status": "first_instance_conviction_guilty_plea",
+      "pronounced_date": "2023-05-08",
+      "written_date": "2023-05-22",
+      "finality_verified": false,
+      "binding": "corroborated_composite_not_literal_exact_id",
+      "ocids": [],
+      "candidate_ocids": [
+        "ocds-uhzcmx-np termoskos.sha-20-7632-5-1-1"
+      ],
+      "rationale": "Court accepts guilty plea for submitting fabricated training agreement andQAP reports with12Mar2021 OSHP appeal. PrintedNP TER-02-7632-5.1.1 differs from B05 publicNP Termoskos.sha-20-7632-5-1-1 and internalTER-020-045-5.1.1. Samebuyer,title,7632suffix and16Nov2020 initiation corroborate a composite link but do not make it literal exact. Appeal rights remain on page4; finality not established.",
+      "mechanism": "Falsified training qualifications in an appeal following bidder elimination.",
+      "archive_observability": "Aggregate bids/prices do not encode agreement authenticity, signatories, QAP issuer records or report alterations. Needed evidence is original qualification material with issuer verification, not an unusual price.",
+      "predictor_restriction": "Judgment is outcome evidence; forged-document detail was not shown available to model before authority/OSHP evaluation. Keep composite-match sensitivity separate from exact-ID benchmark.",
+      "additional_sources": [
+        {
+          "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/termokos-b05.pdf",
+          "sha256": "2ba8e5e127db2e917657e858c66e43bc3af1e1babc0493814151305df9b2af2c",
+          "pages_reviewed": [
+            1,
+            2
+          ]
+        }
+      ],
+      "gold_matches": [
+        {
+          "ocid": "ocds-uhzcmx-np termoskos.sha-20-7632-5-1-1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case_group": "lipjan-P299-2021-forged-employment",
+      "source": {
+        "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/court-source-expansion/lipjan-attempt.pdf",
+        "sha256": "e836bf9fcbe1ae8b423f96d08018240601475eb0d3a32f04f59d668ffc6fa95a",
+        "source_url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_LI_C_299_2021_SQ.pdf",
+        "observed_at": "2026-11-12T13:57:23.401122+00:00",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "status": "first_instance_conviction_attempted_fraud_forgery_and_nonreporting",
+      "decision_date": "2023-02-02",
+      "finality_verified": false,
+      "binding": "literal_exact_public_procurement_id_in_case_evidence",
+      "ocids": [
+        "ocds-uhzcmx-613-18-7113-5-2-1"
+      ],
+      "rationale": "Operative guilty finding concerns bidder representative attempted fraud/forgery of engineer employment and official failure to report. Page3 gives exact613-18-7113-5-2-1; page1 internal613018079521. Earlier favorable selection of the accused bidder was annulled after a competitor complained; reasoning says Sinjali subsequently won. The supplier eventually shown as winner must not inherit the accused bidders conduct. Court permits appeal; finality not established. Two defendants/three offenses are one procedural case family. Document header givesP.nr.299/2021 while final signature block givesP.nr.203/22; retain source-file identity and this discrepancy rather than silently choosing a case number.",
+      "mechanism": "Fabricated engineer employment contract/signature; procurement official knew through engineer communication but did not report.",
+      "archive_observability": "Compiled award winner/price does not identify which prior bidder supplied a forged contract. Need bid-version and award-reversal history, original staff qualification documents and issuer/engineer verification. Court-derived authenticity and knowledge cannot be inferred from raw bidcount.",
+      "predictor_restriction": "Treat as retrospective attempted-misconduct case, not a completed corrupt award or guaranteed predecision detectable fraud. Do not attach forged-document label to final awarded supplier.",
+      "gold_matches": [
+        {
+          "ocid": "ocds-uhzcmx-613-18-7113-5-2-1",
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

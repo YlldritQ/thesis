@@ -1,0 +1,27 @@
+{
+  "stage": "explore",
+  "A_truncation": {
+    "2021-07-01": {
+      "tenders_checked": 9692,
+      "cases_removed": 2256,
+      "columns_with_differences": {}
+    },
+    "2022-10-15": {
+      "tenders_checked": 22969,
+      "cases_removed": 1339,
+      "columns_with_differences": {}
+    },
+    "2023-03-01": {
+      "tenders_checked": 26695,
+      "cases_removed": 955,
+      "columns_with_differences": {}
+    }
+  },
+  "B_own_exclusion": {
+    "tenders_tested": 14,
+    "with_own_case_dated_before_start": 8,
+    "all_such_tenders_in_archive": 24,
+    "failures": {}
+  },
+  "C_stage": {}
+}

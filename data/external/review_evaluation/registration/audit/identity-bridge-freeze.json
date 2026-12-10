@@ -1,0 +1,46 @@
+{
+  "frozen_at": "2026-11-12T14:42:26.539443+00:00",
+  "bridge_count": 7,
+  "source_sample_count": 8,
+  "sample_selection": "Before models fitted, unique suffix +exactnormalizedtitle/buyer +notalreadyexactmatched, sortedcase_numberfirst8 frompartialcapture; not model oroutcomerankbased. Remainingcandidateinventorywillusefullcensus.",
+  "independent_human_review": false,
+  "visual_pages_checked": [
+    {
+      "case_number": "1001/25",
+      "page": 1,
+      "source_sha256": "eb0b26c610bf390c824e683fb0dc290a316c34141d2408a8e3f058bd8b69d6cd"
+    },
+    {
+      "case_number": "1043/25",
+      "page": 1,
+      "source_sha256": "98dcffd7c5489c09ac5721dddbe772f60e06f9fc3e9d065849d8f2f3e0c0f44b"
+    },
+    {
+      "case_number": "1080/25",
+      "page": 1,
+      "source_sha256": "8f6fb7b16fa954fdad5975b433437c8cdc520498326bdd188940468597810cc5"
+    },
+    {
+      "case_number": "1127/25",
+      "page": 1,
+      "source_sha256": "8adc957363a4fbaebe9d7c039c7f7a4c91e8a4bb5b48811ff05076918e84afa2"
+    },
+    {
+      "case_number": "1140/25",
+      "page": 1,
+      "source_sha256": "7cb3f7c76fd49bedf5ea0fb33781db27cd93b5c5b2f66d067a19581d64687568"
+    },
+    {
+      "case_number": "1145/25",
+      "page": 1,
+      "source_sha256": "186d3d2415a89207aeda6115d39ccd724afad3524990efe3936c1fd56bad81a6"
+    },
+    {
+      "case_number": "1245/25",
+      "page": 1,
+      "source_sha256": "cfccb480570c208db1c8cdbc28e96ab8ff7b9108e4e5ab948e6429ce71874a62"
+    }
+  ],
+  "sha256": "7d174dad3e955509e0422f95eec95f61a02283467d30a858535fb7c47d93efa5",
+  "models_or_ranks_opened": false
+}

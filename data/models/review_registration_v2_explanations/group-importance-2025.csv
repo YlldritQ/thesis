@@ -1,0 +1,10 @@
+group,label_sq,features,mean_abs_contribution,share
+tender,"Tenderi: vlera, procedura dhe afati",13,0.8351693285069011,0.30668372421942314
+bidder_complaints,Ankesat e mëparshme të ofertuesve,13,0.3308003111550373,0.12147365562303754
+category,Historiku i kategorisë dhe i procedurës,4,0.3303912014871214,0.12132342587646039
+similar,Tenderë të ngjashëm të mëparshëm,8,0.30528777140173263,0.11210515939266515
+title,Fjalët e titullit,1,0.23865237657353647,0.08763588070485948
+competition,Numri i ofertuesve,4,0.19811706732760961,0.07275085179203807
+buyer,Autoriteti kontraktues dhe historiku i tij,8,0.17907711408046542,0.06575916331464011
+bidder_markets,Tregjet ku veprojnë ofertuesit,3,0.16043526243565717,0.05891366229630557
+bidder_experience,Përvoja e ofertuesve,8,0.14529633960550442,0.053354476780570564
