@@ -1,0 +1,38 @@
+{
+  "frozen_at": "2026-11-12T14:46:14.989440+00:00",
+  "scope": "Identity-only decisions before model fitting; no ranks or model predictions read",
+  "registry_cases": 9533,
+  "strict_exact_matched_cases": 7535,
+  "strict_unmatched_cases": 1998,
+  "verified_PDF_bridges": 7,
+  "candidate_pairs_not_labels": 245,
+  "unique_strong_unresolved_ocids": 16,
+  "strong_unresolved_cases": 22,
+  "rule": "A candidate requires matching entire numeric year/sequence/category/procedure suffix; strong unresolved additionally requires a unique archive suffix, exactly normalized title and buyer. No positive label from this rule. Seven explicit primary-PDF bridges are separately verified. Known exact/bridge positives are not madeunknown by additional aliases.",
+  "candidate_pair_years": {
+    "2017": 12,
+    "2018": 27,
+    "2019": 33,
+    "2020": 32,
+    "2021": 1,
+    "2022": 13,
+    "2023": 28,
+    "2024": 9,
+    "2025": 53
+  },
+  "strong_unresolved_years": {
+    "2020": 5,
+    "2022": 1,
+    "2023": 2,
+    "2024": 1,
+    "2025": 7
+  },
+  "sha256": {
+    "unmatched-candidates-NOT-LABELS.csv": "84edca3eee928c1d46e0d9c99703cf5f4246a228aa36eae0b5a23b0987b61d4c",
+    "unresolved-identity-candidates.csv": "c7710c138a519556350be61fd5ab5df1b3a7c66a555cb9ef1077fb8e65461a08",
+    "verified-identity-bridges.csv": "7d174dad3e955509e0422f95eec95f61a02283467d30a858535fb7c47d93efa5",
+    "uncertain-identities.csv": "0f7d70ee7b89843ea3d7473ff014aabdf5f10746f8000cd9d68d85bc88b73e24"
+  },
+  "registry_manifest_sha256": "52b4e878be781646c3cf240c4c2fac1b7b51aa1cf66434b8cf1d525b204e48d5",
+  "limitation": "Some remaining unmatched IDs may be typos or aliases that do not satisfy these conservative rules; unmatched does not by itself prove missing procurement coverage."
+}

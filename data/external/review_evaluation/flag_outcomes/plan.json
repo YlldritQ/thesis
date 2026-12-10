@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "written_at": "2026-11-30T22:15:57+00:00",
+  "written_when": "before any complaint decision of the sample was downloaded or read",
+  "question": "Among tenders with a complaint to the Procurement Review Body, do the complaints of tenders with a red flag succeed more often than those of comparable tenders without one?",
+  "why": "The adjudicated studies of 2025 and 2026 held too few flagged tenders to test the red flags, and the late award followed the complaint rather than warned of it.",
+  "groups": {
+    "flagged": "every complained tender with a red flag other than late_award",
+    "control_general": "random complained tenders without a red flag, matched by year and value band (under 10k, 10k-100k, 100k-1m, 1m plus, unknown)",
+    "control_bid": "random complained tenders compared in the bid comparison but not listed as much more expensive, matched by year to the listed ones"
+  },
+  "selection_flags": [
+    "expensive_bid_won",
+    "short_period",
+    "far_above_estimate",
+    "no_public_call",
+    "one_bidder_at_estimate",
+    "split_below_threshold",
+    "identical_bids",
+    "buyer_concentration"
+  ],
+  "seed": 20261201,
+  "counts": {
+    "complained_tenders_in_coverage": 3806,
+    "flagged": 257,
+    "flagged_by_flag": {
+      "expensive_bid_won": 133,
+      "short_period": 0,
+      "far_above_estimate": 11,
+      "no_public_call": 21,
+      "one_bidder_at_estimate": 54,
+      "split_below_threshold": 1,
+      "identical_bids": 35,
+      "buyer_concentration": 9
+    },
+    "unflagged_pool": 3549,
+    "control_general": 256,
+    "listed_much_more_expensive": 133,
+    "compared_not_listed_pool": 448,
+    "control_bid": 133,
+    "sample_tenders": 611
+  },
+  "source": "OSHP public register, search by exact procurement number; every decision PDF linked under 'Vendimet e PSH-së', kept as exact bytes with its hash",
+  "outcomes": {
+    "successful": "the Review Panel approved the complaint fully or in part, or the procedure ended by agreement after the review expert recommended approving it",
+    "panel_order": "the Review Panel approved the complaint fully or in part",
+    "not_successful": "rejected as unfounded, dismissed on procedural grounds, withdrawn, or ended by agreement without such a recommendation",
+    "unresolved": "no decision linked, still in process, or no decision could be read; counted and left out of the shares",
+    "unit": "a tender is successful when any of its complaints is"
+  },
+  "reading": "Decisions are classified automatically from their operative part (procurement_review.oshp_decisions); every decision the rules cannot read is read by a person or an assistant, and a random sample of the automatic readings is checked independently before the shares are computed.",
+  "analysis": {
+    "primary": "share successful among flagged vs control_general, with 95% Wilson intervals and Fisher's exact test",
+    "secondary": [
+      "the same for panel_order",
+      "expensive_bid_won vs control_bid",
+      "each selection flag vs control_general, descriptive only",
+      "whether the decision came before or after the award in the archive"
+    ]
+  },
+  "interpretation": "A successful complaint shows that the procedure had a defect a bidder could prove, not that a rule was broken on purpose. Complaints cannot reach tenders without a losing bidder, so the check says nothing about the flags' value where no complaint was made.",
+  "inputs_sha256": {
+    "gold": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "overview": "1638567cb9b09809c76ee0837dc14e578c24d54c96f2233754a0da88924f8db0",
+    "labels": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+    "bid_cases": "b8cb3208a9c078a2b89e8edaa7434d49e2046470c0ce542dac2ab194b2de50f9",
+    "sample": "6967b4f84e9fc1bf1573dd5a798883fb16625607b9f5b9c71772015bfbe68f75",
+    "script": "5128eba05f9a07c0b1a986ca6e06a32a1440bde8f207785b7bdb33b42b715ffc"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "/Users/ylldrit/Desktop/thesis/data/gold/tender_summary.parquet": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "/Users/ylldrit/Desktop/thesis/data/silver/awards.parquet": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/development-outcomes.csv": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/eligible-2025.csv": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_labels/feature-decisions.csv": "6e5b1b9be9bb4bc0fd7ab8ffe74a49ace2c9e163a817bbe4bcf13d76f08ef921",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_labels/auxiliary-decisions.csv": "321db573f968d0363ab09ca902954613038ab154a8123bc84dd0919933a058e7"
+  },
+  "feature_sha256": "ab29bee52234b675c6e3c732d9484a412213401b9f4db17368006e2335a81c2b",
+  "script_sha256": "ea77c189568400e2da4f0d20e379ec02a523bc2b6361d90fc022e869be70c053",
+  "coverage": [
+    {
+      "year": 2017,
+      "queries": 61,
+      "reference": 0,
+      "semantic_support": 0,
+      "sufficient_support": 0
+    },
+    {
+      "year": 2018,
+      "queries": 127,
+      "reference": 1407,
+      "semantic_support": 68,
+      "sufficient_support": 121
+    },
+    {
+      "year": 2019,
+      "queries": 220,
+      "reference": 4868,
+      "semantic_support": 146,
+      "sufficient_support": 213
+    },
+    {
+      "year": 2020,
+      "queries": 477,
+      "reference": 9139,
+      "semantic_support": 350,
+      "sufficient_support": 473
+    },
+    {
+      "year": 2024,
+      "queries": 95,
+      "reference": 23290,
+      "semantic_support": 68,
+      "sufficient_support": 94
+    },
+    {
+      "year": 2025,
+      "queries": 8801,
+      "reference": 26250,
+      "semantic_support": 7808,
+      "sufficient_support": 8801
+    },
+    {
+      "year": 2026,
+      "queries": 575,
+      "reference": 24730,
+      "semantic_support": 495,
+      "sufficient_support": 575
+    }
+  ],
+  "archive_latest_observed_event": "2026-03-06 00:42:08.503000+00:00",
+  "market_features": [
+    "market_peer_n",
+    "market_title_based",
+    "market_mean_similarity",
+    "market_bid_observed_n",
+    "market_single_bid_rate",
+    "market_median_log_bidders",
+    "market_current_bid_percentile",
+    "market_single_bid_unusual",
+    "market_open_days_percentile",
+    "market_value_percentile",
+    "market_price_ratio_percentile",
+    "market_award_delay_percentile",
+    "market_unique_suppliers",
+    "market_hhi",
+    "market_current_supplier_share",
+    "minimum_archive_elapsed_log_days",
+    "unawarded_elapsed_log_days"
+  ],
+  "rows": 10356,
+  "auxiliary_n": 885,
+  "note": "Market competition means recorded tenderer counts, not verified responsive bids. References exclude same-year/future-year tenders and late/unknown awards. Archive age is only a lower bound, no snapshot timestamp is invented."
+}

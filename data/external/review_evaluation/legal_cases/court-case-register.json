@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-12T14:02:27.285530+00:00",
+  "purpose": "Primary-source court evidence expansion, kept separate from model development and frozen confirmation.",
+  "method": "Targeted primary-source discovery, not exhaustive population census. Retrieved PDFs archived with hashes; notice IDs verified through public portal. New case families grouped to prevent duplicated observations.",
+  "publication_date_policy": "Document decision/written/header dates are distinct from online publication; publication dates unknown unless specifically verified. observed_at is retrieval time only.",
+  "cases": [
+    {
+      "case_family_id": "police_clothing_sample_substitution_2017",
+      "court_case_id": "2019:085768",
+      "decision_references": [
+        "PKR.nr.208/24",
+        "PAKR.nr.227/2024 (prior remand, recited by current judgment)"
+      ],
+      "decision_date": "2025-09-12",
+      "written_date": "2025-10-28",
+      "legal_stage": "first_instance_retrial",
+      "outcome": "conviction",
+      "finality": "unverified",
+      "allegation_vs_finding": "Finding in operative first-instance judgment; prior conviction was annulled. Current appeal status not found.",
+      "tenders": [
+        {
+          "tender_id": "214-17-2601-1-1-1",
+          "matched_ocid": "ocds-uhzcmx-214-17-2601-1-1-1",
+          "match_strength": "exact_internal_to_public_id",
+          "match_basis": "Judgment p 1 internal 214/17/048/111 equals B 05 p 1 internal number next to public 214-17-2601-1-1-1; title and police buyer agree.",
+          "match_uncertainty": null
+        }
+      ],
+      "mechanism": "Official substituted physical clothing samples and altered assessment content to favor a bidder after eight bidders had not met requirements. This is an official misconduct finding, not a conviction of every bidder or final supplier.",
+      "finding_scope": "Conduct of the convicted procurement official in this procedure. The judgment mentions a potential 506216.20 EUR award; this is not established payment or loss.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "The misconduct occurred during evaluation on 08 Aug 2017. Surveillance and physical samples are not in OCDS; no predecision public capture of those facts was found. The 2025 judgment cannot be a 2017 prediction input.",
+      "data_required_to_reveal_mechanism": [
+        "Versioned evaluation sheets and reasons",
+        "Chain of custody of physical samples",
+        "Surveillance or investigator evidence; not normally public procurement metadata"
+      ],
+      "events": [
+        {
+          "date": "2019-03-28",
+          "status": "indictment",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2024-09-18",
+          "status": "prior_judgment_annulled_and_remanded",
+          "reference": "PAKR.nr.227/2024",
+          "source_pages": [
+            3
+          ]
+        },
+        {
+          "date": "2025-09-12",
+          "status": "first_instance_retrial_conviction",
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2019-085768_SQ.pdf",
+          "sha256": "7f6598e1e2f69536f52b89f417df577068f0ba6db3931bb4c1a4777d6f1888ca",
+          "observed_at": "2026-11-12T13:49:27.749819+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            3,
+            17,
+            18
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 1,
+              "text": "ËSHTË FAJTOR"
+            },
+            {
+              "page": 2,
+              "text": "ndërron mostrat e Rrobave Elegante"
+            }
+          ],
+          "artifact": "prishtina-2024-sample.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=51185",
+          "sha256": "5c65ef0221b48a1b23fbe8de86b1386fd40ab8f0eb983a04f49e08c6245363d6",
+          "observed_at": "2026-11-12T13:51:49+00:00",
+          "published_at": "19.06.2017",
+          "pages_1_based": [
+            1,
+            2,
+            3
+          ],
+          "artifact": "police-b05.pdf"
+        }
+      ],
+      "limitations": [
+        "Local filename says 2024 but retrieved document is 2025; use document contents.",
+        "No final appeal certificate found.",
+        "The canceled original and later retender must remain separate."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    },
+    {
+      "case_family_id": "termokos_training_document_forgery_2021",
+      "court_case_id": "2021:231923",
+      "decision_references": [
+        "PKR.nr.223/22"
+      ],
+      "decision_date": "2023-05-08",
+      "written_date": "2023-05-22",
+      "legal_stage": "first_instance_guilty_plea",
+      "outcome": "conviction",
+      "finality": "unverified",
+      "allegation_vs_finding": "Guilty plea accepted; operative first-instance conviction. Finality not verified.",
+      "tenders": [
+        {
+          "tender_id": "NP Termoskos.sha-20-7632-5-1-1",
+          "matched_ocid": "ocds-uhzcmx-np termoskos.sha-20-7632-5-1-1",
+          "match_strength": "documented_unique_composite",
+          "match_basis": "Judgment p 1 and B 05 agree on unique project, buyer,16 Nov 2020 publication, and suffix 7632-5-1-1.",
+          "match_uncertainty": "Judgment prints abbreviated NP TER-02-7632-5.1.1 rather than exact public ID; preserve typo/abbreviation, not literal ID match."
+        }
+      ],
+      "mechanism": "Authorized bidder representative submitted a forged training agreement and two professional-training assessment reports in an OSHP appeal against disqualification.",
+      "finding_scope": "Forgery submitted by one bidder during an appeal, not proof that the final winner was fraudulent or that all later Termokos contracts are implicated.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "Documents were used 12 Mar 2021 after initial disqualification. Their falsity requires issuer verification. We have no contemporaneously captured complete bid/appeal documents proving public availability before an award.2023 judgment is outcome evidence only.",
+      "data_required_to_reveal_mechanism": [
+        "Original bid/appeal attachments",
+        "Issuer confirmation of training agreement and assessment reports",
+        "Versioned disqualification and appeal decisions"
+      ],
+      "events": [
+        {
+          "date": "2021-03-12",
+          "status": "forged_documents_submitted_in_appeal",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2022-04-27",
+          "status": "indictment",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2023-05-08",
+          "status": "first_instance_conviction",
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2021-231923_SQ.pdf",
+          "sha256": "e8fce80e735f0987fed24f3ae01ac1deea69eea2e181d6c0a3c3d2085a325c68",
+          "observed_at": "2026-11-12T13:55:02.361750+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 1,
+              "text": "ËSHTË FAJTOR"
+            },
+            {
+              "page": 1,
+              "text": "dokument të falsifikuar me përmbajtje të rreme"
+            }
+          ],
+          "artifact": "termokos-training.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=1180404",
+          "sha256": "2ba8e5e127db2e917657e858c66e43bc3af1e1babc0493814151305df9b2af2c",
+          "observed_at": "2026-11-12T13:56:07+00:00",
+          "published_at": "16.11.2020",
+          "pages_1_based": [
+            1,
+            2
+          ],
+          "artifact": "termokos-b05.pdf"
+        }
+      ],
+      "limitations": [
+        "Unique composite match independently audited, not exact literal ID match.",
+        "No appellate outcome found.",
+        "No label transfer to 2024 or 2025 related construction tenders."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    },
+    {
+      "case_family_id": "lipjan_road_signage_attempted_fraud_2018",
+      "court_case_id": null,
+      "decision_references": [
+        "P.nr.299/2021 (header)",
+        "P.nr.203/22 (signature)"
+      ],
+      "decision_date": "2023-02-02",
+      "written_date": null,
+      "legal_stage": "first_instance",
+      "outcome": "conviction_attempted_fraud_and_forgery",
+      "finality": "unverified",
+      "allegation_vs_finding": "Operative conviction for attempted fraud/forgery by bidder representative and failure to report by procurement director. Court says fraud remained an attempt.",
+      "tenders": [
+        {
+          "tender_id": "613-18-7113-5-2-1",
+          "matched_ocid": null,
+          "match_strength": "exact_judgment_id_absent_local_corpus",
+          "match_basis": "Full public tender ID printed on judgment p 3; internal 613018079521 onp 1. Exact ID absent from current Gold and raw JSONL.",
+          "match_uncertainty": "No independently retrieved procurement notice yet. Do not substitute similar titles from 2017/2022/2024/2025."
+        }
+      ],
+      "mechanism": "Forged engineer employment signature initially supported bidder selection. A rival complaint caused cancellation/re-evaluation and award to the second bidder; director knew of forgery but did not report.",
+      "finding_scope": "Attempt by the initially selected bidder and director failure to report. Final winning bidder is explicitly a different firm and must not inherit the fraud label.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "Forged application 23 Oct 2018; initial selection 30 Oct 2018; issuer/person denial and complaint inNov 2018 before corrected final award. Their public availability at those times is unverified.",
+      "data_required_to_reveal_mechanism": [
+        "Initial and corrected award records",
+        "Engineer employment validation",
+        "Original disqualification/reconsideration reasons and complaint"
+      ],
+      "events": [
+        {
+          "date": "2018-10-23",
+          "status": "forged_document_used_in_bid",
+          "source_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "date": "2018-11-17",
+          "status": "reconsideration_and_reevaluation_recited",
+          "source_pages": [
+            3
+          ]
+        },
+        {
+          "date": "2022-04-29",
+          "status": "indictment",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2023-02-02",
+          "status": "first_instance_conviction_attempt",
+          "source_pages": [
+            1,
+            2,
+            7
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_LI_C_299_2021_SQ.pdf",
+          "sha256": "e836bf9fcbe1ae8b423f96d08018240601475eb0d3a32f04f59d668ffc6fa95a",
+          "observed_at": "2026-11-12T13:57:23.401122+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            3,
+            5,
+            7
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 1,
+              "text": "JANË FAJTOR"
+            },
+            {
+              "page": 7,
+              "text": "vepra ka mbetur në tentativë"
+            }
+          ],
+          "artifact": "lipjan-attempt.pdf"
+        }
+      ],
+      "limitations": [
+        "Corpus coverage gap, not a model false negative.",
+        "Header/signature case-number discrepancy preserved.",
+        "No appeal/finality verification."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    },
+    {
+      "case_family_id": "obiliq_roads_official_acquittal_2019",
+      "court_case_id": "2021:284818",
+      "decision_references": [
+        "PKR.nr.166/22"
+      ],
+      "decision_date": "2024-04-24",
+      "written_date": "2024-06-11",
+      "legal_stage": "first_instance",
+      "outcome": "acquittal",
+      "finality": "unverified",
+      "allegation_vs_finding": "Allegation of improper contract signing with a consortium involving a previously convicted owner; official acquitted. Allegation is not a court finding of this official or tender fraud.",
+      "tenders": [
+        {
+          "tender_id": "OB614-19-2077-5-2-1",
+          "matched_ocid": "ocds-uhzcmx-ob614-19-2077-5-2-1",
+          "match_strength": "exact_judgment_id",
+          "match_basis": "Full tender ID and title printed on judgment p 1; exact local record exists.",
+          "match_uncertainty": null
+        }
+      ],
+      "mechanism": "Alleged supplier eligibility failure involving prior conviction; criminal responsibility of signing official was not proved.",
+      "finding_scope": "Acquittal of one accused official; not a blanket clean-tender label or exoneration of every participant on every issue.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "Earlier conviction dated 19 May 2017/upheld 19 Apr 2018 is recited. No verified preaward public availability/identity linkage was recovered.2019 contract signing and 2024 judgment differ in time.",
+      "data_required_to_reveal_mechanism": [
+        "Legally effective eligibility/exclusion records with person/operator identity",
+        "Eligibility declarations and contract signature records",
+        "Assessment of applicable exclusion dates and legal responsibility"
+      ],
+      "events": [
+        {
+          "date": "2019-05-24",
+          "status": "contract_signing_recited",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2022-03-30",
+          "status": "indictment",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2024-04-24",
+          "status": "first_instance_acquittal",
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://prishtine.gjyqesori-rks.org/wp-content/uploads/verdicts/PR_PKR_2022-062192_SQ.pdf",
+          "sha256": "e633bc220617b19227aa09a16be458b94e080e972d14d764db11abc33375c9ee",
+          "observed_at": "2026-11-12T13:50:52.998022+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            10,
+            11,
+            12
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 1,
+              "text": "LIROHET NGA AKUZA"
+            }
+          ],
+          "artifact": "obiliq-2024-retry.pdf"
+        }
+      ],
+      "limitations": [
+        "Context only, never a clean negative or fraud positive.",
+        "Prior supplier-owner conviction must not be transferred to all consortium contracts.",
+        "Filename 2022-062192 is not the case-header ID 2021:284818."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    },
+    {
+      "case_family_id": "viti_roads_officials_acquittal_2019_2020",
+      "court_case_id": "2021:145097",
+      "decision_references": [
+        "PKR.nr.175/2021"
+      ],
+      "decision_date": "2024-03-28",
+      "written_date": "2024-05-27",
+      "document_header_date": "2024-06-25",
+      "legal_stage": "first_instance",
+      "outcome": "acquittal",
+      "finality": "unverified",
+      "allegation_vs_finding": "Five officials acquitted of charges concerning 2019 road implementation and 2020 framework procedure. Quoted allegations are not proven fraud.",
+      "tenders": [
+        {
+          "tender_id": "657-20-2096-5-1-1",
+          "matched_ocid": "ocds-uhzcmx-657-20-2096-5-1-1",
+          "match_strength": "documented_unique_composite",
+          "match_basis": "Judgment p 4/p 21 title,buyer,21 May 2020 initiation,03 Sep 2020 signature,840000 EUR and 36-month framework agree with B 05/B 52.",
+          "match_uncertainty": "Judgment redacts IDs and operator identity; composite binding only."
+        },
+        {
+          "tender_id": "657-19-3100-5-2-1",
+          "matched_ocid": null,
+          "match_strength": "probable_candidate_conflicting_date",
+          "match_basis": "Unique local 2019 exact project title/two lots match B 05/B 52.",
+          "match_uncertainty": "Judgment repeatedly says 18 Jul 2019 contract, B 52 says 19 Jul 2019; candidate_ocid retained separately, not asserted exact match."
+        }
+      ],
+      "candidate_ocids": [
+        "ocds-uhzcmx-657-19-3100-5-2-1"
+      ],
+      "mechanism": "Alleged inaccurate measurements/payment and acceptance reports, modified road scope, and improper framework procurement. Acquittal followed assessment of expert/contract evidence.",
+      "finding_scope": "Acquittal of officials for these charges. No clean-tender label and no fraud label for final suppliers.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "Implementation measurements occur after award. Public notice captures now establish terms, not contemporaneous proof of criminal conduct.",
+      "data_required_to_reveal_mechanism": [
+        "As-built road measurements and contract quantities",
+        "Certified payment and acceptance reports",
+        "Approved change orders",
+        "Framework unit-price basis and call-off quantities"
+      ],
+      "events": [
+        {
+          "date": "2021-10-27",
+          "status": "indictment",
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "date": "2024-03-28",
+          "status": "first_instance_acquittal",
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://www.gjyqesori-rks.org/wp-content/uploads/verdicts/GJ_PKR_2021-145097_SQ.pdf",
+          "sha256": "d0fba587392d96ac605de7bc0a0a85ae0d9408b42a568169f184ada05e915e7b",
+          "observed_at": "2026-11-12T13:49:27.495197+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            3,
+            4,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 2,
+              "text": "LIROHEN NGA AKUZA"
+            }
+          ],
+          "artifact": "viti-2024-acquittal.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=873985",
+          "sha256": "d28ced536aa1b767d0f8580815466b4a2b4158944a5e822c6ff892bf059a7645",
+          "observed_at": "2026-11-12T13:56:13+00:00",
+          "published_at": "22.05.2020",
+          "pages_1_based": [
+            1
+          ],
+          "artifact": "viti2020-b05.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=1050624",
+          "sha256": "48369a999349229d332b7460f45759fe74e6dca571495a3a30568a79db5a9db2",
+          "observed_at": "2026-11-12T13:57:02+00:00",
+          "published_at": "08.09.2020",
+          "pages_1_based": [
+            1,
+            2,
+            3
+          ],
+          "artifact": "viti2020-b52.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=451186",
+          "sha256": "79362d52458100a508bb01d0a7ac4af0a033d81f5501d31a9a28ca2edb7afba8",
+          "observed_at": "2026-11-12T13:56:11+00:00",
+          "published_at": "15.05.2019",
+          "pages_1_based": [
+            1
+          ],
+          "artifact": "viti2019-b05.pdf"
+        },
+        {
+          "source_type": "primary_procurement_notice",
+          "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=568034",
+          "sha256": "dca9d26c3471a98f0ed04b414d5b741e83037447381e807786216955c7ff6220",
+          "observed_at": "2026-11-12T13:57:01+00:00",
+          "published_at": "23.07.2019",
+          "pages_1_based": [
+            1,
+            3,
+            4
+          ],
+          "artifact": "viti2019-b52.pdf"
+        }
+      ],
+      "limitations": [
+        "Keep 2019 probable linkage outside confirmed comparison.",
+        "Three dates on judgment preserved, not silently reconciled.",
+        "2020 B52 prints22.66EUR as contract value and840000EUR as framework estimate. The notice does not establish comparable unit/total quantity and tax basis; their ratio is not evidence of expenditure, underspending or fraud."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    },
+    {
+      "case_family_id": "mitrovica_framework_annex_remand",
+      "court_case_id": "2021:222408",
+      "decision_references": [
+        "Pml.nr.696/2024",
+        "PKR.nr.170/2023",
+        "PAKR.nr.505/2024"
+      ],
+      "decision_date": "2024-12-05",
+      "written_date": "2024-12-17",
+      "legal_stage": "supreme_court_legality_review",
+      "outcome": "convictions_annulled_remanded",
+      "finality": "underlying_guilt_unresolved_after_remand",
+      "allegation_vs_finding": "Supreme Court annulled first-instance conviction and appellate affirmance. Underlying misconduct remains unresolved in this retrieved event.",
+      "tenders": [],
+      "mechanism": "Alleged inappropriate annex/framework funding for road works; Supreme Court identified inadequate reasoning and need for procurement expertise.",
+      "finding_scope": "Procedural/legal reversal, not an acquittal and not an upheld fraud conviction.",
+      "source_facts_available_before_procurement_decision": "unknown",
+      "source_facts_timing_notes": "Tender names/IDs redacted. Cannot match to scored population or assert predecision availability.",
+      "data_required_to_reveal_mechanism": [
+        "Identified tender and annex agreements",
+        "Funding approvals and actual work records",
+        "Expert analysis distinguishing irregularity, intent and proven loss"
+      ],
+      "events": [
+        {
+          "date": "2024-05-07",
+          "status": "first_instance_conviction_later_annulled",
+          "source_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "date": "2024-10-14",
+          "status": "appellate_affirmance_later_annulled",
+          "source_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "date": "2024-12-05",
+          "status": "supreme_annulment_remand",
+          "source_pages": [
+            1,
+            6
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_type": "primary_court_judgment",
+          "url": "https://supreme.gjyqesori-rks.org/wp-content/uploads/verdicts/SUP_PML_2021-222408_SQ.pdf",
+          "sha256": "593e42b450120f4930ef4d2b62782bf012db77f4fbda98bfc60b07185c2672d4",
+          "observed_at": "2026-11-12T13:49:27.953590+00:00",
+          "published_at": null,
+          "publication_date_verified": false,
+          "pages_1_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "short_operative_quotes": [
+            {
+              "page": 1,
+              "text": "çështja i kthehet gjykatës së shkallës së parë në rigjykim"
+            }
+          ],
+          "artifact": "supreme-2024-mitrovica.pdf"
+        }
+      ],
+      "limitations": [
+        "Unmatched because identifying procurement details are redacted.",
+        "Three judicial events are one family, not three independent labels.",
+        "No later retrial outcome located."
+      ],
+      "permitted_use": "External retrospective stress test/context only; no case-specific feature tuning or training on this newly found register.",
+      "label_policy": "Court event/actor scope only. Conviction finality separate; acquittal/remand not clean negative; absent public case not clean negative.",
+      "independent_audit": "independent-audit/court-audit.json"
+    }
+  ],
+  "counts": {
+    "families": 6,
+    "new_first_instance_conviction_families": 3,
+    "new_conviction_families_matched_to_current_gold": 2,
+    "new_conviction_families_with_exact_judgment_id_missing_current_corpus": 1,
+    "acquittal_families_context_only": 2,
+    "remand_families_context_only": 1,
+    "proven_final_appeal_conviction_families_added": 0
+  }
+}

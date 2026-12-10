@@ -1,0 +1,290 @@
+{
+  "design": {
+    "pilot": "bid-price",
+    "written_at": "2026-11-13T01:05:22.772150+00:00",
+    "written_before": "any pilot Bid response was captured (one earlier probe of a 2025 tender outside the sample showed the response layout)",
+    "under_protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+    "question": "Do bid prices at opening separate complained-about tenders from tenders the promoted model scores the same? If not, collecting them for all tenders is not worth the crawl.",
+    "population": "Covered tenders of exploration folds 2022 and 2023 with an out-of-fold score of run r3_base (the promoted configuration) and at least one recorded tenderer. Labels of 2024+ masked.",
+    "sample": "Every positive below its fold's 80%-recall score cutoff (hard zone) plus 120 random positives above it, each paired with the unused negative of the same fold and bidder class (1, 2, 3+) whose score is closest. Seed 20261113. 356 pairs.",
+    "capture": "Official Bid?tenderNumber= endpoint, one request at a time, random pair order, labels not read by the capture script.",
+    "features": [
+      "log(lowest bid / estimate)",
+      "log(median bid / estimate)",
+      "relative gap between the two lowest bids",
+      "coefficient of variation of bids",
+      "share of bids above the estimate",
+      "lowest bid above estimate (flag)",
+      "number of priced bids",
+      "for multi-lot tenders: lot-level values, then minimum, maximum and mean over lots"
+    ],
+    "analysis": [
+      "Per feature: Wilcoxon signed-rank test on within-pair differences, Holm-corrected over features, for hard zone and all pairs.",
+      "Joint: logistic regression on within-pair feature differences (conditional logistic), pair-grouped 10-fold cross-validation; conditional AUC = share of pairs where the positive gets the higher predicted value; 95% interval by bootstrap over pairs (2000, seed 20261113)."
+    ],
+    "decision": "Recommend the full crawl only if the hard-zone conditional AUC is at least 0.58 with a 95% lower bound above 0.50. Otherwise report bid prices as not worth collecting.",
+    "leakage_checks": [
+      "Share of empty or failed responses by label; a difference means the endpoint's current state depends on later events, and missingness is then never used as a feature.",
+      "Agreement of the bidders in each response with the tenderers of the archive.",
+      "Bid prices are published after opening, like the bidder list; the response has no date or status, so later price corrections cannot be excluded and are reported as a limit."
+    ],
+    "limits": [
+      "Folds 2022-2023 were used before for exploration; this is a screening pilot, not a confirmation.",
+      "Matching on score answers 'beyond the model', not 'alone'.",
+      "No model is fitted on 2024-2026 and nothing is promoted from this pilot."
+    ],
+    "files_sha256": {
+      "draw_sample.py": "864f90ea33fd087c3234b9bd3c994aca54870dcde04c167f487b24471d5f0fba",
+      "pairs.csv": "1f8fbfbe1c37a68a4779228f9bdb22b27b63fb86bf153ff2b4ff6417e04d2133",
+      "capture-order.txt": "83351bd3c1cf6c84e8be4af044f6718fec6a835d7bcf76e28f8b1225da0e1f11",
+      "capture.py": "36e8d20810149ffcb226bfebb7c9f28214cbfca06608da15388cfba76e7a0e22"
+    }
+  },
+  "design_sha256": "b9e42c856839b8653a64f28c8937539df402781a00d3263a2b87bf9c09aa15bd",
+  "capture": {
+    "window_utc": [
+      "2026-11-13T01:06:23",
+      "2026-11-13T10:11:58"
+    ],
+    "requested_tenders": 712,
+    "with_prices": 673,
+    "empty_response": 39,
+    "empty_by_label": {
+      "positive": 15,
+      "negative": 24
+    },
+    "note": "The difference in empty responses (4.2% vs 6.7%) is small; missingness is not used as a feature. Bidders in the responses agree with the archive in 100% and 99.7% of tenders."
+  },
+  "results": {
+    "captured": {
+      "positive": {
+        "observed": 341,
+        "not_captured": 15,
+        "bidders_agree_with_archive": 1.0,
+        "priced": 341
+      },
+      "negative": {
+        "observed": 332,
+        "not_captured": 24,
+        "bidders_agree_with_archive": 0.9969879518072289,
+        "priced": 332
+      }
+    },
+    "tests": {
+      "hard": {
+        "low_ratio": {
+          "pairs": 214,
+          "median_difference": -0.07500392784528467,
+          "positive_higher_share": 0.38317757009345793,
+          "p": 0.0024845885791844134,
+          "median_positive": -0.2325319395084448,
+          "median_negative": -0.14643651037893973,
+          "p_holm": 0.019876708633475307
+        },
+        "med_ratio": {
+          "pairs": 214,
+          "median_difference": -0.03774077633586985,
+          "positive_higher_share": 0.40654205607476634,
+          "p": 0.022816698943247896,
+          "median_positive": -0.12102591064858217,
+          "median_negative": -0.07485270256331514,
+          "p_holm": 0.13690019365948738
+        },
+        "gap_min": {
+          "pairs": 158,
+          "median_difference": 0.01745759105444933,
+          "positive_higher_share": 0.5569620253164557,
+          "p": 0.16045191097472722,
+          "median_positive": 0.10566837759428699,
+          "median_negative": 0.08503985823966936,
+          "p_holm": 0.5648863307538873
+        },
+        "gap_mean": {
+          "pairs": 158,
+          "median_difference": 0.022038216621553378,
+          "positive_higher_share": 0.5506329113924051,
+          "p": 0.14122158268847182,
+          "median_positive": 0.11758118701007839,
+          "median_negative": 0.09283689092212738,
+          "p_holm": 0.5648863307538873
+        },
+        "cv_mean": {
+          "pairs": 158,
+          "median_difference": 0.012208652125948932,
+          "positive_higher_share": 0.5379746835443038,
+          "p": 0.292395089832853,
+          "median_positive": 0.09546545761428846,
+          "median_negative": 0.08167215977305817,
+          "p_holm": 0.584790179665706
+        },
+        "share_above": {
+          "pairs": 186,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.44086021505376344,
+          "p": 0.002799360749817126,
+          "median_positive": 0.0,
+          "median_negative": 0.0,
+          "p_holm": 0.019876708633475307
+        },
+        "low_above": {
+          "pairs": 214,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.48130841121495327,
+          "p": 0.0987396240234375,
+          "median_positive": 0.0,
+          "median_negative": 0.0,
+          "p_holm": 0.4936981201171875
+        },
+        "n_priced": {
+          "pairs": 214,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.4859813084112149,
+          "p": 0.7275014296791971,
+          "median_positive": 2.0,
+          "median_negative": 2.0,
+          "p_holm": 0.7275014296791971
+        }
+      },
+      "all": {
+        "low_ratio": {
+          "pairs": 318,
+          "median_difference": -0.07500392784528467,
+          "positive_higher_share": 0.39308176100628933,
+          "p": 0.00041056758261088204,
+          "median_positive": -0.2641659064863145,
+          "median_negative": -0.18580191362167062,
+          "p_holm": 0.0028739730782761743
+        },
+        "med_ratio": {
+          "pairs": 318,
+          "median_difference": -0.03774077633586985,
+          "positive_higher_share": 0.4088050314465409,
+          "p": 0.002918700134145055,
+          "median_positive": -0.1379800763316794,
+          "median_negative": -0.08338662722863466,
+          "p_holm": 0.01751220080487033
+        },
+        "gap_min": {
+          "pairs": 258,
+          "median_difference": 0.02122190430095332,
+          "positive_higher_share": 0.5697674418604651,
+          "p": 0.05667929305966988,
+          "median_positive": 0.10566837759428699,
+          "median_negative": 0.08251696415881482,
+          "p_holm": 0.2833964652983494
+        },
+        "gap_mean": {
+          "pairs": 258,
+          "median_difference": 0.0218467792547895,
+          "positive_higher_share": 0.5658914728682171,
+          "p": 0.07346666309931725,
+          "median_positive": 0.11758118701007839,
+          "median_negative": 0.09283689092212738,
+          "p_holm": 0.2833964652983494
+        },
+        "cv_mean": {
+          "pairs": 258,
+          "median_difference": 0.0068775527164666415,
+          "positive_higher_share": 0.5193798449612403,
+          "p": 0.21689896803577058,
+          "median_positive": 0.10727333111922938,
+          "median_negative": 0.0925817709014264,
+          "p_holm": 0.43379793607154116
+        },
+        "share_above": {
+          "pairs": 264,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.4337121212121212,
+          "p": 0.0003231309903193691,
+          "median_positive": 0.0,
+          "median_negative": 0.0,
+          "p_holm": 0.0025850479225549526
+        },
+        "low_above": {
+          "pairs": 318,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.4827044025157233,
+          "p": 0.06548145413398743,
+          "median_positive": 0.0,
+          "median_negative": 0.0,
+          "p_holm": 0.2833964652983494
+        },
+        "n_priced": {
+          "pairs": 318,
+          "median_difference": 0.0,
+          "positive_higher_share": 0.47955974842767296,
+          "p": 0.5138067584497958,
+          "median_positive": 3.0,
+          "median_negative": 3.0,
+          "p_holm": 0.5138067584497958
+        }
+      }
+    },
+    "joint": {
+      "hard": {
+        "pairs": 214,
+        "conditional_auc": 0.5514018691588785,
+        "ci95": [
+          0.48130841121495327,
+          0.616822429906542
+        ]
+      },
+      "all": {
+        "pairs": 318,
+        "conditional_auc": 0.5566037735849056,
+        "ci95": [
+          0.503066037735849,
+          0.6132075471698113
+        ]
+      }
+    }
+  },
+  "post_hoc": {
+    "label": "Not pre-declared. In the hard zone two related features pass the Holm-corrected test (low_ratio and share_above; both say that bids lie lower against the estimate in complained-about tenders); over all pairs med_ratio passes as well. The figures below describe low_ratio.",
+    "low_ratio_hard_zone": {
+      "pairs": 214,
+      "share_of_pairs_where_complained_tender_has_lower_ratio": 0.617,
+      "bootstrap_ci95": [
+        0.551,
+        0.682
+      ],
+      "by_bidder_class": {
+        "1": 0.62,
+        "2": 0.59,
+        "3+": 0.631
+      },
+      "by_fold": {
+        "2022": 0.65,
+        "2023": 0.588
+      }
+    },
+    "extreme_ratios": "51 complained and 31 other tenders have a lowest bid below 14% of the estimate (unit-price bids against a total estimate)."
+  },
+  "decision": {
+    "rule_met": false,
+    "hard_zone_conditional_auc": 0.551,
+    "ci95": [
+      0.481,
+      0.617
+    ],
+    "conclusion": "Bid prices are not collected for all tenders. One effect is real but small: in complained-about tenders the lowest bid lies further below the estimate. The capture took 9.1 hours for 712 tenders (46 s each including retries); 40,965 tenders would take about 520 hours of sequential requests.",
+    "model": "v2 unchanged; nothing fitted, nothing scored on 2024-2026."
+  },
+  "files_sha256": {
+    "pairs.csv": "1f8fbfbe1c37a68a4779228f9bdb22b27b63fb86bf153ff2b4ff6417e04d2133",
+    "capture-order.txt": "83351bd3c1cf6c84e8be4af044f6718fec6a835d7bcf76e28f8b1225da0e1f11",
+    "capture.py": "36e8d20810149ffcb226bfebb7c9f28214cbfca06608da15388cfba76e7a0e22",
+    "analyse.py": "5de14260723a20a82e40bc357b909844a147c217f2b34d07c7eea407404f21ac",
+    "bids.sqlite3": "138a6de559b1dc47a9cf686b993dfa3486b4bf64aab86e346c3340022398f224",
+    "features.csv": "a690056263c7682c418629acc9b3b8888029683abc46a63f5c8d3e0dd681fb39",
+    "results.json": "e01c36b2e21ba06998d06c209439cf5bdce45e93607d003b81f0ad93b6c2976d"
+  },
+  "sample_counts": {
+    "pairs": 356,
+    "hard_zone_pairs": 237,
+    "easy_zone_pairs": 119,
+    "hard_zone_pairs_with_prices_on_both_sides": 214,
+    "all_pairs_with_prices_on_both_sides": 318,
+    "note": "Tests and the joint model use pairs with prices on both sides. Added 2026-11-14; results unchanged."
+  }
+}

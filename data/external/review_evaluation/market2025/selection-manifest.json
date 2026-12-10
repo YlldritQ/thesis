@@ -1,0 +1,22 @@
+{
+  "cohort_n": 8087,
+  "primary_budget": 100,
+  "methods": [
+    "prior_frozen_catboost",
+    "legacy_iso90_exposure10",
+    "estimated_value",
+    "new_candidate"
+  ],
+  "full_queue_union_n": 371,
+  "files": {
+    "reviewer.csv": "daabd2007ab032a2ae89188d4fe13f445a3268f1b4bb0c6a331318cbc2108d96",
+    "rankings.csv": "5e8604f5346fa32a3be076a514b7e9bbc70907b4d27ee9854746a6ed1219110f",
+    "membership.csv": "d4fac1f226f579e5a02d9f4ce5d3e72a34abf6ecd53b219aaa0492f8a371647d",
+    "scores.csv": "cd87acd15e26a63e08495143e274fc5352d453b86b36e9a692cb281a12411b55",
+    "eligible-2025.csv": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d",
+    "population-freeze.json": "198111e910e8c16a29a39b916ed0b91546ce519d27143070a51c215ab69897d0",
+    "freeze.json": "2470314853b3e4b2372091038a9056bd63bb78061b918dc86906bac05917bfbf",
+    "exclusions.csv": "f07923f226ff3d37f50f3573ae54a209c43c93036835ecb2cc0ed49bfffd3e4a"
+  },
+  "scope": "Case-disjoint retrospective retrieval; new candidate selected on development only, locked before outcome collection; no prospective accuracy claim."
+}

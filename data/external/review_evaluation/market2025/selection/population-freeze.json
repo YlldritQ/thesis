@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-11-12T13:49:24.669671+00:00",
+  "eligible_n": 8087,
+  "excluded_2025": 969,
+  "all_2025": 9056,
+  "primary_budget": 100,
+  "comparators": [
+    "prior_frozen_catboost",
+    "legacy_iso90_exposure10",
+    "estimated_value"
+  ],
+  "endpoint": "exact official OSHP corrective order within180calendar days of start",
+  "selection": "Full union of four top100 queues; no new outcome reading before final candidate and ranking hashes frozen.",
+  "new_court_sources": "New exact court/prosecution case IDs remain excluded from model development and separately tracked as descriptive mechanisms. No legal-stage or supplier-name inference creates corrective-order labels.",
+  "inputs": {
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/prior-review-inventory.csv": "be55ff110d15dd0965fcc7750092914fab379a168b7eea28d606562c821688e8",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/development-outcomes.csv": "6a564db6e2be41db379b5c4ed8a3fbd443ba9029b8c0dcc24344ae81d3ab92b8",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/historical-decisions.csv": "321db573f968d0363ab09ca902954613038ab154a8123bc84dd0919933a058e7",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_evaluation/2026/cohort.csv": "92df1c986a61f8ac791e214d5f5681c38c70677da999ff3a340506c63256b4f5",
+    "/Users/ylldrit/Desktop/thesis/data/external/review_evaluation/confirmation2025/cohort.csv": "9d014c289f81e03310e51a9125f005b6403c8af43631ebf80ebc61617be92c30",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/source-research-2026-11-12/name-date-candidates.csv": "f673d9fb42b203d478ef290a866239f0492a8e1c9e3d07e417e9ba19c94e9f40"
+  },
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "files": {
+    "eligible-2025.csv": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d",
+    "exclusions.csv": "f07923f226ff3d37f50f3573ae54a209c43c93036835ecb2cc0ed49bfffd3e4a"
+  }
+}

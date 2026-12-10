@@ -1,0 +1,766 @@
+{
+  "audited_at": "2026-11-12T14:21:01.229589+00:00",
+  "reviewer": "source_research independent AI-assisted audit",
+  "scope": "34 shard-0 rows; original primary PDF text/operative sections and fixed inclusive calendar window checked; no rank, score, or membership files opened",
+  "original_labels_sha256": "2f5e7459966c1d732baecbf55f3052a5d2092b7114f89a63d23870f521e6f820",
+  "agreements": 34,
+  "disagreements": 0,
+  "rows": [
+    {
+      "review_id": "G0021",
+      "ocid": "ocds-uhzcmx-643-25-2394-2-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-28 00:41:34+01:00",
+      "horizon_end": "2025-09-24 00:41:34+01:00",
+      "independent_note": "0414 actual 2025-08-04 rejects complaint and preserves B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/7b9dea6f-d171-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "084c0a060b69013a3dd5158ac14620ecc25377d8280e2d98bca4cf09553dfb53",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0039",
+      "ocid": "ocds-uhzcmx-622-25-2523-5-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-08-15",
+      "agreement": true,
+      "start_date": "2025-03-28 00:41:02+01:00",
+      "horizon_end": "2025-09-24 00:41:02+01:00",
+      "independent_note": "0478 actual 2025-08-15 cancels B58 and orders reevaluation; 0975 actual 2025-12-19 is outside horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/6f891bea-45e0-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "c6604eb0d6cca51a683628b0e4a7e841abd15c4932cc3f420628b9c83000eba8",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/d8ef22d3-177c-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "ff9160d188c3d2390d0a74e8a14ad117d30eb42f347312c6c2d16e299c6fa8ac",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0045",
+      "ocid": "ocds-uhzcmx-657-25-9952-2-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-11-06 00:42:20+01:00",
+      "horizon_end": "2026-05-05 00:42:20+01:00",
+      "independent_note": "1154 actual 2025-12-01 dismisses late complaint. 1153 header 2025-11-27/body 2025-11-26 dismisses premature complaint; discrepancy cannot change noncorrective endpoint.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/95732015-7cdf-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "4655dfb82382eb28567e61c00dab903995a9a2d816bdc72f9194c273ca6b5bae",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/bcad34f9-94cb-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "f6c51b3c4955eb81cd8b0dac07add154b52b84443d7064decc0f44ce009ed1f4",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0054",
+      "ocid": "ocds-uhzcmx-206-25-6449-2-1-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-10-17",
+      "agreement": true,
+      "start_date": "2025-07-18 00:47:01+01:00",
+      "horizon_end": "2026-01-14 00:47:01+01:00",
+      "independent_note": "0780 actual 2025-10-17 cancels notice, orders dossier improvement and deadline extension; later 1198 settlement excluded.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/e3fdfd1e-c2fb-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "39f04a9c1a36e7b219d29cbc0335579e84f55b277f4e6eed1f53b21441e1c29e",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ee4036ba-a2b8-f011-b5d8-005056ba09d5",
+          "status": "read",
+          "sha256": "a1092eb4a2183c99c2d04516fe6686475150c971950b3bdaf20ce62f3021f03e",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0063",
+      "ocid": "ocds-uhzcmx-656-25-2305-1-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-07-22",
+      "agreement": true,
+      "start_date": "2025-03-25 00:28:19+01:00",
+      "horizon_end": "2025-09-21 00:28:19+01:00",
+      "independent_note": "0477 actual 2025-07-22 cancels B58 and orders reevaluation. Later 0846 actual 2025-10-14 upholds B58 and lies outside horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/1a128036-69aa-f011-b5d7-005056ba09d5",
+          "status": "read",
+          "sha256": "7ccae4f66ed56a4b68db4ea69874328412841f3b9b09de1cf0a3f43b0747a63e",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/68c4c114-6868-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "8be1f1a1079c42e296d8365a2d23e6c2a670e4eeac2a6c2dc97c41dba822f210",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0066",
+      "ocid": "ocds-uhzcmx-611-25-1620-2-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-09-01",
+      "agreement": true,
+      "start_date": "2025-03-13 00:37:49+01:00",
+      "horizon_end": "2025-09-09 00:37:49+01:00",
+      "independent_note": "0623 actual 2025-09-01 cancels qualification decision and requires reconsideration.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/a0c8f121-3787-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "e899421c57adb990e30599659c925451fc3cbb3492c532dcf98e115f0b04c85f",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0069",
+      "ocid": "ocds-uhzcmx-611-25-2083-2-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-08-07",
+      "agreement": true,
+      "start_date": "2025-03-19 00:44:02+01:00",
+      "horizon_end": "2025-09-15 00:44:02+01:00",
+      "independent_note": "0509 actual 2025-08-07 cancels B58 and requires reevaluation.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/1e1afcd0-4974-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "474296829671c275232ecf17d561c1ea89bd2063031acc351d643a18ff1f6cbc",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0072",
+      "ocid": "ocds-uhzcmx-220/71209-25-10451-2-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-11-17 00:48:30+01:00",
+      "horizon_end": "2026-05-16 00:48:30+01:00",
+      "independent_note": "1196 header 2025-12-19 dismisses incomplete complaint; procedure may continue.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/70438255-24dd-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "4e78e5107cf9bd60bc1737f59eca0002b30b1edc7380eac13e9bcddb8727fcc4",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0078",
+      "ocid": "ocds-uhzcmx-622-25-6366-5-2-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-07-16 00:58:11+01:00",
+      "horizon_end": "2026-01-12 00:58:11+01:00",
+      "independent_note": "0747 approves withdrawal, procedure continues. Header/body date discrepancy immaterial to noncorrective outcome.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/4f1fcf54-907d-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "2e9a892c0d4d75077cfecfe249bad9a8f5142338af9ed4e251d95fea2aa41224",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0093",
+      "ocid": "ocds-uhzcmx-kostt-25-2068-5-1-1",
+      "original_outcome": "unresolved",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-20 00:31:05+01:00",
+      "horizon_end": "2025-09-16 00:31:05+01:00",
+      "independent_note": "0313/0314 downloads failed. Alternate official procurement portal copies listed but normal controls require sign-in; no date or operative inference from filenames.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/7c4f3333-ec2b-f011-b5d1-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/a47e5008-0545-f011-b5d2-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/13160706-ec2b-f011-b5d1-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/f3cea606-1b41-f011-b5d2-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        }
+      ]
+    },
+    {
+      "review_id": "G0108",
+      "ocid": "ocds-uhzcmx-622-25-2664-2-1-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-09-16",
+      "agreement": true,
+      "start_date": "2025-04-03 01:01:53+01:00",
+      "horizon_end": "2025-09-30 01:01:53+01:00",
+      "independent_note": "Combined 0633/0649 actual 2025-09-16 cancels B58 and requires reevaluation. Exact ID/title bind despite operative buyer Prishtina versus header Prizren discrepancy; later 0986/1018 not qualifying.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/61ca9895-1dc5-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "db76af153e30cb70c052a1d4fa9c75c99aa9adefbfecd30978df672b784937d7",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/87e96d72-1dc5-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "db76af153e30cb70c052a1d4fa9c75c99aa9adefbfecd30978df672b784937d7",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/86ae42ca-a093-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "1134720220d9783efd2e8c133d3ad7b2579c5a63200e30d581c3a0cc89d7cedf",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/81b579b3-a093-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "1134720220d9783efd2e8c133d3ad7b2579c5a63200e30d581c3a0cc89d7cedf",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0120",
+      "ocid": "ocds-uhzcmx-617-25-8223-2-1-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-01-12",
+      "agreement": true,
+      "start_date": "2025-09-10 00:16:48+01:00",
+      "horizon_end": "2026-03-09 00:16:48+01:00",
+      "independent_note": "1148 actual 2026-01-12 cancels full procurement within horizon; registry date not used.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/c50b5915-19f7-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "6b022ef3faea1e7cc98453e992e9432a80f701deacf9f97e74d2a53b33f16ec0",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0129",
+      "ocid": "ocds-uhzcmx-655-25-10449-1-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-03-13",
+      "agreement": true,
+      "start_date": "2025-11-17 00:51:16+01:00",
+      "horizon_end": "2026-05-16 00:51:16+01:00",
+      "independent_note": "0106 actual 2026-03-13 cancels B58 and requires reevaluation within horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/e5fa9632-1f22-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "ff61c6a967d929a01090728d15860a10922fd18ff3fb65185f6faabc4b21db25",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0138",
+      "ocid": "ocds-uhzcmx-sta06-25-4054-2-2-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-05-13 00:43:47+01:00",
+      "horizon_end": "2025-11-09 00:43:47+01:00",
+      "independent_note": "0529 actual 2025-08-25 partially grounded but operative preserves contracting authority decision.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/68a12412-b181-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "9aa9f18d71f6afa63123459fd7f211713e0184c5b948d3d49343c4bbeed06a72",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0150",
+      "ocid": "ocds-uhzcmx-647-25-5386-2-2-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-06-17 00:39:17+01:00",
+      "horizon_end": "2025-12-14 00:39:17+01:00",
+      "independent_note": "0935 actual 2025-11-10 preserves B58; 0716 premature and 0610 incomplete dismissals do not qualify.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/2b9f9fbe-c7bf-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "45f4b650b14d42330f9e2c9815a2b3860f6993dbc9fc44742159a18344057395",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/33953f10-b872-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "909c9cbf8958c0ab920437970a2ed36a7ce8931944982ea701fc0539676935e0",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/58f4663e-dd66-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "97a7612ea9872cbc03b0f7fe44b441f2a56375b3682aec6ca12329c639090c3c",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0153",
+      "ocid": "ocds-uhzcmx-616-25-4319-5-2-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-05-20 00:47:47+01:00",
+      "horizon_end": "2025-11-16 00:47:47+01:00",
+      "independent_note": "0734 actual 2025-09-25 rejects complaint and preserves B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/17a80d83-0d9a-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "9a54fa0542cd0bfcee5e4cf8903e30b86b516ff2efbd49a5c72723533ed32a42",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0165",
+      "ocid": "ocds-uhzcmx-104/12400-25-8895-2-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-01-27",
+      "agreement": true,
+      "start_date": "2025-10-01 00:11:57+01:00",
+      "horizon_end": "2026-03-30 00:11:57+01:00",
+      "independent_note": "Combined 1238/1241 actual 2026-01-27 cancels B58 and requires reevaluation within horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ff076382-cffb-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "4e06c59e82c8a3e701dbfaa3162e63c71dc1f6363d42b9618bab63442c866086",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0180",
+      "ocid": "ocds-uhzcmx-208 udheheqesi-25-2073-2-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-19 00:43:51+01:00",
+      "horizon_end": "2025-09-15 00:43:51+01:00",
+      "independent_note": "0700 actual 2025-08-14 approves withdrawal and permits continuation; registry date not used.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/96168e3f-0679-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "9d63e6f4e12c9af045820ca62b15501a7975e75fbde830e85a9a97cb39e651dd",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0189",
+      "ocid": "ocds-uhzcmx-kek-25-1275-1-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-03 00:29:41+01:00",
+      "horizon_end": "2025-08-30 00:29:41+01:00",
+      "independent_note": "0631 actual 2025-09-02 orders reevaluation, after inclusive 2025-08-30 horizon; no order within fixed endpoint.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/6b32ef4e-9d88-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "d50429538dd8dc629baf2b9f529149e32c3ae20dc68e87cb491fcff4f938ec57",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0213",
+      "ocid": "ocds-uhzcmx-617-25-7750-5-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-08-26 00:41:11+01:00",
+      "horizon_end": "2026-02-22 00:41:11+01:00",
+      "independent_note": "0918 actual 2025-10-01 approves withdrawal and permits continuation.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/4fad70d2-8a9f-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "7ab7725bc246d7689336fcc86099680a46a250f338f807f90f071efd81dbe520",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0216",
+      "ocid": "ocds-uhzcmx-656-25-2497-2-1-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-07-10",
+      "agreement": true,
+      "start_date": "2025-03-28 00:41:09+01:00",
+      "horizon_end": "2025-09-24 00:41:09+01:00",
+      "independent_note": "Readable official English combined 0339/0359 actual 2025-07-10 explicitly cancels notice and orders dossier improvements plus extension. Missing Albanian copies do not invalidate readable primary counterpart; later decisions do not supply the qualifying event.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ab11cc76-6649-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "b8d197bcf6742d7e34bfcbc9c8012a2f2fc3d7a639d8dae2005c2776a38ff667",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/156ee3a2-6649-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "697b8a07e5dfea3ea85fdb9277caf1c7a6fa85ee650d6f2c3f4b53e64bfa64a3",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/0bb4b938-01a9-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "d62f6f455e92c5aeaf28ffa2943a8d1362345633ea33aaf8d24246110da6ef88",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/afcb74eb-8b60-f011-b5d4-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/32e8282a-dd79-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "8e1b070a6bb3f24b26fb6cbdcea81ff3fbdc136c09434e6993703ec349bdb35e",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/9d918cca-8b60-f011-b5d4-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/61d54120-dd79-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "8e1b070a6bb3f24b26fb6cbdcea81ff3fbdc136c09434e6993703ec349bdb35e",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0222",
+      "ocid": "ocds-uhzcmx-205-25-1485-2-1-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-08-07",
+      "agreement": true,
+      "start_date": "2025-03-13 00:36:35+01:00",
+      "horizon_end": "2025-09-09 00:36:35+01:00",
+      "independent_note": "0410 actual 2025-08-07 cancels decision notice and requires reevaluation; later 0903 actual 2025-11-12 upholds B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/20ba063e-cebf-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "e8df978f14f0b93d4476a1b1810ca9a30a1f8aa8c13004743ce28a22f7fcfb74",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/0bf495be-5174-f011-b5d4-005056ba09d5",
+          "status": "read",
+          "sha256": "678e4bc519e615fb4bda1293cf5da03fb3ed648d266e285e25fc7230d8abda1c",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0228",
+      "ocid": "ocds-uhzcmx-633-25-2512-5-2-1",
+      "original_outcome": "unresolved",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-28 00:41:49+01:00",
+      "horizon_end": "2025-09-24 00:41:49+01:00",
+      "independent_note": "0306 download failed; no readable qualifying or excluding operative section.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5a0330e7-782a-f011-b5d1-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        }
+      ]
+    },
+    {
+      "review_id": "G0231",
+      "ocid": "ocds-uhzcmx-213-25-9676-2-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-02-19",
+      "agreement": true,
+      "start_date": "2025-10-23 00:12:13+01:00",
+      "horizon_end": "2026-04-21 00:12:13+01:00",
+      "independent_note": "0006 actual 2026-02-19 cancels B58 and requires reevaluation within horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/7ffa8267-7f0e-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "49a60bd83d6c921e864cbcbc9296b7dda70c31cc370711879bf1e27c9e89c4eb",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0237",
+      "ocid": "ocds-uhzcmx-611-25-2361-5-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-26 00:46:28+01:00",
+      "horizon_end": "2025-09-22 00:46:28+01:00",
+      "independent_note": "0605 actual 2025-09-02 partially grounded but operative preserves B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/e5feaecb-0088-f011-b5d5-005056ba09d5",
+          "status": "read",
+          "sha256": "64ae9e79921436442ffe3c499dc3dff6975ca0f2d2030fe06b7b8e54c25076e1",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0282",
+      "ocid": "ocds-uhzcmx-624-25-6392-1-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-11-05",
+      "agreement": true,
+      "start_date": "2025-07-16 00:58:28+01:00",
+      "horizon_end": "2026-01-12 00:58:28+01:00",
+      "independent_note": "0922 actual 2025-11-05 cancels notice and requires reevaluation; 1260 actual 2026-02-05 outside horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/c752fa5b-e002-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "93f5f59c0565547524102f4162fe26486d155f06f15b3b10e6a63ca76c3923b2",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/fab630b1-17be-f011-b5d8-005056ba09d5",
+          "status": "read",
+          "sha256": "ff69c6380e01af3d37f14b3a566959473850ee49936e2a74f9128ad0b9f8f1ca",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0309",
+      "ocid": "ocds-uhzcmx-616-25-6903-1-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-07-31 00:41:08+01:00",
+      "horizon_end": "2026-01-27 00:41:08+01:00",
+      "independent_note": "0788 actual 2025-10-06 and 1040 actual 2025-11-27 confirm notice and permit continuation despite grounded language. 1199 actual 2025-12-26 dismissal; 0300 actual 2026-06-16 later uphold outside horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/882a89e1-656a-f111-9653-0050569ab7ed",
+          "status": "read",
+          "sha256": "7f47eb63ac6a5b35f5142851307c274a80882f68f2b87f9146c76251cf25a15b",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/f5486130-2aeb-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "831584d7bdea4816175a6c8420d54588f349f207f1a76e5336b64768c20b2b3e",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/c2a673cb-7bdf-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "d5585c58954cae50c21a0ace0537eab3e1f8af9290683374ce242e2a52394e96",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5cf8abac-dba5-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "3cb4ac6914db974fcda6b2b304d5e21fd348b998e6a1014e30b76938bebc8bf2",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0312",
+      "ocid": "ocds-uhzcmx-660-25-8652-5-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2025-11-25",
+      "agreement": true,
+      "start_date": "2025-10-01 00:12:15+01:00",
+      "horizon_end": "2026-03-30 00:12:15+01:00",
+      "independent_note": "1020 actual 2025-11-25 cancels B05 and requires dossier correction/extension.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/d364f7fc-0aca-f011-b5d9-005056ba09d5",
+          "status": "read",
+          "sha256": "22fb9811b833dd8c11494aa5b0276adbf8b82c1bb52191f5838bfc679c48d6a6",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0318",
+      "ocid": "ocds-uhzcmx-653-25-8696-5-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-01-26",
+      "agreement": true,
+      "start_date": "2025-09-26 00:11:36+01:00",
+      "horizon_end": "2026-03-25 00:11:36+01:00",
+      "independent_note": "1212 actual 2026-01-26 cancels B58 and requires reevaluation. 0302 actual 2026-05-25 later uphold outside horizon.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/15312c5f-fe5d-f111-9653-0050569ab7ed",
+          "status": "read",
+          "sha256": "bead3c822f981f812057474ea9f44341c5cda777fbfeda43a6a07458112d0b9f",
+          "exact_pdf_id": true
+        },
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/cc3ef9f6-fafa-f011-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "5f7977fbe4a3f80f2b503ab48dfc1bdc52fefe1ff373cfe9cf9d4c707682138d",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0333",
+      "ocid": "ocds-uhzcmx-kek-25-9287-1-2-1",
+      "original_outcome": "corrective",
+      "original_qualifying_order_date": "2026-02-12",
+      "agreement": true,
+      "start_date": "2025-10-13 00:14:03+01:00",
+      "horizon_end": "2026-04-11 00:14:03+01:00",
+      "independent_note": "0018 actual 2026-02-12 cancels B58 and requires reevaluation.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/71cc4473-5f08-f111-9650-0050569ab7ed",
+          "status": "read",
+          "sha256": "ba380da8b1a5de8508db96475e9eb87914ad0361a168f77fb008bd143817665f",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0336",
+      "ocid": "ocds-uhzcmx-70040-25-2203-1-2-1",
+      "original_outcome": "unresolved",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-28 00:41:20+01:00",
+      "horizon_end": "2025-09-24 00:41:20+01:00",
+      "independent_note": "0273 download failed; retain unresolved.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ebd75c72-b646-f011-b5d3-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        }
+      ]
+    },
+    {
+      "review_id": "G0339",
+      "ocid": "ocds-uhzcmx-616-25-2487-2-1-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-03-27 00:33:51+01:00",
+      "horizon_end": "2025-09-23 00:33:51+01:00",
+      "independent_note": "0692 actual 2025-09-12 partially grounded but operative preserves B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/abe8e263-d08f-f011-b5d6-005056ba09d5",
+          "status": "read",
+          "sha256": "07b2cb28824349a563759e7615e8486aaac8627a3c2a071cdde34a231859d330",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0351",
+      "ocid": "ocds-uhzcmx-21500-25-5352-1-2-1",
+      "original_outcome": "no_order_found",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-06-16 00:37:29+01:00",
+      "horizon_end": "2025-12-13 00:37:29+01:00",
+      "independent_note": "0893 actual 2025-11-07 rejects complaint and preserves B58.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/90e988bd-15be-f011-b5d8-005056ba09d5",
+          "status": "read",
+          "sha256": "d62a3fe49bcb4a6c0821c492583f9feeb7399bd1d4d0c49fbe60d76d9e28d7f3",
+          "exact_pdf_id": true
+        }
+      ]
+    },
+    {
+      "review_id": "G0354",
+      "ocid": "ocds-uhzcmx-vu644-25-1171-2-1-1",
+      "original_outcome": "unresolved",
+      "original_qualifying_order_date": null,
+      "agreement": true,
+      "start_date": "2025-02-25 00:31:00+01:00",
+      "horizon_end": "2025-08-24 00:31:00+01:00",
+      "independent_note": "0310 download failed; retain unresolved.",
+      "sources": [
+        {
+          "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5867c1b3-c03b-f011-b5d2-005056ba09d5",
+          "status": "download_failed",
+          "sha256": null,
+          "exact_pdf_id": null
+        }
+      ]
+    }
+  ]
+}

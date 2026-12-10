@@ -1,0 +1,54 @@
+{
+  "check": "C_stage_invariance",
+  "description": "Features of tenders up to 2023 are bit-identical whether labels are masked from 2024 (explore) or from 2025 (finalist).",
+  "result": {
+    "v1": {
+      "tenders": 37158,
+      "columns_with_differences": {}
+    },
+    "ident": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "lots": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "calendar": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "buyertype": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "asof_buyer": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "repeat": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "bidder": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "bidder2": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "sim": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "field": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    },
+    "bidder_id": {
+      "tenders": 55263,
+      "columns_with_differences": {}
+    }
+  }
+}

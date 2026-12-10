@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "status": "recorded_facts_no_model",
+  "definition": {
+    "procedure": "standard open procedure",
+    "bidders": "exactly one published bidder",
+    "price": "recorded award between 98% and 102% of the published estimate",
+    "comparable_price_statuses": [
+      "comparable_at_or_below_estimate",
+      "comparable_small_excess"
+    ],
+    "buyer_context": "share of the buyer's open procedures with one bidder, all years",
+    "same_winner": "listed tenders with the same winner at the same buyer, all years"
+  },
+  "interpretation": "A recorded pattern that deserves a look at the tender file; not a finding of a violation. A specialised market can have one qualified bidder.",
+  "summary": {
+    "open_tenders_with_bidder_count": 36036,
+    "single_bidder_share_in_open_tenders": 0.24000999000999002,
+    "priced_open_awards": 19209,
+    "price_by_bidders": [
+      {
+        "bidders": "1",
+        "tenders": 4221,
+        "median_price_share": 0.9912,
+        "share_at_estimate": 0.6323146173892442,
+        "estimated_value_eur": 571441428.6300001
+      },
+      {
+        "bidders": "2",
+        "tenders": 3819,
+        "median_price_share": 0.9445117799654922,
+        "share_at_estimate": 0.31945535480492276,
+        "estimated_value_eur": 601477299.38
+      },
+      {
+        "bidders": "3",
+        "tenders": 2957,
+        "median_price_share": 0.8919764,
+        "share_at_estimate": 0.18058843422387555,
+        "estimated_value_eur": 509019093.71999997
+      },
+      {
+        "bidders": "4-5",
+        "tenders": 3947,
+        "median_price_share": 0.8431050000000001,
+        "share_at_estimate": 0.09602229541423866,
+        "estimated_value_eur": 731543643.6600001
+      },
+      {
+        "bidders": "6+",
+        "tenders": 4265,
+        "median_price_share": 0.7586434561581983,
+        "share_at_estimate": 0.026025791324736224,
+        "estimated_value_eur": 1349249522.14
+      }
+    ],
+    "price_by_bidders_works": [
+      {
+        "bidders": "1",
+        "tenders": 1159,
+        "median_price_share": 0.9934314381270902,
+        "share_at_estimate": 0.6945642795513374,
+        "estimated_value_eur": 247076787.63
+      },
+      {
+        "bidders": "2",
+        "tenders": 1311,
+        "median_price_share": 0.9529076956521738,
+        "share_at_estimate": 0.3524027459954233,
+        "estimated_value_eur": 317883624.5
+      },
+      {
+        "bidders": "3",
+        "tenders": 1233,
+        "median_price_share": 0.9094025,
+        "share_at_estimate": 0.19059205190592052,
+        "estimated_value_eur": 315415403.16999996
+      },
+      {
+        "bidders": "4-5",
+        "tenders": 1947,
+        "median_price_share": 0.8461661538461538,
+        "share_at_estimate": 0.0903954802259887,
+        "estimated_value_eur": 485452279.87
+      },
+      {
+        "bidders": "6+",
+        "tenders": 2921,
+        "median_price_share": 0.7566069270674747,
+        "share_at_estimate": 0.018829168093118794,
+        "estimated_value_eur": 1105307123.48
+      }
+    ],
+    "works_gap": {
+      "all": {
+        "one_bidder_tenders": 1159,
+        "three_or_more_tenders": 6101,
+        "one_bidder_median": 0.9934314381270902,
+        "three_or_more_median": 0.817826888888889,
+        "difference": 0.17560454923820124
+      },
+      "by_value": [
+        {
+          "from_eur": 0,
+          "to_eur": 100000,
+          "one_bidder_tenders": 665,
+          "three_or_more_tenders": 3170,
+          "one_bidder_median": 0.99205,
+          "three_or_more_median": 0.8068790528990661,
+          "difference": 0.18517094710093385
+        },
+        {
+          "from_eur": 100000,
+          "to_eur": 500000,
+          "one_bidder_tenders": 395,
+          "three_or_more_tenders": 2255,
+          "one_bidder_median": 0.9945507167766873,
+          "three_or_more_median": 0.8180217598234077,
+          "difference": 0.17652895695327953
+        },
+        {
+          "from_eur": 500000,
+          "to_eur": 1000000,
+          "one_bidder_tenders": 60,
+          "three_or_more_tenders": 352,
+          "one_bidder_median": 0.9954426681416819,
+          "three_or_more_median": 0.8494789449779911,
+          "difference": 0.14596372316369077
+        },
+        {
+          "from_eur": 1000000,
+          "to_eur": null,
+          "one_bidder_tenders": 39,
+          "three_or_more_tenders": 324,
+          "one_bidder_median": 0.9956698249999999,
+          "three_or_more_median": 0.8780247576190476,
+          "difference": 0.11764506738095226
+        }
+      ],
+      "by_period": [
+        {
+          "from_year": 2016,
+          "to_year": 2019,
+          "one_bidder_tenders": 287,
+          "three_or_more_tenders": 2234,
+          "one_bidder_median": 0.9839008939255297,
+          "three_or_more_median": 0.7951861,
+          "difference": 0.1887147939255297
+        },
+        {
+          "from_year": 2020,
+          "to_year": 2022,
+          "one_bidder_tenders": 278,
+          "three_or_more_tenders": 2270,
+          "one_bidder_median": 0.9896002301749933,
+          "three_or_more_median": 0.7987040933333334,
+          "difference": 0.19089613684165996
+        },
+        {
+          "from_year": 2023,
+          "to_year": 2026,
+          "one_bidder_tenders": 593,
+          "three_or_more_tenders": 1596,
+          "one_bidder_median": 0.9958,
+          "three_or_more_median": 0.8765023019225002,
+          "difference": 0.11929769807749979
+        }
+      ],
+      "within_buyers": {
+        "rule": "buyers with at least 30 priced works tenders and at least 3 in each group",
+        "buyers": 46,
+        "buyers_with_positive_difference": 46,
+        "median_difference": 0.14552616270731084
+      }
+    },
+    "share_of_one_bidder_priced_awards_listed": 0.6323146173892442,
+    "cases_equal_to_estimate": {
+      "tenders": 305,
+      "estimated_value_eur": 59665672.900000006,
+      "by_category": {
+        "goods": 150,
+        "services": 135,
+        "works": 20
+      }
+    },
+    "cases": 2669,
+    "cases_estimated_value_eur": 413142425.18,
+    "cases_by_value": [
+      {
+        "from_eur": 0,
+        "to_eur": 100000,
+        "tenders": 1839,
+        "estimated_value_eur": 71432296.75
+      },
+      {
+        "from_eur": 100000,
+        "to_eur": 500000,
+        "tenders": 666,
+        "estimated_value_eur": 134659205.85
+      },
+      {
+        "from_eur": 500000,
+        "to_eur": 1000000,
+        "tenders": 104,
+        "estimated_value_eur": 71557686.68
+      },
+      {
+        "from_eur": 1000000,
+        "to_eur": null,
+        "tenders": 60,
+        "estimated_value_eur": 135493235.89999998
+      }
+    ],
+    "cases_by_category": {
+      "goods": 1211,
+      "works": 805,
+      "services": 653
+    },
+    "cases_by_year": {
+      "2017": 129,
+      "2018": 142,
+      "2019": 177,
+      "2020": 148,
+      "2021": 238,
+      "2022": 359,
+      "2023": 453,
+      "2024": 523,
+      "2025": 493,
+      "2026": 3,
+      "unknown": 4
+    },
+    "complaint_register_view": {
+      "note": "Descriptive only: tenders of 2020-2026 with register coverage and an estimate of at least EUR 100,000. Complaints come from losing bidders, so they rarely reach a tender with one bidder.",
+      "tenders": 731,
+      "estimated_value_eur": 318161143.01,
+      "with_registered_complaint": 31,
+      "complaint_rate_all_covered_tenders": 0.06612460474651656
+    },
+    "notice_links_found": 2669
+  },
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "raw_sha256": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4",
+  "labels_sha256": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+  "cases_sha256": "a7338a0fa43cd5a6606e8fd5972fef1768e92089460202b9f279b1d72cb33ee8",
+  "policy_fingerprint": "9c8d90c061804fd95128a4f90bd3c386dc8aa0dc345cfb37cc7ce526e42647a3"
+}

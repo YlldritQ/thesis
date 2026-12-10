@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "selected_model": "history_d8_s5",
+  "scope_sq": "Modeli i përditësuar shton historikun e ofertuesve, ankesat e mëparshme të tyre dhe tenderë të ngjashëm të mëhershëm. U përzgjodh me vlerësim kohor të njëpasnjëshëm mbi vitet 2022–2024 sipas ngarkesës së nevojshme për mbulim 80–95% dhe u ritrajnua me 2020–2024. Viti 2025 (9 049 tenderë, 723 me ankesë) u përdor një herë për konfirmim; ishte parë edhe në raundin e mëparshëm, prandaj nuk është provë e paprekur. Grupi 2026 ka vetëm 575 tenderë dhe 20 me ankesë.",
+  "comparisons": [
+    {
+      "year": 2025,
+      "strategy": "v1_recall80",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 80%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 2289,
+        "flagged_registered_reviews": 570,
+        "missed_registered_reviews": 153,
+        "flagged_without_registered_review": 1719,
+        "workload_fraction": 0.2529561277489225,
+        "registered_review_recall": 0.7883817427385892,
+        "registered_review_precision": 0.2490170380078637,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_same_size_as_v1_recall80",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (2289)",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 2289,
+        "flagged_registered_reviews": 585,
+        "missed_registered_reviews": 138,
+        "flagged_without_registered_review": 1704,
+        "workload_fraction": 0.2529561277489225,
+        "registered_review_recall": 0.8091286307053942,
+        "registered_review_precision": 0.25557011795543905,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_recall80",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 80%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 2187,
+        "flagged_registered_reviews": 577,
+        "missed_registered_reviews": 146,
+        "flagged_without_registered_review": 1610,
+        "workload_fraction": 0.24168416399602166,
+        "registered_review_recall": 0.7980636237897649,
+        "registered_review_precision": 0.2638317329675354,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v1_recall90",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 90%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 3179,
+        "flagged_registered_reviews": 640,
+        "missed_registered_reviews": 83,
+        "flagged_without_registered_review": 2539,
+        "workload_fraction": 0.35130953696541056,
+        "registered_review_recall": 0.8852005532503457,
+        "registered_review_precision": 0.20132117017930168,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_same_size_as_v1_recall90",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (3179)",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 3179,
+        "flagged_registered_reviews": 652,
+        "missed_registered_reviews": 71,
+        "flagged_without_registered_review": 2527,
+        "workload_fraction": 0.35130953696541056,
+        "registered_review_recall": 0.9017980636237898,
+        "registered_review_precision": 0.20509594212016358,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_recall90",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 90%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 3260,
+        "flagged_registered_reviews": 659,
+        "missed_registered_reviews": 64,
+        "flagged_without_registered_review": 2601,
+        "workload_fraction": 0.3602608022985965,
+        "registered_review_recall": 0.9114799446749654,
+        "registered_review_precision": 0.20214723926380368,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v1_recall95",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 95%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 4023,
+        "flagged_registered_reviews": 680,
+        "missed_registered_reviews": 43,
+        "flagged_without_registered_review": 3343,
+        "workload_fraction": 0.4445795115482374,
+        "registered_review_recall": 0.9405255878284924,
+        "registered_review_precision": 0.16902808849117573,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_same_size_as_v1_recall95",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (4023)",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 4023,
+        "flagged_registered_reviews": 688,
+        "missed_registered_reviews": 35,
+        "flagged_without_registered_review": 3335,
+        "workload_fraction": 0.4445795115482374,
+        "registered_review_recall": 0.9515905947441217,
+        "registered_review_precision": 0.17101665423813076,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": "v2_recall95",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 95%",
+      "metrics": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 4130,
+        "flagged_registered_reviews": 689,
+        "missed_registered_reviews": 34,
+        "flagged_without_registered_review": 3441,
+        "workload_fraction": 0.4564040225439275,
+        "registered_review_recall": 0.9529737206085753,
+        "registered_review_precision": 0.1668280871670702,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v1_recall80",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 80%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 71,
+        "flagged_registered_reviews": 8,
+        "missed_registered_reviews": 12,
+        "flagged_without_registered_review": 63,
+        "workload_fraction": 0.12347826086956522,
+        "registered_review_recall": 0.4,
+        "registered_review_precision": 0.11267605633802817,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_same_size_as_v1_recall80",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (71)",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 71,
+        "flagged_registered_reviews": 10,
+        "missed_registered_reviews": 10,
+        "flagged_without_registered_review": 61,
+        "workload_fraction": 0.12347826086956522,
+        "registered_review_recall": 0.5,
+        "registered_review_precision": 0.14084507042253522,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_recall80",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 80%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 68,
+        "flagged_registered_reviews": 10,
+        "missed_registered_reviews": 10,
+        "flagged_without_registered_review": 58,
+        "workload_fraction": 0.11826086956521739,
+        "registered_review_recall": 0.5,
+        "registered_review_precision": 0.14705882352941177,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v1_recall90",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 90%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 106,
+        "flagged_registered_reviews": 12,
+        "missed_registered_reviews": 8,
+        "flagged_without_registered_review": 94,
+        "workload_fraction": 0.18434782608695652,
+        "registered_review_recall": 0.6,
+        "registered_review_precision": 0.11320754716981132,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_same_size_as_v1_recall90",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (106)",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 106,
+        "flagged_registered_reviews": 14,
+        "missed_registered_reviews": 6,
+        "flagged_without_registered_review": 92,
+        "workload_fraction": 0.18434782608695652,
+        "registered_review_recall": 0.7,
+        "registered_review_precision": 0.1320754716981132,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_recall90",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 90%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 107,
+        "flagged_registered_reviews": 14,
+        "missed_registered_reviews": 6,
+        "flagged_without_registered_review": 93,
+        "workload_fraction": 0.18608695652173912,
+        "registered_review_recall": 0.7,
+        "registered_review_precision": 0.1308411214953271,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v1_recall95",
+      "method_sq": "Modeli i mëparshëm, pragu i zhvillimit 95%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 143,
+        "flagged_registered_reviews": 15,
+        "missed_registered_reviews": 5,
+        "flagged_without_registered_review": 128,
+        "workload_fraction": 0.24869565217391304,
+        "registered_review_recall": 0.75,
+        "registered_review_precision": 0.1048951048951049,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_same_size_as_v1_recall95",
+      "method_sq": "Modeli i ri, i njëjti numër tenderësh (143)",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 143,
+        "flagged_registered_reviews": 18,
+        "missed_registered_reviews": 2,
+        "flagged_without_registered_review": 125,
+        "workload_fraction": 0.24869565217391304,
+        "registered_review_recall": 0.9,
+        "registered_review_precision": 0.1258741258741259,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": "v2_recall95",
+      "method_sq": "Modeli i ri, pragu i zhvillimit 95%",
+      "metrics": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 156,
+        "flagged_registered_reviews": 18,
+        "missed_registered_reviews": 2,
+        "flagged_without_registered_review": 138,
+        "workload_fraction": 0.271304347826087,
+        "registered_review_recall": 0.9,
+        "registered_review_precision": 0.11538461538461539,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    }
+  ],
+  "conclusion_sq": "Në 2025, me të njëjtat lista si modeli i mëparshëm, modeli i përditësuar gjen 585, 652 dhe 688 tenderë me ankesë kundrejt 570, 640 dhe 680. Për të njëjtat raste të gjetura i duhen 2 090, 2 876 dhe 3 639 tenderë; modelit të mëparshëm i duhen së paku 2 269, 3 121 dhe 4 019, pra 8–10% më shumë. Mbulimi 95% kërkon ende shqyrtimin e 42–46% të tenderëve. Këto janë matje të mbulimit të ankesave të regjistruara, jo saktësi e zbulimit të mashtrimit.",
+  "results_path": "data/external/review_evaluation/registration_v2/results.json",
+  "results": {
+    "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+    "selected": "history_d8_s5",
+    "reference": "cat_close_d6_unweighted",
+    "years": {
+      "2025": {
+        "n": 9049,
+        "positive": 723,
+        "ranking": {
+          "v1": {
+            "mean_workload_recall_80_95": 0.34595946026779784,
+            "recall80": {
+              "target_recall": 0.8,
+              "flagged_registered_reviews": 579,
+              "flagged_tenders": 2382,
+              "registered_review_recall": 0.8008298755186722,
+              "workload_fraction": 0.26323350646480276,
+              "registered_review_precision": 0.24307304785894207
+            },
+            "recall90": {
+              "target_recall": 0.9,
+              "flagged_registered_reviews": 651,
+              "flagged_tenders": 3357,
+              "registered_review_recall": 0.9004149377593361,
+              "workload_fraction": 0.37098021880870813,
+              "registered_review_precision": 0.193923145665773
+            },
+            "recall95": {
+              "target_recall": 0.95,
+              "flagged_registered_reviews": 687,
+              "flagged_tenders": 4181,
+              "registered_review_recall": 0.950207468879668,
+              "workload_fraction": 0.46204000442037796,
+              "registered_review_precision": 0.16431475723511121
+            }
+          },
+          "v2": {
+            "mean_workload_recall_80_95": 0.3186646403221604,
+            "recall80": {
+              "target_recall": 0.8,
+              "flagged_registered_reviews": 579,
+              "flagged_tenders": 2257,
+              "registered_review_recall": 0.8008298755186722,
+              "workload_fraction": 0.24941982539507127,
+              "registered_review_precision": 0.2565352237483385
+            },
+            "recall90": {
+              "target_recall": 0.9,
+              "flagged_registered_reviews": 651,
+              "flagged_tenders": 3132,
+              "registered_review_recall": 0.9004149377593361,
+              "workload_fraction": 0.3461155928831915,
+              "registered_review_precision": 0.2078544061302682
+            },
+            "recall95": {
+              "target_recall": 0.95,
+              "flagged_registered_reviews": 687,
+              "flagged_tenders": 3793,
+              "registered_review_recall": 0.950207468879668,
+              "workload_fraction": 0.4191623383799315,
+              "registered_review_precision": 0.18112312153967836
+            }
+          }
+        },
+        "flags": {
+          "v1_recall80": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 2289,
+            "flagged_registered_reviews": 570,
+            "missed_registered_reviews": 153,
+            "flagged_without_registered_review": 1719,
+            "workload_fraction": 0.2529561277489225,
+            "registered_review_recall": 0.7883817427385892,
+            "registered_review_precision": 0.2490170380078637,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall80": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 2187,
+            "flagged_registered_reviews": 577,
+            "missed_registered_reviews": 146,
+            "flagged_without_registered_review": 1610,
+            "workload_fraction": 0.24168416399602166,
+            "registered_review_recall": 0.7980636237897649,
+            "registered_review_precision": 0.2638317329675354,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v1_recall90": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 3179,
+            "flagged_registered_reviews": 640,
+            "missed_registered_reviews": 83,
+            "flagged_without_registered_review": 2539,
+            "workload_fraction": 0.35130953696541056,
+            "registered_review_recall": 0.8852005532503457,
+            "registered_review_precision": 0.20132117017930168,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall90": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 3260,
+            "flagged_registered_reviews": 659,
+            "missed_registered_reviews": 64,
+            "flagged_without_registered_review": 2601,
+            "workload_fraction": 0.3602608022985965,
+            "registered_review_recall": 0.9114799446749654,
+            "registered_review_precision": 0.20214723926380368,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v1_recall95": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 4023,
+            "flagged_registered_reviews": 680,
+            "missed_registered_reviews": 43,
+            "flagged_without_registered_review": 3343,
+            "workload_fraction": 0.4445795115482374,
+            "registered_review_recall": 0.9405255878284924,
+            "registered_review_precision": 0.16902808849117573,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall95": {
+            "population": 9049,
+            "registered_review_tenders": 723,
+            "flagged_tenders": 4130,
+            "flagged_registered_reviews": 689,
+            "missed_registered_reviews": 34,
+            "flagged_without_registered_review": 3441,
+            "workload_fraction": 0.4564040225439275,
+            "registered_review_recall": 0.9529737206085753,
+            "registered_review_precision": 0.1668280871670702,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          }
+        },
+        "same_workload": {
+          "v1_recall80": {
+            "flagged_tenders": 2289,
+            "v1_found": 570,
+            "v2_found": 585,
+            "v2_flags_for_v1_found": 2090
+          },
+          "v1_recall90": {
+            "flagged_tenders": 3179,
+            "v1_found": 640,
+            "v2_found": 652,
+            "v2_flags_for_v1_found": 2876
+          },
+          "v1_recall95": {
+            "flagged_tenders": 4023,
+            "v1_found": 680,
+            "v2_found": 688,
+            "v2_flags_for_v1_found": 3639
+          }
+        }
+      },
+      "2026": {
+        "n": 575,
+        "positive": 20,
+        "ranking": {
+          "v1": {
+            "mean_workload_recall_80_95": 0.31869565217391305,
+            "recall80": {
+              "target_recall": 0.8,
+              "flagged_registered_reviews": 16,
+              "flagged_tenders": 152,
+              "registered_review_recall": 0.8,
+              "workload_fraction": 0.2643478260869565,
+              "registered_review_precision": 0.10526315789473684
+            },
+            "recall90": {
+              "target_recall": 0.9,
+              "flagged_registered_reviews": 18,
+              "flagged_tenders": 194,
+              "registered_review_recall": 0.9,
+              "workload_fraction": 0.3373913043478261,
+              "registered_review_precision": 0.09278350515463918
+            },
+            "recall95": {
+              "target_recall": 0.95,
+              "flagged_registered_reviews": 19,
+              "flagged_tenders": 195,
+              "registered_review_recall": 0.95,
+              "workload_fraction": 0.3391304347826087,
+              "registered_review_precision": 0.09743589743589744
+            }
+          },
+          "v2": {
+            "mean_workload_recall_80_95": 0.2391304347826087,
+            "recall80": {
+              "target_recall": 0.8,
+              "flagged_registered_reviews": 16,
+              "flagged_tenders": 118,
+              "registered_review_recall": 0.8,
+              "workload_fraction": 0.20521739130434782,
+              "registered_review_precision": 0.13559322033898305
+            },
+            "recall90": {
+              "target_recall": 0.9,
+              "flagged_registered_reviews": 18,
+              "flagged_tenders": 128,
+              "registered_review_recall": 0.9,
+              "workload_fraction": 0.22260869565217392,
+              "registered_review_precision": 0.140625
+            },
+            "recall95": {
+              "target_recall": 0.95,
+              "flagged_registered_reviews": 19,
+              "flagged_tenders": 181,
+              "registered_review_recall": 0.95,
+              "workload_fraction": 0.31478260869565217,
+              "registered_review_precision": 0.10497237569060773
+            }
+          }
+        },
+        "flags": {
+          "v1_recall80": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 71,
+            "flagged_registered_reviews": 8,
+            "missed_registered_reviews": 12,
+            "flagged_without_registered_review": 63,
+            "workload_fraction": 0.12347826086956522,
+            "registered_review_recall": 0.4,
+            "registered_review_precision": 0.11267605633802817,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall80": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 68,
+            "flagged_registered_reviews": 10,
+            "missed_registered_reviews": 10,
+            "flagged_without_registered_review": 58,
+            "workload_fraction": 0.11826086956521739,
+            "registered_review_recall": 0.5,
+            "registered_review_precision": 0.14705882352941177,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v1_recall90": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 106,
+            "flagged_registered_reviews": 12,
+            "missed_registered_reviews": 8,
+            "flagged_without_registered_review": 94,
+            "workload_fraction": 0.18434782608695652,
+            "registered_review_recall": 0.6,
+            "registered_review_precision": 0.11320754716981132,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall90": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 107,
+            "flagged_registered_reviews": 14,
+            "missed_registered_reviews": 6,
+            "flagged_without_registered_review": 93,
+            "workload_fraction": 0.18608695652173912,
+            "registered_review_recall": 0.7,
+            "registered_review_precision": 0.1308411214953271,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v1_recall95": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 143,
+            "flagged_registered_reviews": 15,
+            "missed_registered_reviews": 5,
+            "flagged_without_registered_review": 128,
+            "workload_fraction": 0.24869565217391304,
+            "registered_review_recall": 0.75,
+            "registered_review_precision": 0.1048951048951049,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "v2_recall95": {
+            "population": 575,
+            "registered_review_tenders": 20,
+            "flagged_tenders": 156,
+            "flagged_registered_reviews": 18,
+            "missed_registered_reviews": 2,
+            "flagged_without_registered_review": 138,
+            "workload_fraction": 0.271304347826087,
+            "registered_review_recall": 0.9,
+            "registered_review_precision": 0.11538461538461539,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          }
+        },
+        "same_workload": {
+          "v1_recall80": {
+            "flagged_tenders": 71,
+            "v1_found": 8,
+            "v2_found": 10,
+            "v2_flags_for_v1_found": 43
+          },
+          "v1_recall90": {
+            "flagged_tenders": 106,
+            "v1_found": 12,
+            "v2_found": 14,
+            "v2_flags_for_v1_found": 76
+          },
+          "v1_recall95": {
+            "flagged_tenders": 143,
+            "v1_found": 15,
+            "v2_found": 18,
+            "v2_flags_for_v1_found": 116
+          }
+        }
+      }
+    },
+    "inputs_sha256": {
+      "labels": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+      "v1_scores": "1734232f0bc1672d7afff0010f60ac64b7d373106b90d6fd6d9635d4d820fa39",
+      "v2_scores": "514aea9aa5c4f615cc1eeedef687b1082a850b645d9c8475d75f4440d0f1143e",
+      "selection": "4827b8e375f3034eb7205e3c8dd3c4d21506741b13a8015419ac3df511426aeb"
+    }
+  },
+  "limitations": [
+    "Case registration is a positive regardless of outcome; this does not validate the allegation.",
+    "No recorded complaint is not proof of clean procurement.",
+    "2025 was inspected in the previous round and was used once here for confirmation; it is not an untouched test.",
+    "No fresh cohort was obtained: the official endpoint delivered only 49 of 165 deadline days before timing out, so there is no independent test yet.",
+    "Bidder histories need the list of tenderers, known only after bid opening; some complaints precede it.",
+    "Compiled fields can include later revisions; this is retrospective retrieval, not prospective prediction."
+  ]
+}

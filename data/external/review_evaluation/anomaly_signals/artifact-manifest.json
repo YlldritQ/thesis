@@ -1,0 +1,6 @@
+{
+  "plan.json": "0b35a197b247bc7d3247c3b3730415cb5b8674f1a6fae63f3a8e239122022dbe",
+  "posthoc-baselines.json": "aad4602b4a4f85e82d0761bd27acaab27e586585234359c44887d8377c79fbe0",
+  "results/results.json": "ad109b430bcf8f0e68642faa078c0d6ea3f77a8c04fb454bd710a3b8f9f5a1c0",
+  "results/rolling-detector-scores.parquet": "9c1e35220a2fa1e2a077575944f48719b8ab762b52825ce729e1280e04b3154f"
+}

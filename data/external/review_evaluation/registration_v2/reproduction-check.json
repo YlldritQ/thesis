@@ -1,0 +1,44 @@
+{
+  "written_at": "2026-11-14T17:08:09.001536+00:00",
+  "what": "The repository module (src/procurement_review/registration_history.py, scripts/train_registration_history_ranker.py), refitted on covered 2020-2024 cases, reproduces the frozen confirmation scores of the experiment harness.",
+  "frozen_scores": {
+    "file": "confirmation-scores-all-years.csv",
+    "sha256": "313390873948b68b84e5305923e403cb72dc1b87d8a0f74a9e7111ba6244480e",
+    "rows": 57558,
+    "rows_by_year": {
+      "2020": 6609,
+      "2021": 7771,
+      "2022": 11268,
+      "2023": 11502,
+      "2024": 10784,
+      "2025": 9049,
+      "2026": 575
+    },
+    "note": "This is the file named by scores_sha256 in confirmation-freeze.json and by confirmation_scores_sha256 in selected-freeze.json. confirmation-scores.csv is its 2025-2026 subset (identical scores and flags) used for the published comparisons."
+  },
+  "published_subset": {
+    "file": "confirmation-scores.csv",
+    "sha256": "514aea9aa5c4f615cc1eeedef687b1082a850b645d9c8475d75f4440d0f1143e",
+    "rows": 9624,
+    "scores_identical_to_frozen": true
+  },
+  "refit": {
+    "run_at": "2026-11-12",
+    "manifest_status": "evaluation_reproduction",
+    "refitted": true,
+    "training_cases": 47934,
+    "scored_cases": 57558,
+    "model_sha256": "a5b8c8245761cff73db3fdba8c8479f236a64b78dd77d4291c3872f3a36ecea8",
+    "scores_sha256": "e5830e030498fb636a543e271c108fc63770481bed742430c75033d5070b2047",
+    "scores_exactly_equal_to_frozen": 57558,
+    "flags_equal": true,
+    "max_abs_difference": 0.0
+  },
+  "published_model": {
+    "path": "data/models/review_registration_v2/model.joblib",
+    "sha256": "66a62ef6f05ac39a98a563395201e0f7c51912ede993b25a54041fed41d2e22c",
+    "origin": "the refit model above, loaded and saved again by the scoring run (the demo manifest records loaded_frozen_model_sha256)",
+    "loaded_frozen_model_sha256": "a5b8c8245761cff73db3fdba8c8479f236a64b78dd77d4291c3872f3a36ecea8",
+    "demo_scores_exactly_equal_to_frozen_on_covered_rows": 57558
+  }
+}

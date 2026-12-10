@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "amends": "plan.json",
+  "plan_sha256": "538d9e36ad50e9c6e75529511cc43777e6a1accfa305ea2172ecfc116f4a2f6b",
+  "previous_addendum_sha256": "573ba2f6905d6db1b5453a53b1b692c73cfd6debb22fccb855a4c6b01a4dc132",
+  "decision_categories_sha256": "824644e2cd8a8489b01bafda6cb5917d3c651f070d7a0945c7c078275231163b",
+  "written_at": "2026-12-01T01:31:35+00:00",
+  "written_when": "after all 5,709 category rows were collected and the build of data/models/flag_outcomes was run once. That build showed the primary comparison on categories alone: 15 of 26 flagged and 13 of 20 control tenders with a known outcome were successful; 231 and 236 were unknown. This addendum was written after seeing those figures.",
+  "finding_about_the_sources": "The register records decision categories for complaints filed 2017-2022 (about 91% of 2018-2020, 34% of 2021-2022) but for only 3 of 3,653 complaints filed 2023-2025 and 83 of 901 in 2026. The service's own storage no longer holds decision PDFs dated before about June 2025 ('Could not find file'); decisions from July 2025 on download. For complaints decided between 2023 and May 2025 no outcome source is reachable.",
+  "change": [
+    "Outcomes come from two sources, each where it exists: the register's decision category, and, for decisions the service still holds, the decision PDF read as the plan first intended (procurement_review.oshp_decisions.classify_decision; unclear ones read by an assistant; a random sample of the automatic readings checked independently).",
+    "PDFs are requested for every sample tender with a complaint filed from 1 May 2025 (flagged 65, control_general 70, control_bid 36), searched by exact procurement number; every linked decision is requested.",
+    "Results are reported per source and pooled. A tender's outcome is successful if any source shows a successful complaint, not successful if the sources show only unsuccessful ones, unknown otherwise.",
+    "The comparison for complaints decided between 2023 and May 2025 cannot be made; this is stated with the results."
+  ]
+}

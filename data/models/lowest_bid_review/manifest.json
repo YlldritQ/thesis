@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "bid_comparisons_not_findings",
+  "question": "In tenders of at least EUR 100,000 with two or more bidders, how often did a bid win that was much more expensive than the lowest bid?",
+  "rule": {
+    "winning_bid_above_lowest_share_at_least": 0.2,
+    "winning_bid_above_lowest_eur_at_least": 20000
+  },
+  "comparison": {
+    "unit": "one tender with one lot in the bid records and exactly one award in the archive; tenders with several lots or awards are counted and left out",
+    "bidders": "distinct tenderer ids with a positive amount; exact duplicate records are dropped; a bidder with two different amounts makes the tender ambiguous and it is left out",
+    "winner": "the bid whose tenderer id (uID, else party id) is the archive's supplier; if the winner is not among the bids the tender is left out",
+    "comparable_prices": "lowest bid between 30% and 300% of the estimate and highest bid below five times the lowest (unit prices against a total estimate are not comparable)"
+  },
+  "method_changes": [
+    "Tenders with several lots are compared lot by lot: bids are matched to the lot's award by normalised lot title (357 of 360 pilot award lots matched). A tender is listed when any lot meets the rule and is shown with the lot of the largest difference. The plan had left such tenders out.",
+    "Comparable prices are judged bid by bid: in a single-lot tender a bid outside 30%-300% of the estimate is left out (counted in bids_left_out) instead of setting the whole tender aside; in a lot, whose own estimate is not published, the winning bid must be below five times the lowest. The archive's award value must equal the winning bid within 2% (it did exactly in every pilot comparison).",
+    "Amounts are rounded to cents before the rule is applied.",
+    "Shown beside each listed tender, for reading only: the second-lowest bid and the lowest bid as a share of the estimate (an abnormally low lowest bid is the commonest lawful reason for it to lose), and how many of the buyer's awarded tenders the same winner won."
+  ],
+  "display_only_additions": [
+    "bids_mean_eur and lowest_abnormally_low: the average of the compared bids of the shown lot, and whether its lowest bid meets the trigger for an abnormally low tender in KRPP Regulation No. 001/2022 on Public Procurement, Art. 41.3 (at least three tenders; more than 30% below their average, read as below average / 1.3; and more than 10% below the second-lowest, read as below second / 1.1, as in section 11.1, example 1, of the KRPP guideline). The regulation applies the test to responsive tenders; which tenders were responsive is not published, so all compared bids are used. Empty when fewer than three bids were compared.",
+    "identical_price_lots, identical_price_eur and identical_price_bidders: in how many lots two or more bidders offered exactly the same price, the largest such price and how many bidders offered it, over all lots of the tender and whether or not it was compared (Open Contracting Partnership red-flag indicator R028, identical bid prices). Only prices of at least EUR 10,000 count, so that unit prices, which the buyer often fixes, are not read as identical total bids; the minimum is the project's choice."
+  ],
+  "interpretation": "A listed tender is a reason to read the evaluation report: why were the cheaper bids not chosen? The cheaper bid may have been rejected lawfully, for example as abnormally low. Amounts are published bids; corrections during evaluation and payments are not known. A tender without the signal was either not compared or not above the thresholds; that is not proof that the lowest bid won.",
+  "summary": {
+    "population": 4078,
+    "answered": 4078,
+    "by_status": {
+      "compared": 2543,
+      "no_award": 744,
+      "prices_not_comparable": 377,
+      "best_value_criterion": 304,
+      "one_priced_bidder": 94,
+      "several_awards": 6,
+      "lots_not_matched": 6,
+      "two_amounts_for_one_bidder": 4
+    },
+    "compared": 2543,
+    "compared_with_several_lots": 625,
+    "winner_not_lowest": 1178,
+    "much_more_expensive": 311,
+    "difference_eur_of_listed": 38834000.58,
+    "median_difference_share_when_not_lowest": 0.11832359296217648,
+    "listed_lowest_abnormally_low": 110,
+    "listed_lowest_not_abnormally_low": 132,
+    "listed_fewer_than_three_bids": 69,
+    "tenders_with_identical_prices": 102
+  },
+  "plan_sha256": "0cfc5c74da29ab060b4dbb8e69d46b2d0368256dc46aa7f6b2496da894f60008",
+  "addenda_sha256": {
+    "addendum-2026-11-27.json": "323e71a12cc8dc62357c22fd9393688d33181f56c1c8f8f646d42cd0f0768dfd",
+    "addendum-2026-11-30.json": "a28e070227bd5088974053aba49027bd02e78d2347e679d41e9a97faa21b1879"
+  },
+  "store_sha256": "7ce0003067606e47c91a720c751f5e3c869118acc18e21483f74889e4f82c745",
+  "store_name": "bids.sqlite3",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "cases_sha256": "b8cb3208a9c078a2b89e8edaa7434d49e2046470c0ce542dac2ab194b2de50f9"
+}

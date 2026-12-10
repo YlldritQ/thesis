@@ -1,0 +1,356 @@
+{
+  "protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+  "amendment_1_sha256": "e06dd4e08b49d16409f0b62249c7a98b52491640a89b77cac238d0a728f74d7b",
+  "frozen_at": "2026-11-12T19:03:18.116329+00:00",
+  "state_at_freeze": "Fold 2024 has not been scored for any new candidate. Labels of 2024 and later were masked in every Stage 1 run.",
+  "stage1_runs_logged": 70,
+  "complexity_order_simplest_first": [
+    "fin_v1_cap45",
+    "fin_bidder",
+    "fin_bidders",
+    "fin_bidders_sim",
+    "fin_core",
+    "fin_core_d8s5",
+    "fin_wide"
+  ],
+  "finalists": [
+    {
+      "name": "fin_v1_cap45",
+      "families": [
+        "v1"
+      ],
+      "cap_open_days": 45,
+      "text_stack": null,
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "v1 features; recorded open period capped at 45 days",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.33116815006791134,
+        "macro_ap": 0.3274529337211877,
+        "stability_2021_mw80_95": 0.40323965287167074,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_v1_cap45"
+    },
+    {
+      "name": "fin_bidder",
+      "families": [
+        "v1",
+        "bidder"
+      ],
+      "cap_open_days": 45,
+      "text_stack": null,
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "adds histories of the bidding operators (19 features)",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.31531238493499975,
+        "macro_ap": 0.35260715959292216,
+        "stability_2021_mw80_95": 0.37297080998372945,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_bidder"
+    },
+    {
+      "name": "fin_bidders",
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2"
+      ],
+      "cap_open_days": 45,
+      "text_stack": null,
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "adds contentiousness of the bidders' markets (7 features)",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.3109565052087099,
+        "macro_ap": 0.35681737998847485,
+        "stability_2021_mw80_95": 0.3789537144599785,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_bidders"
+    },
+    {
+      "name": "fin_bidders_sim",
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim"
+      ],
+      "cap_open_days": 45,
+      "text_stack": null,
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "adds earlier tenders with similar titles (8 features)",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.30083273703606955,
+        "macro_ap": 0.36750966245360767,
+        "stability_2021_mw80_95": 0.38088396796660573,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_bidders_sim"
+    },
+    {
+      "name": "fin_core",
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim"
+      ],
+      "cap_open_days": 45,
+      "text_stack": "word",
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "adds a cross-fitted title-text score",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.3027621744907501,
+        "macro_ap": 0.3694945044769035,
+        "stability_2021_mw80_95": 0.37711336317146826,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_core"
+    },
+    {
+      "name": "fin_core_d8s5",
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim"
+      ],
+      "cap_open_days": 45,
+      "text_stack": "word",
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 8,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19,
+        31,
+        43,
+        59
+      ],
+      "description": "same inputs as fin_core; depth 8 and five seeds",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.29872486039067825,
+        "macro_ap": 0.36836496071506236,
+        "stability_2021_mw80_95": 0.38810611282199536,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_core_d8s5"
+    },
+    {
+      "name": "fin_wide",
+      "families": [
+        "v1",
+        "ident",
+        "lots",
+        "calendar",
+        "buyertype",
+        "asof_buyer",
+        "repeat",
+        "bidder",
+        "bidder2",
+        "sim",
+        "field"
+      ],
+      "cap_open_days": 45,
+      "text_stack": "word",
+      "model": "catboost",
+      "params": {
+        "iterations": 450,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10,
+        "auto_class_weights": null,
+        "thread_count": 2
+      },
+      "seeds": [
+        7,
+        19
+      ],
+      "description": "all eleven families plus the title-text score",
+      "stage1": {
+        "macro_mw80_95_2022_2023": 0.3011650785940331,
+        "macro_ap": 0.38917468298139657,
+        "stability_2021_mw80_95": 0.383336006896029,
+        "code_sha256": {
+          "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+          "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+          "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+          "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+        }
+      },
+      "stage1_run": "g_wide"
+    }
+  ],
+  "reference": {
+    "name": "ref_v1",
+    "families": [
+      "v1"
+    ],
+    "cap_open_days": null,
+    "params": {
+      "iterations": 450,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10,
+      "auto_class_weights": null,
+      "thread_count": 2
+    },
+    "seeds": [
+      7,
+      19
+    ],
+    "stage1": {
+      "macro_mw80_95_2022_2023": 0.3327209687449152,
+      "macro_ap": 0.3411027533793204,
+      "stability_2021_mw80_95": 0.40242171896566614,
+      "code_sha256": {
+        "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+        "hr_features.py": "15771868c30eb9be44ac97230318518a2a4c354e1981533b0bf7cd29d86e1e46",
+        "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+        "hr_run.py": "3c9d5619bc5c0214dbd9b59dcc32d59239cdfb13542eebf2db38a6e72068146a"
+      }
+    },
+    "must_equal": "frozen v1 development scores (cat_close_d6_unweighted) on fold 2024"
+  },
+  "declared_sensitivity_not_eligible": {
+    "name": "sens_core_uncapped",
+    "families": [
+      "v1",
+      "bidder",
+      "bidder2",
+      "sim"
+    ],
+    "cap_open_days": null,
+    "text_stack": "word",
+    "params": {
+      "iterations": 450,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10,
+      "auto_class_weights": null,
+      "thread_count": 2
+    },
+    "seeds": [
+      7,
+      19
+    ],
+    "stage1": {
+      "macro_mw80_95_2022_2023": 0.30005012626814115,
+      "macro_ap": 0.37728996328955927,
+      "stability_2021_mw80_95": 0.375932294815815,
+      "code_sha256": {
+        "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+        "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+        "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+        "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+      }
+    }
+  },
+  "winner_rule": "Lowest macro MW80-95 over folds 2022-2024; then the earliest finalist in the complexity order whose macro MW80-95 exceeds the best by no more than one paired-bootstrap standard error of their difference (2000 resamples within year, seed 20261112).",
+  "code_sha256": {
+    "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+    "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+    "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+    "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d",
+    "hr_build.py": "3d76b717cac45884a5cc35a0df1f1586d0be45df54359fd221d33793ae36645e",
+    "hr_audit_asof.py": "b40633f15dcfed25cf1716733ca780f5b5819e40e98cc6c747ae070273af5611"
+  },
+  "audit_sha256": "907a282081402ad28a709235d218dfef62639323f5d5fc6e3c185cd6a265f300"
+}

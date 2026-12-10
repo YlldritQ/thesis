@@ -1,0 +1,14 @@
+{
+  "original_sha256": "cdbfea654d84af6b052965b778a7a322c0cdcd96d3d17f8cd7fc620ee7daca5b",
+  "revised_sha256": "9d8f3902b9bbbd7b550828b5108eb7384bb4061109aa279b9a9929958f9a8f29",
+  "unresolved_cases_attempted": 20,
+  "source_policy": "Actual primary OSHP decision required. One full institutional PDF recovered on a media host, metadata and operative first page independently inspected; secondary-host provenance disclosed. No inference from news assertions.",
+  "recovery_inputs": {
+    "recovery/root/revised-judgments.csv": "64558e11152e215af353ab8ad733915ad5e1cc42df2327a5d28cc666a325d1c9",
+    "recovery/source_research/revised-judgments.csv": "ba52e9f1eebd8b4c1622a0fae3749978c9f8057775a1307b90e25ba0f8b0718c",
+    "recovery/evaluation-audit/recovery-outcomes.csv": "1c132001f0866f519b1146d972a4b7e9d34cb85b952e44af177f92b1e6bce810"
+  },
+  "changed_outcomes": [
+    "C0198"
+  ]
+}

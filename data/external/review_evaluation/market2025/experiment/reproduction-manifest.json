@@ -1,0 +1,170 @@
+{
+  "status": "rejected_not_promoted",
+  "method": "market_close_catboost",
+  "target": "retrieval of documented official corrective orders",
+  "score_interpretation": "uncalibrated retrospective retrieval score, not fraud probability",
+  "parameters": {
+    "iterations": 250,
+    "depth": 4,
+    "learning_rate": 0.035,
+    "l2_leaf_reg": 10,
+    "boosting_type": "Ordered",
+    "auto_class_weights": "SqrtBalanced",
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "seeds": [
+    7,
+    19
+  ],
+  "features": [
+    "log_estimated_eur",
+    "num_lots",
+    "title_words",
+    "title_chars",
+    "retender",
+    "buyer_log_count",
+    "buyer_log_mean_value",
+    "buyer_value_percentile",
+    "category_value_percentile",
+    "buyer_log_corrective_count",
+    "buyer_corrective_rate",
+    "buyer_log_adjudicated_count",
+    "buyer_adjudicated_corrective_rate",
+    "log_open_days",
+    "log_bidders",
+    "bidders_missing",
+    "market_peer_n",
+    "market_title_based",
+    "market_mean_similarity",
+    "market_bid_observed_n",
+    "market_single_bid_rate",
+    "market_median_log_bidders",
+    "market_current_bid_percentile",
+    "market_single_bid_unusual",
+    "market_open_days_percentile",
+    "market_value_percentile",
+    "market_unique_suppliers",
+    "market_hhi",
+    "minimum_archive_elapsed_log_days"
+  ],
+  "categorical": [
+    "buyer",
+    "category",
+    "procedure_subtype",
+    "award_criteria"
+  ],
+  "peer_parameters": {
+    "history_years": 3,
+    "max_neighbors": 50,
+    "preliminary_neighbors": 80,
+    "min_title_cosine": 0.2,
+    "max_value_factor": 10,
+    "minimum_support": 5,
+    "tfidf_min_df": 2,
+    "tfidf_max_features": 12000,
+    "tfidf_ngrams": [
+      1,
+      2
+    ]
+  },
+  "peer_coverage": [
+    {
+      "year": 2017,
+      "queries": 61,
+      "reference": 0,
+      "semantic_support": 0,
+      "sufficient_support": 0
+    },
+    {
+      "year": 2018,
+      "queries": 127,
+      "reference": 1407,
+      "semantic_support": 68,
+      "sufficient_support": 121
+    },
+    {
+      "year": 2019,
+      "queries": 220,
+      "reference": 4868,
+      "semantic_support": 146,
+      "sufficient_support": 213
+    },
+    {
+      "year": 2020,
+      "queries": 477,
+      "reference": 9139,
+      "semantic_support": 350,
+      "sufficient_support": 473
+    },
+    {
+      "year": 2024,
+      "queries": 95,
+      "reference": 23290,
+      "semantic_support": 68,
+      "sufficient_support": 94
+    },
+    {
+      "year": 2025,
+      "queries": 8801,
+      "reference": 26250,
+      "semantic_support": 7808,
+      "sufficient_support": 8801
+    },
+    {
+      "year": 2026,
+      "queries": 575,
+      "reference": 24730,
+      "semantic_support": 495,
+      "sufficient_support": 575
+    }
+  ],
+  "archive_reference_at": "2026-03-06 00:42:08.503000+00:00",
+  "development_cases": 1384,
+  "development_positive": 119,
+  "auxiliary_cases": 885,
+  "auxiliary_positive": 606,
+  "auxiliary_weight": 0.25,
+  "score_year": 2025,
+  "scored_cases": 8087,
+  "limitations": [
+    "This candidate lost the untouched comparison and is retained only for reproduction.",
+    "Case-disjoint retrospective evaluation; development includes the scoring year and later cases.",
+    "Selected prior reviews mix any-time and fixed 180-day endpoints; they are not a random sample.",
+    "No-found labels are not proof of the absence of misconduct.",
+    "Compiled fields and observed participants do not establish information available prospectively.",
+    "Title peers do not certify product equivalence or complete bidder participation."
+  ],
+  "inputs": {
+    "gold": {
+      "path": "/Users/ylldrit/Desktop/thesis/data/gold/tender_summary.parquet",
+      "sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e"
+    },
+    "awards": {
+      "path": "/Users/ylldrit/Desktop/thesis/data/silver/awards.parquet",
+      "sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152"
+    },
+    "feature_decisions": {
+      "path": "/Users/ylldrit/Desktop/thesis/data/external/review_labels/feature-decisions.csv",
+      "sha256": "6e5b1b9be9bb4bc0fd7ab8ffe74a49ace2c9e163a817bbe4bcf13d76f08ef921"
+    },
+    "auxiliary_decisions": {
+      "path": "/Users/ylldrit/Desktop/thesis/data/external/review_labels/auxiliary-decisions.csv",
+      "sha256": "321db573f968d0363ab09ca902954613038ab154a8123bc84dd0919933a058e7"
+    },
+    "development": {
+      "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/development-outcomes.csv",
+      "sha256": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2"
+    },
+    "eligible": {
+      "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/eligible-2025.csv",
+      "sha256": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d"
+    }
+  },
+  "outputs": {
+    "scores.csv": "8f6791f1ecee247fccdd1c76528e4675360d03776b3633afa27f859a01c65a0f",
+    "market_ranker.joblib": "4e7fa0974dd3e76c07cb87a6f947ee295af65125fc1efab39cda4a45898b9d25",
+    "features.parquet": "ab29bee52234b675c6e3c732d9484a412213401b9f4db17368006e2335a81c2b"
+  }
+}

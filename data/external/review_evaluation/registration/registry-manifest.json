@@ -1,0 +1,81 @@
+{
+  "status": "complete_current_public_register",
+  "through": "2026-11-11",
+  "cases": 9533,
+  "tender_ids": 6238,
+  "first_filed": "2013-04-16",
+  "last_filed": "2026-11-11",
+  "years": {
+    "2013": 2,
+    "2016": 1,
+    "2017": 536,
+    "2018": 583,
+    "2019": 979,
+    "2020": 1185,
+    "2021": 881,
+    "2022": 812,
+    "2023": 1069,
+    "2024": 1290,
+    "2025": 1294,
+    "2026": 901
+  },
+  "statuses": {
+    "Përfunduar": 8265,
+    "Në proces": 1268
+  },
+  "pages": 954,
+  "export_controls_match": true,
+  "export_metadata": [
+    {
+      "source_url": "https://oshp.rks-gov.net/sq/ProcurementActivities/ExportPA?DateAcceptancedTo=11%2F11%2F2026",
+      "source_sha256": "c360cb32db55097a75cfb183db11a6f8292b98ad1e16d1e66c50acf01cc8504c",
+      "observed_at": "2026-11-12T14:35:31.301211+00:00",
+      "stored_file": "raw/export-before-c360cb32db55097a75cfb183db11a6f8292b98ad1e16d1e66c50acf01cc8504c.gz",
+      "bytes": 551012,
+      "attempts": [
+        {
+          "attempt": 1,
+          "observed_at": "2026-11-12T14:35:31.301211+00:00",
+          "returncode": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "source_url": "https://oshp.rks-gov.net/sq/ProcurementActivities/ExportPA?DateAcceptancedTo=11%2F11%2F2026",
+      "source_sha256": "98ee8fe22311516f307873059812fc46608879eff251b1b94b544ac9fff7db27",
+      "observed_at": "2026-11-12T14:45:53.564499+00:00",
+      "stored_file": "raw/export-after-98ee8fe22311516f307873059812fc46608879eff251b1b94b544ac9fff7db27.gz",
+      "bytes": 551014,
+      "attempts": [
+        {
+          "attempt": 1,
+          "observed_at": "2026-11-12T14:45:53.564499+00:00",
+          "returncode": 0,
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "endpoint": "registered_OSHP_complaint_regardless_disposition",
+  "limitations": [
+    "Current official register advertises coverage since December2019; older absences are unknown.",
+    "No registry complaint found does not establish absence of suspicion or misconduct.",
+    "The first export column is mislabeled as procurement number; tender links come from HTML detail rows.",
+    "This records OSHP complaints, not every internal contracting-authority review or criminal investigation."
+  ],
+  "outputs": {
+    "complaints.csv": "b8da01401878a9abfe8c38e3a8b6fce445819c15438745cec0ad9c2c255fa9ef",
+    "complaints.jsonl": "f54999cbd60a947c7923694760abbbae6eb3696f7d52966a682fc75ef67f2e1c"
+  },
+  "complete_census": true,
+  "coverage_start": "2019-12-12",
+  "observed_through": "2026-11-11",
+  "cases_sha256": "b8da01401878a9abfe8c38e3a8b6fce445819c15438745cec0ad9c2c255fa9ef",
+  "nonstandard_case_number_count": 8,
+  "missing_complaint_document_links": 51,
+  "missing_panel_document_links": 1305,
+  "all_raw_body_hashes_verified": true,
+  "reparsed_with_packaged_code": true,
+  "collector_sha256": "e2d4bd46b102743fd6d8a3b76244fca458b211ec5e21c145260a292437fc7487"
+}

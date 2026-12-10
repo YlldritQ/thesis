@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+  "frozen_at": "2026-11-12T17:31:05.812671+00:00",
+  "state_at_freeze": {
+    "new_models_fitted": 0,
+    "v1_development_scores_reassessed_under_v2": false,
+    "new_cohort_labels_joined": false,
+    "fresh_api_probe_requests_only": true
+  },
+  "correction": {
+    "superseded_sha256": "f92e6443fef8001e473960b8c0c8274372308486296613f470439ac17bbd3b50",
+    "superseded_frozen_at": "2026-11-12T17:30:53.035694+00:00",
+    "change": "Only the created_at field was corrected from an erroneous 17:55 UTC to 17:30 UTC. No other byte changed, and no fit, reassessment or label join had been run between the two freezes."
+  }
+}

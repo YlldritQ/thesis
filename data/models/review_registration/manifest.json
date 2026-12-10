@@ -1,0 +1,115 @@
+{
+  "model": "cat_close_d6_unweighted",
+  "loaded_frozen_model_sha256": "26e51ca754afb66e9e813d481f3284a6df7bf84aa92be1fb6fa0d80d67c57f84",
+  "refitted": false,
+  "target": "Any formally registered OSHP review regardless of its outcome",
+  "score_interpretation": "Uncalibrated retrospective ranking score, not fraud probability",
+  "parameters": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 10,
+    "auto_class_weights": null,
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "seeds": [
+    7,
+    19
+  ],
+  "features": [
+    "log_estimated_eur",
+    "num_lots",
+    "title_words",
+    "title_chars",
+    "retender",
+    "month_sin",
+    "month_cos",
+    "buyer_log_count",
+    "buyer_log_mean_value",
+    "buyer_value_percentile",
+    "category_value_percentile",
+    "buyer_review_rate",
+    "category_review_rate",
+    "procedure_review_rate",
+    "buyer_log_review_count",
+    "log_open_days",
+    "open_days_missing",
+    "log_bidders",
+    "bidders_missing",
+    "buyer_historical_single_share",
+    "category_historical_single_share",
+    "buyer_bidders_percentile",
+    "category_bidders_percentile"
+  ],
+  "categorical": [
+    "buyer",
+    "category",
+    "procedure_subtype",
+    "award_criteria"
+  ],
+  "thresholds": {
+    "0.8": 0.09057603404602306,
+    "0.9": 0.05316913810351587,
+    "0.95": 0.03501059867068896
+  },
+  "threshold_interpretation": "2024 cutoffs transferred unchanged after refit; their actual recall must be measured on each test cohort",
+  "train_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "training_cases": 47934,
+  "scored_cases": 75679,
+  "unscored_cases": 31,
+  "scope": "all_dated_source_demonstration",
+  "split_counts": {
+    "train": 37150,
+    "outside_evaluation": 18105,
+    "development": 10784,
+    "heldout2025": 9049,
+    "audit2026": 575,
+    "identity_unresolved": 16
+  },
+  "limitations": [
+    "Compiled metadata may reflect later revisions; this is not prospective validation.",
+    "No public registration found does not establish clean procurement.",
+    "Scores for2020–2024 are in-sample after refit;2025 is held out in this experiment and2026 is a short-follow-up audit.",
+    "The project had previously inspected some2025 cases under another outcome target.",
+    "Uncertain identities and periods without established register coverage are not negative labels."
+  ],
+  "inputs": {
+    "gold": {
+      "path": "/Users/ylldrit/Desktop/thesis/data/gold/tender_summary.parquet",
+      "sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e"
+    },
+    "labels": {
+      "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/cohort/labels.csv",
+      "sha256": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc"
+    },
+    "selection": {
+      "path": "/Users/ylldrit/Desktop/thesis-review-study/model-validation/review-opening-2026-11-12/models/selected-freeze.json",
+      "sha256": "de52a7f2c32ec194bc87c5f92e62bd73770c3fd20da859e6d2450ace6e4e992a"
+    }
+  },
+  "implementation": {
+    "script": "e458279ae5fca99d7dad1eff583788b0778a2d608550d5fbe272e255cf425380",
+    "model_module": "d9cd929506d6cad9d59b7a2a466727021fcbff02d510e4f390d811ff4c3c6214"
+  },
+  "outputs": {
+    "scores.csv": "056c9ce0b5f1ceb6fe8f75b5b213601e48ba70602542e6a2923d5650177d6bfb",
+    "features.parquet": "11ce623e3f44c9fd7153f0c573a602ba74e10a65db6d57dffa4750ff9b0033ab",
+    "model.joblib": "89a0e9619aba826e7632a3f514470c8857a9dbb279efe0925f62e59aaea10572",
+    "unscored.csv": "63d195de01492f9e3597ffcf03f59dea557e2792ed10ef16af5e87f57d0e6fdf"
+  },
+  "schema_version": 1,
+  "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+  "status": "validated_retrospective_demo",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152",
+  "scores_sha256": "056c9ce0b5f1ceb6fe8f75b5b213601e48ba70602542e6a2923d5650177d6bfb",
+  "scope_sq": "Modeli rendit 75 679 tenderë me vit të njohur; 31 regjistrime pa vit mbeten pa vlerësim. Rezultatet për 2020–2024 përfshijnë të dhënat e trajnimit. Viti 2025 shërben si test në këtë provë; 2026 përfshin vetëm një grup të vogël. Vitet më të hershme dhe identitetet e pazgjidhura janë jashtë vlerësimit. Vlerësimi numerik nuk është probabilitet mashtrimi."
+}

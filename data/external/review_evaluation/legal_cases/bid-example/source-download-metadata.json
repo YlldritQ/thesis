@@ -1,0 +1,11 @@
+{
+  "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DocumentForDispositionFrm.aspx?id=4278c160-342b-4121-ac89-a9ab411be3b9&Extension=Pdf&fileName=B52 Njoftimi per nenshkrimin e kontrates.Pdf&DocumentIdMultiple=1050624",
+  "checked_at": "2026-11-12T13:57:04+00:00",
+  "http_status": 200,
+  "final_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DocumentForDispositionFrm.aspx?id=4278c160-342b-4121-ac89-a9ab411be3b9&Extension=Pdf&fileName=B52%20Njoftimi%20per%20nenshkrimin%20e%20kontrates.Pdf&DocumentIdMultiple=1050624",
+  "content_type": "application/octet-stream",
+  "bytes": 105636,
+  "sha256": "48369a999349229d332b7460f45759fe74e6dca571495a3a30568a79db5a9db2",
+  "status": "pdf_accessible",
+  "source_notice_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=1050624"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "frozen_before_heldout_label_join",
+  "selection_sha256": "de52a7f2c32ec194bc87c5f92e62bd73770c3fd20da859e6d2450ace6e4e992a",
+  "scores_sha256": "1734232f0bc1672d7afff0010f60ac64b7d373106b90d6fd6d9635d4d820fa39",
+  "all_covered_scores_sha256": "6a6528dc9196b34b4fa59fb1138bc6e395e804df714af6382c64bab2e4da2c82",
+  "model_sha256": "423ac2cb986bba07a956fee4845e5ed048af4ea7324f3568fc36229c2cd818d0",
+  "script_sha256": "e300940b61bc75b3fc9f4316fe3303d2918993c93900789874a79ad03c60da49",
+  "created_at": "2026-11-12T14:53:58.332708+00:00"
+}

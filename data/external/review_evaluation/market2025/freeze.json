@@ -1,0 +1,17 @@
+{
+  "cohort_sha256": "6fdeccdd3f48dadc05eb790774ec93e48dfa0c5e14d3a7e70132cef37b294cd2",
+  "rankings_sha256": "fa1c2fe46f413b284de90aafc4e50f123e72a7e509f1f9cca1309defaeae3c7e",
+  "queue_freeze_sha256": "2470314853b3e4b2372091038a9056bd63bb78061b918dc86906bac05917bfbf",
+  "strategies": [
+    "prior_frozen_catboost",
+    "legacy_iso90_exposure10",
+    "estimated_value",
+    "new_candidate"
+  ],
+  "baseline": "legacy_iso90_exposure10",
+  "budgets": [
+    100
+  ],
+  "calendar_timezone": "Etc/GMT-1",
+  "scope": "Full union of fixed top100 queues selected from8087previouslyunused compiled2025cases. Recall limited to this auditedunion. No newoutcomes read before lock."
+}

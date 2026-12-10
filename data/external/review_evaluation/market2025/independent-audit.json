@@ -1,0 +1,188 @@
+{
+  "auditor": "evaluation_audit",
+  "audited_at": "2026-11-12T14:21:00.978975+00:00",
+  "mode": "Independent read-only recomputation after all labels were frozen; no core labels changed",
+  "checks": {
+    "full_population_unique_ids": 8087,
+    "four_complete_ordinal_rankings": true,
+    "top_budget_each": 100,
+    "exact_top100_union_size": 371,
+    "union_recompression_preserves_top100": true,
+    "score_rank_order_consistent": true,
+    "all_input_output_and_model_freeze_hashes_match": true,
+    "all_results_input_hashes_match": true,
+    "gold_2025_records": 9056,
+    "excluded_2025_records": 969,
+    "eligible_equals_gold_year_minus_exclusions": true,
+    "development_all_cases": 1445,
+    "development_resolved_cases": 1384,
+    "development_positives": 119,
+    "auxiliary_cases": 885,
+    "overlap_eligible_with_all_prior_reviewed_development_auxiliary_and_previous_test_ids": 0,
+    "name_date_candidate_ids_excluded": true,
+    "packaged_reproduction_scores_exact": 8087,
+    "packaged_reproduction_ranks_exact": 8087
+  },
+  "union_outcomes": {
+    "corrective": 37,
+    "unresolved": 14,
+    "no_order_found": 320
+  },
+  "independently_recomputed": {
+    "prior_frozen_catboost": {
+      "confirmed": 21,
+      "unknown": 5,
+      "no_order_found": 74,
+      "confirmed_yield": 0.21,
+      "missing_outcome_yield_bounds": [
+        0.21,
+        0.26
+      ],
+      "paired_confirmed_difference_from_legacy": 8,
+      "paired_missing_outcome_difference_bounds": [
+        3,
+        13
+      ]
+    },
+    "legacy_iso90_exposure10": {
+      "confirmed": 13,
+      "unknown": 5,
+      "no_order_found": 82,
+      "confirmed_yield": 0.13,
+      "missing_outcome_yield_bounds": [
+        0.13,
+        0.18
+      ],
+      "paired_confirmed_difference_from_legacy": 0,
+      "paired_missing_outcome_difference_bounds": [
+        0,
+        0
+      ]
+    },
+    "estimated_value": {
+      "confirmed": 3,
+      "unknown": 5,
+      "no_order_found": 92,
+      "confirmed_yield": 0.03,
+      "missing_outcome_yield_bounds": [
+        0.03,
+        0.08
+      ],
+      "paired_confirmed_difference_from_legacy": -10,
+      "paired_missing_outcome_difference_bounds": [
+        -14,
+        -6
+      ]
+    },
+    "new_candidate": {
+      "confirmed": 6,
+      "unknown": 0,
+      "no_order_found": 94,
+      "confirmed_yield": 0.06,
+      "missing_outcome_yield_bounds": [
+        0.06,
+        0.06
+      ],
+      "paired_confirmed_difference_from_legacy": -7,
+      "paired_missing_outcome_difference_bounds": [
+        -12,
+        -7
+      ]
+    }
+  },
+  "strict_literal_identity_sensitivity": {
+    "change": "Treat G0026 corroborated prefix-typo match as unresolved instead of corrective",
+    "review_id": "G0026",
+    "ocid": "ocds-uhzcmx-600-kru\"bifurkacioni\"sh.a.-25-5351-1-1-1",
+    "affected_queue": "legacy_iso90_exposure10",
+    "results": {
+      "prior_frozen_catboost": {
+        "confirmed": 21,
+        "unknown": 5,
+        "no_order_found": 74,
+        "confirmed_yield": 0.21,
+        "missing_outcome_yield_bounds": [
+          0.21,
+          0.26
+        ],
+        "paired_confirmed_difference_from_legacy": 9,
+        "paired_missing_outcome_difference_bounds": [
+          3,
+          14
+        ]
+      },
+      "legacy_iso90_exposure10": {
+        "confirmed": 12,
+        "unknown": 6,
+        "no_order_found": 82,
+        "confirmed_yield": 0.12,
+        "missing_outcome_yield_bounds": [
+          0.12,
+          0.18
+        ],
+        "paired_confirmed_difference_from_legacy": 0,
+        "paired_missing_outcome_difference_bounds": [
+          0,
+          0
+        ]
+      },
+      "estimated_value": {
+        "confirmed": 3,
+        "unknown": 5,
+        "no_order_found": 92,
+        "confirmed_yield": 0.03,
+        "missing_outcome_yield_bounds": [
+          0.03,
+          0.08
+        ],
+        "paired_confirmed_difference_from_legacy": -9,
+        "paired_missing_outcome_difference_bounds": [
+          -14,
+          -5
+        ]
+      },
+      "new_candidate": {
+        "confirmed": 6,
+        "unknown": 0,
+        "no_order_found": 94,
+        "confirmed_yield": 0.06,
+        "missing_outcome_yield_bounds": [
+          0.06,
+          0.06
+        ],
+        "paired_confirmed_difference_from_legacy": -6,
+        "paired_missing_outcome_difference_bounds": [
+          -12,
+          -6
+        ]
+      }
+    }
+  },
+  "conclusion": "Frozen earlier CatBoost retrieves more documented corrective orders than legacy in this audited top100 comparison even under all unresolved assignments and strict G0026 sensitivity. The new market challenger loses and should remain rejected. No substantive metric/cohort contamination or reproducibility flaw found.",
+  "limitations": [
+    "This endpoint is published corrective orders, not fraudulent procurement.",
+    "No-order-found is not a verified clean case.",
+    "Unknown-case bounds are finite-cohort missing-outcome bounds, not confidence intervals or generalization guarantees.",
+    "Recall is limited to the audited union of371, never the unreviewed8087 population.",
+    "Training and test are case-disjoint, not temporally disjoint: development includes2025 and2026 reviewed cases.",
+    "Development labels mix any-time and180-day outcomes and reflect selected prior reviews.",
+    "Compiled source fields may postdate the order, and observations are AI-adjudicated rather than expert-adjudicated.",
+    "G0026 is a documented corroborated identity match, not a literal exact-PDF-ID match."
+  ],
+  "input_hashes": {
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/rankings.csv": "5e8604f5346fa32a3be076a514b7e9bbc70907b4d27ee9854746a6ed1219110f",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/scores.csv": "cd87acd15e26a63e08495143e274fc5352d453b86b36e9a692cb281a12411b55",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/cohort.csv": "6fdeccdd3f48dadc05eb790774ec93e48dfa0c5e14d3a7e70132cef37b294cd2",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/union-rankings.csv": "fa1c2fe46f413b284de90aafc4e50f123e72a7e509f1f9cca1309defaeae3c7e",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/reviews.csv": "52ebecf3b87e4b5337c0f4e84050804cb88df84e946b79a10c4618c09c1cb4ef",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/results.json": "670a22330da1e5ae85d963c84310fe51f2d4e1388ddf9bff08cf0b260ecff26e",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/freeze.json": "2470314853b3e4b2372091038a9056bd63bb78061b918dc86906bac05917bfbf",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/graph-addendum/final-queue/evaluation-freeze.json": "59c3a91a0659ee627a37e089d6d3b120c1e8fa5fef395bbc31aeb99d6b5d3c09",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/eligible-2025.csv": "7750b09283897e965fb4327f2dcfec176622c9b7feb5c79ea7260e2f58a4141d",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/exclusions.csv": "f07923f226ff3d37f50f3573ae54a209c43c93036835ecb2cc0ed49bfffd3e4a",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/development-outcomes.csv": "2e8e0afd712c904a798c0bbf69a4e3c179ed8ff481d1fdf1c2894db36fb9f9a2",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/auxiliary-labels.csv": "f46e4ecb202d942e4ef9e81670fa9d3d5712a6cdf53544dcc0039a28bd0ee16c",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/packaged-reproduction/scores.csv": "8f6791f1ecee247fccdd1c76528e4675360d03776b3633afa27f859a01c65a0f",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/bid-evidence-round-2026-11-12/packaged-reproduction/reproduction-check.json": "fd69118e6a88bcb8ecd7286fb26426c3cf7610625db73a59cfe546431cd802c8"
+  }
+}

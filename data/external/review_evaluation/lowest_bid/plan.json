@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "question": "In tenders of at least EUR 100,000 with two or more bidders, how often did a bid win that was much more expensive than the lowest bid?",
+  "why": "Almost every tender of the archive is awarded on price alone (74,304 of 75,710 say priceOnly, the rest costOnly; none uses quality criteria). When a more expensive bid wins, the cheaper bids were set aside. That can be lawful (missing documents, an abnormally low price) or not; the evaluation report says which. A small difference can follow from ordinary disqualifications, so only a large one is listed.",
+  "population": {
+    "years": [
+      2023,
+      2026
+    ],
+    "estimated_value_eur_at_least": 100000,
+    "published_bidders_at_least": 2,
+    "note": "Years and values as in the gold tender table; a tender without a published bidder count is not in the population."
+  },
+  "source": "https://ocdskrpp.rks-gov.net/krppAPI/Bid?tenderNumber=<number>, one answer per tender, exact bytes kept; the winner is the supplier of the archive's award.",
+  "comparison": {
+    "unit": "one tender with one lot in the bid records and exactly one award in the archive; tenders with several lots or awards are counted and left out",
+    "bidders": "distinct tenderer ids with a positive amount; exact duplicate records are dropped; a bidder with two different amounts makes the tender ambiguous and it is left out",
+    "winner": "the bid whose tenderer id (uID, else party id) is the archive's supplier; if the winner is not among the bids the tender is left out",
+    "comparable_prices": "lowest bid between 30% and 300% of the estimate and highest bid below five times the lowest (unit prices against a total estimate are not comparable)"
+  },
+  "rule": {
+    "name": "much_more_expensive_bid_won",
+    "winning_bid_above_lowest_share_at_least": 0.2,
+    "winning_bid_above_lowest_eur_at_least": 20000,
+    "why_these_numbers": "Chosen before this capture from the 2022-2023 bid pilot (thesis-review-study/model-validation/high-recall-2026-11-12/bid-price-pilot): there the winning bid was not the lowest in 137 of 333 comparable tenders, with a median difference of 15%. A threshold of 20% and EUR 20,000 keeps the large differences only (16 of 90 pilot tenders of at least EUR 100,000), as the thesis author asked."
+  },
+  "not_a_finding": "A listed tender is a reason to read the evaluation report, never a finding. The amounts are bids at opening; corrections during evaluation and payments are not known.",
+  "written_at": "2026-11-27T17:41:32+00:00",
+  "written_before": "any bid of this population was requested",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "population_size": 4078,
+  "identifiers_not_requestable": [
+    "ocds-uhzcmx-ell\n-25-3768-1-2-1",
+    "ocds-uhzcmx-ell\n-25-3884-1-2-1"
+  ],
+  "script_sha256": "d3cd4db545b9a33894de2db0f39c28ef8e1090e202b797ef397b35043d66702d"
+}

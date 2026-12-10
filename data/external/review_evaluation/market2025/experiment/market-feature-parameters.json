@@ -1,0 +1,10 @@
+{
+  "history_years": 3,
+  "max_neighbors": 50,
+  "preliminary_neighbors": 80,
+  "min_title_cosine": 0.2,
+  "max_value_factor": 10,
+  "minimum_support": 5,
+  "tfidf": "word1-2gram,min_df2,max_features12000,sublinear_tf,float32",
+  "reference": "recorded award exists and final award date <Jan1 targetyear; same category and procedure"
+}

@@ -1,0 +1,19 @@
+{
+  "cohort_sha256": "92df1c986a61f8ac791e214d5f5681c38c70677da999ff3a340506c63256b4f5",
+  "rankings_sha256": "9f759e7b19ee07904924c8a2effc916a56f50e07c52fec8ba78c40229a851bc6",
+  "strategies": [
+    "baseline_iso_90_exposure_10",
+    "baseline_value",
+    "candidate",
+    "notice_ablation"
+  ],
+  "baseline": "baseline_iso_90_exposure_10",
+  "budgets": [
+    30,
+    15,
+    60
+  ],
+  "primary_budget": 30,
+  "model_freeze_sha256": "8d7fb0217390dd7c3d364d2841273e6c6bb8af13b7ee47861b58e988453b1a2e",
+  "scope": "No holdout outcome inspected before this lock. Only root/evaluation reviewer see labels; model developer isolated."
+}

@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Server: Microsoft-IIS/10.0
+Set-Cookie: __RequestVerificationToken=oPU7MvSxLHbwTPA16iILZlgYnxaMgtBAFl2NwN2gC6T1SpOLi-DoLAj86nnfH3O5s21DbPScKMgs4om0GT9kCx2pFENsnrfO8C9PuGBLz0k1; path=/; secure; HttpOnly
+X-Frame-Options: SAMEORIGIN
+Content-Security-Policy: 'self' https://ajax.googleapis.com
+X-XSS-Protection: 1
+X-Content-Type-Options: nosniff
+Date: Thu, 12 Nov 2026 22:13:00 GMT
+Content-Length: 902824
+

@@ -1,0 +1,15 @@
+{
+  "reviewer": "evaluation_audit agent, independent of model ranking after candidate lock",
+  "rankings_opened": false,
+  "endpoint": "Explicit panel cancellation, correction or reevaluation within180calendar days inclusive from frozen compiled start date; no-order-found is not absence of misconduct.",
+  "files": {
+    "reviewer.csv": "92df1c986a61f8ac791e214d5f5681c38c70677da999ff3a340506c63256b4f5",
+    "evidence.jsonl": "5132267762ebe47733be9b40b874142ac162cbcf935b8525dc1bee75f7cfa55a",
+    "manual-reviewed.csv": "b72567d363db1fdc5d0560b27dbc802d9f01168e42cc29e3d4c1a8e1a1987753"
+  },
+  "counts": {
+    "corrective": 10,
+    "no_order_found": 9
+  },
+  "manual_rows": 19
+}

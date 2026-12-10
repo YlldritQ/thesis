@@ -1,0 +1,20 @@
+{
+  "residual_count": 43,
+  "estimated_value_at_most_10000": 18,
+  "missing_bid_count": 8,
+  "one_recorded_bidder": 15,
+  "two_or_more_recorded_bidders": 20,
+  "negative_open_duration": 4,
+  "screen_status_counts": {
+    "source_check": 22,
+    "no_trigger": 19,
+    "routine_screen": 2
+  },
+  "procedure_subtype_counts": {
+    "standard_open": 21,
+    "price_quotation": 18,
+    "framework_mini_tender": 2,
+    "negotiated_without_notice": 2
+  },
+  "description": "All 43 covered 2025 positives missed at the fixed development 95%-recall cutoff, descriptive not an explanation of model causality."
+}

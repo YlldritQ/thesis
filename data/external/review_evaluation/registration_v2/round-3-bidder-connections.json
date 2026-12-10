@@ -1,0 +1,427 @@
+{
+  "rules": {
+    "round": 3,
+    "written_at": "2026-11-12T20:59:18.220764+00:00",
+    "written_before": "any round-3 fit",
+    "under_protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+    "question": "Do relations between bidders (who complained where whom bid or won, contested winners, co-bidding familiarity, a buyer's pool of past complainants) lower workload at 80-95% recall beyond the promoted v2 model?",
+    "baseline": "v2 winner fin_core_d8s5 (history_d8_s5), refitted per fold by the same harness",
+    "unchanged": "Endpoint, labels, selection scalar MW80-95, rolling folds, masking by stage, as-of availability rule, audit requirement.",
+    "stages": {
+      "explore": "folds 2022 and 2023 (2021 stability); labels of 2024+ masked",
+      "finalist": "at most 3 frozen candidates scored on fold 2024; winner by macro MW80-95 over 2022-2024 with the one-standard-error parsimony rule"
+    },
+    "promotion": "G1 (paired bootstrap 95% interval of the pooled difference to the v2 baseline below zero), G2 (no fold more than 1.0 point worse at 90% or 95% recall), G3 (AP not more than 0.010 lower), G4 (truncation and own-complaint audit passes).",
+    "limits": [
+      "Fold 2024 already served to choose among seven v2 finalists, so it is no longer untouched for this round.",
+      "2025 was used for the v2 confirmation. Round-3 results on 2025 are reported as a re-used year and cannot count as confirmation.",
+      "A promoted round-3 model has no independent test until a fresh cohort is captured."
+    ]
+  },
+  "stage": "exploration folds 2022-2023 only; fold 2024 and 2025 were not scored in this round",
+  "audit": {
+    "A": {
+      "2021-07-01": {
+        "tenders": 9692,
+        "differences": {}
+      },
+      "2022-10-15": {
+        "tenders": 22969,
+        "differences": {}
+      },
+      "2023-03-01": {
+        "tenders": 26695,
+        "differences": {}
+      }
+    },
+    "B": {
+      "ocds-uhzcmx-214-20-746-1-1-5": {},
+      "ocds-uhzcmx-kek-20-2546-1-2-5": {},
+      "ocds-uhzcmx-242-20-6718-5-5-8": {},
+      "ocds-uhzcmx-kek-21-635-2-1-5": {},
+      "ocds-uhzcmx-250-20-1312-2-2-1": {},
+      "ocds-uhzcmx-206-20-5380-1-2-1": {},
+      "ocds-uhzcmx-214-23-5061-5-1-1": {},
+      "ocds-uhzcmx-ob614-21-4612-5-2-1": {}
+    }
+  },
+  "runs": {
+    "r3_base": {
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim"
+      ],
+      "macro": {
+        "folds": [
+          "2022",
+          "2023"
+        ],
+        "mw80_95": 0.2975669843836769,
+        "average_precision": 0.3656284228812636,
+        "w80": 0.2221147954266045,
+        "w90": 0.32194824570028935,
+        "w95": 0.418038910304806,
+        "p80": 0.20119986676854953,
+        "p90": 0.15697273883691854,
+        "p95": 0.12726368688840112,
+        "top5_recall": 0.37193624410816173
+      },
+      "stability_2021_mw80_95": 0.3839988154060672
+    },
+    "r3_rival": {
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim",
+        "rival"
+      ],
+      "macro": {
+        "folds": [
+          "2022",
+          "2023"
+        ],
+        "mw80_95": 0.29448185624609485,
+        "average_precision": 0.3731414454577134,
+        "w80": 0.21126302246088052,
+        "w90": 0.31804970159377755,
+        "w95": 0.4149843644361336,
+        "p80": 0.21173620813089505,
+        "p90": 0.15917999094297558,
+        "p95": 0.12827747959966593,
+        "top5_recall": 0.37812577524187546
+      },
+      "stability_2021_mw80_95": 0.3856011902348563,
+      "paired_bootstrap_vs_r3_base": {
+        "mw80_95": {
+          "mean_difference": -0.0031082805078864483,
+          "standard_error": 0.002892550290918458,
+          "ci95": [
+            -0.008842086364245777,
+            0.0026032673250878362
+          ],
+          "share_below_zero": 0.862
+        },
+        "average_precision": {
+          "mean_difference": 0.007313046396562495,
+          "standard_error": 0.0036965757870749383,
+          "ci95": [
+            -0.00046859035547215097,
+            0.014278421091921449
+          ],
+          "share_below_zero": 0.0305
+        },
+        "w80": {
+          "mean_difference": -0.008687690236397282,
+          "standard_error": 0.004100057646209193,
+          "ci95": [
+            -0.016658717292117018,
+            -0.0007722611653036694
+          ],
+          "share_below_zero": 0.9815
+        },
+        "w90": {
+          "mean_difference": -0.0017707288925443167,
+          "standard_error": 0.006616842975801531,
+          "ci95": [
+            -0.01404962458258405,
+            0.012384004059857892
+          ],
+          "share_below_zero": 0.623
+        },
+        "w95": {
+          "mean_difference": -0.0010659390115790397,
+          "standard_error": 0.009566417139111202,
+          "ci95": [
+            -0.018112539672222556,
+            0.019389519283491728
+          ],
+          "share_below_zero": 0.562
+        }
+      }
+    },
+    "r3_expected": {
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim",
+        "expected"
+      ],
+      "macro": {
+        "folds": [
+          "2022",
+          "2023"
+        ],
+        "mw80_95": 0.29748516669805347,
+        "average_precision": 0.36621042791175185,
+        "w80": 0.22122940974843658,
+        "w90": 0.32367881013053434,
+        "w95": 0.4086131290960372,
+        "p80": 0.20248243229993734,
+        "p90": 0.1560093083086928,
+        "p95": 0.1300760371422915,
+        "top5_recall": 0.36317290994790374
+      },
+      "stability_2021_mw80_95": 0.38475857728858437,
+      "paired_bootstrap_vs_r3_base": {
+        "mw80_95": {
+          "mean_difference": 5.577741435661644e-05,
+          "standard_error": 0.0021431882451427666,
+          "ci95": [
+            -0.0042080110663233455,
+            0.004276491373209318
+          ],
+          "share_below_zero": 0.5025
+        },
+        "average_precision": {
+          "mean_difference": 0.00043240065144863337,
+          "standard_error": 0.002598022219791169,
+          "ci95": [
+            -0.004619186131226234,
+            0.005411943036575993
+          ],
+          "share_below_zero": 0.4255
+        },
+        "w80": {
+          "mean_difference": -0.0002066154767916459,
+          "standard_error": 0.004084670113932254,
+          "ci95": [
+            -0.008181128591054864,
+            0.007354876259886447
+          ],
+          "share_below_zero": 0.5115
+        },
+        "w90": {
+          "mean_difference": 0.002871358391345192,
+          "standard_error": 0.006180085163776459,
+          "ci95": [
+            -0.008818323303128808,
+            0.014455120806882873
+          ],
+          "share_below_zero": 0.319
+        },
+        "w95": {
+          "mean_difference": -0.002703711550651283,
+          "standard_error": 0.00877099304087213,
+          "ci95": [
+            -0.020913097902684526,
+            0.012802315807835623
+          ],
+          "share_below_zero": 0.5925
+        }
+      }
+    },
+    "r3_both": {
+      "families": [
+        "v1",
+        "bidder",
+        "bidder2",
+        "sim",
+        "rival",
+        "expected"
+      ],
+      "macro": {
+        "folds": [
+          "2022",
+          "2023"
+        ],
+        "mw80_95": 0.2954936928390325,
+        "average_precision": 0.3692371052610793,
+        "w80": 0.21697740579079733,
+        "w90": 0.3202008068606488,
+        "w95": 0.4113874069963107,
+        "p80": 0.20610874031926663,
+        "p90": 0.15890571966470068,
+        "p95": 0.1295467270400521,
+        "top5_recall": 0.37410071942446044
+      },
+      "stability_2021_mw80_95": 0.38636447769455456,
+      "paired_bootstrap_vs_r3_base": {
+        "mw80_95": {
+          "mean_difference": -0.0021304565298974226,
+          "standard_error": 0.002966478544928468,
+          "ci95": [
+            -0.007992781480922178,
+            0.003440934462275945
+          ],
+          "share_below_zero": 0.7625
+        },
+        "average_precision": {
+          "mean_difference": 0.003517337333466033,
+          "standard_error": 0.004013679945990076,
+          "ci95": [
+            -0.004397451152196282,
+            0.011417304925698937
+          ],
+          "share_below_zero": 0.1825
+        },
+        "w80": {
+          "mean_difference": -0.005057513889791634,
+          "standard_error": 0.004002482237893145,
+          "ci95": [
+            -0.012714735539811655,
+            0.0025091326664677793
+          ],
+          "share_below_zero": 0.901
+        },
+        "w90": {
+          "mean_difference": 0.0026957850225242117,
+          "standard_error": 0.008994875375644414,
+          "ci95": [
+            -0.0146120701747661,
+            0.01927758222906641
+          ],
+          "share_below_zero": 0.3945
+        },
+        "w95": {
+          "mean_difference": -0.0006100551064046094,
+          "standard_error": 0.009362837779726968,
+          "ci95": [
+            -0.019342003585430083,
+            0.017648715628286345
+          ],
+          "share_below_zero": 0.529
+        }
+      }
+    }
+  },
+  "decision": "No candidate was frozen. Neither family lowers the workload band beyond bootstrap noise, so the v2 model stays and fold 2024 was not spent.",
+  "configurations": {
+    "note": "r3_base is the promoted configuration (families v1 + bidder + bidder2 + sim, word title score, depth 8, five seeds), refitted per fold by the harness. Added 2026-11-14 from the run records; the runs are unchanged.",
+    "runs": {
+      "r3_base": {
+        "depth": 8,
+        "iterations": 450,
+        "seeds": [
+          7,
+          19,
+          31,
+          43,
+          59
+        ],
+        "title_score": "word",
+        "open_days_cap": 45.0,
+        "numeric_features": 58,
+        "added_features": []
+      },
+      "r3_rival": {
+        "depth": 8,
+        "iterations": 450,
+        "seeds": [
+          7,
+          19,
+          31,
+          43,
+          59
+        ],
+        "title_score": "word",
+        "open_days_cap": 45.0,
+        "numeric_features": 73,
+        "added_features": [
+          "rv_above_league_max",
+          "rv_above_league_min",
+          "rv_buyer_complainants",
+          "rv_buyer_complainants_present",
+          "rv_cases_per_loss_max",
+          "rv_cobid_max",
+          "rv_cobid_mean",
+          "rv_contested_win_rate_max",
+          "rv_contested_wins_sum",
+          "rv_outsider_cases_sum",
+          "rv_pair_cases_max",
+          "rv_pair_cases_sum",
+          "rv_pairs_with_history",
+          "rv_stranger_share",
+          "rv_vs_winner_cases_sum"
+        ]
+      },
+      "r3_expected": {
+        "depth": 8,
+        "iterations": 450,
+        "seeds": [
+          7,
+          19,
+          31,
+          43,
+          59
+        ],
+        "title_score": "word",
+        "open_days_cap": 45.0,
+        "numeric_features": 69,
+        "added_features": [
+          "ex_absent_cases_max",
+          "ex_absent_complainers",
+          "ex_absent_operators",
+          "ex_field_cases_max",
+          "ex_field_cases_weighted",
+          "ex_field_complainers",
+          "ex_field_operators",
+          "ex_neighbours_closed",
+          "ex_prior_complainants",
+          "ex_returning_complainants",
+          "ex_returning_same_buyer"
+        ]
+      },
+      "r3_both": {
+        "depth": 8,
+        "iterations": 450,
+        "seeds": [
+          7,
+          19,
+          31,
+          43,
+          59
+        ],
+        "title_score": "word",
+        "open_days_cap": 45.0,
+        "numeric_features": 84,
+        "added_features": [
+          "ex_absent_cases_max",
+          "ex_absent_complainers",
+          "ex_absent_operators",
+          "ex_field_cases_max",
+          "ex_field_cases_weighted",
+          "ex_field_complainers",
+          "ex_field_operators",
+          "ex_neighbours_closed",
+          "ex_prior_complainants",
+          "ex_returning_complainants",
+          "ex_returning_same_buyer",
+          "rv_above_league_max",
+          "rv_above_league_min",
+          "rv_buyer_complainants",
+          "rv_buyer_complainants_present",
+          "rv_cases_per_loss_max",
+          "rv_cobid_max",
+          "rv_cobid_mean",
+          "rv_contested_win_rate_max",
+          "rv_contested_wins_sum",
+          "rv_outsider_cases_sum",
+          "rv_pair_cases_max",
+          "rv_pair_cases_sum",
+          "rv_pairs_with_history",
+          "rv_stranger_share",
+          "rv_vs_winner_cases_sum"
+        ]
+      }
+    }
+  },
+  "descriptive": {
+    "note": "Recomputed 2026-11-14 from the exploration feature file and labels up to 2023 (labels of 2024+ masked).",
+    "covered_tenders_2020_2023": 37150,
+    "returning_complainant_present": {
+      "tenders": 2234,
+      "complaint_rate": 0.184
+    },
+    "all": {
+      "complaint_rate": 0.0621
+    },
+    "without_returning_complainant": {
+      "complaint_rate": 0.0543
+    },
+    "feature": "ex_returning_complainants > 0: an operator that complained before about a similar tender of any buyer is among the bidders"
+  }
+}

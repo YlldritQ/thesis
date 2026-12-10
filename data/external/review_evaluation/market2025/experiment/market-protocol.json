@@ -1,0 +1,47 @@
+{
+  "purpose": "Independent next-round retrospective corrective-order retrieval study",
+  "population": "eligible-2025.csv is frozen before model comparison; no new outcomes read before queue lock",
+  "endpoint": "Exact-tender official corrective order within 180 calendar days of tender start",
+  "budget_each": 100,
+  "comparators": ["prior_frozen_catboost", "legacy_iso90_exposure10", "estimated_value"],
+  "training": {
+    "modern": "Prior development-outcomes plus completed 2026 census and recovered confirmation2025 reviews are now development only; unresolved excluded",
+    "auxiliary": "Same dated pre2024 adjudicated 2017-2020 cases as prior model, weight0.25",
+    "legal_cases": "New prosecution/court case details excluded from feature selection and training; separate descriptive evaluation only",
+    "scope": "Prior any-time development labels differ from the new fixed180day endpoint; no-found is not proof of no misconduct"
+  },
+  "feature_plan": {
+    "base": "Unchanged procurement_review.ranking RETROSPECTIVE_FEATURES with canonical buyer ID",
+    "context": "Prior3calendar-year completed procurements; exact category/procedure plus normalized title cosine similarity and value band; previous award date strictly before Jan1 targetyear",
+    "market_statistics": ["peer support", "recorded-bidder distribution", "single-recorded-bidder frequency", "notice duration percentile", "value percentile", "same-scope price percentile", "award-delay percentile", "supplier concentration", "current supplier market share"],
+    "sparse_peers": "Fallback to same category/procedure/value band; record fallback and support; fewer5peer rows yields missing statistics",
+    "text": "Word/bigram TFIDF for neighbors fitted only on previous years; supervised char TFIDF fitted only on each training fold",
+    "maturity": "Minimum elapsed days from latest observed archive event to current tender end; lower bound on snapshot age, not an asserted capture timestamp",
+    "absent": "No CPV/items or complete actual bids in raw archive; no invented features. Bid eligibility/proposed-price ablation omitted unless coverage supports an independent same-definition comparison"
+  },
+  "candidates": {
+    "base_catboost": "Prior parameters:250iterations,depth4,lr0.035,l2=10,Ordered,SqrtBalanced",
+    "market_catboost_d4": "Same parameters plus market/maturity features",
+    "market_catboost_d6": "350iterations,depth6,lr0.035,l2=20,Ordered,SqrtBalanced",
+    "market_hgb": "150iterations,7leaves,minleaf20,l2=20,balanced",
+    "market_logistic": "C0.1,balanced,median imputation+missing flags+standardization+onehot",
+    "market_title_logistic": "Same logistic plus char_wb3-5gram,min_df3,max_features10000",
+    "market_close_catboost": "250iterations/depth4, excludes current award/price/winner features; retains prior market history",
+    "market75_iso25": "Empirical rank blend of market_catboost_d4 and legacyIF90/10",
+    "market50_iso50": "Empirical rank blend of market_catboost_d4 and legacyIF90/10",
+    "market75_value25": "Empirical rank blend of market_catboost_d4 and estimated value"
+  },
+  "development_validation": {
+    "split": "Two repetitions of five-fold StratifiedGroupKFold by canonical buyer ID, seeds7and19; auxiliary training excludes test-fold buyers",
+    "metric": "Precision at ceil(n_development*100/n_eligible), report AP and top5% as secondary",
+    "selection": "Maximum worst-repetition confirmed hits at primary development budget, then mean AP; one winner frozen before new outcome collection",
+    "final_fit": "Same selected configuration, mean predictions for model seeds7and19; no retuning after lock",
+    "caution": "Reviewed development population is selected and does not estimate population precision; scores remain uncalibrated retrieval scores"
+  },
+  "independent_review": "Full union of four fixed top100 queues, membership hidden from reviewers. Preserve unresolved outcomes and paired uncertainty. Do not report fraud accuracy.",
+  "references": [
+    "https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/",
+    "https://www.sciencedirect.com/science/article/pii/S0267364923000973",
+    "https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html"
+  ]
+}

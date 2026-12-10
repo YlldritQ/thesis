@@ -1,0 +1,11 @@
+HTTP/1.1 500 Internal Server Error
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Server: Microsoft-IIS/10.0
+X-Frame-Options: SAMEORIGIN
+Content-Security-Policy: 'self' https://ajax.googleapis.com
+X-XSS-Protection: 1
+X-Content-Type-Options: nosniff
+Date: Thu, 12 Nov 2026 22:13:17 GMT
+Content-Length: 9039
+

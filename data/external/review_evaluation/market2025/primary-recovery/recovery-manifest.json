@@ -1,0 +1,185 @@
+{
+  "completed_at": "2026-11-12T14:21:01.229589+00:00",
+  "scope": "Bounded primary-source recovery across inventory of failed/blank registry evidence in 371 blind cases; no frozen labels changed",
+  "affected_cases": 17,
+  "failed_document_urls": 26,
+  "blank_registry_rows": 2,
+  "recovered_pdfs": 0,
+  "suggested_label_updates": 0,
+  "attempt_findings": [
+    "Three English OSHP download route probes return HTTP500 and explicit FileNotFoundException for requested GUID.pdf; www hostname does not resolve. Repeated equivalent downloads stopped.",
+    "English registry G0172 lists complaint 1274/25 and expert report but no panel decision. No complaint or report substituted for operative order.",
+    "English registry G0154 points to same unavailable 0415/25 document.",
+    "Official e-prokurimi lists G0093 decisions0313/0314; normal download controls redirect to sign-in. Access restrictions respected.",
+    "Official e-prokurimi G0197 lists0278; normal download POST times out.",
+    "G0109 municipality reconsideration discovered but is not an OSHP order, excluded from fixed endpoint."
+  ],
+  "limitations": "Not an exhaustive retrieval of all mirrors. No label inferred from registry outcome, filename, complaint, expert recommendation, or document absence. Frozen results and original labels preserved.",
+  "files": [
+    {
+      "path": "G0093-portal-0313.metadata.json",
+      "sha256": "e2f88066a03197816638f35f604ed3280fb2493fffd3c576775a5f7998e866d9",
+      "bytes": 1146
+    },
+    {
+      "path": "G0093-portal-0314.metadata.json",
+      "sha256": "4cf0677233d576b726ebf5f99c7d518148454e642b8ec11087c861a0a81b7ec0",
+      "bytes": 1146
+    },
+    {
+      "path": "G0093-portal.html",
+      "sha256": "d86b1d10fe1c8f84b7ec6ff6ca33bc0c4cd5061185db36588a954e65567bb091",
+      "bytes": 1399549
+    },
+    {
+      "path": "G0093-portal.metadata.json",
+      "sha256": "96d903ecc27653b04a0be8849cad7959b5ec4c6728643e60aed42bea7462018e",
+      "bytes": 1044
+    },
+    {
+      "path": "G0109-english.body",
+      "sha256": "a707b705b6f520cec5ed03260bbca9658ea21c147ba0a222ef13b5f4d6567783",
+      "bytes": 9039
+    },
+    {
+      "path": "G0109-english.headers",
+      "sha256": "f898249b754b7273aaa2dd082b66612a420b4d07d19aa5dd2dd60f7df2eea57d",
+      "bytes": 333
+    },
+    {
+      "path": "G0109-english.metadata.json",
+      "sha256": "f417eca6891510878e96f7b465c6513e9a8a94176673a96d5eedd1799de47e60",
+      "bytes": 553
+    },
+    {
+      "path": "G0109-www.headers",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "G0109-www.metadata.json",
+      "sha256": "608e291dabf3499ff2b94489c7e45207c07a11efc684fe0ae7a2f410a68220f2",
+      "bytes": 532
+    },
+    {
+      "path": "G0121-english.body",
+      "sha256": "ea86aa35fac94a69851f0bcd78c78c8cbf399bd425014ac06130953392da91d5",
+      "bytes": 9039
+    },
+    {
+      "path": "G0121-english.headers",
+      "sha256": "f898249b754b7273aaa2dd082b66612a420b4d07d19aa5dd2dd60f7df2eea57d",
+      "bytes": 333
+    },
+    {
+      "path": "G0121-english.metadata.json",
+      "sha256": "84701ceb00ee48bae1ac323046fea3321d1202f38a46659e4edc737c2a95f2dd",
+      "bytes": 553
+    },
+    {
+      "path": "G0121-www.headers",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "G0121-www.metadata.json",
+      "sha256": "f0e6d7af7ad076d66a5c603c9faa6e8a864ac902e3f6e17be7078fd56573ccd5",
+      "bytes": 532
+    },
+    {
+      "path": "G0154-en.headers",
+      "sha256": "a4d380b6ee5885f64e1e7cf16c98e3faa2b7d82de46130a9be08560fb7e396d5",
+      "bytes": 491
+    },
+    {
+      "path": "G0154-en.html",
+      "sha256": "ba98c02ca069b4e9da7db78aee1c43f9c5f3e9aea92a08e2e9aa34cf45d751f5",
+      "bytes": 902824
+    },
+    {
+      "path": "G0154-en.metadata.json",
+      "sha256": "6527d40b758cb5f1c481ba1c97df70b2dff8a9fe9cd455014c59ba94ca5cf286",
+      "bytes": 329
+    },
+    {
+      "path": "G0154-english.body",
+      "sha256": "2eb1511afe11e450a341b8a91f85f3622cc5596d38891b8c16e6a0ff68cf3186",
+      "bytes": 9039
+    },
+    {
+      "path": "G0154-english.headers",
+      "sha256": "0fade4b86716e542e3ae08d6c7673407b1947ffcf36fa0c36a79d8c96a826054",
+      "bytes": 333
+    },
+    {
+      "path": "G0154-english.metadata.json",
+      "sha256": "e5f713f94aa4bbd4d5b42017f513d89418362511242701ec46a218ff6945c098",
+      "bytes": 553
+    },
+    {
+      "path": "G0154-www.headers",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "G0154-www.metadata.json",
+      "sha256": "4fdc81208b463262812fcf40fa31ebb3897c3a32064b113a20f81df2978ecb87",
+      "bytes": 532
+    },
+    {
+      "path": "G0172-en.headers",
+      "sha256": "46efabeccb86630f6c9b2ef86ab8f85164217ebca25598248e9ca9f4584709ab",
+      "bytes": 491
+    },
+    {
+      "path": "G0172-en.html",
+      "sha256": "e61f7c04375a73e4500e59adc0d4c37896b21d056335a3866d6f4af0235a1d39",
+      "bytes": 902695
+    },
+    {
+      "path": "G0172-en.metadata.json",
+      "sha256": "1c58143990bf4b554f805565822d2128c86c416c14332ec595dae310f94d7877",
+      "bytes": 329
+    },
+    {
+      "path": "G0197-portal-0278.metadata.json",
+      "sha256": "48d389a2af22cc61b5fd3c0d507e366aa7edd82160080ef7ea0a42916670372f",
+      "bytes": 543
+    },
+    {
+      "path": "G0197-portal.html",
+      "sha256": "7f0d53bff9ac710dfd4ceab3acc95450bcb2381fcb31fbc71be92eb6277b81ea",
+      "bytes": 830670
+    },
+    {
+      "path": "G0197-portal.metadata.json",
+      "sha256": "3ce207c4162f5aa77d6fcd46aca015d054573f5571651f0afc5012b7f06e05fb",
+      "bytes": 1042
+    },
+    {
+      "path": "failure-inventory.json",
+      "sha256": "c18da54f09d7be8ff4de8e35349d6b6ad938d8ad49eaefb0b2dde0d7c090452a",
+      "bytes": 15391
+    },
+    {
+      "path": "mirror-probes.json",
+      "sha256": "64d2340e11a475bdff5ce72cacf51ef1be7fae57381437c98ea945f37d548020",
+      "bytes": 3437
+    },
+    {
+      "path": "recovered-evidence.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "shard-0-independent-audit.json",
+      "sha256": "3639a2c0d88d9a6b7eae01ab38ab0daca11c21528aa1e6aed9b51dec3d997bf6",
+      "bytes": 32116
+    },
+    {
+      "path": "suggested-review-updates.csv",
+      "sha256": "82cb52e6dfa641b5a3465c040e4452c5f9a3e9671c0588f9631d4fecbbe359e6",
+      "bytes": 70
+    }
+  ]
+}

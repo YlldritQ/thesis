@@ -1,0 +1,7 @@
+{
+  "stage": "before fitting; identityauditongoing, no modelresultsread",
+  "reason": "Source census contains shortened or inconsistent procurement identifiers; root verifies officialidentitybridges beforelabeling",
+  "eligible_rule": "Goldyear2020\u20132026 AND coverage_status covered AND binarylabel_any_review; no unknownlabel filledzero",
+  "excluded": "Rowsunresolved_identity preservedinidentity-exclusions.csv andreportedseparately, notasmodeltrue/false negatives",
+  "model_selection_unchanged": true
+}

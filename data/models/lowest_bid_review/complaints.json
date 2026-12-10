@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_not_in_plan",
+  "question": "Do bidders contest the listed tenders more often than other compared tenders, also among tenders that the complaint model scores alike?",
+  "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+  "caveat": "Not in the frozen plan. A complaint is filed after the award decision, possibly by a cheaper bidder that lost; who filed it is not recorded here. More complaints among listed tenders show which tenders bidders contest, not that a rule was broken. Model scores of 2023 and 2024 come from the years the model was trained on; 2025 is its out-of-sample year.",
+  "rule": {
+    "winning_bid_above_lowest_share_at_least": 0.2,
+    "winning_bid_above_lowest_eur_at_least": 20000
+  },
+  "compared": 2543,
+  "with_label": 2539,
+  "by_outcome": {
+    "lowest_bid_won": {
+      "tenders": 1364,
+      "with_complaint": 197,
+      "share": 0.14442815249266863,
+      "share_low": 0.12677121982363157,
+      "share_high": 0.1640822678047514
+    },
+    "winner_not_lowest_below_rule": {
+      "tenders": 864,
+      "with_complaint": 251,
+      "share": 0.29050925925925924,
+      "share_low": 0.26121716168912107,
+      "share_high": 0.3216559583714022
+    },
+    "listed": {
+      "tenders": 311,
+      "with_complaint": 133,
+      "share": 0.42765273311897106,
+      "share_low": 0.3738799168784411,
+      "share_high": 0.4831910032965668
+    }
+  },
+  "within_model_score_strata": {
+    "tenders": 2539,
+    "score_strata": 5,
+    "odds_ratio": 2.0350938166148107,
+    "odds_ratio_low": 1.4831993588515553,
+    "odds_ratio_high": 2.831413988310066,
+    "bootstrap_draws": 2000,
+    "bootstrap_draws_used": 2000,
+    "seed": 20261128,
+    "by_stratum": [
+      {
+        "stratum": 0,
+        "listed_tenders": 36,
+        "listed_with_complaint": 1,
+        "other_tenders": 472,
+        "other_with_complaint": 12
+      },
+      {
+        "stratum": 1,
+        "listed_tenders": 40,
+        "listed_with_complaint": 5,
+        "other_tenders": 468,
+        "other_with_complaint": 31
+      },
+      {
+        "stratum": 2,
+        "listed_tenders": 57,
+        "listed_with_complaint": 7,
+        "other_tenders": 450,
+        "other_with_complaint": 43
+      },
+      {
+        "stratum": 3,
+        "listed_tenders": 61,
+        "listed_with_complaint": 23,
+        "other_tenders": 447,
+        "other_with_complaint": 96
+      },
+      {
+        "stratum": 4,
+        "listed_tenders": 117,
+        "listed_with_complaint": 97,
+        "other_tenders": 391,
+        "other_with_complaint": 266
+      }
+    ]
+  },
+  "out_of_sample_year": {
+    "split": "confirmation2025",
+    "by_outcome": {
+      "lowest_bid_won": {
+        "tenders": 375,
+        "with_complaint": 63,
+        "share": 0.168,
+        "share_low": 0.13356881060883746,
+        "share_high": 0.209164160658038
+      },
+      "winner_not_lowest_below_rule": {
+        "tenders": 237,
+        "with_complaint": 72,
+        "share": 0.3037974683544304,
+        "share_low": 0.24876057873531393,
+        "share_high": 0.3650932799176588
+      },
+      "listed": {
+        "tenders": 74,
+        "with_complaint": 28,
+        "share": 0.3783783783783784,
+        "share_low": 0.2764753469106077,
+        "share_high": 0.4922854102398646
+      }
+    },
+    "within_model_score_strata": {
+      "tenders": 686,
+      "score_strata": 3,
+      "odds_ratio": 1.753442093724528,
+      "odds_ratio_low": 0.9920346986430663,
+      "odds_ratio_high": 2.933612012638476,
+      "bootstrap_draws": 2000,
+      "bootstrap_draws_used": 2000,
+      "seed": 20261128,
+      "by_stratum": [
+        {
+          "stratum": 0,
+          "listed_tenders": 15,
+          "listed_with_complaint": 2,
+          "other_tenders": 214,
+          "other_with_complaint": 28
+        },
+        {
+          "stratum": 1,
+          "listed_tenders": 19,
+          "listed_with_complaint": 5,
+          "other_tenders": 209,
+          "other_with_complaint": 43
+        },
+        {
+          "stratum": 2,
+          "listed_tenders": 40,
+          "listed_with_complaint": 21,
+          "other_tenders": 189,
+          "other_with_complaint": 64
+        }
+      ]
+    }
+  },
+  "comparison_cases_sha256": "b8cb3208a9c078a2b89e8edaa7434d49e2046470c0ce542dac2ab194b2de50f9",
+  "labels_sha256": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+  "model_scores_sha256": "9bc4fc7c8798676db10f631eb89a37cfed9afa566d862311f6937b28cb2cd459",
+  "gold_sha256": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+  "awards_sha256": "ba9784d46f1cf75569469ca00a8adef4643e8fa4bad10af86fc78a3c9f3b0152"
+}

@@ -1,0 +1,14 @@
+{
+  "correction": 1,
+  "to_finalists_freeze_sha256": "81ba463448ffc3c912c6f7a3a13f1ea91623347ea07b28555de1ca8521a76edf",
+  "written_at": "2026-11-12T19:05:13.765695+00:00",
+  "written_before": "any scoring of fold 2024 for a new candidate",
+  "found_by": "pre-declared stage-invariance check C (features of tenders up to 2023 must not depend on the masking stage)",
+  "problem": "The similar-title family selects target tenders by source-local start year, while study years are canonical UTC years. 37 covered tenders whose UTC year is 2023 or earlier but whose local start day falls on 1 January of the next year received no similar-title features in the Stage 1 build and received them in the Stage 2 build.",
+  "fix": "hr_build.py now also builds the local year that follows the last canonical year of the stage. No feature definition, candidate, parameter or rule changed.",
+  "hr_build_sha256": {
+    "frozen": "3d76b717cac45884a5cc35a0df1f1586d0be45df54359fd221d33793ae36645e",
+    "corrected": "9445ea604093471e9fce7dcdc1b33be4814a42452af7510ea6fdb7fb14b4996a"
+  },
+  "consequence": "Stage 1 numbers recorded in the freeze for finalists that use the similar-title family were computed with these 37 tenders unscored on that family. Stage 2 recomputes folds 2021-2023 with the corrected build and reports both."
+}

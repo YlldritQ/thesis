@@ -1,0 +1,277 @@
+{
+  "endpoint": "documented_OSHP_corrective_order_within_fixed_horizon",
+  "cohort_size": 575,
+  "verified_corrective": 10,
+  "no_order_found": 565,
+  "unresolved": 0,
+  "baseline": "baseline_iso_90_exposure_10",
+  "strategies": {
+    "baseline_iso_90_exposure_10": {
+      "30": {
+        "review_budget": 30,
+        "verified_corrective": 2,
+        "no_order_found": 28,
+        "unresolved": 0,
+        "verified_yield": 0.06666666666666667,
+        "yield_bounds": [
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "share_of_all_verified_orders_retrieved": 0.2,
+        "recorded_order_recall_bounds": [
+          0.2,
+          0.2
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          0
+        ]
+      },
+      "15": {
+        "review_budget": 15,
+        "verified_corrective": 2,
+        "no_order_found": 13,
+        "unresolved": 0,
+        "verified_yield": 0.13333333333333333,
+        "yield_bounds": [
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "share_of_all_verified_orders_retrieved": 0.2,
+        "recorded_order_recall_bounds": [
+          0.2,
+          0.2
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          0
+        ]
+      },
+      "60": {
+        "review_budget": 60,
+        "verified_corrective": 2,
+        "no_order_found": 58,
+        "unresolved": 0,
+        "verified_yield": 0.03333333333333333,
+        "yield_bounds": [
+          0.03333333333333333,
+          0.03333333333333333
+        ],
+        "share_of_all_verified_orders_retrieved": 0.2,
+        "recorded_order_recall_bounds": [
+          0.2,
+          0.2
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          0
+        ]
+      }
+    },
+    "baseline_value": {
+      "30": {
+        "review_budget": 30,
+        "verified_corrective": 3,
+        "no_order_found": 27,
+        "unresolved": 0,
+        "verified_yield": 0.1,
+        "yield_bounds": [
+          0.1,
+          0.1
+        ],
+        "share_of_all_verified_orders_retrieved": 0.3,
+        "recorded_order_recall_bounds": [
+          0.3,
+          0.3
+        ],
+        "confirmed_difference_from_baseline": 1,
+        "difference_bounds_from_baseline": [
+          1,
+          1
+        ]
+      },
+      "15": {
+        "review_budget": 15,
+        "verified_corrective": 0,
+        "no_order_found": 15,
+        "unresolved": 0,
+        "verified_yield": 0.0,
+        "yield_bounds": [
+          0.0,
+          0.0
+        ],
+        "share_of_all_verified_orders_retrieved": 0.0,
+        "recorded_order_recall_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_difference_from_baseline": -2,
+        "difference_bounds_from_baseline": [
+          -2,
+          -2
+        ]
+      },
+      "60": {
+        "review_budget": 60,
+        "verified_corrective": 5,
+        "no_order_found": 55,
+        "unresolved": 0,
+        "verified_yield": 0.08333333333333333,
+        "yield_bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "share_of_all_verified_orders_retrieved": 0.5,
+        "recorded_order_recall_bounds": [
+          0.5,
+          0.5
+        ],
+        "confirmed_difference_from_baseline": 3,
+        "difference_bounds_from_baseline": [
+          3,
+          3
+        ]
+      }
+    },
+    "candidate": {
+      "30": {
+        "review_budget": 30,
+        "verified_corrective": 4,
+        "no_order_found": 26,
+        "unresolved": 0,
+        "verified_yield": 0.13333333333333333,
+        "yield_bounds": [
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "share_of_all_verified_orders_retrieved": 0.4,
+        "recorded_order_recall_bounds": [
+          0.4,
+          0.4
+        ],
+        "confirmed_difference_from_baseline": 2,
+        "difference_bounds_from_baseline": [
+          2,
+          2
+        ]
+      },
+      "15": {
+        "review_budget": 15,
+        "verified_corrective": 3,
+        "no_order_found": 12,
+        "unresolved": 0,
+        "verified_yield": 0.2,
+        "yield_bounds": [
+          0.2,
+          0.2
+        ],
+        "share_of_all_verified_orders_retrieved": 0.3,
+        "recorded_order_recall_bounds": [
+          0.3,
+          0.3
+        ],
+        "confirmed_difference_from_baseline": 1,
+        "difference_bounds_from_baseline": [
+          1,
+          1
+        ]
+      },
+      "60": {
+        "review_budget": 60,
+        "verified_corrective": 6,
+        "no_order_found": 54,
+        "unresolved": 0,
+        "verified_yield": 0.1,
+        "yield_bounds": [
+          0.1,
+          0.1
+        ],
+        "share_of_all_verified_orders_retrieved": 0.6,
+        "recorded_order_recall_bounds": [
+          0.6,
+          0.6
+        ],
+        "confirmed_difference_from_baseline": 4,
+        "difference_bounds_from_baseline": [
+          4,
+          4
+        ]
+      }
+    },
+    "notice_ablation": {
+      "30": {
+        "review_budget": 30,
+        "verified_corrective": 3,
+        "no_order_found": 27,
+        "unresolved": 0,
+        "verified_yield": 0.1,
+        "yield_bounds": [
+          0.1,
+          0.1
+        ],
+        "share_of_all_verified_orders_retrieved": 0.3,
+        "recorded_order_recall_bounds": [
+          0.3,
+          0.3
+        ],
+        "confirmed_difference_from_baseline": 1,
+        "difference_bounds_from_baseline": [
+          1,
+          1
+        ]
+      },
+      "15": {
+        "review_budget": 15,
+        "verified_corrective": 2,
+        "no_order_found": 13,
+        "unresolved": 0,
+        "verified_yield": 0.13333333333333333,
+        "yield_bounds": [
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "share_of_all_verified_orders_retrieved": 0.2,
+        "recorded_order_recall_bounds": [
+          0.2,
+          0.2
+        ],
+        "confirmed_difference_from_baseline": 0,
+        "difference_bounds_from_baseline": [
+          0,
+          0
+        ]
+      },
+      "60": {
+        "review_budget": 60,
+        "verified_corrective": 4,
+        "no_order_found": 56,
+        "unresolved": 0,
+        "verified_yield": 0.06666666666666667,
+        "yield_bounds": [
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "share_of_all_verified_orders_retrieved": 0.4,
+        "recorded_order_recall_bounds": [
+          0.4,
+          0.4
+        ],
+        "confirmed_difference_from_baseline": 2,
+        "difference_bounds_from_baseline": [
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "interpretation": "Census of this frozen cohort and public registry endpoint. Missing outcomes remain unknown. No-order-found is not a clean-fraud label. Bounds describe unresolved records, not generalization uncertainty. Archive fields may postdate the outcome; this does not establish prospective detection accuracy.",
+  "inputs_sha256": {
+    "cohort": "92df1c986a61f8ac791e214d5f5681c38c70677da999ff3a340506c63256b4f5",
+    "rankings": "9f759e7b19ee07904924c8a2effc916a56f50e07c52fec8ba78c40229a851bc6",
+    "reviews": "31ad565472c9db7ef8cf108f7c739ef4f2650d84dcd3a2b5972f0d9a958a0946",
+    "freeze": "59382cd3fc1b56ccdeb6185e35b8c555aac2864471c3bb2a4e19a53c2bd25508"
+  }
+}

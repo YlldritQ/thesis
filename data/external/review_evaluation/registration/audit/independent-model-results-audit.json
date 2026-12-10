@@ -1,0 +1,146 @@
+{
+  "result": "pass",
+  "selected": "cat_close_d6_unweighted",
+  "frozen_scores_sha256": "1734232f0bc1672d7afff0010f60ac64b7d373106b90d6fd6d9635d4d820fa39",
+  "development_candidate_metrics_recomputed": 20,
+  "heldout_rows": 9624,
+  "all_covered_rows": 57558,
+  "annual": {
+    "2025": {
+      "average_precision": 0.378453897704419,
+      "metrics": {
+        "top_0.05": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 453,
+          "found": 207,
+          "missed": 516,
+          "precision": 0.45695364238410596,
+          "recall": 0.2863070539419087,
+          "workload": 0.05006078019670682
+        },
+        "top_0.1": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 905,
+          "found": 334,
+          "missed": 389,
+          "precision": 0.36906077348066296,
+          "recall": 0.46196403872752423,
+          "workload": 0.10001105094485578
+        },
+        "top_0.2": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 1810,
+          "found": 496,
+          "missed": 227,
+          "precision": 0.2740331491712707,
+          "recall": 0.686030428769018,
+          "workload": 0.20002210188971156
+        },
+        "development_cutoff_80": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 2289,
+          "found": 570,
+          "missed": 153,
+          "precision": 0.2490170380078637,
+          "recall": 0.7883817427385892,
+          "workload": 0.2529561277489225
+        },
+        "development_cutoff_90": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 3179,
+          "found": 640,
+          "missed": 83,
+          "precision": 0.20132117017930168,
+          "recall": 0.8852005532503457,
+          "workload": 0.35130953696541056
+        },
+        "development_cutoff_95": {
+          "n": 9049,
+          "reviewed": 723,
+          "flagged": 4023,
+          "found": 680,
+          "missed": 43,
+          "precision": 0.16902808849117573,
+          "recall": 0.9405255878284924,
+          "workload": 0.4445795115482374
+        }
+      }
+    },
+    "2026": {
+      "average_precision": 0.12858517292016408,
+      "metrics": {
+        "top_0.05": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 29,
+          "found": 4,
+          "missed": 16,
+          "precision": 0.13793103448275862,
+          "recall": 0.2,
+          "workload": 0.050434782608695654
+        },
+        "top_0.1": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 58,
+          "found": 7,
+          "missed": 13,
+          "precision": 0.1206896551724138,
+          "recall": 0.35,
+          "workload": 0.10086956521739131
+        },
+        "top_0.2": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 115,
+          "found": 14,
+          "missed": 6,
+          "precision": 0.12173913043478261,
+          "recall": 0.7,
+          "workload": 0.2
+        },
+        "development_cutoff_80": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 71,
+          "found": 8,
+          "missed": 12,
+          "precision": 0.11267605633802817,
+          "recall": 0.4,
+          "workload": 0.12347826086956522
+        },
+        "development_cutoff_90": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 106,
+          "found": 12,
+          "missed": 8,
+          "precision": 0.11320754716981132,
+          "recall": 0.6,
+          "workload": 0.18434782608695652
+        },
+        "development_cutoff_95": {
+          "n": 575,
+          "reviewed": 20,
+          "flagged": 143,
+          "found": 15,
+          "missed": 5,
+          "precision": 0.1048951048951049,
+          "recall": 0.75,
+          "workload": 0.24869565217391304
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Registry agreement is not fraud accuracy.",
+    "Compiled snapshot features do not establish prospective availability.",
+    "2025 was not pristine across the complete project history.",
+    "A missing OSHP complaint is not proof of no suspicion or no other review."
+  ]
+}

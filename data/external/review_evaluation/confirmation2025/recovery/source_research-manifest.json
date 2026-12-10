@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-11-12T13:26:34.692016+00:00",
+  "reviewer": "source_research",
+  "case_ids": [
+    "C0146",
+    "C0158",
+    "C0159",
+    "C0161",
+    "C0198",
+    "C0204",
+    "C0230",
+    "C0231"
+  ],
+  "outcome_counts": {
+    "unresolved": 7,
+    "corrective": 1
+  },
+  "changed_case_ids": [
+    "C0198"
+  ],
+  "originals_preserved": true,
+  "model_or_endpoint_changed": false,
+  "ranking_scores_membership_seen": false,
+  "download_attempts": 53,
+  "primary_host_recoveries": 0,
+  "primary_document_secondary_host_recoveries": 1,
+  "mirrored_document_authentication": "Official registry metadata and rendered PDF contents match. Official bytes unavailable; not represented as a successful primary-host recovery.",
+  "sha256": {
+    "revised-judgments.csv": "ba52e9f1eebd8b4c1622a0fae3749978c9f8057775a1307b90e25ba0f8b0718c",
+    "download-attempts.json": "ad9a317e1ca378daf3e05803b5317cd7fcd91be3f5803a352069a2a57fa52e8c",
+    "C0198-mirror-c8a205bd39.pdf": "7116bca781b0aec57265d3242fab8a2824692af1c010c3cd9b8f92067a72a72e",
+    "evidence.jsonl": "6a92377a825e62e8db44ea088403fd1c08503c36967fdd6baa0c72c47947a23a",
+    "cohort.csv": "9d014c289f81e03310e51a9125f005b6403c8af43631ebf80ebc61617be92c30",
+    "manual-shard-0.csv": "5f6a3b747df1e2f828c256a8d82fd33b439d47a3cddf15f857a1e8991006b2d2",
+    "manual-shard-2.csv": "ffc42901f6c12a0967af719cf543841ab218d015f377f263d40de3e0a4adcaf3"
+  }
+}

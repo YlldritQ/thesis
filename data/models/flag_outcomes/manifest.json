@@ -1,0 +1,943 @@
+{
+  "schema_version": 1,
+  "status": "complaint_outcomes_not_findings",
+  "question": "Among tenders with a complaint to the Procurement Review Body, do the complaints of tenders with a red flag succeed more often than those of comparable tenders without one?",
+  "outcomes": {
+    "complaint_successful": "at least one successful category",
+    "complaint_not_successful": "only not-successful categories",
+    "complaint_unknown": "no category recorded (for example ended by agreement, withdrawn, or not decided)",
+    "tender_successful": "any of its complaints successful",
+    "tender_not_successful": "at least one complaint with a category and none successful",
+    "tender_unknown": "no complaint with a category; counted and left out of the shares"
+  },
+  "categories": {
+    "successful": {
+      "1": "Aprovim i ankesës",
+      "2": "Aprovim i pjesërishëm",
+      "3": "Rivlerësimi",
+      "6": "Riternderim",
+      "8": "Zgjatje e afatit për ofertim",
+      "9": "Urdhëresë për zbatim të vendimit",
+      "10": "Anulim i anulimit të aktivitetit",
+      "12": "Anulim i AP",
+      "14": "Ndryshime në D.Tenderit",
+      "15": "Gjobë",
+      "16": "Anulim i njoftimit për kontratë"
+    },
+    "not_successful": {
+      "4": "Vërtetim i vendimit të AK",
+      "5": "Flakje",
+      "7": "Refuzim - e pabazuar"
+    },
+    "panel_order": {
+      "1": "Aprovim i ankesës",
+      "2": "Aprovim i pjesërishëm"
+    }
+  },
+  "interpretation": "A successful complaint shows that the procedure had a defect a bidder could prove, not that a rule was broken on purpose. Complaints cannot reach tenders without a losing bidder, so the check says nothing about the flags' value where no complaint was made.",
+  "results": {
+    "primary": {
+      "flagged_vs_control_general": {
+        "pooled": {
+          "group": {
+            "tenders": 257,
+            "known": 85,
+            "unknown": 172,
+            "successful": 58,
+            "share": 0.6823529411764706,
+            "low": 0.5773381980275989,
+            "high": 0.7715979902284529
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 0.8234567901234567,
+          "fisher_p": 0.6147212578839729
+        },
+        "categories": {
+          "group": {
+            "tenders": 257,
+            "known": 26,
+            "unknown": 231,
+            "successful": 15,
+            "share": 0.5769230769230769,
+            "low": 0.3894861374659171,
+            "high": 0.7445555668634343
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 20,
+            "unknown": 236,
+            "successful": 13,
+            "share": 0.65,
+            "low": 0.43285427668523624,
+            "high": 0.818808175898918
+          },
+          "odds_ratio": 0.7342657342657343,
+          "fisher_p": 0.7626355478465688
+        },
+        "pdfs": {
+          "group": {
+            "tenders": 257,
+            "known": 60,
+            "unknown": 197,
+            "successful": 44,
+            "share": 0.7333333333333333,
+            "low": 0.6099128690331636,
+            "high": 0.8286735999671945
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 66,
+            "unknown": 190,
+            "successful": 50,
+            "share": 0.7575757575757576,
+            "low": 0.6419087139865022,
+            "high": 0.8449081505822794
+          },
+          "odds_ratio": 0.88,
+          "fisher_p": 0.8385770278519106
+        }
+      }
+    },
+    "secondary": {
+      "changed_procedure_flagged_vs_control_general": {
+        "pooled": {
+          "group": {
+            "tenders": 257,
+            "known": 85,
+            "unknown": 172,
+            "successful": 32,
+            "share": 0.3764705882352941,
+            "low": 0.2809229508338965,
+            "high": 0.4827009216378103
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 0.7506374298827129,
+          "fisher_p": 0.4332246538831369
+        },
+        "categories": {
+          "group": {
+            "tenders": 257,
+            "known": 26,
+            "unknown": 231,
+            "successful": 11,
+            "share": 0.4230769230769231,
+            "low": 0.2554444331365656,
+            "high": 0.6105138625340828
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 20,
+            "unknown": 236,
+            "successful": 7,
+            "share": 0.35,
+            "low": 0.18119182410108206,
+            "high": 0.5671457233147638
+          },
+          "odds_ratio": 1.361904761904762,
+          "fisher_p": 0.7626355478465688
+        },
+        "pdfs": {
+          "group": {
+            "tenders": 257,
+            "known": 60,
+            "unknown": 197,
+            "successful": 22,
+            "share": 0.36666666666666664,
+            "low": 0.25620916687225426,
+            "high": 0.49316999369896963
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 66,
+            "unknown": 190,
+            "successful": 30,
+            "share": 0.45454545454545453,
+            "low": 0.34024125498057733,
+            "high": 0.5738498865661081
+          },
+          "odds_ratio": 0.6947368421052632,
+          "fisher_p": 0.3669524215744796
+        }
+      },
+      "changed_procedure_expensive_bid_won_vs_control_bid": {
+        "pooled": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 14,
+            "share": 0.45161290322580644,
+            "low": 0.29161735980520015,
+            "high": 0.6222783236264549
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 27,
+            "unknown": 106,
+            "successful": 7,
+            "share": 0.25925925925925924,
+            "low": 0.1317037456190719,
+            "high": 0.44678571314553067
+          },
+          "odds_ratio": 2.3529411764705883,
+          "fisher_p": 0.17360665185335417
+        },
+        "categories": {
+          "group": {
+            "tenders": 133,
+            "known": 0,
+            "unknown": 133,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 0,
+            "unknown": 133,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "odds_ratio": null,
+          "fisher_p": null
+        },
+        "pdfs": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 14,
+            "share": 0.45161290322580644,
+            "low": 0.29161735980520015,
+            "high": 0.6222783236264549
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 27,
+            "unknown": 106,
+            "successful": 7,
+            "share": 0.25925925925925924,
+            "low": 0.1317037456190719,
+            "high": 0.44678571314553067
+          },
+          "odds_ratio": 2.3529411764705883,
+          "fisher_p": 0.17360665185335417
+        }
+      },
+      "changed_procedure_per_flag_vs_control_general": {
+        "expensive_bid_won": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 14,
+            "share": 0.45161290322580644,
+            "low": 0.29161735980520015,
+            "high": 0.6222783236264549
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 1.0238473767885532,
+          "fisher_p": 1.0
+        },
+        "far_above_estimate": {
+          "group": {
+            "tenders": 11,
+            "known": 2,
+            "unknown": 9,
+            "successful": 2,
+            "share": 1.0,
+            "low": 0.34238022750665303,
+            "high": 1.0
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": null,
+          "fisher_p": 0.20756302521008407
+        },
+        "no_public_call": {
+          "group": {
+            "tenders": 21,
+            "known": 12,
+            "unknown": 9,
+            "successful": 1,
+            "share": 0.08333333333333333,
+            "low": 0.014865094404917095,
+            "high": 0.35387991114111694
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 0.11302211302211303,
+          "fisher_p": 0.024358766513444742
+        },
+        "one_bidder_at_estimate": {
+          "group": {
+            "tenders": 54,
+            "known": 26,
+            "unknown": 28,
+            "successful": 10,
+            "share": 0.38461538461538464,
+            "low": 0.22428594435712798,
+            "high": 0.5746514991488447
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 0.777027027027027,
+          "fisher_p": 0.6539440187316068
+        },
+        "split_below_threshold": {
+          "group": {
+            "tenders": 1,
+            "known": 0,
+            "unknown": 1,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": null,
+          "fisher_p": null
+        },
+        "identical_bids": {
+          "group": {
+            "tenders": 35,
+            "known": 11,
+            "unknown": 24,
+            "successful": 4,
+            "share": 0.36363636363636365,
+            "low": 0.15166471095367573,
+            "high": 0.6461988254921511
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 0.7104247104247104,
+          "fisher_p": 0.7508153208428854
+        },
+        "buyer_concentration": {
+          "group": {
+            "tenders": 9,
+            "known": 5,
+            "unknown": 4,
+            "successful": 1,
+            "share": 0.2,
+            "low": 0.03622410863243014,
+            "high": 0.6244653702374747
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 37,
+            "share": 0.4457831325301205,
+            "low": 0.343613029268308,
+            "high": 0.552749835632629
+          },
+          "odds_ratio": 0.3108108108108108,
+          "fisher_p": 0.384494265738664
+        }
+      },
+      "panel_order_flagged_vs_control_general": {
+        "group": {
+          "tenders": 257,
+          "known": 85,
+          "unknown": 172,
+          "successful": 57,
+          "share": 0.6705882352941176,
+          "low": 0.5652019122526615,
+          "high": 0.7612222638578385
+        },
+        "comparison": {
+          "tenders": 256,
+          "known": 83,
+          "unknown": 173,
+          "successful": 59,
+          "share": 0.7108433734939759,
+          "low": 0.6057077916547713,
+          "high": 0.7973255115082518
+        },
+        "odds_ratio": 0.8280871670702179,
+        "fisher_p": 0.6187079340248482
+      },
+      "expensive_bid_won_vs_control_bid": {
+        "pooled": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 24,
+            "share": 0.7741935483870968,
+            "low": 0.6018758161665794,
+            "high": 0.886048644387375
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 27,
+            "unknown": 106,
+            "successful": 16,
+            "share": 0.5925925925925926,
+            "low": 0.4072670096806468,
+            "high": 0.7548524292560443
+          },
+          "odds_ratio": 2.357142857142857,
+          "fisher_p": 0.16335228971146926
+        },
+        "categories": {
+          "group": {
+            "tenders": 133,
+            "known": 0,
+            "unknown": 133,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 0,
+            "unknown": 133,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "odds_ratio": null,
+          "fisher_p": null
+        },
+        "pdfs": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 24,
+            "share": 0.7741935483870968,
+            "low": 0.6018758161665794,
+            "high": 0.886048644387375
+          },
+          "comparison": {
+            "tenders": 133,
+            "known": 27,
+            "unknown": 106,
+            "successful": 16,
+            "share": 0.5925925925925926,
+            "low": 0.4072670096806468,
+            "high": 0.7548524292560443
+          },
+          "odds_ratio": 2.357142857142857,
+          "fisher_p": 0.16335228971146926
+        }
+      },
+      "per_flag_vs_control_general": {
+        "expensive_bid_won": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 24,
+            "share": 0.7741935483870968,
+            "low": 0.6018758161665794,
+            "high": 0.886048644387375
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 1.3142857142857143,
+          "fisher_p": 0.6404578913328471
+        },
+        "far_above_estimate": {
+          "group": {
+            "tenders": 11,
+            "known": 2,
+            "unknown": 9,
+            "successful": 2,
+            "share": 1.0,
+            "low": 0.34238022750665303,
+            "high": 1.0
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": null,
+          "fisher_p": 1.0
+        },
+        "no_public_call": {
+          "group": {
+            "tenders": 21,
+            "known": 12,
+            "unknown": 9,
+            "successful": 6,
+            "share": 0.5,
+            "low": 0.2537815976337061,
+            "high": 0.7462184023662939
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 0.38333333333333336,
+          "fisher_p": 0.17705681497081466
+        },
+        "one_bidder_at_estimate": {
+          "group": {
+            "tenders": 54,
+            "known": 26,
+            "unknown": 28,
+            "successful": 16,
+            "share": 0.6153846153846154,
+            "low": 0.4253485008511553,
+            "high": 0.7757140556428721
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 0.6133333333333333,
+          "fisher_p": 0.3327274238412744
+        },
+        "split_below_threshold": {
+          "group": {
+            "tenders": 1,
+            "known": 0,
+            "unknown": 1,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": null,
+          "fisher_p": null
+        },
+        "identical_bids": {
+          "group": {
+            "tenders": 35,
+            "known": 11,
+            "unknown": 24,
+            "successful": 9,
+            "share": 0.8181818181818182,
+            "low": 0.523019438039156,
+            "high": 0.9486323102539149
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 1.725,
+          "fisher_p": 0.7214557381621496
+        },
+        "buyer_concentration": {
+          "group": {
+            "tenders": 9,
+            "known": 5,
+            "unknown": 4,
+            "successful": 3,
+            "share": 0.6,
+            "low": 0.2307242812760128,
+            "high": 0.882379225767352
+          },
+          "comparison": {
+            "tenders": 256,
+            "known": 83,
+            "unknown": 173,
+            "successful": 60,
+            "share": 0.7228915662650602,
+            "low": 0.6183830552236828,
+            "high": 0.8076807224057988
+          },
+          "odds_ratio": 0.575,
+          "fisher_p": 0.6198764735900921
+        }
+      },
+      "population_per_flag_vs_unflagged": {
+        "expensive_bid_won": {
+          "group": {
+            "tenders": 133,
+            "known": 31,
+            "unknown": 102,
+            "successful": 24,
+            "share": 0.7741935483870968,
+            "low": 0.6018758161665794,
+            "high": 0.886048644387375
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": 1.903506707460579,
+          "fisher_p": 0.18032566489195995
+        },
+        "far_above_estimate": {
+          "group": {
+            "tenders": 11,
+            "known": 2,
+            "unknown": 9,
+            "successful": 2,
+            "share": 1.0,
+            "low": 0.34238022750665303,
+            "high": 1.0
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": null,
+          "fisher_p": 0.540850364106178
+        },
+        "no_public_call": {
+          "group": {
+            "tenders": 21,
+            "known": 12,
+            "unknown": 9,
+            "successful": 6,
+            "share": 0.5,
+            "low": 0.2537815976337061,
+            "high": 0.7462184023662939
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": 0.5551894563426688,
+          "fisher_p": 0.3666810647303609
+        },
+        "one_bidder_at_estimate": {
+          "group": {
+            "tenders": 54,
+            "known": 26,
+            "unknown": 28,
+            "successful": 16,
+            "share": 0.6153846153846154,
+            "low": 0.4253485008511553,
+            "high": 0.7757140556428721
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": 0.8883031301482702,
+          "fisher_p": 0.8364296474541606
+        },
+        "split_below_threshold": {
+          "group": {
+            "tenders": 1,
+            "known": 0,
+            "unknown": 1,
+            "successful": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": null,
+          "fisher_p": null
+        },
+        "identical_bids": {
+          "group": {
+            "tenders": 35,
+            "known": 11,
+            "unknown": 24,
+            "successful": 9,
+            "share": 0.8181818181818182,
+            "low": 0.523019438039156,
+            "high": 0.9486323102539149
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": 2.4983525535420097,
+          "fisher_p": 0.34504134281893406
+        },
+        "buyer_concentration": {
+          "group": {
+            "tenders": 9,
+            "known": 5,
+            "unknown": 4,
+            "successful": 3,
+            "share": 0.6,
+            "low": 0.2307242812760128,
+            "high": 0.882379225767352
+          },
+          "comparison": {
+            "tenders": 3549,
+            "known": 944,
+            "unknown": 2605,
+            "successful": 607,
+            "share": 0.6430084745762712,
+            "low": 0.6119221331938831,
+            "high": 0.6729356322977578
+          },
+          "odds_ratio": 0.8327841845140033,
+          "fisher_p": 1.0
+        }
+      },
+      "population_any_red_flag_vs_unflagged": {
+        "group": {
+          "tenders": 257,
+          "known": 85,
+          "unknown": 172,
+          "successful": 58,
+          "share": 0.6823529411764706,
+          "low": 0.5773381980275989,
+          "high": 0.7715979902284529
+        },
+        "comparison": {
+          "tenders": 3549,
+          "known": 944,
+          "unknown": 2605,
+          "successful": 607,
+          "share": 0.6430084745762712,
+          "low": 0.6119221331938831,
+          "high": 0.6729356322977578
+        },
+        "odds_ratio": 1.1926292025138812,
+        "fisher_p": 0.5539029830183113
+      },
+      "population_late_award_vs_not": {
+        "group": {
+          "tenders": 1181,
+          "known": 256,
+          "unknown": 925,
+          "successful": 190,
+          "share": 0.7421875,
+          "low": 0.6853000003835401,
+          "high": 0.7919140691601785
+        },
+        "comparison": {
+          "tenders": 2625,
+          "known": 773,
+          "unknown": 1852,
+          "successful": 475,
+          "share": 0.6144890038809832,
+          "low": 0.5796920831444983,
+          "high": 0.6481536349106372
+        },
+        "odds_ratio": 1.8060606060606061,
+        "fisher_p": 0.00021163751063527737
+      },
+      "population_all_complained": {
+        "tenders": 3806,
+        "known": 1029,
+        "unknown": 2777,
+        "successful": 665,
+        "share": 0.6462585034013606,
+        "low": 0.6165501283321515,
+        "high": 0.6748789166867075
+      }
+    },
+    "post_hoc": {
+      "awarded_only_flagged_vs_control_general": {
+        "successful": {
+          "group": {
+            "tenders": 251,
+            "known": 81,
+            "unknown": 170,
+            "successful": 55,
+            "share": 0.6790123456790124,
+            "low": 0.5712362384861901,
+            "high": 0.7705777803096118
+          },
+          "comparison": {
+            "tenders": 145,
+            "known": 42,
+            "unknown": 103,
+            "successful": 26,
+            "share": 0.6190476190476191,
+            "low": 0.4681404026715268,
+            "high": 0.7500027423604485
+          },
+          "odds_ratio": 1.301775147928994,
+          "fisher_p": 0.5506379127562144
+        },
+        "changed": {
+          "group": {
+            "tenders": 251,
+            "known": 81,
+            "unknown": 170,
+            "successful": 30,
+            "share": 0.37037037037037035,
+            "low": 0.27331684253954924,
+            "high": 0.47916266109107675
+          },
+          "comparison": {
+            "tenders": 145,
+            "known": 42,
+            "unknown": 103,
+            "successful": 14,
+            "share": 0.3333333333333333,
+            "low": 0.21012467072357258,
+            "high": 0.484474926231662
+          },
+          "odds_ratio": 1.1764705882352942,
+          "fisher_p": 0.8429585612828747
+        }
+      },
+      "successful_decision_before_award": {
+        "expensive_bid_won": {
+          "successful_tenders": 24,
+          "decision_before_award": 22,
+          "decision_on_or_after_award": 2,
+          "no_award_or_no_date": 0
+        },
+        "control_bid": {
+          "successful_tenders": 16,
+          "decision_before_award": 12,
+          "decision_on_or_after_award": 4,
+          "no_award_or_no_date": 0
+        }
+      }
+    },
+    "categories": {
+      "rows": 5709,
+      "complaints_linked": 7541,
+      "complaints_with_category": 2579,
+      "by_result": {
+        "unknown": 4963,
+        "successful": 1945,
+        "not_successful": 634
+      }
+    }
+  },
+  "plan_sha256": "538d9e36ad50e9c6e75529511cc43777e6a1accfa305ea2172ecfc116f4a2f6b",
+  "addenda_sha256": {
+    "addendum-2026-12-01.json": "573ba2f6905d6db1b5453a53b1b692c73cfd6debb22fccb855a4c6b01a4dc132",
+    "addendum-2026-12-01-b.json": "c9688513f20e869446b0dfab1b0cd02708bfe61ae9f1a8be1d16240687335f65",
+    "addendum-2026-12-01-c.json": "b3aaba6278a068cbbc6c1da812e43c2493a7c6c00bada47bf7171215b26ffc7f"
+  },
+  "readings_sha256": "18f77c6f7a8271dec23197b040eaa48e51430547a31b0764e2781f166ddbc0af",
+  "remedies_sha256": "269ea1545a180bb2c60fbfa0fb392de634e289a1ec37b98e0e924522b2cfcb24",
+  "adjudication_sha256": "36a58055fc94493c6cca128e364d91e630e1b29d7a15cf385509d7e3979ed3e2",
+  "decision_categories_sha256": "824644e2cd8a8489b01bafda6cb5917d3c651f070d7a0945c7c078275231163b",
+  "links_sha256": "a3b38f282ab8445450d0c61b52884a70c0bc4e69c1cf75b18b574cb9e006a948",
+  "tenders_sha256": "ff2dc47812d892526eae10b509e465257bcc388732b6f10d928654ad8d904a8d"
+}

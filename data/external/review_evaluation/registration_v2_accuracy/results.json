@@ -1,0 +1,605 @@
+{
+  "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+  "model": "history_d8_s5",
+  "status": "post_confirmation_addendum",
+  "cutoffs_from_fold_2024": {
+    "fewest_errors": 0.5299857001898205,
+    "break_even": 0.35285314989210403,
+    "recall80": 0.09122760645313532,
+    "recall90": 0.047856876964286636,
+    "recall95": 0.028182182921596965
+  },
+  "fewest_errors_tie": {
+    "rule": "Equally good cut-offs on the 2024 fold go to the lowest one (longest list).",
+    "longest": 0.5299857001898205,
+    "shortest": 0.5395543863118797
+  },
+  "development": {
+    "fold_2024_where_cutoffs_were_set": {
+      "none": {
+        "population": 10784,
+        "registered_review_tenders": 755,
+        "flagged_tenders": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 755,
+        "true_negative": 10029,
+        "errors": 755,
+        "accuracy": 0.9299888724035609,
+        "accuracy_without_selection": 0.9299888724035609,
+        "registered_review_recall": 0.0,
+        "registered_review_precision": null,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      },
+      "fewest_errors": {
+        "population": 10784,
+        "registered_review_tenders": 755,
+        "flagged_tenders": 139,
+        "true_positive": 92,
+        "false_positive": 47,
+        "false_negative": 663,
+        "true_negative": 9982,
+        "errors": 710,
+        "accuracy": 0.9341617210682492,
+        "accuracy_without_selection": 0.9299888724035609,
+        "registered_review_recall": 0.12185430463576159,
+        "registered_review_precision": 0.6618705035971223,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      },
+      "break_even": {
+        "population": 10784,
+        "registered_review_tenders": 755,
+        "flagged_tenders": 410,
+        "true_positive": 205,
+        "false_positive": 205,
+        "false_negative": 550,
+        "true_negative": 9824,
+        "errors": 755,
+        "accuracy": 0.9299888724035609,
+        "accuracy_without_selection": 0.9299888724035609,
+        "registered_review_recall": 0.271523178807947,
+        "registered_review_precision": 0.5,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    "transfer_to_next_year": [
+      {
+        "set_on": 2021,
+        "applied_to": 2022,
+        "cutoffs": {
+          "fewest_errors": 0.573248174126552,
+          "break_even": 0.391217639741693
+        },
+        "points": {
+          "none": {
+            "population": 11268,
+            "registered_review_tenders": 580,
+            "flagged_tenders": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 580,
+            "true_negative": 10688,
+            "errors": 580,
+            "accuracy": 0.9485268015619454,
+            "accuracy_without_selection": 0.9485268015619454,
+            "registered_review_recall": 0.0,
+            "registered_review_precision": null,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "fewest_errors": {
+            "population": 11268,
+            "registered_review_tenders": 580,
+            "flagged_tenders": 92,
+            "true_positive": 66,
+            "false_positive": 26,
+            "false_negative": 514,
+            "true_negative": 10662,
+            "errors": 540,
+            "accuracy": 0.952076677316294,
+            "accuracy_without_selection": 0.9485268015619454,
+            "registered_review_recall": 0.11379310344827587,
+            "registered_review_precision": 0.717391304347826,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "break_even": {
+            "population": 11268,
+            "registered_review_tenders": 580,
+            "flagged_tenders": 245,
+            "true_positive": 132,
+            "false_positive": 113,
+            "false_negative": 448,
+            "true_negative": 10575,
+            "errors": 561,
+            "accuracy": 0.9502129925452609,
+            "accuracy_without_selection": 0.9485268015619454,
+            "registered_review_recall": 0.22758620689655173,
+            "registered_review_precision": 0.5387755102040817,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          }
+        }
+      },
+      {
+        "set_on": 2022,
+        "applied_to": 2023,
+        "cutoffs": {
+          "fewest_errors": 0.5047511197523431,
+          "break_even": 0.35165865731040835
+        },
+        "points": {
+          "none": {
+            "population": 11502,
+            "registered_review_tenders": 695,
+            "flagged_tenders": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 695,
+            "true_negative": 10807,
+            "errors": 695,
+            "accuracy": 0.9395757259607025,
+            "accuracy_without_selection": 0.9395757259607025,
+            "registered_review_recall": 0.0,
+            "registered_review_precision": null,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "fewest_errors": {
+            "population": 11502,
+            "registered_review_tenders": 695,
+            "flagged_tenders": 147,
+            "true_positive": 79,
+            "false_positive": 68,
+            "false_negative": 616,
+            "true_negative": 10739,
+            "errors": 684,
+            "accuracy": 0.9405320813771518,
+            "accuracy_without_selection": 0.9395757259607025,
+            "registered_review_recall": 0.11366906474820145,
+            "registered_review_precision": 0.5374149659863946,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "break_even": {
+            "population": 11502,
+            "registered_review_tenders": 695,
+            "flagged_tenders": 340,
+            "true_positive": 157,
+            "false_positive": 183,
+            "false_negative": 538,
+            "true_negative": 10624,
+            "errors": 721,
+            "accuracy": 0.9373152495218223,
+            "accuracy_without_selection": 0.9395757259607025,
+            "registered_review_recall": 0.22589928057553957,
+            "registered_review_precision": 0.46176470588235297,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          }
+        }
+      },
+      {
+        "set_on": 2023,
+        "applied_to": 2024,
+        "cutoffs": {
+          "fewest_errors": 0.6557451419856322,
+          "break_even": 0.41468615982186713
+        },
+        "points": {
+          "none": {
+            "population": 10784,
+            "registered_review_tenders": 755,
+            "flagged_tenders": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 755,
+            "true_negative": 10029,
+            "errors": 755,
+            "accuracy": 0.9299888724035609,
+            "accuracy_without_selection": 0.9299888724035609,
+            "registered_review_recall": 0.0,
+            "registered_review_precision": null,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "fewest_errors": {
+            "population": 10784,
+            "registered_review_tenders": 755,
+            "flagged_tenders": 68,
+            "true_positive": 53,
+            "false_positive": 15,
+            "false_negative": 702,
+            "true_negative": 10014,
+            "errors": 717,
+            "accuracy": 0.9335126112759644,
+            "accuracy_without_selection": 0.9299888724035609,
+            "registered_review_recall": 0.07019867549668875,
+            "registered_review_precision": 0.7794117647058824,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          },
+          "break_even": {
+            "population": 10784,
+            "registered_review_tenders": 755,
+            "flagged_tenders": 299,
+            "true_positive": 156,
+            "false_positive": 143,
+            "false_negative": 599,
+            "true_negative": 9886,
+            "errors": 742,
+            "accuracy": 0.9311943620178041,
+            "accuracy_without_selection": 0.9299888724035609,
+            "registered_review_recall": 0.20662251655629138,
+            "registered_review_precision": 0.5217391304347826,
+            "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+          }
+        }
+      }
+    ]
+  },
+  "cohorts": {
+    "2025": {
+      "points": {
+        "none": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 723,
+          "true_negative": 8326,
+          "errors": 723,
+          "accuracy": 0.9201016686926732,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.0,
+          "registered_review_precision": null,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "fewest_errors": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 162,
+          "true_positive": 99,
+          "false_positive": 63,
+          "false_negative": 624,
+          "true_negative": 8263,
+          "errors": 687,
+          "accuracy": 0.9240800088407559,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.13692946058091288,
+          "registered_review_precision": 0.6111111111111112,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "break_even": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 431,
+          "true_positive": 217,
+          "false_positive": 214,
+          "false_negative": 506,
+          "true_negative": 8112,
+          "errors": 720,
+          "accuracy": 0.9204331970383468,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.30013831258644535,
+          "registered_review_precision": 0.5034802784222738,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall80": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 2187,
+          "true_positive": 577,
+          "false_positive": 1610,
+          "false_negative": 146,
+          "true_negative": 6716,
+          "errors": 1756,
+          "accuracy": 0.8059454083324125,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.7980636237897649,
+          "registered_review_precision": 0.2638317329675354,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall90": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 3260,
+          "true_positive": 659,
+          "false_positive": 2601,
+          "false_negative": 64,
+          "true_negative": 5725,
+          "errors": 2665,
+          "accuracy": 0.7054923195933253,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.9114799446749654,
+          "registered_review_precision": 0.20214723926380368,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall95": {
+          "population": 9049,
+          "registered_review_tenders": 723,
+          "flagged_tenders": 4130,
+          "true_positive": 689,
+          "false_positive": 3441,
+          "false_negative": 34,
+          "true_negative": 4885,
+          "errors": 3475,
+          "accuracy": 0.6159796662614654,
+          "accuracy_without_selection": 0.9201016686926732,
+          "registered_review_recall": 0.9529737206085753,
+          "registered_review_precision": 0.1668280871670702,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        }
+      },
+      "gain_interval95": {
+        "fewest_errors": {
+          "draws": 4000,
+          "seed": 20261126,
+          "low": 0.0012156039341363687,
+          "high": 0.006741076362028953,
+          "share_of_draws_above_zero": 0.99775
+        },
+        "break_even": {
+          "draws": 4000,
+          "seed": 20261126,
+          "low": -0.004199359045198365,
+          "high": 0.004862415736545475,
+          "share_of_draws_above_zero": 0.54525
+        }
+      },
+      "shortest_tie": {
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 155,
+        "true_positive": 94,
+        "false_positive": 61,
+        "false_negative": 629,
+        "true_negative": 8265,
+        "errors": 690,
+        "accuracy": 0.9237484804950823,
+        "accuracy_without_selection": 0.9201016686926732,
+        "registered_review_recall": 0.13001383125864455,
+        "registered_review_precision": 0.6064516129032258,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      },
+      "best_cutoff_in_hindsight": {
+        "cutoff": 0.5316392776713146,
+        "population": 9049,
+        "registered_review_tenders": 723,
+        "flagged_tenders": 159,
+        "true_positive": 98,
+        "false_positive": 61,
+        "false_negative": 625,
+        "true_negative": 8265,
+        "errors": 686,
+        "accuracy": 0.9241905182893138,
+        "accuracy_without_selection": 0.9201016686926732,
+        "registered_review_recall": 0.1355463347164592,
+        "registered_review_precision": 0.6163522012578616,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    },
+    "2026": {
+      "points": {
+        "none": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 20,
+          "true_negative": 555,
+          "errors": 20,
+          "accuracy": 0.9652173913043478,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.0,
+          "registered_review_precision": null,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "fewest_errors": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 1,
+          "true_positive": 0,
+          "false_positive": 1,
+          "false_negative": 20,
+          "true_negative": 554,
+          "errors": 21,
+          "accuracy": 0.9634782608695652,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.0,
+          "registered_review_precision": 0.0,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "break_even": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 4,
+          "true_positive": 0,
+          "false_positive": 4,
+          "false_negative": 20,
+          "true_negative": 551,
+          "errors": 24,
+          "accuracy": 0.9582608695652174,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.0,
+          "registered_review_precision": 0.0,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall80": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 68,
+          "true_positive": 10,
+          "false_positive": 58,
+          "false_negative": 10,
+          "true_negative": 497,
+          "errors": 68,
+          "accuracy": 0.8817391304347826,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.5,
+          "registered_review_precision": 0.14705882352941177,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall90": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 107,
+          "true_positive": 14,
+          "false_positive": 93,
+          "false_negative": 6,
+          "true_negative": 462,
+          "errors": 99,
+          "accuracy": 0.8278260869565217,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.7,
+          "registered_review_precision": 0.1308411214953271,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        },
+        "recall95": {
+          "population": 575,
+          "registered_review_tenders": 20,
+          "flagged_tenders": 156,
+          "true_positive": 18,
+          "false_positive": 138,
+          "false_negative": 2,
+          "true_negative": 417,
+          "errors": 140,
+          "accuracy": 0.7565217391304347,
+          "accuracy_without_selection": 0.9652173913043478,
+          "registered_review_recall": 0.9,
+          "registered_review_precision": 0.11538461538461539,
+          "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+        }
+      },
+      "gain_interval95": {
+        "fewest_errors": {
+          "draws": 4000,
+          "seed": 20261126,
+          "low": -0.0052173913043478265,
+          "high": 0.0,
+          "share_of_draws_above_zero": 0.0
+        },
+        "break_even": {
+          "draws": 4000,
+          "seed": 20261126,
+          "low": -0.01391304347826087,
+          "high": -0.0017391304347826088,
+          "share_of_draws_above_zero": 0.0
+        }
+      },
+      "shortest_tie": {
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 1,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 20,
+        "true_negative": 554,
+        "errors": 21,
+        "accuracy": 0.9634782608695652,
+        "accuracy_without_selection": 0.9652173913043478,
+        "registered_review_recall": 0.0,
+        "registered_review_precision": 0.0,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      },
+      "best_cutoff_in_hindsight": {
+        "cutoff": null,
+        "population": 575,
+        "registered_review_tenders": 20,
+        "flagged_tenders": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 20,
+        "true_negative": 555,
+        "errors": 20,
+        "accuracy": 0.9652173913043478,
+        "accuracy_without_selection": 0.9652173913043478,
+        "registered_review_recall": 0.0,
+        "registered_review_precision": null,
+        "interpretation": "Registry agreement only; unrecorded review does not establish clean procurement."
+      }
+    }
+  },
+  "selected_per_year_all_scored": {
+    "fewest_errors": {
+      "2017": 64,
+      "2018": 99,
+      "2019": 140,
+      "2020": 162,
+      "2021": 124,
+      "2022": 181,
+      "2023": 193,
+      "2024": 251,
+      "2025": 165,
+      "2026": 1,
+      "all_years": 1380
+    },
+    "break_even": {
+      "2016": 3,
+      "2017": 158,
+      "2018": 235,
+      "2019": 309,
+      "2020": 304,
+      "2021": 210,
+      "2022": 339,
+      "2023": 408,
+      "2024": 483,
+      "2025": 437,
+      "2026": 4,
+      "all_years": 2890
+    },
+    "recall80": {
+      "2016": 13,
+      "2017": 982,
+      "2018": 1402,
+      "2019": 1773,
+      "2020": 1693,
+      "2021": 1366,
+      "2022": 1839,
+      "2023": 2295,
+      "2024": 2376,
+      "2025": 2194,
+      "2026": 68,
+      "all_years": 16001
+    },
+    "recall90": {
+      "2016": 23,
+      "2017": 1646,
+      "2018": 2299,
+      "2019": 2818,
+      "2020": 2688,
+      "2021": 2314,
+      "2022": 2925,
+      "2023": 3563,
+      "2024": 3517,
+      "2025": 3267,
+      "2026": 107,
+      "all_years": 25167
+    },
+    "recall95": {
+      "2016": 41,
+      "2017": 2232,
+      "2018": 3023,
+      "2019": 3737,
+      "2020": 3465,
+      "2021": 3130,
+      "2022": 3841,
+      "2023": 4585,
+      "2024": 4478,
+      "2025": 4137,
+      "2026": 156,
+      "all_years": 32825
+    }
+  },
+  "inputs_sha256": {
+    "labels": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+    "selection": "4827b8e375f3034eb7205e3c8dd3c4d21506741b13a8015419ac3df511426aeb",
+    "scores": "9bc4fc7c8798676db10f631eb89a37cfed9afa566d862311f6937b28cb2cd459",
+    "fold2021": "e0b13868c87294d51dab8c5c5730805c36a111778a959a772a0f807ec32f187a",
+    "fold2022": "1ebb8334704b4843fa079a08eceef450a1eda28ff930060265e581051696dc23",
+    "fold2023": "768648429cfcf6f77419861ad1ef61b75ddec8721474f5ecdffcd9ab7c1ea7ee",
+    "fold2024": "bfc7180607bfdae1c7c841ea78b9b3bde98b1ba9e3b50637cc8c7dd250c24b32"
+  },
+  "limitations": [
+    "The two accuracy cut-offs were defined after the 2025 confirmation results had been read; 2025 is a re-used year for them and no untouched cohort exists.",
+    "Accuracy is dominated by tenders without a complaint: selecting nothing is already correct for every tender without one.",
+    "A registered complaint is the positive class regardless of its outcome; no recorded complaint is not proof of clean procurement.",
+    "The interval holds the cut-off fixed and leaves out the uncertainty of choosing it on another year.",
+    "The 2026 cohort has 20 registered complaints and a short follow-up; its counts are descriptive only.",
+    "Scores for 2020-2024 are in-sample after the refit; list lengths for those years are not out-of-sample results."
+  ]
+}

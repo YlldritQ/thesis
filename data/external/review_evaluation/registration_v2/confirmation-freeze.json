@@ -1,0 +1,225 @@
+{
+  "winner": "fin_core_d8s5",
+  "config": {
+    "name": "fin_core_d8s5",
+    "families": [
+      "v1",
+      "bidder",
+      "bidder2",
+      "sim"
+    ],
+    "cap_open_days": 45,
+    "text_stack": "word",
+    "model": "catboost",
+    "params": {
+      "iterations": 450,
+      "depth": 8,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10,
+      "auto_class_weights": null,
+      "thread_count": 2
+    },
+    "seeds": [
+      7,
+      19,
+      31,
+      43,
+      59
+    ],
+    "description": "same inputs as fin_core; depth 8 and five seeds",
+    "stage1": {
+      "macro_mw80_95_2022_2023": 0.29872486039067825,
+      "macro_ap": 0.36836496071506236,
+      "stability_2021_mw80_95": 0.38810611282199536,
+      "code_sha256": {
+        "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+        "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+        "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+        "hr_run.py": "1354d781064e43832d1875f8dff7b138810dca81e7a59ef5cd01df9dc76a244d"
+      }
+    },
+    "stage1_run": "g_core_d8s5"
+  },
+  "frozen_at": "2026-11-12T19:25:08.406655+00:00",
+  "fit_years": [
+    2020,
+    2024
+  ],
+  "training_rows": 47934,
+  "numeric": [
+    "log_estimated_eur",
+    "num_lots",
+    "title_words",
+    "title_chars",
+    "retender",
+    "month_sin",
+    "month_cos",
+    "buyer_log_count",
+    "buyer_log_mean_value",
+    "buyer_value_percentile",
+    "category_value_percentile",
+    "buyer_review_rate",
+    "category_review_rate",
+    "procedure_review_rate",
+    "buyer_log_review_count",
+    "log_open_days",
+    "open_days_missing",
+    "log_bidders",
+    "bidders_missing",
+    "buyer_historical_single_share",
+    "category_historical_single_share",
+    "buyer_bidders_percentile",
+    "category_bidders_percentile",
+    "bd_operators",
+    "bd_consortium_bids",
+    "bd_cases_max",
+    "bd_cases_sum",
+    "bd_cases_365_sum",
+    "bd_cases_all_max",
+    "bd_complainers",
+    "bd_rate_max",
+    "bd_rate_mean",
+    "bd_cases_buyer_sum",
+    "bd_part_max",
+    "bd_part_mean",
+    "bd_part_min",
+    "bd_newcomers",
+    "bd_buyer_known",
+    "bd_incumbents",
+    "bd_wins_max",
+    "bd_win_rate_max",
+    "bd_cases_second",
+    "b2_market_rate_max",
+    "b2_market_rate_mean",
+    "b2_market_rate_min",
+    "b2_cases_90_sum",
+    "b2_cases_category_sum",
+    "b2_cases_category_max",
+    "b2_days_since_complaint_min",
+    "sim_top1",
+    "sim_mean",
+    "sim_rate",
+    "sim_reviewed",
+    "sim_label_neighbours",
+    "sim_same_buyer_share",
+    "sim_value_gap",
+    "sim_bidders_ratio",
+    "tx_title_logit"
+  ],
+  "categorical": [
+    "buyer",
+    "category",
+    "procedure_subtype",
+    "award_criteria"
+  ],
+  "cutoff_transfer": {
+    "table": [
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.8,
+        "raw_recall": 0.8862068965517241,
+        "raw_workload": 0.2673056443024494,
+        "quantile_recall": 0.8913793103448275,
+        "quantile_workload": 0.27866524671636494
+      },
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.9,
+        "raw_recall": 0.946551724137931,
+        "raw_workload": 0.3733581824636138,
+        "quantile_recall": 0.9586206896551724,
+        "quantile_workload": 0.40850195243166487
+      },
+      {
+        "from": 2021,
+        "to": 2022,
+        "target": 0.95,
+        "raw_recall": 0.9672413793103448,
+        "raw_workload": 0.4513667021654242,
+        "quantile_recall": 0.9793103448275862,
+        "quantile_workload": 0.513400780972666
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.8,
+        "raw_recall": 0.7899280575539568,
+        "raw_workload": 0.22596070248652408,
+        "quantile_recall": 0.762589928057554,
+        "quantile_workload": 0.21170231264127978
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.9,
+        "raw_recall": 0.8647482014388489,
+        "raw_workload": 0.30559902625630325,
+        "quantile_recall": 0.8503597122302158,
+        "quantile_workload": 0.28681968353329856
+      },
+      {
+        "from": 2022,
+        "to": 2023,
+        "target": 0.95,
+        "raw_recall": 0.9309352517985612,
+        "raw_workload": 0.398452443053382,
+        "quantile_recall": 0.9179856115107914,
+        "quantile_workload": 0.3828029907842114
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.8,
+        "raw_recall": 0.8437086092715231,
+        "raw_workload": 0.25918026706231456,
+        "quantile_recall": 0.8211920529801324,
+        "quantile_workload": 0.23265949554896143
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.9,
+        "raw_recall": 0.9271523178807947,
+        "raw_workload": 0.38362388724035607,
+        "quantile_recall": 0.919205298013245,
+        "quantile_workload": 0.3571958456973294
+      },
+      {
+        "from": 2023,
+        "to": 2024,
+        "target": 0.95,
+        "raw_recall": 0.9668874172185431,
+        "raw_workload": 0.4775593471810089,
+        "quantile_recall": 0.9562913907284768,
+        "quantile_workload": 0.453356824925816
+      }
+    ],
+    "mean_abs_deviation": {
+      "raw": 0.033570759286610435,
+      "quantile": 0.03834042608343102
+    },
+    "chosen": "raw"
+  },
+  "score_cutoffs_from_fold_2024": {
+    "0.8": 0.09122760645313532,
+    "0.9": 0.047856876964286636,
+    "0.95": 0.028182182921596965
+  },
+  "flagged_share_on_fold_2024": {
+    "0.8": 0.222830118694362,
+    "0.9": 0.3333642433234421,
+    "0.95": 0.4297106824925816
+  },
+  "scores_sha256": "313390873948b68b84e5305923e403cb72dc1b87d8a0f74a9e7111ba6244480e",
+  "code_sha256": {
+    "hr_data.py": "e9f5a814b429be6e19e20c74ba5fa74806dfff4e86ba70086ac9a37760c37cb3",
+    "hr_features.py": "7b0ec8491bd6b3df43956d50e484f8a7b4cc7f3aef20aba8860ef3ecc43f94d4",
+    "hr_metrics.py": "62ae57bb5c39928a2e9affd06d353f4b1983671490e2358fc2b33ef31e31e066",
+    "hr_run.py": "b3b885e9bb3af31bc4915999f88a4c0d1d6c23f09900babe4c063f7cc396ae34",
+    "hr_build.py": "9445ea604093471e9fce7dcdc1b33be4814a42452af7510ea6fdb7fb14b4996a",
+    "hr_confirm.py": "f9552669ab7b1e0986dd89be9cfb5e5b32f363d58ac8860dcad28e93352c7c44"
+  },
+  "labels_of_2025_2026_read": false
+}

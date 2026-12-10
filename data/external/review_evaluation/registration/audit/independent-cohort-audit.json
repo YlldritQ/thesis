@@ -1,0 +1,182 @@
+{
+  "audited_at": "2026-11-12T14:49:08.597496+00:00",
+  "result": "pass",
+  "case_links_recomputed_independently": 9533,
+  "gold_ocids": 75710,
+  "matched_unique_tenders": 4685,
+  "covered_tenders": 57558,
+  "covered_reviewed_tenders": 3806,
+  "unresolved_identity_ocids": 16,
+  "matched_case_rows": 7542,
+  "unmatched_case_rows": 1991,
+  "unmatched_unique_printed_procurement_ids": 1550,
+  "archive_latest_start_date": "2026-03-05 23:42:07+00:00",
+  "unmatched_by_printed_procurement_year": {
+    "2010": {
+      "cases": 3,
+      "unique_printed_ids": 3
+    },
+    "2013": {
+      "cases": 1,
+      "unique_printed_ids": 1
+    },
+    "2014": {
+      "cases": 1,
+      "unique_printed_ids": 1
+    },
+    "2016": {
+      "cases": 9,
+      "unique_printed_ids": 7
+    },
+    "2017": {
+      "cases": 35,
+      "unique_printed_ids": 28
+    },
+    "2018": {
+      "cases": 70,
+      "unique_printed_ids": 57
+    },
+    "2019": {
+      "cases": 110,
+      "unique_printed_ids": 81
+    },
+    "2020": {
+      "cases": 101,
+      "unique_printed_ids": 72
+    },
+    "2021": {
+      "cases": 28,
+      "unique_printed_ids": 23
+    },
+    "2022": {
+      "cases": 38,
+      "unique_printed_ids": 32
+    },
+    "2023": {
+      "cases": 54,
+      "unique_printed_ids": 43
+    },
+    "2024": {
+      "cases": 22,
+      "unique_printed_ids": 20
+    },
+    "2025": {
+      "cases": 108,
+      "unique_printed_ids": 80
+    },
+    "2026": {
+      "cases": 579,
+      "unique_printed_ids": 444
+    }
+  },
+  "unmatched_unparseable_year": 832,
+  "unmatched_filings_after_archive_latest_start": 603,
+  "coverage_caveat": "A filing after archive cutoff does not prove the procurement was published after it. Year2026 unmatched cases are compatible with snapshot freshness limits, but exact publication dates require notice evidence. Old-year unmatched records may be absent, malformed, aliases, or excludedsourceprocedures; do not call all model false negatives.",
+  "verified_hashes": {
+    "endpoint": "documented_OSHP_complaint_registration_regardless_of_outcome",
+    "coverage_start": "2019-12-12",
+    "observed_through": "2026-11-11",
+    "archive_tenders": 75710,
+    "registry_cases": 9533,
+    "case_link_status": {
+      "exact": 7535,
+      "not_in_archive": 1991,
+      "documented_identity_bridge": 7
+    },
+    "matched_unique_tenders": 4685,
+    "archive_coverage_status": {
+      "covered": 57558,
+      "uncovered": 17257,
+      "positive_outside_complete_coverage": 879,
+      "unresolved_identity": 16
+    },
+    "by_year": {
+      "2016": {
+        "tenders": 187,
+        "registered_review_tenders": 3,
+        "covered": 0,
+        "filing_precedes_archive_start": 0
+      },
+      "2017": {
+        "tenders": 3612,
+        "registered_review_tenders": 137,
+        "covered": 0,
+        "filing_precedes_archive_start": 0
+      },
+      "2018": {
+        "tenders": 6856,
+        "registered_review_tenders": 248,
+        "covered": 0,
+        "filing_precedes_archive_start": 1
+      },
+      "2019": {
+        "tenders": 7450,
+        "registered_review_tenders": 489,
+        "covered": 0,
+        "filing_precedes_archive_start": 1
+      },
+      "2020": {
+        "tenders": 6614,
+        "registered_review_tenders": 558,
+        "covered": 6609,
+        "filing_precedes_archive_start": 3
+      },
+      "2021": {
+        "tenders": 7771,
+        "registered_review_tenders": 475,
+        "covered": 7771,
+        "filing_precedes_archive_start": 4
+      },
+      "2022": {
+        "tenders": 11269,
+        "registered_review_tenders": 580,
+        "covered": 11268,
+        "filing_precedes_archive_start": 7
+      },
+      "2023": {
+        "tenders": 11504,
+        "registered_review_tenders": 695,
+        "covered": 11502,
+        "filing_precedes_archive_start": 6
+      },
+      "2024": {
+        "tenders": 10785,
+        "registered_review_tenders": 755,
+        "covered": 10784,
+        "filing_precedes_archive_start": 8
+      },
+      "2025": {
+        "tenders": 9056,
+        "registered_review_tenders": 723,
+        "covered": 9049,
+        "filing_precedes_archive_start": 17
+      },
+      "2026": {
+        "tenders": 575,
+        "registered_review_tenders": 20,
+        "covered": 575,
+        "filing_precedes_archive_start": 2
+      }
+    },
+    "inputs_sha256": {
+      "cases": "b8da01401878a9abfe8c38e3a8b6fce445819c15438745cec0ad9c2c255fa9ef",
+      "census_manifest": "29e2f9025bea644ddfab9a691713c462ec087d7e3f423bf68cc8584424e056f4",
+      "gold": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+      "identity_bridges": "7d174dad3e955509e0422f95eec95f61a02283467d30a858535fb7c47d93efa5",
+      "uncertain_identities": "c7710c138a519556350be61fd5ab5df1b3a7c66a555cb9ef1077fb8e65461a08"
+    },
+    "outputs_sha256": {
+      "labels.csv": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+      "linked-cases.csv": "a3b38f282ab8445450d0c61b52884a70c0bc4e69c1cf75b18b574cb9e006a948"
+    },
+    "limitations": [
+      "Only the specified public OSHP register; internal reconsiderations, audits and prosecutions are separate sources.",
+      "Exact unique tender identifiers only; unresolved aliases and absent tenders remain visible in linked-cases.csv.",
+      "No registered complaint is not proof that a tender was clean or did not warrant review.",
+      "Compiled archive dates and fields may postdate the complaint; this is retrospective retrieval.",
+      "Pre-coverage records can be known positives, but their absence is never a negative label."
+    ]
+  },
+  "baseline_metrics_file_sha256": "50df7dfec7da4899d1ea2d4a3c1a7a33321b22ded61269284c15aecd066f1a5a",
+  "unmatched_inventory_sha256": "b03c927d4f14ad97467fba976c023ece1e330be11f0553680b186fe95dffc6c4"
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "amends": "plan.json",
+  "plan_sha256": "538d9e36ad50e9c6e75529511cc43777e6a1accfa305ea2172ecfc116f4a2f6b",
+  "written_at": "2026-11-30T22:26:17+00:00",
+  "written_when": "after 20 register search pages of the sample and 47 decision links had been requested (4 decision PDFs downloaded, none read or classified; 43 answered 'Could not find file' from the server's own storage) and after the first two pages of one category list ('Refuzim - e pabazuar') were opened to test the filter. No outcome of any sample tender was tallied.",
+  "why": "The decision PDFs of 2020-2024 are missing on the service, so the planned reading cannot be done. The register itself stores the Review Panel's decision category for each complaint ('Vendimi i PSH-së'), searchable by category, which is the official record of the outcome and covers every complaint.",
+  "outcome_source": "For each of the 14 decision categories, every page of the register search filtered by that category (SelectedDepositTypes), kept as exact bytes with SHA-256; a complaint is identified by its case number and procurement number. The number of results each list reports is checked against the records collected.",
+  "categories": {
+    "successful": {
+      "1": "Aprovim i ankesës",
+      "2": "Aprovim i pjesërishëm",
+      "3": "Rivlerësimi",
+      "6": "Riternderim",
+      "8": "Zgjatje e afatit për ofertim",
+      "9": "Urdhëresë për zbatim të vendimit",
+      "10": "Anulim i anulimit të aktivitetit",
+      "12": "Anulim i AP",
+      "14": "Ndryshime në D.Tenderit",
+      "15": "Gjobë",
+      "16": "Anulim i njoftimit për kontratë"
+    },
+    "not_successful": {
+      "4": "Vërtetim i vendimit të AK",
+      "5": "Flakje",
+      "7": "Refuzim - e pabazuar"
+    },
+    "panel_order": {
+      "1": "Aprovim i ankesës",
+      "2": "Aprovim i pjesërishëm"
+    }
+  },
+  "outcomes": {
+    "complaint_successful": "at least one successful category",
+    "complaint_not_successful": "only not-successful categories",
+    "complaint_unknown": "no category recorded (for example ended by agreement, withdrawn, or not decided)",
+    "tender_successful": "any of its complaints successful",
+    "tender_not_successful": "at least one complaint with a category and none successful",
+    "tender_unknown": "no complaint with a category; counted and left out of the shares"
+  },
+  "changes": [
+    "The outcome 'ended by agreement after the expert recommended approving the complaint' cannot be identified from the categories; such complaints are unknown.",
+    "The frozen samples and their comparisons stay the primary analysis. Because the categories cover the whole register, the same shares are also given for every complained tender in coverage (3,806), per red flag, as a secondary analysis.",
+    "Decision PDFs that the service still holds may be used to check a random sample of category assignments; they do not replace the categories."
+  ]
+}

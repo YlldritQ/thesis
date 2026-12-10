@@ -1,0 +1,515 @@
+{
+  "design": {
+    "pilot": "notice-content",
+    "written_at": "2026-11-13T15:52:40.179615+00:00",
+    "written_before": "any pilot notice was captured. One notice body of a sample tender (214-22-8480-5-2-1, Serbian variant) was opened to learn the layout; its field values were printed but no label was looked up for it.",
+    "under_protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+    "question": "Does the as-published contract notice (CPV, securities, qualification requirements, duration, flags) separate complained-about tenders from tenders the promoted model scores the same?",
+    "sample": "The 356 score-matched pairs of the bid-price pilot, kept where both tenders have a notice id in the archive: 318 pairs (201 hard zone).",
+    "capture": "e-Prokurimi notice page, form post, Albanian HTML body; one connection, 3 s pause, labels not read; contact fields dropped at parse time; only the body is stored.",
+    "features": {
+      "cpv_rate": "share of complained tenders among the other sampled tenders of the same CPV division (2 digits), computed without the pair itself (and inside each training fold for the joint model)",
+      "tender_security": "required flag",
+      "tender_security_ratio": "amount / estimate",
+      "performance_security": "required flag",
+      "performance_percent": "percent",
+      "duration_months": "contract duration",
+      "req_fin_len": "characters in III.2.3 (requirement + evidence)",
+      "req_tech_len": "characters in III.2.4",
+      "req_tech_items": "numbered items in III.2.4",
+      "req_amount_ratio": "largest euro amount in III.2.3-4 / estimate",
+      "shortened": "time limit shortened flag",
+      "published_open_days": "as-published deadline minus preparation date",
+      "framework": "flag",
+      "lots": "flag",
+      "prior_notice": "flag",
+      "meat": "most economically advantageous flag",
+      "special_conditions": "flag",
+      "validity_days": "tender validity",
+      "other_info_len": "characters in V.2"
+    },
+    "analysis": [
+      "Per feature: Wilcoxon signed-rank on within-pair differences, Holm-corrected, hard zone and all pairs.",
+      "Joint: logistic regression without intercept on standardized within-pair differences (C=0.3, missing difference = 0), pair-grouped 10-fold CV, conditional AUC with bootstrap interval over pairs (2000, seed 20261113).",
+      "Secondary, same method: requirement-text features only; CPV only."
+    ],
+    "decision": "Recommend a wider crawl only if the hard-zone conditional AUC of the joint model is at least 0.58 with a 95% lower bound above 0.50.",
+    "limits": [
+      "Folds 2022-2023 were used before; screening only.",
+      "Tenders without a notice id (about a third of these years, mostly small procedures) are outside the pilot.",
+      "Nothing is fitted on 2024-2026 and nothing is promoted."
+    ],
+    "files_sha256": {
+      "pairs.csv": "fae8ed028df95aa087899b66d61fc94daf9c06b1f9d9624893970a1e84d4c61b",
+      "capture-order.csv": "cac9b188685609498e3dd8403d1477480018932d965d8893e9eb32499f326f03",
+      "capture.py": "26b13a8dfdbfe7a84993c852b0f79466bff71d01f8c0740e1e04e0ce3c6f5a2a",
+      "notice_parse.py": "6fc12f832e0a83c0779c5789097281885509080f050b46d1223b5929a6522e72",
+      "capture-order.json": "f61537b7fe67f35c0d4551c20f63ae1e98b6f513c42101a2404692703ffed73f"
+    },
+    "correction_before_capture": "capture.py failed twice while reading its queue, before any request: one identifier contains a line break. The same order was rewritten as capture-order.json and the reader changed. Nothing else changed.",
+    "correction_after_first_five_tenders": "The first run was stopped after five tenders: the three 2023 notices were rejected because their bodies carry values in text inputs, not in coloured text as in 2022. The parser now reads both layouts. The first log is kept as capture-log.attempt1.jsonl and the capture restarted from the top of the same order. No label and no feature value of those tenders was compared before the fix.",
+    "declared_during_capture_before_any_label_was_joined": {
+      "preprocessing": "log1p for lengths, counts, ratios, days and months; flags 0/1; a required security with an unreadable amount is missing; no security required counts as ratio 0; no euro amount in the requirements counts as ratio 0.",
+      "cpv_rate": "divisions with fewer than 5 other sampled tenders get 0.5.",
+      "estimate": "ratios use the archive's estimated value, the one the model uses.",
+      "files_sha256": {
+        "features.py": "a53be9ee0ec1bc123389e7e0adfaebf44af40d5165cc75cc0a835f318972365b",
+        "analyse.py": "aa25a6b491cad3395809a01648c1e2e2b6095a36c35374a21a92ad7f0c192425"
+      }
+    },
+    "second_pass_declared_during_capture": {
+      "reason": "The identity check of the first pass rejected notices whose procurement number contains spaces (for example '201 13300-22-1074-1-1-1'), because the page pattern did not allow white space. The rule is unchanged in substance: page code and body number must equal the tender's number; white space is now collapsed on both sides. Rejections do not depend on labels.",
+      "procedure": "After the first pass ends, capture.py is run once more; it retries only tenders without a captured notice.",
+      "capture_py_sha256": "d420a592b8a0beefa950b964099bd99de7aba58c518fa45773b8332d77ac02e6"
+    }
+  },
+  "design_sha256": "6ba039c18e8b7a5015785224746361a1e9fc26220399f097978777bd2e7396a1",
+  "capture": {
+    "window_utc": [
+      "2026-11-14 17:00:14",
+      "2026-11-14 19:05:59"
+    ],
+    "requested_tenders": 636,
+    "captured": 633,
+    "not_captured": 3,
+    "first_pass": {
+      "captured": 598,
+      "rejected": 38
+    },
+    "second_pass": {
+      "retried": 38,
+      "captured": 35,
+      "rejected": 3
+    },
+    "aborted_first_run": {
+      "tenders": 5,
+      "note": "stopped after five tenders because 2023 notices use another layout; see design correction"
+    },
+    "by_label": {
+      "positive": {
+        "captured": 316,
+        "rejected": 2
+      },
+      "negative": {
+        "captured": 317,
+        "rejected": 1
+      }
+    },
+    "note": "The three notices not captured are not B05 contract notices of the tender. Capture does not depend on the label (316 of 318 positives, 317 of 318 negatives).",
+    "pairs": {
+      "sampled": 318,
+      "both_captured": 315,
+      "hard_zone_both_captured": 200
+    },
+    "pace": "about 11 seconds per tender including two 3-second pauses; 40,965 tenders would take about 125 hours of sequential requests"
+  },
+  "results": {
+    "captured": {
+      "positive": {
+        "captured": 316,
+        "rejected": 2
+      },
+      "negative": {
+        "captured": 317,
+        "rejected": 1
+      }
+    },
+    "tests": {
+      "hard": {
+        "cpv_rate": {
+          "pairs": 200,
+          "positive_higher_share": 0.505,
+          "p": 0.9777546113203371,
+          "mean_positive": 0.5073476526060852,
+          "mean_negative": 0.5076157227992977,
+          "p_holm": 1.0
+        },
+        "tender_security": {
+          "pairs": 119,
+          "positive_higher_share": 0.5168067226890756,
+          "p": 0.6068985537592653,
+          "mean_positive": 0.781021897810219,
+          "mean_negative": 0.7337662337662337,
+          "p_holm": 1.0
+        },
+        "tender_security_ratio": {
+          "pairs": 119,
+          "positive_higher_share": 0.5042016806722689,
+          "p": 0.8560525414493079,
+          "mean_positive": 0.02496892827745137,
+          "mean_negative": 0.02438636877254266,
+          "p_holm": 1.0
+        },
+        "performance_security": {
+          "pairs": 119,
+          "positive_higher_share": 0.5042016806722689,
+          "p": null,
+          "mean_positive": 1.0,
+          "mean_negative": 0.9805194805194806
+        },
+        "performance_percent": {
+          "pairs": 98,
+          "positive_higher_share": 0.5153061224489797,
+          "p": null,
+          "mean_positive": 11.074380165289256,
+          "mean_negative": 11.468531468531468
+        },
+        "duration_months": {
+          "pairs": 118,
+          "positive_higher_share": 0.4745762711864407,
+          "p": 0.7084050898441299,
+          "mean_positive": 1.4741398353200792,
+          "mean_negative": 1.4769713399058444,
+          "p_holm": 1.0
+        },
+        "req_fin_len": {
+          "pairs": 200,
+          "positive_higher_share": 0.515,
+          "p": 0.6889829008208999,
+          "mean_positive": 2.3780775474266296,
+          "mean_negative": 2.2439123256426385,
+          "p_holm": 1.0
+        },
+        "req_tech_len": {
+          "pairs": 200,
+          "positive_higher_share": 0.5475,
+          "p": 0.3160829312574087,
+          "mean_positive": 6.284230291925642,
+          "mean_negative": 6.213724298863045,
+          "p_holm": 1.0
+        },
+        "req_tech_items": {
+          "pairs": 200,
+          "positive_higher_share": 0.5,
+          "p": 0.3367452941960384,
+          "mean_positive": 0.4983718402250162,
+          "mean_negative": 0.46571745208638676,
+          "p_holm": 1.0
+        },
+        "req_amount_ratio": {
+          "pairs": 200,
+          "positive_higher_share": 0.5275000000000001,
+          "p": 0.7694268120572644,
+          "mean_positive": 0.49642970709871326,
+          "mean_negative": 0.5131877719443467,
+          "p_holm": 1.0
+        },
+        "shortened": {
+          "pairs": 119,
+          "positive_higher_share": 0.47478991596638653,
+          "p": 0.35953784734010696,
+          "mean_positive": 0.21897810218978103,
+          "mean_negative": 0.22727272727272727,
+          "p_holm": 1.0
+        },
+        "published_open_days": {
+          "pairs": 200,
+          "positive_higher_share": 0.46749999999999997,
+          "p": 0.15403496866627664,
+          "mean_positive": 2.772743446102942,
+          "mean_negative": 2.838782532010441,
+          "p_holm": 1.0
+        },
+        "framework": {
+          "pairs": 200,
+          "positive_higher_share": 0.505,
+          "p": 0.8136637157667919,
+          "mean_positive": 0.235,
+          "mean_negative": 0.225,
+          "p_holm": 1.0
+        },
+        "lots": {
+          "pairs": 200,
+          "positive_higher_share": 0.4925,
+          "p": 0.6591820653993636,
+          "mean_positive": 0.085,
+          "mean_negative": 0.1,
+          "p_holm": 1.0
+        },
+        "prior_notice": {
+          "pairs": 200,
+          "positive_higher_share": 0.505,
+          "p": 0.67724609375,
+          "mean_positive": 0.035,
+          "mean_negative": 0.025,
+          "p_holm": 1.0
+        },
+        "meat": {
+          "pairs": 200,
+          "positive_higher_share": 0.495,
+          "p": null,
+          "mean_positive": 0.01,
+          "mean_negative": 0.02
+        },
+        "special_conditions": {
+          "pairs": 200,
+          "positive_higher_share": 0.485,
+          "p": 0.27562665939331055,
+          "mean_positive": 0.05,
+          "mean_negative": 0.08,
+          "p_holm": 1.0
+        },
+        "validity_days": {
+          "pairs": 197,
+          "positive_higher_share": 0.4898477157360406,
+          "p": 0.7258971524495044,
+          "mean_positive": 4.062978209729983,
+          "mean_negative": 4.068013741208629,
+          "p_holm": 1.0
+        },
+        "other_info_len": {
+          "pairs": 200,
+          "positive_higher_share": 0.49249999999999994,
+          "p": 0.9231995392046107,
+          "mean_positive": 1.1920900807891224,
+          "mean_negative": 1.1920435366909994,
+          "p_holm": 1.0
+        }
+      },
+      "all": {
+        "cpv_rate": {
+          "pairs": 315,
+          "positive_higher_share": 0.48253968253968255,
+          "p": 0.45130670401112594,
+          "mean_positive": 0.5013043757412076,
+          "mean_negative": 0.5067510175831803,
+          "p_holm": 1.0
+        },
+        "tender_security": {
+          "pairs": 229,
+          "positive_higher_share": 0.5218340611353711,
+          "p": 0.25134910881022265,
+          "mean_positive": 0.8112449799196787,
+          "mean_negative": 0.7640449438202247,
+          "p_holm": 1.0
+        },
+        "tender_security_ratio": {
+          "pairs": 229,
+          "positive_higher_share": 0.5240174672489083,
+          "p": 0.6359274233540244,
+          "mean_positive": 0.02093856080115415,
+          "mean_negative": 0.021099166128728617,
+          "p_holm": 1.0
+        },
+        "performance_security": {
+          "pairs": 229,
+          "positive_higher_share": 0.5152838427947598,
+          "p": null,
+          "mean_positive": 1.0,
+          "mean_negative": 0.9662921348314607
+        },
+        "performance_percent": {
+          "pairs": 194,
+          "positive_higher_share": 0.5154639175257731,
+          "p": 0.322509765625,
+          "mean_positive": 10.577777777777778,
+          "mean_negative": 10.82,
+          "p_holm": 1.0
+        },
+        "duration_months": {
+          "pairs": 166,
+          "positive_higher_share": 0.4939759036144578,
+          "p": 0.24059777555582207,
+          "mean_positive": 1.6704204059458434,
+          "mean_negative": 1.5874694960688331,
+          "p_holm": 1.0
+        },
+        "req_fin_len": {
+          "pairs": 315,
+          "positive_higher_share": 0.5206349206349206,
+          "p": 0.21410964775542463,
+          "mean_positive": 2.777936105459256,
+          "mean_negative": 2.4811800455920623,
+          "p_holm": 1.0
+        },
+        "req_tech_len": {
+          "pairs": 315,
+          "positive_higher_share": 0.5412698412698412,
+          "p": 0.1195959282117566,
+          "mean_positive": 6.542647759348836,
+          "mean_negative": 6.418086688750293,
+          "p_holm": 1.0
+        },
+        "req_tech_items": {
+          "pairs": 315,
+          "positive_higher_share": 0.5015873015873016,
+          "p": 0.1782434062383984,
+          "mean_positive": 0.5301642614041975,
+          "mean_negative": 0.481360296168818,
+          "p_holm": 1.0
+        },
+        "req_amount_ratio": {
+          "pairs": 315,
+          "positive_higher_share": 0.5238095238095238,
+          "p": 0.9353017146512617,
+          "mean_positive": 0.5483668222683742,
+          "mean_negative": 0.5421834392099928,
+          "p_holm": 1.0
+        },
+        "shortened": {
+          "pairs": 229,
+          "positive_higher_share": 0.4868995633187773,
+          "p": 0.48549880264428236,
+          "mean_positive": 0.2289156626506024,
+          "mean_negative": 0.23220973782771537,
+          "p_holm": 1.0
+        },
+        "published_open_days": {
+          "pairs": 315,
+          "positive_higher_share": 0.4761904761904762,
+          "p": 0.16049520406079087,
+          "mean_positive": 2.9322856283049035,
+          "mean_negative": 2.9794245026692145,
+          "p_holm": 1.0
+        },
+        "framework": {
+          "pairs": 315,
+          "positive_higher_share": 0.5142857142857142,
+          "p": 0.40538055645894233,
+          "mean_positive": 0.30158730158730157,
+          "mean_negative": 0.273015873015873,
+          "p_holm": 1.0
+        },
+        "lots": {
+          "pairs": 315,
+          "positive_higher_share": 0.5063492063492063,
+          "p": 0.6055766163353462,
+          "mean_positive": 0.11746031746031746,
+          "mean_negative": 0.10476190476190476,
+          "p_holm": 1.0
+        },
+        "prior_notice": {
+          "pairs": 315,
+          "positive_higher_share": 0.49682539682539684,
+          "p": 0.7011814117431641,
+          "mean_positive": 0.02857142857142857,
+          "mean_negative": 0.03492063492063492,
+          "p_holm": 1.0
+        },
+        "meat": {
+          "pairs": 315,
+          "positive_higher_share": 0.4952380952380952,
+          "p": 0.52447509765625,
+          "mean_positive": 0.01904761904761905,
+          "mean_negative": 0.02857142857142857,
+          "p_holm": 1.0
+        },
+        "special_conditions": {
+          "pairs": 315,
+          "positive_higher_share": 0.48253968253968255,
+          "p": 0.11748217641434167,
+          "mean_positive": 0.047619047619047616,
+          "mean_negative": 0.08253968253968254,
+          "p_holm": 1.0
+        },
+        "validity_days": {
+          "pairs": 309,
+          "positive_higher_share": 0.4854368932038835,
+          "p": 0.37523531274295063,
+          "mean_positive": 4.152864899356556,
+          "mean_negative": 4.169236206810363,
+          "p_holm": 1.0
+        },
+        "other_info_len": {
+          "pairs": 315,
+          "positive_higher_share": 0.4936507936507937,
+          "p": 0.9524301672734506,
+          "mean_positive": 1.1439070613188935,
+          "mean_negative": 1.121815662522691,
+          "p_holm": 1.0
+        }
+      }
+    },
+    "joint": {
+      "hard": {
+        "pairs": 200,
+        "conditional_auc": 0.48,
+        "ci95": [
+          0.41,
+          0.55
+        ]
+      },
+      "all": {
+        "pairs": 315,
+        "conditional_auc": 0.5142857142857142,
+        "ci95": [
+          0.4603174603174603,
+          0.5682539682539682
+        ]
+      }
+    },
+    "requirements_only": {
+      "hard": {
+        "pairs": 200,
+        "conditional_auc": 0.4225,
+        "ci95": [
+          0.35743749999999996,
+          0.49
+        ]
+      },
+      "all": {
+        "pairs": 315,
+        "conditional_auc": 0.5222222222222223,
+        "ci95": [
+          0.46825396825396826,
+          0.5746031746031746
+        ]
+      }
+    },
+    "cpv_only": {
+      "hard": {
+        "pairs": 200,
+        "conditional_auc": 0.52,
+        "ci95": [
+          0.4525,
+          0.585
+        ]
+      },
+      "all": {
+        "pairs": 315,
+        "conditional_auc": 0.49682539682539684,
+        "ci95": [
+          0.44603174603174606,
+          0.5492063492063493
+        ]
+      }
+    },
+    "cpv_divisions_in_sample": 43
+  },
+  "decision": {
+    "rule_met": false,
+    "hard_zone_conditional_auc": 0.48,
+    "ci95": [
+      0.41,
+      0.55
+    ],
+    "all_pairs_conditional_auc": 0.5142857142857142,
+    "all_pairs_ci95": [
+      0.4603174603174603,
+      0.5682539682539682
+    ],
+    "smallest_uncorrected_p": {
+      "hard": 0.15403496866627664,
+      "all": 0.11748217641434167
+    },
+    "conclusion": "Notice content is not collected for all tenders. Among tenders the model scores alike, CPV division, securities, duration, deadlines, flags and simple measures of the qualification requirements do not separate complained-about tenders; no single feature differs even before correction.",
+    "limits": [
+      "Only simple measures of the requirement texts were tested (length, numbered items, largest euro amount against the estimate), not their wording.",
+      "About a third of tenders of these years have no notice id in the archive and are outside the pilot.",
+      "Folds 2022-2023 were used before; screening only."
+    ],
+    "model": "v2 unchanged; nothing fitted, nothing scored on 2024-2026."
+  },
+  "files_sha256": {
+    "pairs.csv": "fae8ed028df95aa087899b66d61fc94daf9c06b1f9d9624893970a1e84d4c61b",
+    "capture-order.json": "f61537b7fe67f35c0d4551c20f63ae1e98b6f513c42101a2404692703ffed73f",
+    "capture.py": "d420a592b8a0beefa950b964099bd99de7aba58c518fa45773b8332d77ac02e6",
+    "notice_parse.py": "6fc12f832e0a83c0779c5789097281885509080f050b46d1223b5929a6522e72",
+    "features.py": "a53be9ee0ec1bc123389e7e0adfaebf44af40d5165cc75cc0a835f318972365b",
+    "analyse.py": "aa25a6b491cad3395809a01648c1e2e2b6095a36c35374a21a92ad7f0c192425",
+    "capture-log.jsonl": "b07a4f9bd2f632ae18ab796aa315396db2f491d4d95ade91a456d2b378e8ce8a",
+    "capture-log.attempt1.jsonl": "d91716f6948626314204bb516390810d825fcb35b9653b40a42707691e953226",
+    "features.csv": "ecbbfdd9e920e684ec9566c7853b8b9abaa2cbd60492a9ba383d8fe811ac2baf",
+    "results.json": "76074efa750d12b6b14365ae4db2043b7a957811c58a33d083ab870b3b9118a9"
+  }
+}

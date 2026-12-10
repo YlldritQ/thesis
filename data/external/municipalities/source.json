@@ -1,0 +1,34 @@
+{
+  "dataset": "Usually resident population of Kosovo's 38 municipalities, census of 5 April 2024",
+  "publisher": "Kosovo Agency of Statistics (KAS / ASK)",
+  "publication": "Population and Housing Census in Kosovo 2024 – First Final Results",
+  "publication_date": "December 2024",
+  "source_url": "https://askapi.rks-gov.net/Custom/525e04d7-4fcf-406c-81b0-ae57721ab464.pdf",
+  "source_pdf_sha256": "7c5a44acc084bd51a9903fd7b83edd9be1cec041b78b4e61454310a23ff14987",
+  "source_pdf_bytes": 4480842,
+  "retrieved_at": "2026-11-14T17:49:12.440111+00:00",
+  "reuse_statement": "Reuse is authorised provided the source is acknowledged. (imprint of the publication)",
+  "columns": {
+    "ask_name_tab_4_1": "municipality name as printed in Tab. 4.1",
+    "population_counted_2024": "Tab. 4.1, Total column (printed p. 51): residents enumerated in the census",
+    "population_2024": "Tab. 5.1, Total column (printed p. 84): census plus the KAS estimate for the four northern municipalities, where the census was largely boycotted",
+    "includes_ask_estimate": "true for Leposaviq, Mitrovicë e Veriut, Zubin Potok and Zveçan"
+  },
+  "checks": {
+    "municipalities": 38,
+    "sum_population_counted_2024": 1585566,
+    "printed_total_tab_4_1": 1585566,
+    "sum_population_2024": 1602515,
+    "printed_total_tab_5_1": 1602515,
+    "method": "Both tables were extracted from the PDF text and each sum equals the printed total; Tab. 4.1 was also read from the page image."
+  },
+  "name_mapping": "KAS spellings Gllogovc/Gllogoc, Zveqan, Mitrovica Veriore / Mitrovicë e Veriut and Skënderaj are mapped to the project's names. The PDF itself is not redistributed here.",
+  "limits": [
+    "Population is a 2024 figure; tenders span 2016-2026, so per-resident figures are context, not rates for a given year.",
+    "The four northern figures are estimates, not counts.",
+    "Only tenders bought by the municipal administration itself are attributed to a municipality."
+  ],
+  "outputs": {
+    "population-census-2024.csv": "6d78ffe5d6ec896089761a79a2899229e4511004350202e572ae27de2d19d6e1"
+  }
+}

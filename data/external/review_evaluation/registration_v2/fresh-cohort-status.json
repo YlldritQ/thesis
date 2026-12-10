@@ -1,0 +1,10 @@
+{
+  "closed_at": "2026-11-12T20:42:26.251046+00:00",
+  "cohort_2026B": "not obtained",
+  "reason": "The official endpoint completed 49 of the 165 deadline days in the window (2026-03-07 to 2026-05-01, 1014 releases) and timed out on 13 requests, including 2-6 March. The protocol requires an unbroken block of deadline days from 6 March; none exists. No release of the partial capture was scored and no label was joined.",
+  "attempts": 62,
+  "days_captured": 49,
+  "releases_captured": 1014,
+  "consequence": "Gate G5 rests on 2025 alone, as the protocol provides. There is no independent test of the promoted model yet.",
+  "partial_capture_kept_at": "thesis-review-study/model-validation/high-recall-2026-11-12/fresh-ocds/capture-20261112 (outside the repo)"
+}

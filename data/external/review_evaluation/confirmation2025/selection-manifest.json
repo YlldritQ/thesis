@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-11-12T13:08:49.562725+00:00",
+  "purpose": "Independent case-disjoint confirmation after frozen2026 test. Exactly unchanged fitted model and legacy baseline; no retuning or outcome inspection for this cohort.",
+  "primary_candidate": "retrospective_catboost_auxiliary_old",
+  "primary_budget": 100,
+  "methods": [
+    "baseline_iso_90_exposure_10",
+    "baseline_value",
+    "candidate"
+  ],
+  "cohort_n": 8371,
+  "source_year_n": 9056,
+  "excluded_2025": 685,
+  "full_queue_union_n": 282,
+  "review_endpoint": "Verified official corrective order within180days of tender start; no evidence found is not proven absence of misconduct.",
+  "review_design": "Full census of three fixed top100 queues, no sample or extrapolation. Reviewers receive reviewer.csv only, no ranking or membership columns.",
+  "overlaps": {
+    "baseline_iso_90_exposure_10__baseline_value": 12,
+    "baseline_iso_90_exposure_10__candidate": 5,
+    "baseline_value__candidate": 2
+  },
+  "prior_model_manifest_sha256": "8d7fb0217390dd7c3d364d2841273e6c6bb8af13b7ee47861b58e988453b1a2e",
+  "model_hashes": {
+    "notice_ablation-seed-7.joblib": "73abab68f519992fb263b1e3ad26be73c318180760601ea5ae8a702821c6030c",
+    "notice_ablation-seed-19.joblib": "73abab68f519992fb263b1e3ad26be73c318180760601ea5ae8a702821c6030c",
+    "candidate-seed-7.joblib": "7052171b02e789b7e8cfc41b27e55bec29b089259a6a4604b939a295c897db2b",
+    "candidate-seed-19.joblib": "20a3e412f81aa2b6fbb6725e836eeae01d7056243890aa8cdc6f2beceb430834"
+  },
+  "inputs": {
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/prior-review-inventory.csv": "be55ff110d15dd0965fcc7750092914fab379a168b7eea28d606562c821688e8",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/development-outcomes.csv": "6a564db6e2be41db379b5c4ed8a3fbd443ba9029b8c0dcc24344ae81d3ab92b8",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/foundation-2026-11-12/historical-decisions.csv": "321db573f968d0363ab09ca902954613038ab154a8123bc84dd0919933a058e7",
+    "/Users/ylldrit/Desktop/thesis/data/gold/tender_summary.parquet": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/fresh-models-2026-11-12/features-2025.parquet": "869312b67c8394437b438089e21b42dfc78daaaa3d12855cd324a32ff3af750f",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/fresh-models-2026-11-12/baseline-scores.csv": "0254de76769793ed9b0925daa111068afe28c1571e805e2ef964b5fa291c4aab",
+    "/Users/ylldrit/Desktop/thesis-review-study/model-validation/fresh-models-2026-11-12/prepare_confirmation.py": "ad4f2e8303f209a693f64329a833c8411cfbc03195015393704176ed414e1b3e",
+    "/Users/ylldrit/Desktop/thesis/data/raw/kosovo_ocds.jsonl": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4"
+  },
+  "files": {
+    "excluded.csv": "86da4fb78af6934fa0c660cc024c9f820421b1642f144d74e1814e03ffc09426",
+    "scores.csv": "115f3d8606267b03c187d592879cf34e73cf078876eb22818da77b7a3cd4c0ab",
+    "rankings.csv": "fbee7cf65ec288300efefe2df758887033b87b2fa2ee6c4ec82d6751fdf5bd86",
+    "reviewer.csv": "68545a4dad0b88ce42287e2ed1ca7872f03e19eee63718424db8d8224f931bff",
+    "membership.csv": "70756c787a2c469b705778198206888986485400f98a76951c0e97510f884dce"
+  },
+  "limitations": [
+    "Independent cases, but same compiled snapshot and archive ascertainment as development.",
+    "Current-tender features may follow a corrective order; this does not test prospective prediction.",
+    "Modern development any-time labels do not have identical180dayhorizon.",
+    "Only ranked union receives source audit; population recall cannot be estimated."
+  ]
+}

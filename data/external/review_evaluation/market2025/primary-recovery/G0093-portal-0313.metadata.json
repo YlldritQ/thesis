@@ -1,0 +1,12 @@
+{
+  "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/DocumentManagement/DocumentForDispositionPrivateFrm.aspx?id=67c35205-0aed-4808-9048-0d365ace9b6c&Extension=Pdf&fileName=Vendimi_LZ_2025 0313.pdf&DocumentIdMultiple=3595756",
+  "checked_at": "2026-11-12T14:19:23+00:00",
+  "http_status": 302,
+  "final_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/APPLICATION/IPN/Admin/FormsAuthLoginFrm.aspx?ReturnUrl=%2fSPIN_PROD%2fAPPLICATION%2fIPN%2fDocumentManagement%2fDocumentForDispositionPrivateFrm.aspx%3fid%3d67c35205-0aed-4808-9048-0d365ace9b6c%26Extension%3dPdf%26fileName%3dVendimi_LZ_2025%25200313.pdf%26DocumentIdMultiple%3d3595756&id=67c35205-0aed-4808-9048-0d365ace9b6c&Extension=Pdf&fileName=Vendimi_LZ_2025%200313.pdf&DocumentIdMultiple=3595756",
+  "status": "sign_in_required",
+  "source_notice_url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?id=3596550",
+  "review_id": "G0093",
+  "decision": "0313",
+  "control": "uiDokumentPodaci$rptDokumentiOstali$ctl08$rptDokumentiOstaliDocumentCtl$uiOpenDocumentPdf",
+  "observed_at": "2026-11-12T14:19:23.770102+00:00"
+}

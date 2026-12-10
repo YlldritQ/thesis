@@ -1,0 +1,336 @@
+[
+  {
+    "review_id": "G0005",
+    "ocid": "ocds-uhzcmx-622-25-2883-2-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/05cbf8fd-3550-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0059",
+    "ocid": "ocds-uhzcmx-97800-25-2132-2-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/c68ad6de-9f25-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0093",
+    "ocid": "ocds-uhzcmx-kostt-25-2068-5-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/7c4f3333-ec2b-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/a47e5008-0545-f011-b5d2-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/13160706-ec2b-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/f3cea606-1b41-f011-b5d2-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [
+      "G0093-portal.metadata.json",
+      "G0093-portal-0313.metadata.json",
+      "G0093-portal-0314.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0109",
+    "ocid": "ocds-uhzcmx-632-25-1362-5-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/56c0d8b1-d72b-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5c00d95e-ff4f-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [
+      "G0109-www.metadata.json",
+      "G0109-english.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0127",
+    "ocid": "ocds-uhzcmx-97900-24-3705-2-2-5",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/b6492f51-5d3c-ef11-b5c6-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0121",
+    "ocid": "ocds-uhzcmx-214-25-2476-2-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ae7b6ed1-a84a-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/d7f7c6c7-c751-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [
+      "G0121-www.metadata.json",
+      "G0121-english.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0154",
+    "ocid": "ocds-uhzcmx-634-25-1418-1-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/93fcc4f8-905c-f011-b5d4-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [
+      "G0154-english.metadata.json",
+      "G0154-www.metadata.json",
+      "G0154-en.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0172",
+    "ocid": "ocds-uhzcmx-302-25-9258-1-2-1",
+    "failed_documents": [],
+    "blank_registry_rows": [
+      {
+        "printed_id": "302-25-9258-1-2-1",
+        "number": "",
+        "date": "",
+        "links": [],
+        "panel_tab": true
+      }
+    ],
+    "recovery_metadata_files": [
+      "G0172-en.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0179",
+    "ocid": "ocds-uhzcmx-622-25-4682-2-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/8c543a15-3857-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [
+      {
+        "printed_id": "622-25-4682-2-2-1",
+        "number": "",
+        "date": "",
+        "links": [],
+        "panel_tab": true
+      }
+    ],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0197",
+    "ocid": "ocds-uhzcmx-krm-25-2375-2-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/dd3545a3-8c60-f011-b5d4-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/9b29a43a-a351-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/82fa510f-a025-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [
+      "G0197-portal.metadata.json",
+      "G0197-portal-0278.metadata.json"
+    ],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0228",
+    "ocid": "ocds-uhzcmx-633-25-2512-5-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5a0330e7-782a-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0226",
+    "ocid": "ocds-uhzcmx-250-25-2745-2-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/e17d9521-723c-f011-b5d2-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/abae1c1c-382b-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0216",
+    "ocid": "ocds-uhzcmx-656-25-2497-2-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/afcb74eb-8b60-f011-b5d4-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/9d918cca-8b60-f011-b5d4-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0274",
+    "ocid": "ocds-uhzcmx-701-25-770-1-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/d7ddcb66-2220-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      },
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/2936794c-da2b-f011-b5d1-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0336",
+    "ocid": "ocds-uhzcmx-70040-25-2203-1-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/ebd75c72-b646-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0354",
+    "ocid": "ocds-uhzcmx-vu644-25-1171-2-1-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/5867c1b3-c03b-f011-b5d2-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  },
+  {
+    "review_id": "G0356",
+    "ocid": "ocds-uhzcmx-214-25-209-1-2-1",
+    "failed_documents": [
+      {
+        "url": "https://oshp.rks-gov.net/sq/ProcurementActivities/Download/c7b1bf82-3550-f011-b5d3-005056ba09d5",
+        "status": "download_failed",
+        "error": "curl: (22) The requested URL returned error: 500"
+      }
+    ],
+    "blank_registry_rows": [],
+    "recovery_metadata_files": [],
+    "recovered_pdf": false,
+    "disposition": "No label change; unavailable official source remains unknown unless original readable qualifying decision establishes endpoint. Representative alternative routes showed repeated server-side missing files; bounded recovery stopped without requesting every duplicate URL."
+  }
+]

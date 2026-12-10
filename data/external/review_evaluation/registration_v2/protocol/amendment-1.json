@@ -1,0 +1,31 @@
+{
+  "amendment": 1,
+  "to_protocol_sha256": "e4ef2554bb3afc63e53e642e7f9b9a4ca05d93c6331006e9ea8faab2aa0bceed",
+  "written_at": "2026-11-12T19:02:50.168084+00:00",
+  "written_before": "any scoring of fold 2024 for a new candidate and any use of 2025/2026 labels by the harness",
+  "unchanged": "Endpoint, population, selection scalar, folds, promotion gates, confirmation rules and the v1 reference baseline.",
+  "items": {
+    "A1_recorded_deadline": {
+      "finding": "Before about 24 January 2023 the compiled tender deadline follows later corrections, so the recorded open period includes extensions that often follow a pre-bid dispute; from 2023 the archive keeps the as-published deadline. Label-free evidence: standard open tenders recorded as open for more than 60 days are 0.6-2.8% per half-year in 2020-2022 and 0.0-0.1% in 2023. In 2020-2023 labels (exploration window), tenders recorded as open for more than 60 days before the boundary had a 67-89% review rate. A notice-level comparison of 210 saved notice pages gives the same boundary (research note 05, section 7.1).",
+      "decision": "Every finalist uses the recorded open period winsorised at 45 days (the longest statutory minimum for open procedures is 40 days). The v1 reference keeps its frozen features. The uncapped variant of the main candidate is run as a declared sensitivity and cannot be selected.",
+      "effect_on_exploration_folds": "v1 features with the cap: macro MW80-95 0.3312 against 0.3327 uncapped; average precision 0.3275 against 0.3411. The cap removes a retrospective advantage at the top of the ranking and does not help the candidates."
+    },
+    "A2_history_availability": {
+      "finding": "The mechanical audit showed that a few compiled records carry deadlines, award dates or complaint filings dated before the tender's own start, which let such events enter other tenders' histories too early.",
+      "decision": "History events become available on the later of their own date and the start of the tender they belong to; events of tenders without a start day never become available; complaints counted for a complaining operator are available from the filing day with the target tender's own complaints removed. Exploration features and all finalist runs were rebuilt with this rule.",
+      "audit": {
+        "file": "runs/audit-asof.json",
+        "sha256": "907a282081402ad28a709235d218dfef62639323f5d5fc6e3c185cd6a265f300",
+        "result": "three truncation cuts (9,692 / 22,969 / 26,695 tenders) reproduce every feature exactly; removing a tender's own complaints leaves its features unchanged for 14 tested tenders: 8 of the 24 covered tenders that have a complaint dated before their compiled start, and 6 random reviewed tenders"
+      }
+    },
+    "A3_new_cohort": {
+      "status": "The official PPRC endpoint answered single empty days and single tender numbers in 32-38 s on 12 November 2026 but stalled or timed out on every working-day window (8 logged attempts, 0 completed days so far). A sequential capture with back-off keeps running. If no complete block of deadline days is captured, cohort 2026B does not exist and gate G5 rests on 2025 alone, as the protocol already provides.",
+      "no_change_to_rules": true
+    },
+    "A4_disclosure": {
+      "research_agents": "Read-only research sub-agents computed descriptive statistics that used 2024 labels (structural cells; bootstrap of the 20 v1 development scores) and the v2 metrics of the frozen v1 scores on 2025. None concerned a new candidate. The harness never loaded labels of 2024 or later during Stage 1.",
+      "stage1_runs_logged": 70
+    }
+  }
+}

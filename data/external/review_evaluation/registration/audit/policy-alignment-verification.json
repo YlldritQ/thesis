@@ -1,0 +1,63 @@
+{
+  "result": "pass",
+  "full_rows_recomputed": 75710,
+  "full_rows_reverse_order_and_nontrivial_index_tested": 75710,
+  "policy_fingerprint": "9c8d90c061804fd95128a4f90bd3c386dc8aa0dc345cfb37cc7ce526e42647a3",
+  "source_csv_sha256": "5982f133f0faa1aa1aa893d3bf9c0f009a5f0e9805395fafaa1f92df19183b93",
+  "all_status_counts": {
+    "source_check": 39879,
+    "no_trigger": 32093,
+    "routine_screen": 2483,
+    "review": 1255
+  },
+  "2025": {
+    "eligible_tenders": 9049,
+    "known_reviewed": 723,
+    "status_counts": {
+      "source_check": 5061,
+      "no_trigger": 3486,
+      "routine_screen": 417,
+      "review": 85
+    },
+    "status_counts_reviewed_only": {
+      "source_check": 375,
+      "no_trigger": 339,
+      "routine_screen": 8,
+      "review": 1
+    },
+    "review_flags": 85,
+    "review_flags_with_registered_review": 1,
+    "positive_hit_ocids": [
+      "ocds-uhzcmx-615-25-41-5-1-1"
+    ],
+    "review_reason_counts": {
+      "comparable_material_excess": 77,
+      "recorded_single_bidder": 50,
+      "timing_not_comparable": 25,
+      "verify_negotiated_without_notice_exception": 13,
+      "between_references": 12,
+      "below_accelerated_reference": 11,
+      "verified_published_window_below_reference": 8,
+      "within_timing_margin": 3,
+      "no_recorded_award": 2,
+      "source_check_implausible_ratio": 1,
+      "source_check_lot_scope": 1
+    },
+    "reviewed_timing_status_counts": {
+      "at_or_above_ordinary_reference": 399,
+      "between_references": 241,
+      "timing_not_comparable": 60,
+      "below_accelerated_reference": 23
+    },
+    "reviewed_value_status_counts": {
+      "no_recorded_award": 333,
+      "comparable_at_or_below_estimate": 246,
+      "source_check_implausible_ratio": 80,
+      "source_check_lot_scope": 44,
+      "framework_price_basis_not_verified": 11,
+      "comparable_small_excess": 4,
+      "source_check_framework_price_basis": 4,
+      "comparable_material_excess": 1
+    }
+  }
+}

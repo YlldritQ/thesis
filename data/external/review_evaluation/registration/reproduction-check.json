@@ -1,0 +1,12 @@
+{
+  "feature_rows": 57558,
+  "feature_columns": 28,
+  "features_exact": true,
+  "scores_exact": true,
+  "ranks_exact": true,
+  "flags_exact": true,
+  "maximum_score_difference": 0.0,
+  "heldout_cases": 9624,
+  "research_scores_sha256": "4b7cbf708dc87ddd51f80fb9aaa2a9269875cdc593a8eb0d8f8632afd77e199c",
+  "reproduced_scores_sha256": "a7eb0ba11b6efc4680b5b2a7a9a178f2ffbed65f681610fe17bb5f2dc8386d9c"
+}

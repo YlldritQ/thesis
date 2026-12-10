@@ -1,0 +1,20 @@
+{
+  "frozen_at": "2026-11-12T14:13:26.557304+00:00",
+  "shard_rule": "numeric(review_id)%3==1, nonempty exact_registry_rows or failed search only",
+  "cohort_size": 371,
+  "evidence_complete_records": 371,
+  "manual_rows": 30,
+  "outcomes": {
+    "no_order_found": 14,
+    "corrective": 10,
+    "unresolved": 6
+  },
+  "manual_sha256": "6fa6cec9a2c5ff85fc44138a7882d6d49ab6173196ebc1ce912e610ff344ab35",
+  "cohort_sha256": "6fdeccdd3f48dadc05eb790774ec93e48dfa0c5e14d3a7e70132cef37b294cd2",
+  "evidence_sha256": "f0bda479fb5ad58b323efc145173858066ae5983c04c8b6c2865e6b84f5bbe6a",
+  "protocol": "Original primary PDF text/OCR and exact tender ID; actual PDF date; inclusive180-day UTC+1 calendar dates. Corrective requires operative cancellation/correction/reevaluation; uphold/settlement/withdrawal/warning excluded. Missing potentially material document unresolved; readable positive sufficient despite other missing. No ranking, score or membership files opened.",
+  "conservative_boundary_cases": [
+    "G0127 inaccessible sole registry PDF dated before cohort start; actual PDF date unverified, retained unresolved.",
+    "G0172 exact registry panel row has no number/date/doclinks; unresolved."
+  ]
+}

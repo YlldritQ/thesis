@@ -1,0 +1,330 @@
+{
+  "status": "post_lock_descriptive_only_no_new_model_fits",
+  "groups": {
+    "development": {
+      "n": 1384,
+      "years": {
+        "2024": 95,
+        "2025": 714,
+        "2026": 575
+      },
+      "buyers": 150,
+      "top_buyers": {
+        "110798": 119,
+        "111851": 51,
+        "120477": 45,
+        "113652": 36,
+        "113698": 36
+      },
+      "categories": {
+        "goods": 608,
+        "services": 457,
+        "works": 319
+      },
+      "procedures": {
+        "standard_open": 844,
+        "minimum_value": 231,
+        "price_quotation": 187,
+        "negotiated_without_notice": 93,
+        "framework_mini_tender": 29
+      },
+      "median_estimated_eur": 80000.0,
+      "median_bidders": 2.0,
+      "single_bid_fraction": 0.3499604117181314,
+      "median_open_days": 20.51,
+      "median_archive_age": 128.99801508101848,
+      "median_buyer_corrective_rate": 0.009728369153383851,
+      "median_value_percentile": 0.7870460115455062,
+      "median_market_single_bid_rate": 0.28846153846153844,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.809971098265896,
+      "positive": 119,
+      "positive_by_year": {
+        "2024": {
+          "count": 95,
+          "sum": 6.0
+        },
+        "2025": {
+          "count": 714,
+          "sum": 103.0
+        },
+        "2026": {
+          "count": 575,
+          "sum": 10.0
+        }
+      }
+    },
+    "development_positive": {
+      "n": 119,
+      "years": {
+        "2024": 6,
+        "2025": 103,
+        "2026": 10
+      },
+      "buyers": 56,
+      "top_buyers": {
+        "110798": 11,
+        "111687": 7,
+        "113652": 6,
+        "111886": 6,
+        "111851": 6
+      },
+      "categories": {
+        "goods": 44,
+        "works": 39,
+        "services": 36
+      },
+      "procedures": {
+        "standard_open": 115,
+        "negotiated_without_notice": 2,
+        "framework_mini_tender": 1,
+        "price_quotation": 1
+      },
+      "median_estimated_eur": 350000.0,
+      "median_bidders": 5.0,
+      "single_bid_fraction": 0.04807692307692308,
+      "median_open_days": 29.54,
+      "median_archive_age": 231.48759841435182,
+      "median_buyer_corrective_rate": 0.011489639501802904,
+      "median_value_percentile": 0.942173088244914,
+      "median_market_single_bid_rate": 0.26666666666666666,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.8235294117647058,
+      "positive": 119,
+      "positive_by_year": {
+        "2024": {
+          "count": 6,
+          "sum": 6.0
+        },
+        "2025": {
+          "count": 103,
+          "sum": 103.0
+        },
+        "2026": {
+          "count": 10,
+          "sum": 10.0
+        }
+      }
+    },
+    "eligible": {
+      "n": 8087,
+      "years": {
+        "2025": 8087
+      },
+      "buyers": 178,
+      "top_buyers": {
+        "110798": 380,
+        "111758": 212,
+        "111687": 173,
+        "113652": 156,
+        "113463": 153
+      },
+      "categories": {
+        "goods": 4192,
+        "services": 2572,
+        "works": 1323
+      },
+      "procedures": {
+        "standard_open": 3607,
+        "minimum_value": 1940,
+        "price_quotation": 1902,
+        "negotiated_without_notice": 392,
+        "framework_mini_tender": 246
+      },
+      "median_estimated_eur": 9999.0,
+      "median_bidders": 2.0,
+      "single_bid_fraction": 0.4644830307813733,
+      "median_open_days": 7.57,
+      "median_archive_age": 237.48759841435174,
+      "median_buyer_corrective_rate": 0.007969543056232617,
+      "median_value_percentile": 0.435438809596113,
+      "median_market_single_bid_rate": 0.3684210526315789,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.8965005564486213
+    },
+    "new_top100": {
+      "n": 100,
+      "years": {
+        "2025": 100
+      },
+      "buyers": 44,
+      "top_buyers": {
+        "110798": 11,
+        "111886": 10,
+        "112053": 7,
+        "112003": 5,
+        "110797": 4
+      },
+      "categories": {
+        "goods": 37,
+        "services": 37,
+        "works": 26
+      },
+      "procedures": {
+        "standard_open": 100
+      },
+      "median_estimated_eur": 180000.0,
+      "median_bidders": 4.0,
+      "single_bid_fraction": 0.0,
+      "median_open_days": 22.54,
+      "median_archive_age": 237.99801508101848,
+      "median_buyer_corrective_rate": 0.011777253534387622,
+      "median_value_percentile": 0.9052159282108806,
+      "median_market_single_bid_rate": 0.29705882352941176,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.99
+    },
+    "prior_top100": {
+      "n": 100,
+      "years": {
+        "2025": 100
+      },
+      "buyers": 57,
+      "top_buyers": {
+        "112053": 11,
+        "113652": 6,
+        "113463": 5,
+        "113696": 5,
+        "141461": 3
+      },
+      "categories": {
+        "goods": 54,
+        "services": 38,
+        "works": 8
+      },
+      "procedures": {
+        "standard_open": 96,
+        "price_quotation": 4
+      },
+      "median_estimated_eur": 39000.0,
+      "median_bidders": 3.0,
+      "single_bid_fraction": 0.031578947368421054,
+      "median_open_days": 20.56,
+      "median_archive_age": 240.4875984143519,
+      "median_buyer_corrective_rate": 0.009370909670197936,
+      "median_value_percentile": 0.7106435051376869,
+      "median_market_single_bid_rate": 0.25,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.9
+    },
+    "oof_top18_seed7": {
+      "n": 18,
+      "years": {
+        "2025": 18
+      },
+      "buyers": 16,
+      "top_buyers": {
+        "120477": 2,
+        "113676": 2,
+        "110800": 1,
+        "113289": 1,
+        "115302": 1
+      },
+      "categories": {
+        "services": 8,
+        "goods": 7,
+        "works": 3
+      },
+      "procedures": {
+        "standard_open": 18
+      },
+      "median_estimated_eur": 475000.0,
+      "median_bidders": 5.5,
+      "single_bid_fraction": 0.0,
+      "median_open_days": 71.02000000000001,
+      "median_archive_age": 22.008431747685187,
+      "median_buyer_corrective_rate": 0.011586834696719058,
+      "median_value_percentile": 0.9643682477649871,
+      "median_market_single_bid_rate": 0.2649122807017544,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.9444444444444444,
+      "positive": 10,
+      "positive_by_year": {
+        "2025": {
+          "count": 18,
+          "sum": 10.0
+        }
+      }
+    },
+    "oof_top18_seed19": {
+      "n": 18,
+      "years": {
+        "2024": 1,
+        "2025": 17
+      },
+      "buyers": 16,
+      "top_buyers": {
+        "120477": 2,
+        "111779": 2,
+        "111644": 1,
+        "110800": 1,
+        "115302": 1
+      },
+      "categories": {
+        "services": 7,
+        "goods": 6,
+        "works": 5
+      },
+      "procedures": {
+        "standard_open": 18
+      },
+      "median_estimated_eur": 807500.0,
+      "median_bidders": 5.0,
+      "single_bid_fraction": 0.0,
+      "median_open_days": 64.50999999999999,
+      "median_archive_age": 31.029265081018522,
+      "median_buyer_corrective_rate": 0.014277062696210104,
+      "median_value_percentile": 0.9776905125528489,
+      "median_market_single_bid_rate": 0.25,
+      "median_market_single_bid_unusual": 0.0,
+      "market_title_based_fraction": 0.7777777777777778,
+      "positive": 10,
+      "positive_by_year": {
+        "2024": {
+          "count": 1,
+          "sum": 0.0
+        },
+        "2025": {
+          "count": 17,
+          "sum": 10.0
+        }
+      }
+    }
+  },
+  "model_internal_feature_importance": {
+    "minimum_archive_elapsed_log_days": 43.71078423893459,
+    "procedure_subtype": 8.428836860711257,
+    "log_estimated_eur": 6.5235223496972115,
+    "log_open_days": 5.61738829473079,
+    "market_single_bid_unusual": 5.531786808066407,
+    "category_value_percentile": 3.5986023305247183,
+    "num_lots": 2.987428170108683,
+    "buyer": 2.47736668242424,
+    "market_current_bid_percentile": 2.4683831228640214,
+    "market_value_percentile": 2.420637074234282,
+    "market_single_bid_rate": 2.2643907428582635,
+    "buyer_log_count": 2.123916781873283,
+    "buyer_value_percentile": 1.7064918324871239,
+    "buyer_adjudicated_corrective_rate": 1.4638593152563,
+    "log_bidders": 1.0611907308268207,
+    "buyer_corrective_rate": 1.0211225596971059,
+    "title_chars": 0.9466861968061406,
+    "buyer_log_mean_value": 0.8961538583799236,
+    "market_mean_similarity": 0.6206661971312879,
+    "market_unique_suppliers": 0.607792622822205,
+    "category": 0.5709574358050649,
+    "buyer_log_corrective_count": 0.4480018613257995,
+    "market_open_days_percentile": 0.43185065675806683,
+    "market_bid_observed_n": 0.35479434851817604,
+    "market_hhi": 0.34012304249744835,
+    "market_peer_n": 0.32000790193336737,
+    "buyer_log_adjudicated_count": 0.2926802252121346,
+    "title_words": 0.26896897657425173,
+    "market_median_log_bidders": 0.16312375376890775,
+    "retender": 0.14649841402400338,
+    "market_title_based": 0.14004885300265407,
+    "award_criteria": 0.04593776014546204,
+    "bidders_missing": 0.0
+  },
+  "limitation": "Differences are descriptive associations, not causal explanations; OOF rows were already selectively reviewed and the test is the remaining unreviewed population. Feature importance is not a test-based parameter choice."
+}

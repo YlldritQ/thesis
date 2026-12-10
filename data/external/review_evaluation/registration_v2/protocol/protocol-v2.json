@@ -1,0 +1,138 @@
+{
+  "protocol": "registration-high-recall-v2",
+  "status": "frozen_before_any_new_fit_any_reassessment_and_any_new_label_join",
+  "created_at": "2026-11-12T17:30:00+00:00",
+  "relationship_to_v1": "Protocol v1 (sha256 5e0408b5e453be9efb4b4dc5aeed572f66363b845c96e10797810f11acf23938) selected cat_close_d6_unweighted by recall within the top 5% of the 2024 development cohort. Its frozen selection, scores, model and 2025/2026 results are preserved unchanged and serve as the reference baseline. v2 changes the selection objective and the validation design; it does not relabel, re-score or reinterpret any v1 artifact.",
+  "endpoint": {
+    "name": "documented_OSHP_complaint_registration_regardless_of_outcome",
+    "positive": "Tender (unique OCID) with at least one formally registered OSHP complaint in the frozen census through 2026-11-11, whether upheld, dismissed, withdrawn, pending or found compliant.",
+    "not_measured": "Fraud, misconduct or the merit of a complaint. Internal reconsiderations, audits, investigations and prosecutions are other sources.",
+    "negative_interpretation": "No linked registered complaint in the specified register and period; never evidence that a tender was clean."
+  },
+  "frozen_inputs_sha256": {
+    "data/gold/tender_summary.parquet": "ca5ac30f2d9882fa2ddc0d1f8afe483cb1223c9177507416ad5c5aad7dad7c4e",
+    "data/raw/kosovo_ocds.jsonl": "666d239260114464142db43dfb1b85ed5b9cb508406461321859f7b1037122d4",
+    "registration/labels.csv": "b62e6545821fbf966dfac69356fc1f72528d0982c9a2b261802045e1f25c83dc",
+    "registration/linked-cases.csv": "a3b38f282ab8445450d0c61b52884a70c0bc4e69c1cf75b18b574cb9e006a948",
+    "registration/registry-cases.csv": "b8da01401878a9abfe8c38e3a8b6fce445819c15438745cec0ad9c2c255fa9ef",
+    "registration/registry-manifest.json": "29e2f9025bea644ddfab9a691713c462ec087d7e3f423bf68cc8584424e056f4",
+    "registration/selected-freeze.json": "de52a7f2c32ec194bc87c5f92e62bd73770c3fd20da859e6d2450ace6e4e992a",
+    "registration/heldout-scores.csv": "1734232f0bc1672d7afff0010f60ac64b7d373106b90d6fd6d9635d4d820fa39",
+    "registration/results.json": "70e69c1e4ec2575f4170338856a1f39f84cf23eff7163eebbed9e96f1f7684c3",
+    "review-opening-2026-11-12/models/development-scores.csv": "c1e1d76129ff77b262f94f6c722daab8fce4d8416068c221922295809a3aa0e8",
+    "data/models/review_registration/model.joblib": "89a0e9619aba826e7632a3f514470c8857a9dbb279efe0925f62e59aaea10572"
+  },
+  "baseline_reproduction_before_freeze": {
+    "evaluate_review_registration.py": "exact JSON equality with published results.json",
+    "train_registration_ranker.py": "all 57558 covered scores and all 9624 heldout/audit scores reproduced with zero difference"
+  },
+  "ranking_convention": "Descending score; ties broken by OCID ascending, as in procurement_review.review_detection.ranking_metrics. Scores are read with round-trip float parsing.",
+  "objective": {
+    "primary_selection_scalar": {
+      "name": "MW80-95",
+      "long_name": "Mean workload over the 80-95% recall band",
+      "definition": "For a cohort of n tenders with P positives, let rank_j be the 1-based position of the j-th positive in ranking order. MW80-95 = mean over j from ceil(0.80*P) to ceil(0.95*P) of rank_j / n. Lower is better. It is the average share of the cohort that must be flagged to retrieve between 80% and 95% of the registered-review tenders.",
+      "aggregation": "Unweighted mean across evaluation years (macro-average); each year is one fold."
+    },
+    "mandatory_operating_points": {
+      "recall_targets": [0.8, 0.9, 0.95],
+      "per_target": "j_r = ceil(r*P); flagged k_r = rank_{j_r}; workload W_r = k_r/n; precision_r = j_r/k_r; WSS@r = j_r/P - k_r/n (Cohen et al. 2006 work saved over sampling)."
+    },
+    "also_reported": [
+      "average precision",
+      "recall and precision at the top 5%, 10% and 20% of the cohort",
+      "full precision-recall curve and coverage-workload curve",
+      "hits at the v1 workloads and flags needed for the v1 hit counts (same-workload and same-recall comparisons)"
+    ],
+    "tie_breakers_between_candidates": ["lower macro W_0.90", "higher macro average precision", "lexicographically lower candidate name"],
+    "explicitly_not_an_improvement": "Moving a threshold along one ranking. A candidate must retrieve more registered-review tenders at the same workload, or the same number with fewer flags."
+  },
+  "validation_design": {
+    "type": "nested expanding-window (rolling-origin) temporal validation with a finalist firewall and a single confirmation",
+    "fold_definition": "Fold Y: fit on covered tenders with canonical year < Y (from 2020), score covered tenders of year Y. All encoders, vectorizers, imputers, target statistics, stacked components, calibration maps and cutoffs are fitted inside the fold's training years only.",
+    "stage_0_descriptive": "Recompute the v2 metrics for the 20 existing v1 development predictions on 2024 (development-scores.csv). Descriptive only: no candidate is promoted from Stage 0, and families of interest are re-run in Stage 1.",
+    "stage_1_exploration": {
+      "folds_in_scalar": [2022, 2023],
+      "stability_fold_reported_only": 2021,
+      "masking": "The harness blanks labels and filing dates of tenders with year >= 2024 and drops registry cases filed on or after 2024-01-01 before any feature is built.",
+      "candidates": "Unlimited feature, model, sampling, regularization and combination experiments. Every run is logged with its configuration and code hash."
+    },
+    "stage_2_finalists": {
+      "max_finalists": 8,
+      "freeze": "Finalist names, feature lists, hyperparameters, seeds, code hashes and a declared complexity order are written before fold 2024 is scored for any new candidate.",
+      "fold": "2024 (fit 2020-2023)",
+      "masking": "Labels of tenders with year >= 2025 and registry cases filed on or after 2025-01-01 are masked.",
+      "winner": "Lowest macro MW80-95 over folds 2022, 2023 and 2024. One-standard-error parsimony rule: when a finalist earlier in the declared complexity order is within one paired-bootstrap standard error of the best, the simpler finalist wins.",
+      "reference": "The v1 configuration (cat_close_d6_unweighted on the v1 feature set) refitted per fold by the same harness. Its fold-2024 scores must equal the frozen v1 development scores."
+    },
+    "promotion_gate": {
+      "G1": "Pooled folds 2022-2024: paired bootstrap (2000 resamples of tenders within year, seed 20261112) 95% percentile interval of MW80-95(candidate) - MW80-95(baseline) lies entirely below zero.",
+      "G2": "In no single fold among 2022-2024 is the candidate's workload at 90% or 95% recall more than 1.0 percentage point above the baseline's.",
+      "G3": "Pooled average precision is not more than 0.010 below the baseline's.",
+      "G4": "The leakage audit passes: time-validity is declared for every feature; as-of invariance and own-label exclusion tests pass; no excluded field is used.",
+      "G5": "Confirmation does not contradict: at the baseline's realized workloads for its 90% and 95% presets, the refitted candidate finds at least as many registered-review tenders as the frozen baseline on 2025, and on the new 2026B cohort when that cohort has at least 100 positives.",
+      "failure": "If any gate fails the v1 baseline is retained and the negative result is documented with the same detail as a positive one."
+    },
+    "confirmation": {
+      "fit": "The single winner is refitted once on covered 2020-2024, the same window as the frozen baseline.",
+      "freeze_before_label_join": "Configuration, code and feature hashes, score files and cutoffs are written before 2025, 2026 or 2026B labels are joined.",
+      "cohorts": {
+        "2025": "9049 covered tenders, 723 positives. Already inspected under v1 and partly under earlier outcome targets; reported as non-independent confirmation.",
+        "2026_archive": "575 tenders, 20 positives. Inspected; descriptive only because of size and short follow-up.",
+        "2026B": "New tenders captured from the official PPRC OCDS API that are absent from the frozen archive. Never scored or labelled before this protocol; the only independent test."
+      },
+      "single_use": "No retuning, re-selection or alternative promotion after confirmation labels are read. Pre-declared ablations may be reported next to the winner but cannot change the decision."
+    }
+  },
+  "new_cohort_2026B": {
+    "source": "https://ocdskrpp.rks-gov.net/krppAPI/TenderRelease, one request per tender-deadline day, each response stored with URL, retrieval time and SHA-256.",
+    "capture_window": "Tender deadlines from 2026-03-02 through 2026-11-11.",
+    "inclusion": "OCID absent from the frozen archive; canonical start year 2026; valid unique procurement number; tender deadline on or before 2026-08-13, which leaves at least 90 days of register follow-up after the deadline.",
+    "follow_up_basis": "In covered 2020-2024 tenders 90.0% of first filings were registered within 90 days of the deadline and 94.7% within 120 days. Labels of 2026B are therefore right-censored; roughly one in ten eventual positives may still be missing.",
+    "mature_subset": "Deadline on or before 2026-06-30 (at least 134 days of follow-up), reported separately.",
+    "labels": "procurement_review.review_detection.link_cases on the frozen census: exact unique procurement number only. No title or name similarity and no prediction-driven matching. Unmatched and ambiguous cases stay visible.",
+    "minimum_size_for_gate": "At least 100 positives; otherwise 2026B is descriptive.",
+    "features": "Built by the same frozen code from the captured releases; history comes from the frozen archive and register under the as-of rules below."
+  },
+  "feature_time_validity": {
+    "classes": {
+      "notice": "Published in the contract notice: buyer, title, category, procedure and value class, award criterion, estimated value, lots, planned period, procurement number.",
+      "closing": "Known at bid opening: number and identity of tenderers.",
+      "history_prior_year": "Aggregates over earlier-year tenders with complaints filed before 1 January of the target year (v1 rule).",
+      "history_as_of": "Aggregates over other tenders using only complaints filed strictly before the target tender's start date and tenders whose own start (or deadline, for bidder histories) precedes it."
+    },
+    "always_excluded": [
+      "any complaint, complaint document, complaint outcome or decision concerning the target tender",
+      "award winner, award amount, award dates, number of awards, award or tender status of the target tender",
+      "document lists and notice counts of the target tender (they record later stages)",
+      "archive age, release date and other capture-time artifacts",
+      "all-year or future aggregates"
+    ],
+    "compiled_record_caveat": "Tender fields are compiled OCDS metadata and can include revisions made after a complaint. Results are retrospective retrieval, not proven prediction before the complaint.",
+    "name_matching_for_features": "Operator names may be normalised to link tenderers with past complainants. This is a feature heuristic with measured coverage; it is never used to create or alter labels."
+  },
+  "thresholds_and_calibration": {
+    "separation": "Ranking quality is assessed threshold-free. Calibration and cutoff transfer are studied separately and cannot change which candidate wins.",
+    "transfer_study": "For each transfer (2021 to 2022, 2022 to 2023, and 2023 to 2024 at the finalist stage) a cutoff for 80/90/95% recall is set on the earlier fold's out-of-sample scores and applied to the later fold. Compared methods: raw score cutoff, cohort workload-quantile cutoff, and cutoff after isotonic or Platt calibration fitted on the earlier fold.",
+    "choice_rule": "The method with the smallest mean absolute deviation between achieved and target recall across the transfers; ties go to the simpler method (raw cutoff, then quantile, then calibrated).",
+    "published_presets": "Set with the chosen method on fold-2024 out-of-sample scores (model fitted on 2020-2023) and transferred unchanged to the 2020-2024 refit. Preset names describe the development target, not a guarantee."
+  },
+  "pre_declared_secondary_analyses": {
+    "S1": "Notice-time-only feature set (no bidder information).",
+    "S2": "Prospective-style closing-time analysis: positives restricted to tenders whose first complaint was filed after the tender deadline.",
+    "S3": "Stability by year, buyer size, procedure, category, value band, bidder-count group and missing-bidder status.",
+    "S4": "As-of lag sensitivity: complaint history delayed by 30 days.",
+    "S5": "Leakage controls: a shuffled-label run, and an upper-bound run that adds excluded post-outcome fields; the latter is never a candidate.",
+    "S6": "Repeated procedures: metrics after removing evaluation tenders whose buyer and normalised title also occur in the training years.",
+    "S7": "Training-label maturity: labels of training years restricted to filings before 1 January of the evaluation year."
+  },
+  "uncertainty": "Paired bootstrap over tenders within year (2000 resamples, seed 20261112) for differences; percentile intervals for single-model operating points. Cohorts with fewer than 50 positives are reported descriptively without interval claims.",
+  "known_limitations_carried_forward": [
+    "2025 and the 2026 archive cohort were inspected before this protocol and are not untouched tests.",
+    "Feature ideas in this round were informed by the published analysis of 43 missed 2025 cases and three complaint documents.",
+    "Stage 0 exposes fold-2024 labels for the 20 v1 configurations only.",
+    "Training labels use the full census follow-up; a live system would see right-censored labels for recent months (S7).",
+    "The register measures filed complaints, so models also learn the willingness and ability of operators to complain.",
+    "No independent human reviewer; all evidence is public official material with provenance."
+  ]
+}

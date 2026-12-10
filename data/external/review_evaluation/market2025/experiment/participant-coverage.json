@@ -1,0 +1,15 @@
+{
+  "single_lot_case_n": 75,
+  "received_count_equal": 75,
+  "responsive_count_equal": 45,
+  "raw_coverage": {
+    "with_tenderers": 69603,
+    "with_numberOfTenderers": 0,
+    "all_ids_present": 69603,
+    "duplicate_id_lists": 0,
+    "total_participants": 211313,
+    "distinct_party_ids": 28026,
+    "party_ids_many_names": 0
+  },
+  "note": "Known79price-audit sample only; B52 count agreement does not verify every participant identity or archive completeness. No independent numberOfTenderers field supplied."
+}
