@@ -183,8 +183,26 @@ managed metadata database and the deployment's access controls. [Airflow Quick S
 
 The DAG runs daily at 07:30 Europe/Berlin with catchup disabled and one active
 run at a time. The KRPP capture task anchors the deadline windows to the run
-date. Source timeouts fail that task for retry and retain any successful
-captures from the same attempt. Archived KRPP releases are screened under the
+date. KRPP often needs half a minute or more to answer, so a request waits up
+to 90 seconds each time for data. A request that fails in transit (no
+connection, a timeout, a transfer that breaks off) or with a server error is
+made once more in the same run, after a pause of 20 seconds. An answer that
+arrives and is a refusal, cannot be read or is rejected by the checks is not
+requested again. Yesterday's, today's and tomorrow's windows come first, with
+their second attempts, and the daily task fails only if one of them is still
+missing at the end. After them, each run tries up to two older windows of
+the last two weeks that were never observed, whether a request failed or
+none was made. They take turns, so the same two are not tried every day, and
+they do not decide the result; the windows still missing are listed under
+`unobserved_older` in the task's output.
+Second attempts and older windows start only while a request that waits out
+its full time limits would still end within the first 15 minutes. Every request
+is recorded and successful captures are always retained. When Airflow repeats
+the task, a window observed within the last hour is not requested again. A
+window or tender number asked for with `--deadline` or `--tender-number` is
+always requested and must be observed for the run to succeed.
+`--read-timeout` changes the 90 seconds and `--time-budget` the 15 minutes.
+Archived KRPP releases are screened under the
 current policy even if a live request fails. A changed OCP archive runs
 Bronze, Silver, Gold and the review export as visible tasks. When a verified
 local mirror is current and the review policy has changed, Airflow refreshes
@@ -194,7 +212,17 @@ reproducible study commands.
 `capture_bid_records` revisits up to 50 stored procurement numbers per run,
 fetching the public `Bid` and `Award` endpoints into the same SQLite evidence
 store. Successful responses become eligible again after 24 hours; failures
-remain eligible, with the oldest attempted tenders processed first. It runs
+remain eligible, with the oldest attempted tenders processed first. A request
+waits up to 30 seconds each time for data. One that fails in transit or with
+a server error is made once more after the others, with up to 60 seconds. No
+request starts after 18 minutes, and a request that never started is not
+recorded. Because unanswered requests return on a later run, the task fails
+only when more than half of the requested answers are missing, when one of
+the two endpoints gave no answer at all, when access is denied, or when
+there was work but no request could start. The counts are in the `summary`
+of the task's output. A manual recheck of named tender numbers stays strict:
+every answer must be there. `--timeout` and `--time-budget` change the two
+limits. The task runs
 even if release capture fails. The final `complete_source_capture` dependency
 ensures that a successful bid task cannot conceal a failed release task.
 Exact response bytes, hashes, observation times and empty/error/access-denied

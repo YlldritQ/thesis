@@ -374,8 +374,25 @@ Komanda më sipër shërben për riprodhim lokal dhe diagnostikim. Orari i
 përditshëm përcaktohet në DAG-un Airflow.
 
 Pa përzgjedhje të posaçme, programi kërkon afatet e djeshme, të sotme dhe
-të nesërme sipas orës lokale. Mund të riprovojë deri në dy dritare të
-pasuksesshme nga dy javët e fundit. Dritaret filtrojnë datën e afatit,
+të nesërme sipas orës lokale. KRPP-ja shpesh përgjigjet pas gjysmë minute
+ose më shumë, prandaj programi pret çdo herë deri në 90 sekonda që KRPP-ja
+të dërgojë të dhëna. Një kërkesë që dështon para ose gjatë transmetimit (pa
+lidhje, skadim i kohës së pritjes, ndërprerje e transferimit) ose me gabim
+të serverit bëhet edhe një herë brenda të njëjtit ekzekutim, pas një pauze
+prej 20 sekondash. Kërkesa nuk përsëritet kur përgjigjja ka mbërritur, por
+është refuzim, nuk mund të lexohet ose nuk i kalon kontrollet. Ekzekutimi i
+përditshëm dështon vetëm kur në fund mungon dritarja e djeshme, e sotme ose
+e nesërme. Pas tyre, çdo ekzekutim provon deri në dy dritare më të vjetra
+nga dy javët e fundit që ende nuk janë vëzhguar, qoftë sepse kërkesa ka
+dështuar, qoftë sepse nuk është bërë fare. Ato ndërrohen me radhë, prandaj
+nuk provohen çdo ditë të njëjtat, dhe nuk ndikojnë në rezultat; dritaret që
+mungojnë ende shënohen te fusha `unobserved_older` e rezultatit. Përpjekjet
+e dyta dhe dritaret më të vjetra nisin vetëm kur një kërkesë që i shfrytëzon
+plotësisht kufijtë e pritjes mund të përfundojë brenda 15 minutave të para.
+Kur Airflow e përsërit ekzekutimin, një dritare e vëzhguar brenda orës së
+fundit nuk kërkohet sërish. Një dritare ose një numër prokurimi i kërkuar me
+`--deadline` ose `--tender-number` kërkohet gjithmonë dhe duhet të vëzhgohet
+që ekzekutimi të mos dështojë. Dritaret filtrojnë datën e afatit,
 prandaj publikimet dhe ndryshimet që lidhen me një afat më të hershëm
 kërkojnë kontroll të posaçëm me `--deadline` ose `--tender-number`.
 Kur identifikuesit HTTP të arkivit OCP ndryshojnë, arkivi përpunohet
@@ -501,6 +518,16 @@ Airflow ka hapin `capture_bid_records` pas marrjes së regjistrimeve të
 KRPP-së. Ai kontrollon deri në 50 procedura të ruajtura për ekzekutim,
 sepse ofertat dhe vendimet mund të publikohen pas afatit për dorëzimin e ofertave.
 Hapi mund të ekzekutohet edhe kur burimi i regjistrimeve ka dështuar.
+Programi pret deri në 30 sekonda për të dhënat e çdo kërkese; kërkesa që
+dështon para ose gjatë transmetimit ose me gabim të serverit bëhet edhe një
+herë pas të tjerave, me kufi pritjeje deri në 60 sekonda. Pasi të kalojnë 18
+minuta nga nisja e hapit, nuk nis asnjë kërkesë e re, ndërsa kërkesat që nuk
+kanë nisur nuk regjistrohen. Meqë kërkesat pa përgjigje kthehen në
+ekzekutimin e radhës, hapi dështon vetëm kur mungon më shumë se gjysma e
+përgjigjeve të kërkuara, kur njëra nga dy pikat e API-së (`Bid` ose `Award`)
+nuk jep asnjë përgjigje, kur qasja është e mohuar ose kur ka pasur punë, por
+nuk ka mundur të nisë asnjë kërkesë. Kontrolli i posaçëm me numra të caktuar
+prokurimi dështon nëse mungon qoftë edhe një përgjigje.
 Përgjigjet e `Bid` dhe `Award` ruhen në të njëjtën bazë SQLite, bashkë
 me historikun e kërkesave. Përgjigjja bosh, gabimi i burimit dhe qasja
 e mohuar mbeten statuse të ndryshme. Asnjëri nuk nënkupton zero oferta.
