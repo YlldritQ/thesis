@@ -300,8 +300,8 @@ def sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
         st.divider()
         st.markdown("### Filtro të dhënat")
         st.caption(
-            "Fushat pa përzgjedhje përfshijnë të gjitha vlerat. "
-            "Grafikët përditësohen sipas filtrave të kësaj faqeje."
+            "Lëreni një filtër bosh për t’i përfshirë të gjitha vlerat. "
+            "Filtrat vlejnë për këtë faqe."
         )
         if st.button("Hiq filtrat", use_container_width=True):
             for key in (
@@ -368,7 +368,7 @@ def sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
                 placeholder="Pa kufi të sipërm",
             )
             st.caption(
-                "Nëse vendosni një kufi vlere, përjashtohen tenderët për të cilët "
+                "Kur vendosni një kufi, lista përjashton tenderët për të cilët "
                 "nuk është publikuar vlera e parashikuar."
             )
         if min_value is not None and max_value is not None and min_value > max_value:
@@ -395,8 +395,7 @@ def sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
 # -------------------------------------------------------------------- helpers
 
 CAVEAT_TEXT = (
-    "**Anomalia ≠ mashtrim.** Sinjalet identifikojnë raste që duhen shqyrtuar. "
-    "Përfundimet kërkojnë verifikimin e dokumenteve të prokurimit."
+    "**Anomalia ≠ mashtrim.** Një sinjal tregon çfarë të kontrolloni në dosjen e tenderit."
 )
 
 STUDENT_DISCLAIMER = (
@@ -428,7 +427,9 @@ def app_link(filename: str, label: str, *, sidebar: bool = False) -> None:
         )
 
 
-def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
+def page_header(
+    title: str, subtitle: str = "", caveat: bool = True, *, compact: bool = False
+) -> None:
     """Standard page header. Emits the 'anomaly ≠ fraud' caveat on EVERY page
     (review M-24/AM-01) unless the caller will render the verbose banner
     itself (pass ``caveat=False`` then call ``show_caveat(verbose=True)``)."""
@@ -460,26 +461,55 @@ def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
       [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] > span {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;padding:5px 0}
       [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] > span * {white-space:normal;line-height:1.35}
       .page-kicker {font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:12px;opacity:.7}
+      .signal-tally {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .signal-tally > div {border-radius:10px;padding:12px 16px;border:1px solid #8596a133;
+        background-color:#8596a10b;display:flex;flex-direction:column;justify-content:space-between}
+      .signal-tally .tally-rule {background-color:#cc790e12;border-color:#cc790e60}
+      .signal-tally .tally-vote {background-color:#168b7c10;border-color:#168b7c60}
+      .signal-tally .tally-complaint {background-color:#3e76ba10;border-color:#3e76ba60}
+      .signal-tally span {font-size:.87rem;font-weight:600}
+      .signal-tally strong {font-size:1.27rem;letter-spacing:-.02em;line-height:1.35}
+      .signal-tally small {font-size:.82rem;opacity:.8}
+      .st-key-signal_results {container-type:inline-size}
+      .st-key-signal_results [data-testid="stVerticalBlock"] {gap:.72rem}
+      .st-key-findings_grid [class*="st-key-reason_"] {border-top:3px solid #c78632}
+      .st-key-findings_grid .st-key-reason_unusual_for_models {border-top-color:#168b7c}
+      .st-key-findings_grid .st-key-reason_likely_complaint {border-top-color:#3e76ba}
+      @container (max-width:730px) {
+        .st-key-findings_grid [data-testid="stHorizontalBlock"] {flex-direction:column}
+        .st-key-findings_grid [data-testid="stColumn"] {width:100%;flex:1 1 auto}
+      }
+      @container (max-width:535px) {
+        .signal-tally {grid-template-columns:1fr;gap:6px}
+        .signal-tally > div {padding:8px 10px;display:grid;grid-template-columns:1fr auto;align-items:center}
+        .signal-tally strong {font-size:1rem}
+        .signal-tally small {grid-column:1/-1}
+      }
       @media(max-width:700px) {h1 {font-size:1.8rem !important}.block-container {padding-top:1.4rem}}
     </style>""",
         unsafe_allow_html=True,
     )
     groups = [
         (
-            "Analiza",
+            "Filloni këtu",
             [
                 ("Home.py", "", "Ballina"),
                 ("0_Gjej_anomali.py", "Gjej_anomali", "Anomalitë"),
-                ("3_Anomalies.py", "Anomalies", "Sinjalet për shqyrtim (në hollësi)"),
-                ("1_Overview.py", "Overview", "Përmbledhja"),
                 ("2_Explore.py", "Explore", "Kërko tenderë"),
+            ],
+        ),
+        (
+            "Eksploroni të dhënat",
+            [
+                ("1_Overview.py", "Overview", "Përmbledhja"),
                 ("4_Entities.py", "Entities", "Autoritetet dhe operatorët ekonomikë"),
                 ("9_Komunat.py", "Komunat", "Komunat"),
             ],
         ),
         (
-            "Rreth analizës",
+            "Metodat dhe rezultatet",
             [
+                ("3_Anomalies.py", "Anomalies", "Sinjalet për shqyrtim (në hollësi)"),
                 ("5_Methodology.py", "Methodology", "Si funksionon analiza"),
                 ("6_Validation.py", "Validation", "Vlerësimi i modeleve"),
                 ("7_Krahasimi_i_Modeleve.py", "Krahasimi_i_Modeleve", "Krahasimi i modeleve"),
@@ -506,12 +536,15 @@ def page_header(title: str, subtitle: str = "", caveat: bool = True) -> None:
         st.sidebar.markdown(f'<div class="nav-heading">{heading}</div>', unsafe_allow_html=True)
         for filename, route, label in links:
             app_link(f"pages/{filename}" if route else filename, label, sidebar=True)
-    st.markdown(
-        '<div class="page-kicker">Të dhënat e prokurimit publik</div>', unsafe_allow_html=True
-    )
-    st.markdown(f"# {escape(title)}")
-    if subtitle:
-        st.markdown(subtitle)
+    if compact:
+        st.markdown(f'<div class="page-kicker">{escape(title)}</div>', unsafe_allow_html=True)
+    else:
+        st.markdown(
+            '<div class="page-kicker">Të dhënat e prokurimit publik</div>', unsafe_allow_html=True
+        )
+        st.markdown(f"# {escape(title)}")
+        if subtitle:
+            st.markdown(subtitle)
     if caveat:
         show_caveat(verbose=False)
 

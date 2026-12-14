@@ -11,10 +11,11 @@ import pandas as pd
 import streamlit as st
 from _bootstrap import app_link, cached_dashboard_bundle, fmt_eur, page_header
 from _charts import (
+    MONEY,
     NBSP,
     category_label,
     count_phrase,
-    fmt_eur_exact,
+    fmt_eur_full,
     fmt_number,
     procedure_label,
     sq_table,
@@ -32,21 +33,19 @@ from _signals import (
     is_red_flag,
     overview,
     plain_markdown,
-    reasons,
+    render_reasons,
     search_key,
     short_names,
     signal_text,
     sources_markdown,
 )
+from _tour import SEARCHES, start_tour
 
 st.set_page_config(page_title="Anomalitë · Prokurimi në Kosovë", page_icon="🔎", layout="wide")
-page_header(
-    "Anomalitë: tenderë që meritojnë shqyrtim",
-    "Tre hapa: zgjidhni llojin e sinjalit, zgjidhni një tender nga lista dhe lexoni pse u shënua.",
-)
-
+rehearsal = start_tour("Gjej_anomali")
 manifest, flagged = overview()
 if flagged.empty:
+    page_header("Anomalitë")
     st.warning(
         "Lista e sinjaleve nuk përputhet me këtë version të të dhënave. Hapni pamjen e "
         "hollësishme, ku çdo listë llogaritet veçmas."
@@ -54,14 +53,17 @@ if flagged.empty:
     app_link("pages/3_Anomalies.py", "Hap sinjalet për shqyrtim →")
     st.stop()
 
-gold = cached_dashboard_bundle()["gold"]
+dashboard = cached_dashboard_bundle()
+gold = dashboard["gold"]
 described = gold[
     ["ocid", "title", "procuring_entity_name", "category", "procedure_subtype", "start_date"]
 ].drop_duplicates("ocid")
 tenders = flagged.merge(described, on="ocid", how="left", validate="one_to_one")
 tenders["title"] = tenders["title"].map(clean_title)
 tenders["procuring_entity_name"] = tenders["procuring_entity_name"].fillna("—")
-tenders["search"] = (tenders["title"] + " " + tenders["procuring_entity_name"]).map(search_key)
+tenders["search"] = (
+    tenders["title"] + " " + tenders["procuring_entity_name"] + " " + tenders["ocid"]
+).map(search_key)
 
 OPTIONS = [ALL, *available(manifest)]
 VALUES = {
@@ -76,8 +78,8 @@ SHOWN = 300
 PRICE = {
     "label": "Çmimi (% e vlerës së parashikuar)",
     "value": lambda rows: 100 * rows["price_share"],
-    "format": "%.1f",
-    "help": "Vlera sipas vendimit si përqindje e vlerës së parashikuar.",
+    "format": "%.2f",
+    "help": "100% do të thotë se çmimi përputhet me parashikimin, brenda rrumbullakimit të treguar.",
 }
 BIDDERS = {
     "label": "Ofertues",
@@ -87,7 +89,7 @@ BIDDERS = {
 }
 # Decimal places of the columns that are written as in the text; a whole number («%d») keeps
 # Streamlit's own format, which puts no space into a year.
-DECIMALS = {"localized": 0, "%.0f": 0, "%.1f": 1, "%.2f": 2}
+DECIMALS = {"localized": MONEY, "%.0f": 0, "%.1f": 1, "%.2f": 2}
 # Beside the title, each list shows the facts its own signal rests on.
 FACTS = {
     "one_bidder_at_estimate": [PRICE],
@@ -109,7 +111,7 @@ FACTS = {
     "far_above_estimate": [
         {
             "label": "Tejkalimi (€)",
-            "value": lambda rows: rows["excess_eur"].round(),
+            "value": lambda rows: rows["excess_eur"],
             "format": "localized",
             "help": "Vlera sipas vendimit minus vlera e parashikuar.",
         },
@@ -118,7 +120,7 @@ FACTS = {
     "no_public_call": [
         {
             "label": "Vlera sipas vendimit (€)",
-            "value": lambda rows: rows["awarded_eur"].round(),
+            "value": lambda rows: rows["awarded_eur"],
             "format": "localized",
             "help": "Vlera sipas vendimit për dhënien e kontratës.",
         },
@@ -151,7 +153,7 @@ FACTS = {
         },
         {
             "label": "Vlera e grupit (€)",
-            "value": lambda rows: rows["split_group_value_eur"].round(),
+            "value": lambda rows: rows["split_group_value_eur"],
             "format": "localized",
             "help": "Vlera e parashikuar e të gjithë tenderëve të grupit bashkë.",
         },
@@ -165,7 +167,7 @@ FACTS = {
     "identical_bids": [
         {
             "label": "Çmimi identik (€)",
-            "value": lambda rows: rows["identical_price_eur"].round(),
+            "value": lambda rows: rows["identical_price_eur"],
             "format": "localized",
             "help": "Çmimi më i lartë që dhanë të paktën dy ofertues për të njëjtin lot.",
         },
@@ -210,7 +212,7 @@ FACTS = {
     "expensive_bid_won": [
         {
             "label": "Dallimi (€)",
-            "value": lambda rows: rows["bid_difference_eur"].round(),
+            "value": lambda rows: rows["bid_difference_eur"],
             "format": "localized",
             "help": "Sa euro më e shtrenjtë ishte oferta fituese se oferta më e lirë.",
         },
@@ -249,50 +251,119 @@ def _option_label(key: str) -> str:
     return f"{SIGNAL_TEXT[key]['name']}{kind} · {_listed(counts[key]['tenders'])}"
 
 
-# ---------------------------------------------------------------- step 1
-st.subheader("1 · Zgjidhni llojin e sinjalit")
+def _set_search(view: str) -> None:
+    """Open the same search as the presentation without enabling its controls."""
+    st.query_params.pop("tender", None)
+    st.session_state.update(
+        demo_signal=ALL, demo_query=EXAMPLES[view], demo_year=ALL_YEARS, demo_value=0
+    )
+
+
+EXAMPLES = {**SEARCHES, "poqeste": "635-21-983-5-2-1"}
+# A link to one result is just a prefilled search. Never use it to bypass the published list.
+code = st.query_params.get("tender", "")
+if code and not rehearsal:
+    code = code.removeprefix("ocds-uhzcmx-")
+    if st.session_state.get("_opened_tender") != code:
+        st.session_state.update(demo_signal=ALL, demo_query=code, demo_year=ALL_YEARS, demo_value=0)
+        st.session_state["_opened_tender"] = code
+    if st.session_state.get("demo_query") != code:
+        st.query_params.pop("tender", None)
+        st.session_state.pop("_opened_tender", None)
+else:
+    st.session_state.pop("_opened_tender", None)
+
 if st.session_state.get(SIGNAL_KEY) not in {None, *OPTIONS}:
     st.session_state[SIGNAL_KEY] = ALL
-choose, explain = st.columns([1, 1.25])
-with choose:
-    signal = st.radio(
-        "Lloji i sinjalit",
-        OPTIONS,
-        format_func=_option_label,
-        key=SIGNAL_KEY,
-        label_visibility="collapsed",
-    )
-    st.caption(
-        "Flamujt e kuq kontrollojnë fakte të regjistruara sipas rregullave të publikuara nga "
-        "ligji, KRPP-ja ose organizata ndërkombëtare; sinjalet statistikore nuk kanë rregull "
-        "të publikuar. Numrat tregojnë sa tenderë ka secila listë; një tender mund të jetë në "
-        "disa lista."
-    )
-    app_link("pages/8_Fjalori.py", "Fjalori i termave →")
-text = signal_text(signal, manifest)
-with explain, st.container(border=True):
-    st.markdown(f"**{text['name']}**")
-    st.write(text["what"])
-    st.markdown(f"**Pse ka rëndësi.** {text['why']}")
-    st.markdown(f"**Çfarë të kontrolloni.** {text['check']}")
-    st.caption(f"Çfarë nuk tregon: {text['limit']}")
-    if signal != ALL:
-        st.caption(f"Burimi: {sources_markdown(signal)}")
+# Keep the chosen case above list controls for a direct link or an exact lookup.
+lookup = (st.session_state.get("demo_query") or "").strip()
+single = (
+    bool(lookup)
+    and not rehearsal
+    and tenders["search"].str.contains(search_key(lookup), regex=False).sum() == 1
+)
+page_header(
+    "Anomalitë",
+    "Zgjidhni një tender për të parë çfarë gjetën rregullat dhe modelet.",
+    compact=single,
+)
+pinned = st.container() if single else None
 
-# ---------------------------------------------------------------- steps 2 and 3, side by side
-pick, why = st.columns([1.2, 1], gap="large")
-with pick:
-    st.subheader("2 · Zgjidhni një tender nga lista")
+
+def render_filters():
+    st.subheader("1 · Zgjidhni arsyen e kontrollit")
+    choose, explain = st.columns([1, 1.25])
+    with choose, st.expander("Filtroni sipas arsyes", expanded=rehearsal):
+        signal = st.radio(
+            "Lloji i sinjalit",
+            OPTIONS,
+            format_func=_option_label,
+            key=SIGNAL_KEY,
+            label_visibility="collapsed",
+        )
+        st.caption("Një tender mund të ketë disa sinjale. Filtri ndryshon vetëm listën.")
+        app_link("pages/8_Fjalori.py", "Fjalori i termave →")
+    if not rehearsal:
+        with choose:
+            all_filters_open = (
+                signal == ALL
+                and not st.session_state.get("demo_value")
+                and st.session_state.get("demo_year", ALL_YEARS) == ALL_YEARS
+            )
+            if all_filters_open:
+                examples = [
+                    (view, title)
+                    for view, title in [
+                        ("poqeste", "Shkolla në Poqestë"),
+                        ("istog", "Shkollat e Istogut"),
+                        ("liceu", "Liceu Artistik"),
+                        ("brezovica", "Brezovicë"),
+                    ]
+                    if tenders["search"].str.contains(search_key(EXAMPLES[view]), regex=False).sum()
+                    == 1
+                ]
+                if examples:
+                    with st.expander("Hapni një shembull"):
+                        for view, title in examples:
+                            st.button(
+                                title, on_click=_set_search, args=(view,), use_container_width=True
+                            )
+            if not single and (not all_filters_open or lookup):
+                st.button("Pastro filtrat dhe kërkimin", on_click=_set_search, args=("lista",))
+    text = signal_text(signal, manifest)
+    with explain, st.container(key="signals_summary"):
+        if signal != ALL:
+            st.markdown(f"**{text['name']}**")
+        st.write(text["what"])
+        with st.expander("Si ta lexoni këtë listë?"):
+            st.markdown(f"**Pse ka rëndësi.** {text['why']}")
+            st.markdown(f"**Çfarë të kontrolloni.** {text['check']}")
+            st.caption(f"Çfarë nuk tregon: {text['limit']}")
+            if text.get("method"):
+                st.write(text["method"])
+            if signal != ALL:
+                st.caption(f"Burimi: {sources_markdown(signal)}")
+    return signal
+
+
+if single:
+    st.button("Pastro filtrat dhe kërkimin", on_click=_set_search, args=("lista",))
+controls = (
+    st.expander("Kërkoni një tender tjetër ose ndryshoni filtrat") if single else st.container()
+)
+with controls:
+    signal = render_filters()
+    st.subheader("2 · Zgjidhni një tender")
     years = sorted((int(y) for y in tenders["year"].dropna().unique()), reverse=True)
-    query = st.text_input(
-        "Kërko në titull ose në emrin e autoritetit kontraktues",
+    search, by_year, by_value = st.columns([2.3, 1, 1.35])
+    query = search.text_input(
+        "Titulli, numri i tenderit ose institucioni",
         key="demo_query",
         placeholder="p.sh. rrugë, spital, Prishtinë",
     ).strip()
-    by_year, by_value = st.columns(2)
     year = by_year.selectbox("Viti i publikimit", [ALL_YEARS, *years], key="demo_year")
     minimum = by_value.selectbox(
-        "Vlera e parashikuar (minimumi)",
+        "Vlera minimale e parashikuar",
         list(VALUES),
         format_func=VALUES.__getitem__,
         key="demo_value",
@@ -311,7 +382,7 @@ with pick:
     shown = listed.head(SHOWN).reset_index(drop=True)
 
     narrowed = (
-        f" nga {fmt_number(len(with_signal))} me këtë zgjedhje sinjali"
+        f" nga {fmt_number(len(with_signal))} para filtrimit"
         if len(listed) < len(with_signal)
         else ""
     )
@@ -320,10 +391,11 @@ with pick:
         "autoritet kontraktues",
         "autoritete kontraktuese",
     )
-    st.markdown(
-        f"**{count_phrase(len(listed), 'tender', 'tenderë')} në listë**{narrowed} · vlera e "
-        f"parashikuar gjithsej {fmt_eur(listed['estimated_value_eur'].sum())} · {authorities}"
-    )
+    st.markdown(f"**{count_phrase(len(listed), 'tender', 'tenderë')} në listë**{narrowed}")
+    if not listed.empty:
+        total_estimate = listed["estimated_value_eur"].sum(min_count=1)
+        estimate_label = fmt_eur(total_estimate) if pd.notna(total_estimate) else "e panjohur"
+        st.caption(f"{authorities} · Vlera e parashikuar gjithsej {estimate_label}")
 
     selected = []
     if listed.empty:
@@ -332,10 +404,13 @@ with pick:
             "vlerën minimale ose hiqni kërkimin."
         )
     else:
-        st.caption(
-            f"Renditja: {order_text}. **Klikoni kutinë në fillim të një rreshti**; shpjegimi "
-            "i tenderit shfaqet te hapi 3."
-        )
+        if len(listed) > 1:
+            st.caption(
+                "**Klikoni kutinë në fillim të një rreshti** "
+                f"për të parë [shpjegimin e tenderit ↓](#rezultati). Lista renditet {order_text}."
+            )
+        else:
+            st.caption("Gjetëm një tender. Shpjegimi i tij është i hapur.")
         facts = FACTS.get(signal, [])
         table = pd.DataFrame(
             {
@@ -345,11 +420,16 @@ with pick:
                     if facts
                     else {
                         "Flamuj të kuq": shown["red_flags"],
+                        "Votimi": shown["models_agreeing"].astype(int).astype(str)
+                        + f"/{len(manifest['detector_families'])}",
+                        "CatBoost": shown["likely_complaint"]
+                        .map({True: "Po", False: "Jo"})
+                        .where(shown["complaint_score"].notna(), "Pa pikë"),
                         "Numri i sinjaleve": shown["signals"],
                     }
                 ),
                 **{fact["label"]: fact["value"](shown) for fact in facts},
-                "Vlera e parashikuar (€)": shown["estimated_value_eur"].round(),
+                "Vlera e parashikuar (€)": shown["estimated_value_eur"],
                 **({} if facts else {"Llojet e sinjaleve": shown.apply(short_names, axis=1)}),
                 "Autoriteti kontraktues": shown["procuring_entity_name"],
                 "Viti": shown["year"],
@@ -360,7 +440,7 @@ with pick:
             sq_table(
                 table,
                 {
-                    "Vlera e parashikuar (€)": 0,
+                    "Vlera e parashikuar (€)": MONEY,
                     **{
                         fact["label"]: DECIMALS[fact["format"]]
                         for fact in facts
@@ -370,7 +450,7 @@ with pick:
             ),
             hide_index=True,
             use_container_width=True,
-            height=422,
+            height=min(245, 57 + 35 * len(shown)),
             on_select="rerun",
             selection_mode="single-row",
             key=f"demo_table_{signal}",
@@ -388,7 +468,14 @@ with pick:
                 "Autoriteti kontraktues": st.column_config.TextColumn(width="medium"),
                 "Viti": st.column_config.NumberColumn(format="%d"),
                 "Numri i sinjaleve": st.column_config.NumberColumn(
-                    format="%d", help="Sa lloje sinjalesh ka tenderi gjithsej."
+                    format="%d",
+                    help="Shuma e rregullave të aktivizuara, votimit dhe modelit të ankesave. Secili grup modelesh shton më së shumti një sinjal.",
+                ),
+                "Votimi": st.column_config.TextColumn(
+                    help="Së paku 3 vota nga 4 llogariten si një sinjal."
+                ),
+                "CatBoost": st.column_config.TextColumn(
+                    help="A e përzgjodhi tenderin modeli i ankesave?"
                 ),
                 "Flamuj të kuq": st.column_config.NumberColumn(
                     format="%d", help="Sa flamuj të kuq sipas rregullave të publikuara ka tenderi."
@@ -398,8 +485,8 @@ with pick:
         selected = list(event.selection.rows) if event and event.selection else []
         if len(listed) > SHOWN:
             st.caption(
-                f"Shfaqen {fmt_number(SHOWN)} tenderët e parë nga {fmt_number(len(listed))}; "
-                "ngushtoni listën me vitin, vlerën ose kërkimin. Skedari CSV i përmban të gjithë."
+                f"Shfaqen {fmt_number(SHOWN)} tenderët e parë nga {fmt_number(len(listed))}. "
+                "Skedari CSV i përmban të gjithë tenderët e listës."
             )
         st.download_button(
             "Shkarko listën (CSV)",
@@ -409,33 +496,37 @@ with pick:
             mime="text/csv",
         )
 
-with why:
-    st.subheader("3 · Pse u shënua ky tender?")
+with pinned if pinned is not None else st.container():
+    if not single:
+        st.subheader("3 · Pse është në listë?", anchor="rezultati")
     if listed.empty:
         st.caption("Shpjegimi shfaqet kur lista ka të paktën një tender.")
     else:
         row = shown.iloc[chosen_position(selected, len(shown))]
-        st.caption(
-            "Tenderi i zgjedhur nga lista."
-            if selected
-            else "Po shfaqet tenderi i parë i listës; klikoni një rresht për ta ndryshuar."
-        )
-        with st.container(border=True):
-            st.markdown(f"#### {plain_markdown(row['title'])}")
+        if not selected and len(listed) > 1:
+            st.caption(
+                "Po shfaqet tenderi i parë i listës. Zgjidhni një rresht tjetër për ta ndryshuar."
+            )
+        with st.container(key=f"selected_{row['ocid']}"):
+            title = plain_markdown(row["title"])
+            if single:
+                st.header(title)
+            else:
+                st.markdown(f"#### {title}")
             year_text = str(int(row["year"])) if pd.notna(row["year"]) else "pa vit"
             st.caption(
                 f"{row['procuring_entity_name']} · {category_label(row['category'])} · "
                 f"{procedure_label(row['procedure_subtype'])} · {year_text} · "
-                f"Identifikuesi i tenderit (OCID): {row['ocid']}"
+                f"OCID {row['ocid']}"
             )
             unknown = "nuk është publikuar"
             estimate = (
-                fmt_eur_exact(row["estimated_value_eur"])
+                fmt_eur_full(row["estimated_value_eur"])
                 if pd.notna(row["estimated_value_eur"])
                 else unknown
             )
             awarded = (
-                fmt_eur_exact(row["awarded_eur"])
+                fmt_eur_full(row["awarded_eur"])
                 if pd.notna(row["awarded_eur"])
                 else "pa vendim të publikuar"
             )
@@ -446,31 +537,30 @@ with why:
             decided = (
                 f"{fmt_number(row['days_to_award'])} ditë pas afatit për dorëzimin e ofertave"
                 if pd.notna(row["days_to_award"])
-                else "nuk është publikuar ose datat nuk përputhen"
+                else "mungojnë data të krahasueshme"
+                if pd.notna(row["awarded_eur"])
+                else "pa datë të publikuar"
             )
             complaints = (
                 fmt_number(row["complaints_registered"])
                 if pd.notna(row["complaints_registered"])
                 else "regjistri nuk e mbulon këtë tender"
             )
-            st.markdown(
-                f"Vlera e parashikuar: **{estimate}**  \n"
-                f"Vlera sipas vendimit: **{awarded}**  \n"
-                f"Numri i ofertuesve: **{bidders}**  \n"
-                f"Afati për dorëzimin e ofertave: **{days}**  \n"
-                f"Vendimi për dhënien e kontratës: **{decided}**  \n"
-                f"Ankesa të regjistruara në OSHP: **{complaints}**"
+            reason_panel = st.container() if not rehearsal else None
+            fact_area = (
+                st.container() if rehearsal else st.expander("Shumat, afatet dhe ankesat në OSHP")
             )
-            tender_reasons = reasons(row, manifest)
-            st.markdown(f"##### Sinjalet e këtij tenderi ({len(tender_reasons)})")
-            for key, sentence in tender_reasons:
-                kind = "" if is_red_flag(key) else " · sinjal statistikor"
+            with fact_area, st.container(key="tender_facts"):
                 st.markdown(
-                    f"**{SIGNAL_TEXT[key]['name']}{kind}.** {sentence}\n\n"
-                    f"- *Çfarë të kontrolloni:* {SIGNAL_TEXT[key]['check']}\n"
-                    f"- *Çfarë nuk tregon:* {SIGNAL_TEXT[key]['limit']}\n"
-                    f"- *Burimi:* {sources_markdown(key)}"
+                    f"Vlera e parashikuar: **{estimate}**  \n"
+                    f"Vlera sipas vendimit: **{awarded}**  \n"
+                    f"Numri i ofertuesve: **{bidders}**  \n"
+                    f"Afati për dorëzimin e ofertave: **{days}**  \n"
+                    f"Vendimi për dhënien e kontratës: **{decided}**  \n"
+                    f"Ankesa të regjistruara në OSHP: **{complaints}**"
                 )
+            with reason_panel if reason_panel is not None else st.container():
+                render_reasons(row, manifest, gold, dashboard["awards"])
             if row.get("split_below_threshold", False):
                 group = tenders.loc[tenders["split_group"].eq(row["split_group"])].sort_values(
                     "start_date"
@@ -479,7 +569,7 @@ with why:
                     "Tenderët e grupit: "
                     + " · ".join(
                         f"{_date(member['start_date'])}, "
-                        f"{fmt_number(round(member['estimated_value_eur']))}{NBSP}€"
+                        f"{fmt_eur_full(member['estimated_value_eur'])}"
                         + (" (ky tender)" if member["ocid"] == row["ocid"] else "")
                         for _, member in group.iterrows()
                     )
@@ -487,26 +577,31 @@ with why:
             note = bid_note(row)
             if note:
                 st.caption(note)
+            notice, more = st.columns(2)
             if row["notice_url"]:
-                st.link_button(
+                notice.link_button(
                     "Hap njoftimin zyrtar ↗",
                     row["notice_url"],
                     type="primary",
                     use_container_width=True,
                 )
             else:
-                st.caption(
+                notice.caption(
                     "Të dhënat nuk kanë lidhje te njoftimi zyrtar i këtij tenderi. Kërkojeni në "
                     "platformën e-Prokurimi me numrin e prokurimit: është pjesa e identifikuesit "
                     "(OCID) pas «ocds-uhzcmx-»."
                 )
-            if st.button("Hap analizën e hollësishme të tenderit →", use_container_width=True):
+            if more.button("Hap analizën e hollësishme të tenderit →", use_container_width=True):
                 st.session_state["review_ocid"] = str(row["ocid"])
+                if row["unusual_for_models"] and (
+                    signal == "unusual_for_models" or not row["likely_complaint"]
+                ):
+                    st.session_state["anomaly_review_view"] = "agreement"
+                elif row["likely_complaint"]:
+                    st.session_state["anomaly_review_view"] = "complaint_model"
                 st.switch_page(Path(__file__).with_name("3_Anomalies.py"))
 
 st.caption(
-    "Sinjali është arsye për ta lexuar dosjen e tenderit, jo konstatim shkeljeje. Flamujt e kuq "
-    "kontrollojnë fakte të regjistruara sipas rregullave të publikuara, dhe burimi tregohet te "
-    "secili. Vetëm lista e modelit të ankesave është matur me një rezultat të jashtëm (ankesat e "
-    "regjistruara)."
+    "Çdo sinjal është arsye për kontroll, jo konstatim shkeljeje. "
+    "Për të verifikuar rastin, nisni nga njoftimi zyrtar dhe dosja e tenderit."
 )

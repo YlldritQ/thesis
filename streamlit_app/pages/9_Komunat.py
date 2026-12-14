@@ -39,8 +39,8 @@ st.set_page_config(page_title="Komunat · Prokurimi në Kosovë", page_icon="�
 
 page_header(
     "Komunat",
-    "Krahasoni prokurimin e 38 komunave të Kosovës: numrin dhe vlerën e tenderëve, "
-    "konkurrencën, ankesat e regjistruara dhe përzgjedhjen sipas modelit të ankesave.",
+    "Sa tenderë shpalli secila nga 38 komunat e Kosovës? Zgjidhni një tregues për t’i krahasuar "
+    "në hartë. Poshtë tabelës mund të shihni tenderët e një komune.",
 )
 
 REGISTRATION_FOLDER = "review_registration_v2"
@@ -71,7 +71,7 @@ gold["municipality"] = assign_municipalities(gold["procuring_entity_name"])
 complaints, scores, population = _municipal_context(REGISTRATION_FOLDER)
 if not complaints.empty:
     gold = gold.join(complaints, on="ocid")
-model_cutoff_note = "me pragun që përfshin 95% të tenderëve me ankesë të regjistruar në OSHP"
+model_cutoff_note = "me pragun e zgjedhur gjatë zhvillimit për të gjetur 95% të tenderëve me ankesë"
 if not scores.empty:
     model_selected = scores.set_index("ocid")["flag_recall95"]
     operating_points = load_operating_points(
@@ -88,7 +88,7 @@ if not scores.empty:
             if point["key"] == operating_points["default_point"]
         )
         model_selected = scores.set_index("ocid")["review_score"].ge(default_point["cutoff"])
-        model_cutoff_note = "me pragun e parazgjedhur, atë me më pak gabime gjithsej"
+        model_cutoff_note = "me pragun fillestar të panelit"
     gold = gold.join(model_selected.rename("model_selected"), on="ocid")
 
 filtered = sidebar_filters(gold)
@@ -114,7 +114,8 @@ kpi_row(
             fmt_number(summary["complaint_tenders"].sum())
             if "complaint_tenders" in summary
             else "—",
-            f"nga {fmt_number(summary['covered_tenders'].sum())} me mbulim të regjistrit"
+            f"nga {fmt_number(summary['covered_tenders'].sum())} të krahasuar me regjistrin e "
+            "OSHP-së"
             if "covered_tenders" in summary
             else None,
         ),
@@ -122,11 +123,11 @@ kpi_row(
 )
 
 st.info(
-    "Një tender i atribuohet komunës vetëm kur autoriteti kontraktues është vetë administrata "
-    "komunale. Spitalet, universitetet, ndërmarrjet publike dhe institucionet e tjera me seli "
-    "në një komunë janë autoritete kontraktuese të veçanta dhe nuk përfshihen këtu. Krahasimi "
-    "është përshkrues: komunat ndryshojnë nga madhësia, buxheti dhe lloji i prokurimeve. Kjo "
-    "faqe nuk është renditje e ligjshmërisë së prokurimit ose e punës së komunave."
+    "**Numërojmë vetëm tenderët që shpall vetë komuna.** Për shembull, tenderi që shpall "
+    "një spital në atë komunë nuk hyn këtu.\n\n"
+    "Komunat kanë buxhete, popullsi dhe nevoja të ndryshme. Ky krahasim nuk është renditje e "
+    "ligjshmërisë "
+    "së prokurimit apo e punës së komunave."
 )
 
 METRICS = {
@@ -135,33 +136,37 @@ METRICS = {
     "Procedura të hapura me një ofertues (%)": (
         "open_single_bidder_share",
         "share",
-        "Pjesa e procedurave të hapura me numër të publikuar ofertuesish që kishin një ofertues.",
+        "Sa shpesh pati vetëm një ofertues? Përqindjen e llogarisim vetëm për procedurat e hapura "
+        "ku dihet numri i ofertuesve.",
     ),
 }
 if "complaint_share" in summary:
     METRICS["Tenderë me ankesë të regjistruar (%)"] = (
         "complaint_share",
         "share",
-        "Pjesa e tenderëve të viteve 2020–2026 me mbulim të regjistrit të OSHP-së për të cilët "
-        "është regjistruar të paktën një ankesë deri më 11 nëntor 2026.",
+        "Sa tenderë patën të paktën një ankesë deri më 11 nëntor 2026? Përqindja përfshin "
+        "vetëm tenderët e viteve 2020–2026 që mund t’i krahasojmë me regjistrin e OSHP-së.",
     )
 if "model_selected_share" in summary:
     METRICS["Tenderë të përzgjedhur nga modeli i ankesave (%)"] = (
         "model_selected_share",
         "share",
-        f"Pjesa e tenderëve që modeli i ankesave i përzgjedh {model_cutoff_note}. "
-        "Vlerësimet e viteve 2020–2024 janë brenda të dhënave të trajnimit.",
+        f"Nga tenderët që vlerësoi modeli, sa hynë në listë {model_cutoff_note}? "
+        "Krahasojeni këtë përqindje me atë të tenderëve me ankesë të regjistruar. "
+        "Modeli ka përdorur tenderët e viteve 2020–2024 gjatë trajnimit.",
     )
 if "population" in summary:
     METRICS["Tenderë për 1 000 banorë"] = (
         "tenders_per_1000_residents",
         "rate",
-        "Tenderët e periudhës së zgjedhur për 1\u00a0000 banorë sipas regjistrimit të vitit 2024.",
+        "Sa tenderë ka për 1 000 banorë? Përdorim popullsinë e vitit 2024 edhe kur zgjidhni vite "
+        "të tjera.",
     )
     METRICS["Vlera e parashikuar për banor (€)"] = (
         "estimated_value_per_resident_eur",
         "rate",
-        "Vlera e parashikuar e periudhës së zgjedhur, pjesëtuar me banorët e vitit 2024.",
+        "Shumën e parashikuar për tenderët e zgjedhur e pjesëtojmë me numrin e banorëve në vitin "
+        "2024.",
     )
 
 st.subheader("Krahasimi i komunave")
@@ -226,9 +231,10 @@ else:
                 key="municipality-map",
             )
             st.caption(
-                "Kufijtë: geoBoundaries (gbOpen, XKX ADM2), nga OpenStreetMap © kontribuesit "
-                "e OpenStreetMap. Kufijtë janë të thjeshtuar dhe shërbejnë vetëm për paraqitje. "
-                "Komunat pa të dhëna për treguesin shfaqen me ngjyrë gri."
+                "Sa më e errët ngjyra blu, aq më e lartë vlera. Ngjyra gri tregon se mungojnë të "
+                "dhënat. "
+                "Kufijtë e thjeshtuar për paraqitje vijnë nga geoBoundaries (gbOpen, XKX ADM2), "
+                "© kontribuesit e OpenStreetMap."
             )
     with bar_column:
         st.plotly_chart(
@@ -240,9 +246,8 @@ else:
         st.caption(note)
     if kind == "share":
         st.caption(
-            "Vijat horizontale në fund të shtyllave tregojnë intervalin e besueshmërisë 95% "
-            "(Wilson). Te komunat me pak tenderë intervali është i gjerë, prandaj dallimet mund "
-            "të jenë rastësi."
+            "Sa më e gjatë vija në fund të shtyllës, aq më e pasigurt është përqindja "
+            "(95% Wilson confidence interval). Kjo ndodh sidomos kur ka pak tenderë."
         )
 
 table = pd.DataFrame(index=summary.index)
@@ -252,7 +257,7 @@ table["Vlera mediane (€)"] = summary["median_value_eur"]
 table["Procedura të hapura me numër të publikuar ofertuesish"] = summary["open_with_bidder_data"]
 table["Me një ofertues (%)"] = 100 * summary["open_single_bidder_share"]
 if "complaint_share" in summary:
-    table["Tenderë të mbuluar nga regjistri i OSHP-së"] = summary["covered_tenders"]
+    table["Tenderë të krahasuar me regjistrin e OSHP-së"] = summary["covered_tenders"]
     table["Me ankesë të regjistruar në OSHP"] = summary["complaint_tenders"]
     table["Me ankesë (%)"] = 100 * summary["complaint_share"]
 if "model_selected_share" in summary:
@@ -285,16 +290,15 @@ st.download_button(
 if not population.empty:
     source = json.loads((EVIDENCE / "municipalities" / "source.json").read_text())
     st.caption(
-        "Banorët: Agjencia e Statistikave të Kosovës, Regjistrimi i popullsisë 2024, rezultatet "
-        "e para përfundimtare (dhjetor 2024). Për Leposaviqin, Mitrovicën e Veriut, Zubin "
-        "Potokun dhe Zveçanin shifra përfshin vlerësimin e ASK-së, sepse regjistrimi atje u "
-        f"bojkotua gjerësisht. [Burimi]({source['source_url']}). Popullsia është e vitit 2024, "
-        "ndërsa tenderët mund të jenë të viteve të tjera; treguesit për banor janë kontekst."
+        "Për të gjitha vitet përdorim [popullsinë e vitit 2024 sipas "
+        f"ASK-së]({source['source_url']}) "
+        "(rezultatet e dhjetorit 2024). Për Leposaviqin, Mitrovicën e Veriut, Zubin Potokun "
+        "dhe Zveçanin shifrat përfshijnë vlerësimet e ASK-së për shkak të bojkotit të regjistrimit."
     )
 st.caption(
-    "Ankesa e regjistruar në OSHP nuk është konstatim shkeljeje dhe mungesa e saj nuk vërteton "
-    "rregullsi. Vlera e parashikuar vjen nga njoftimet; kontratat publike kornizë dhe vlerat e "
-    "pasakta të njoftimeve mund ta rrisin shumën."
+    "Prania ose mungesa e një ankese në OSHP nuk mjafton për të gjykuar nëse pati shkelje. "
+    "Vlera e parashikuar është shuma e publikuar në njoftime. Kontratat kornizë dhe gabimet "
+    "në njoftime mund ta rrisin këtë shumë."
 )
 
 st.subheader("Një komunë më nga afër")
@@ -361,7 +365,11 @@ else:
             .sort_values(["review_score", "ocid"], ascending=[False, True])
             .head(15)
         )
-        st.markdown("**Tenderët e kësaj komune me vlerësimin më të lartë nga modeli i ankesave**")
+        st.markdown("**Cilët tenderë të kësaj komune rendit modeli në krye?**")
+        st.caption(
+            "Shfaqim deri në 15 tenderë me më shumë pikë nga modeli i ankesave. Edhe një tender "
+            "nën pragun e përzgjedhjes mund të jetë ndër të parët e kësaj komune."
+        )
         st.dataframe(
             sq_table(
                 pd.DataFrame(
@@ -383,7 +391,7 @@ else:
         titles = ranked.set_index("ocid")["title"].to_dict()
         if len(ranked):
             opened = st.selectbox(
-                "Zgjidh tenderin që do të hapet te «Sinjalet për shqyrtim (në hollësi)»",
+                "Zgjidh një tender për të parë pse mori këtë vlerësim",
                 ranked["ocid"].tolist(),
                 key="municipality_open_ocid",
                 format_func=lambda value: f"{titles.get(value, 'Pa titull')} · {value}",
@@ -392,6 +400,7 @@ else:
                 st.session_state["review_ocid"] = str(opened)
                 st.switch_page(Path(__file__).with_name("3_Anomalies.py"))
         st.caption(
-            "Vlerësimi tregon ngjashmërinë me tenderë të mëparshëm me ankesë të regjistruar; "
-            "nuk është probabilitet shkeljeje."
+            "Sa më shumë pikë (score) merr tenderi, aq më shumë i ngjan rasteve me ankesë të "
+            "regjistruar. "
+            "Një score 0,70 nuk do të thotë se ka 70% gjasë për shkelje."
         )

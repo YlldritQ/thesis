@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">Sa tenderë me ankesë gjetëm në 3 009 dosje?</title>
+  <desc id="desc">Në vitin 2025, ndër 9 049 tenderë të vlerësuar, 723 kishin ankesë në OSHP. Me nga 3 009 dosje, kombinimi fillestar gjeti 449 raste, renditja sipas vlerës 581, CatBoost v1 gjeti 630 dhe v2 gjeti 645.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#143448}
+    .stage{font-size:19px;letter-spacing:1.5px;font-weight:700;fill:#096d64}
+    .title{font-size:34px;font-weight:700}
+    .label{font-size:24px;font-weight:700}
+    .body{font-size:22px;fill:#385668}
+    .number{font-size:25px;font-weight:700;text-anchor:end}
+    .head{font-size:20px;fill:#385668;font-weight:700;text-anchor:end}
+    .base{fill:#e8eff3}
+    .bar{fill:#69879a}
+    .main{fill:#086e65}
+  </style>
+  <rect width="1280" height="560" fill="white"/>
+  <text x="22" y="38" class="stage">TENDERËT E VITIT 2025</text>
+  <text x="22" y="92" class="title">Sa tenderë me ankesë gjetëm në 3 009 dosje?</text>
+  <text x="22" y="134" class="body">Nga 9 049 tenderë në vlerësim, 723 kishin së paku një ankesë në OSHP. Çdo metodë zgjedh 3 009 tenderë.</text>
+  <text x="22" y="195" class="label">Renditja</text>
+  <text x="340" y="195" class="body">0</text>
+  <text x="980" y="195" class="body" text-anchor="end">723 raste</text>
+  <text x="1110" y="195" class="head">Raste</text>
+  <text x="1254" y="195" class="head">Recall</text>
+  <g id="initial">
+    <text x="22" y="246" class="label">Kombinimi fillestar</text>
+    <rect x="340" y="220" width="640" height="34" rx="3" class="base"/>
+    <rect x="340" y="220" width="397.46" height="34" rx="3" class="bar"/>
+    <text x="1110" y="246" class="number">449</text>
+    <text x="1254" y="246" class="number">62,1%</text>
+  </g>
+  <g id="value">
+    <text x="22" y="309" class="label">Vlera e parashikuar</text>
+    <rect x="340" y="283" width="640" height="34" rx="3" class="base"/>
+    <rect x="340" y="283" width="514.30" height="34" rx="3" class="bar"/>
+    <text x="1110" y="309" class="number">581</text>
+    <text x="1254" y="309" class="number">80,4%</text>
+  </g>
+  <g id="v1">
+    <text x="22" y="372" class="label">CatBoost v1</text>
+    <rect x="340" y="346" width="640" height="34" rx="3" class="base"/>
+    <rect x="340" y="346" width="557.68" height="34" rx="3" class="bar"/>
+    <text x="1110" y="372" class="number">630</text>
+    <text x="1254" y="372" class="number">87,1%</text>
+  </g>
+  <g id="v2">
+    <text x="22" y="435" class="label main">CatBoost v2</text>
+    <rect x="340" y="409" width="640" height="34" rx="3" class="base"/>
+    <rect x="340" y="409" width="570.95" height="34" rx="3" class="main"/>
+    <text x="1110" y="435" class="number main">645</text>
+    <text x="1254" y="435" class="number main">89,2%</text>
+  </g>
+  <path d="M22 473H1258" stroke="#c6d6df" stroke-width="2"/>
+  <text x="22" y="510" class="label">Modeli v2 gjeti 64 raste më shumë se renditja sipas vlerës dhe 15 më shumë se v1.</text>
+  <text x="22" y="542" class="body">Nga 3 009 dosjet që zgjodhi v2, 21,4% kishin ankesë (precision). Jashtë mbetën 78 raste me ankesë.</text>
+</svg>

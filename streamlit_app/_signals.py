@@ -7,7 +7,9 @@ import unicodedata
 
 import pandas as pd
 import streamlit as st
-from _charts import NBSP, fmt_eur_exact, fmt_number
+from _charts import NBSP, fmt_eur_exact, fmt_eur_full, fmt_number
+from _complaint_reasons import render_complaint_reason
+from _vote_reasons import render_vote_reason
 
 from procurement_review.anomaly_overview import (
     COUNT_FACTS,
@@ -34,179 +36,106 @@ ORDINAL = {
     10: "e dhjeta",
 }
 
-# name, short name for tables, what it is, why it matters, what to check, what it does not show
+# Keep each explanation usable on its own. The home page shows only "what".
 SIGNAL_TEXT = {
     "expensive_bid_won": {
-        "name": "Fitoi oferta shumë më e shtrenjtë",
-        "short": "Fitoi oferta më e shtrenjtë",
-        "check": "Raporti i vlerësimit të ofertave: pse nuk u zgjodhën ofertat më të lira dhe "
-        "a i plotësonin ato kërkesat e dosjes së tenderit.",
-        "limit": "Oferta më e lirë mund të jetë refuzuar me të drejtë, p.sh. për dokumente që "
-        "mungojnë ose si ofertë jo-normalisht e ulët. Shumat janë çmimet e ofertave të "
-        "publikuara; korrigjimet gjatë vlerësimit dhe pagesat nuk dihen. Të dhënat nuk i kanë "
-        "adresat e operatorëve ekonomikë, prandaj nuk shihet nëse fituesi është nga e njëjta "
-        "komunë me autoritetin kontraktues. Tenderët që nuk u krahasuan, ose që kanë dallim më "
-        "të vogël, nuk e kanë këtë sinjal; mungesa e tij nuk do të thotë se fitoi oferta më e "
-        "lirë.",
+        "name": "Fitoi një ofertë më e shtrenjtë",
+        "short": "Fitoi një ofertë më e shtrenjtë",
+        "check": "Hapni raportin e vlerësimit. A i plotësonin ofertat më të lira kushtet e tenderit?",
+        "limit": "Një ofertë më e lirë mund të ketë pasur dokumente të paplota ose çmim jashtëzakonisht të ulët. Çmimet e publikuara nuk tregojnë pagesat.",
     },
     "short_period": {
         "name": "Afat shumë i shkurtër për oferta",
         "short": "Afat shumë i shkurtër",
-        "what": "Tenderi pranoi oferta për më pak se gjysmën e afatit më të shkurtër që lejon "
-        "ligji: 10 ditë për procedurën e hapur (15 për kontratat me vlerë të madhe), edhe kur "
-        "afati shkurtohet për urgjencë, dhe 5 ditë për kuotimin e çmimeve. Shënohen vetëm "
-        "tenderët me të paktën një ofertë ose me vendim për dhënien e kontratës.",
-        "check": "Njoftimi zyrtar: data e dërgimit dhe e publikimit, afati për dorëzimin e "
-        "ofertave, njoftimet e korrigjimit dhe arsyetimi i urgjencës.",
-        "limit": "Ligji e numëron afatin nga dita e dërgimit të njoftimit, kurse të dhënat nga "
-        "dita e publikimit, zakonisht 1–3 ditë më vonë; prandaj shënohen vetëm rastet nën "
-        "gjysmën e minimumit. Data e fillimit mund të jetë e një njoftimi të korrigjuar. "
-        "Afatet më të shkurtra se një ditë nuk shënohen, sepse zakonisht janë gabim në datë.",
+        "what": "Nga publikimi deri te afati për oferta kaloi më pak se gjysma e kohës minimale për atë procedurë.",
+        "why": "Kompanitë mund të mos kenë pasur kohë të mjaftueshme për ta përgatitur ofertën.",
+        "check": "Krahasoni datën e dërgimit me datën e publikimit. Shikoni nëse institucioni e ndryshoi afatin ose e arsyetoi urgjencën.",
+        "limit": "Ligji e llogarit afatin nga dërgimi i njoftimit. Në arkiv shohim publikimin, zakonisht 1 deri në 3 ditë më vonë. Edhe një korrigjim mund ta ndryshojë datën.",
+        "method": "Krahasojmë afatin me 10 ditë për procedurën e hapur, 15 ditë për kontratat e mëdha dhe 5 ditë për kuotimin e çmimeve. Përdorim vetëm tenderë me ofertë ose me vendim. Afatet nën një ditë i lëmë jashtë, sepse shpesh datat janë gabim.",
     },
     "far_above_estimate": {
         "name": "Kontratë shumë mbi vlerën e parashikuar",
         "short": "Shumë mbi vlerën e parashikuar",
-        "what": "Vlera sipas vendimit për dhënien e kontratës është të paktën 30% dhe të paktën "
-        "10\u00a0000\u00a0€ më e lartë se vlera e parashikuar, aty ku të dyja vlerat janë të "
-        "krahasueshme.",
-        "why": "Autoriteti kontraktues e cakton vlerën e parashikuar para tenderit dhe e "
-        "mbështet me buxhet. Ligji e lejon përfundimin e aktivitetit të prokurimit kur të "
-        "gjitha ofertat e përgjegjshme e tejkalojnë buxhetin (neni 62), prandaj një kontratë "
-        "shumë mbi këtë vlerë kërkon arsyetim.",
-        "check": "Arsyetimi i autoritetit kontraktues për tejkalimin, a u rrit buxheti dhe si "
-        "u caktua vlera e parashikuar.",
-        "limit": "Vlera e parashikuar mund të jetë caktuar shumë e ulët ose sipas çmimeve të "
-        "vjetruara. Vlera sipas vendimit nuk tregon sa është paguar.",
+        "what": "Shuma në vendim e kalon parashikimin me të paktën 30% dhe të paktën 10 000 €. Duhet të plotësohen të dy kushtet.",
+        "why": "Institucioni e cakton vlerën e parashikuar para tenderit. Një dallim i madh kërkon shpjegim.",
+        "check": "Si e llogariti institucioni vlerën fillestare? A ndryshoi buxheti gjatë procedurës?",
+        "limit": "Parashikimi mund të jetë bazuar në çmime të vjetra. Vendimi nuk tregon sa është paguar.",
     },
     "no_public_call": {
         "name": "Kontratë e madhe pa thirrje publike",
         "short": "Pa thirrje publike",
-        "what": "Kontratë me vlerë të madhe (të paktën 125\u00a0000\u00a0€ për furnizime dhe shërbime, "
-        "500\u00a0000\u00a0€ për punë) e dhënë me procedurë të negociuar pa publikimin e njoftimit të "
-        "kontratës.",
-        "why": "Pa njoftim publik ofertojnë vetëm operatorët ekonomikë që i fton autoriteti "
-        "kontraktues. Ligji e lejon këtë procedurë vetëm në raste të caktuara, p.sh. në "
-        "urgjencë të paparashikuar ose kur kontratën mund ta kryejë vetëm një operator "
-        "ekonomik.",
-        "check": "Arsyetimi i autoritetit kontraktues për përdorimin e procedurës dhe njoftimi "
-        "që duhej t’i dërgohej KRPP-së.",
-        "limit": "Procedura mund të jetë e ligjshme, p.sh. për pjesë këmbimi të një prodhuesi "
-        "të vetëm ose për urgjencë të vërtetë.",
+        "what": "Institucioni negocioi pa thirrje publike. Vlera e parashikuar ishte së paku 125 000 € për furnizime e shërbime ose 500 000 € për punë.",
+        "why": "Në këtë procedurë mund të ofertojnë vetëm kompanitë që fton institucioni.",
+        "check": "Kërkoni arsyetimin e institucionit për zgjedhjen e procedurës dhe njoftimin për KRPP-në.",
+        "limit": "Mund të ketë arsye të ligjshme, si një urgjencë e paparashikuar ose pjesë këmbimi që i ofron vetëm një prodhues.",
     },
     "late_award": {
         "name": "Vendim shumë i vonuar për dhënien e kontratës",
         "short": "Vendim i vonuar",
-        "why": "Vonesa e gjatë mund të tregojë ankesa, rivlerësime ose negociata pas afatit. "
-        "Ofertat kanë vlefshmëri të kufizuar (të paktën 90, 60 ose 30 ditë, sipas vlerës së "
-        "kontratës), prandaj një vendim shumë i vonuar kërkon zgjatjen e saj.",
-        "check": "Historia e procedurës te njoftimi zyrtar: ankesat, vendimet e OSHP-së, "
-        "zgjatja e vlefshmërisë së ofertave dhe rivlerësimet.",
-        "limit": "Vonesa mund të vijë nga një ankesë e ligjshme ose nga një vendim i OSHP-së "
-        "për rivlerësim; kur regjistri i OSHP-së ka ankesa për tenderin, faqja e thotë. Data e "
-        "vendimit në të dhëna mund të jetë data e publikimit të tij. Vonesa nuk matet për "
-        "procedurat pa afat të publikuar për dorëzimin e ofertave (procedura për vlerë "
-        "minimale, procedura e negociuar pa publikimin e njoftimit të kontratës, mini-tenderët "
-        "e kontratave publike kornizë), as për tenderët me data të gabuara (afati mbaron para "
-        "se të fillojë).",
+        "why": "Gjatë pritjes mund të skadojë vlefshmëria e ofertave. Një ankesë ose një rivlerësim mund ta shpjegojë vonesën.",
+        "check": "Shihni nëse pati ankesa, vendime të OSHP-së, rivlerësim ose zgjatje të vlefshmërisë së ofertave.",
+        "limit": "Në arkiv mund të figurojë data e publikimit të vendimit. Data kur institucioni mori vendimin mund të jetë më e hershme.",
+        "method": "Matim ditët nga afati i fundit për oferta deri te vendimi. Krahasojmë tenderë me të njëjtën procedurë dhe vlerë të parashikuar prej së paku 10 000 €. Datat që mungojnë ose bien ndesh me njëra-tjetrën i përjashtojmë.",
     },
     "one_bidder_at_estimate": {
         "name": "Një ofertues, çmim afër vlerës së parashikuar",
-        "short": "Një ofertues",
-        "what": "Procedurë e hapur në të cilën ofertoi vetëm një operator ekonomik dhe kontrata "
-        "u dha me çmim brenda 2% të vlerës së parashikuar.",
-        "check": "Kërkesat e kualifikimit, afati për dorëzimin e ofertave dhe arsyeja pse nuk "
-        "pati ofertë tjetër.",
-        "limit": "Në një treg të specializuar mund të ketë vetëm një ofertues të kualifikuar.",
+        "short": "Një ofertues pranë parashikimit",
+        "what": "Në procedurën e hapur ofertoi vetëm një kompani. Çmimi në vendim ndryshon nga vlera e parashikuar për jo më shumë se 2%.",
+        "check": "Lexoni kushtet e kualifikimit dhe afatin. A mund të konkurronin edhe kompani të tjera?",
+        "limit": "Për një pajisje të specializuar mund të ketë vetëm një furnizues të kualifikuar.",
     },
     "split_below_threshold": {
         "name": "Tenderë të ngjashëm pak nën pragun ligjor",
         "short": "Ndarje e mundshme",
-        "what": "I njëjti autoritet kontraktues shpalli brenda 90 ditëve dy ose më shumë "
-        "tenderë me tituj të ngjashëm, secili me vlerë të parashikuar deri në 2% nën të njëjtin "
-        "prag ligjor (10\u00a0000\u00a0€, 125\u00a0000\u00a0€ ose 500\u00a0000\u00a0€). Numërohen vetëm tenderët me vendim "
-        "për dhënien e kontratës.",
-        "why": "Ligji e ndalon ndarjen e kërkesave të prokurimit për t’iu shmangur procedurave "
-        "që kërkohen mbi prag. Nga 10 000 € e lart nuk lejohet kuotimi i çmimeve, por kërkohet "
-        "procedurë e hapur ose e kufizuar; nga 125\u00a0000\u00a0€ (500\u00a0000\u00a0€ për punë) vlejnë rregullat "
-        "më të rrepta për kontratat me vlerë të madhe.",
-        "check": "Plani i prokurimit të autoritetit kontraktues: a ishte e njëjta nevojë që "
-        "mund të blihej me një tender të vetëm.",
-        "limit": "Blerjet e përsëritura mund të jenë të ligjshme, p.sh. kur nevoja lind në "
-        "kohë të ndryshme. Ngjashmëria vlerësohet nga fjalët e titullit, sepse të dhënat nuk "
-        "i kanë kodet e artikujve.",
+        "what": "Brenda 90 ditëve i njëjti institucion shpalli të paktën dy tenderë me tituj të ngjashëm. Vlera e secilit ishte deri në 2% nën të njëjtin prag ligjor.",
+        "why": "Mbi prag mund të kërkohet procedurë tjetër. Ia vlen të kontrollohet nëse institucioni e ndau një blerje në disa tenderë.",
+        "check": "Hapni planin e prokurimit. A mund të ishin blerë bashkë këto mallra ose shërbime?",
+        "limit": "Institucioni mund të ketë pasur nevoja të ndryshme. Krahasimi bazohet në fjalët e titullit, sepse mungojnë kodet e artikujve.",
+        "method": "Përdorim pragjet 10 000 €, 125 000 € dhe 500 000 €. Përfshijmë vetëm tenderë me vendim për dhënien e kontratës.",
     },
     "identical_bids": {
         "name": "Oferta me çmim identik",
         "short": "Çmime identike",
-        "what": "Dy ose më shumë ofertues dhanë saktësisht të njëjtin çmim, të paktën 10\u00a0000\u00a0€, "
-        "për të njëjtin lot, sipas ofertave të publikuara nga KRPP-ja.",
-        "check": "Ofertat e operatorëve ekonomikë me çmim të njëjtë: a ka lidhje ndërmjet tyre "
-        "dhe si u zgjodh fituesi.",
-        "limit": "Çmimet mund të përputhen me të drejtë kur kostoja caktohet nga ligji, p.sh. "
-        "paga minimale te shërbimet e sigurimit dhe të pastrimit, ose nga tarifa të njohura. "
-        "Mbulohen vetëm tenderët me oferta të shkarkuara (2023–2026, vlerë e parashikuar të "
-        "paktën 100\u00a0000\u00a0€).",
+        "what": "Të paktën dy ofertues dhanë të njëjtin çmim për të njëjtën pjesë të tenderit (lot). Krahasojmë çmime nga 10 000 € e lart.",
+        "check": "Krahasoni ofertat. A kishte tarifa të caktuara paraprakisht? Si u zgjodh fituesi?",
+        "limit": "Çmimet mund të përputhen kur ka tarifa fikse ose kosto të caktuara me ligj.",
+        "method": "Krahasimi përfshin ofertat e shkarkuara për tenderët e viteve 2023–2026 me vlerë të parashikuar prej së paku 100 000 €.",
     },
     "buyer_concentration": {
-        "name": "Një operator ekonomik me pjesën më të madhe të kontratave",
-        "short": "Përqendrim te një operator",
-        "what": "Fituesi i këtij tenderi mori më shumë se 40% të vlerës së kontratave të "
-        "autoritetit kontraktues në vitin e vendimit, edhe pa kontratën e tij më të madhe të "
-        "atij viti. Shënohen autoritetet kontraktuese me të paktën 5 tenderë me fitues në atë "
-        "vit dhe fituesit me të paktën 2 prej tyre.",
-        "why": "Kur një operator ekonomik merr pjesën më të madhe të kontratave të një "
-        "autoriteti kontraktues, konkurrenca mund të jetë e kufizuar ose kërkesat mund të jenë "
-        "përshtatur për të.",
-        "check": "Tenderët e tjerë të autoritetit kontraktues me këtë fitues: numri i "
-        "ofertuesve, kërkesat e kualifikimit dhe a u ndanë kontratat.",
-        "limit": "Te autoritetet kontraktuese të vogla ose në tregje të specializuara një "
-        "operator ekonomik mund të mbizotërojë me të drejtë. Fituesi nuk përmendet me emër në "
-        "listë.",
+        "name": "Një fitues merr mbi 40% të vlerës së kontratave",
+        "short": "Mbi 40% e vlerës te një fitues",
+        "what": "Edhe pasi e heqim kontratën më të madhe të fituesit, atij i takon mbi 40% e vlerës së kontratave të një institucioni në atë vit.",
+        "why": "Një pjesë e madhe e vlerës mund të lidhet me konkurrencë të kufizuar.",
+        "check": "Sa kompani konkurruan në tenderët e tjerë që fitoi ky operator? Çfarë kushtesh kërkoi institucioni?",
+        "limit": "Në një treg të vogël mund të ketë pak furnizues. Lista nuk publikon emrin e fituesit.",
+        "method": "Për atë vit institucioni duhet të ketë të paktën pesë tenderë me fitues. I njëjti operator duhet të ketë fituar të paktën dy prej tyre.",
     },
     "likely_complaint": {
-        "name": "Gjasë e lartë për ankesë (model)",
-        "short": "Gjasë për ankesë",
-        "what": "Modeli i mbikëqyrur (CatBoost) vlerëson sa i ngjashëm është tenderi me tenderët "
-        "e mëparshëm për të cilët është regjistruar ankesë në Organin Shqyrtues të Prokurimit "
-        "(OSHP). Në listë janë tenderët me vlerësimin më të lartë.",
-        "check": "Regjistri i ankesave në OSHP: a ka ankesë për këtë tender dhe si përfundoi.",
-        "limit": "Ankesa nuk është konstatim shkeljeje, dhe modeli mëson nga ankesat e "
-        "ofertuesve që nuk fituan. Modeli është trajnuar me tenderët e viteve 2020–2024; për "
-        "ato vite lista përfshin edhe tenderë me të cilët modeli është trajnuar. Vetëm viti "
-        "2025 është matur jashtë trajnimit; as ai nuk është test i paprekur, sepse rezultatet e "
-        "tij ishin parë para se të zgjidhej pragu.",
+        "name": "Përzgjedhur nga modeli i ankesave",
+        "short": "Modeli i ankesave",
+        "what": "Modeli krahason tenderin me raste të mëparshme me ankesë. Tenderët që marrin pikë të mjaftueshme hyjnë në këtë listë.",
+        "check": "Në regjistrin e Organit Shqyrtues të Prokurimit (OSHP), kontrolloni nëse ka ankesë, çfarë kundërshton ajo dhe si përfundoi.",
+        "limit": "Modeli nuk vendos nëse ankesa është e bazuar. Edhe një ankesë e tërhequr numërohet si ankesë e regjistruar.",
+        "method": "Trajnuam CatBoost me tenderët e viteve 2020–2024. Lista përfshin edhe këta tenderë. Për vlerësim përdorëm vitin 2025. Ky vit mbeti jashtë trajnimit, por rezultatet e tij i kishim parë para se të caktonim pragun.",
     },
     "unusual_for_models": {
-        "name": "I pazakontë sipas modeleve të pambikëqyrura",
-        "short": "I pazakontë (modele)",
-        "why": "Tenderi dallon statistikisht nga të tjerët për nga vlera, numri i loteve, numri "
-        "i ofertuesve ose të dhënat që mungojnë.",
-        "check": "Krahasoni vlerën, numrin e ofertuesve dhe të dhënat që mungojnë me tenderët e "
-        "ngjashëm. Analiza e hollësishme tregon cilat veçori dallojnë.",
-        "limit": "Ky sinjal nuk është vlerësuar me rezultate të jashtme; shpesh pasqyron "
-        "madhësinë e tenderit ose të dhëna të paplota. Një vlerë shumë e lartë mund të jetë "
-        "gabim regjistrimi.",
+        "name": "Tender i pazakontë sipas modeleve",
+        "short": "Tender i pazakontë",
+        "why": "Tenderi mund të dallojë nga vlera e tij, numri i ofertuesve ose numri i pjesëve të tenderit.",
+        "check": "Krahasoni vlerën dhe numrin e ofertuesve me tenderë të ngjashëm. Shihni nëse mungojnë të dhëna.",
+        "limit": "Një vlerë e pazakontë mund të jetë gabim në regjistrim. Këtë sinjal nuk e kemi verifikuar me një burim të pavarur.",
     },
 }
 ALL_TEXT = {
     "name": "Të gjitha sinjalet",
-    "what": "Tenderët me të paktën një flamur të kuq ose sinjal statistikor. Në krye janë "
-    "tenderët me më shumë flamuj të kuq, pastaj ata me më shumë sinjale dhe me vlerën e "
-    "parashikuar më të lartë.",
-    "why": "Një tender që shfaqet në disa lista është pikënisje e arsyeshme për shqyrtim. "
-    "Listat nuk janë plotësisht të pavarura: disa sinjale mbështeten në të njëjtat fakte, "
-    "p.sh. në vlerën ose në numrin e ofertuesve.",
-    "check": "Hapni tenderin dhe lexoni secilin sinjal veç e veç.",
-    "limit": "Numri i sinjaleve shërben vetëm për renditje; nuk është vlerësim i rrezikut.",
+    "why": "Një tender mund të ketë disa sinjale për të njëjtën arsye. Numri i tyre ndihmon për renditjen e listës.",
+    "check": "Zgjidhni një tender. Lexoni cilat shifra e sollën këtu dhe cilin dokument duhet të hapni.",
+    "limit": "Pesë sinjale nuk do të thonë pesë shkelje. Secili rast kërkon verifikim.",
 }
 NO_PUBLISHED_RULE = (
-    "Nuk mbështetet në një rregull të publikuar nga autoritetet; është renditje statistikore "
-    "e këtij projekti."
+    "Nuk mbështetet në një rregull të publikuar. Ky sinjal vjen nga modelet e projektit."
 )
-NOT_IN_REGISTER = (
-    " Regjistri i OSHP-së i përdorur në këtë projekt nuk e mbulon këtë tender (kryesisht "
-    "tenderët e viteve 2016–2019)."
-)
+NOT_IN_REGISTER = " Për këtë tender nuk kemi të dhëna nga regjistri i OSHP-së."
 PROCEDURE_NAMES = {
     "standard_open": "procedurën e hapur",
     "price_quotation": "kuotimin e çmimeve",
@@ -303,7 +232,7 @@ ORDER = {
     "late_award": (
         ["complaints_registered", "estimated_value_eur"],
         [True, False],
-        "tenderët pa ankesë në OSHP në krye, pastaj sipas vlerës së parashikuar; në fund janë "
+        "sipas numrit të ankesave në OSHP, nga më i vogli, pastaj sipas vlerës së parashikuar. Në fund janë "
         "tenderët që regjistri i OSHP-së nuk i mbulon",
     ),
     "one_bidder_at_estimate": (
@@ -371,89 +300,70 @@ def signal_text(key: str, manifest: dict) -> dict:
         counts = manifest["counts"]
         listed, flagged = counts["any"]["tenders"], counts["any_red_flag"]["tenders"]
         text["what"] = (
-            f"{fmt_number(listed)} tenderë me të paktën një flamur të kuq ose sinjal "
-            f"statistikor: {fmt_number(flagged)} kanë flamur të kuq, ndërsa "
-            f"{fmt_number(listed - flagged)} kanë vetëm sinjal statistikor. Në krye janë "
-            "tenderët me më shumë flamuj të kuq, pastaj ata me më shumë sinjale dhe me vlerën "
-            "e parashikuar më të lartë."
+            f"Lista përmban {fmt_number(listed)} tenderë. "
+            f"{fmt_number(flagged)} kanë të paktën një flamur të kuq. "
+            f"{fmt_number(listed - flagged)} të tjerë i veçuan vetëm modelet. "
+            "Çdo tender numërohet një herë."
         )
         return text
     text = dict(SIGNAL_TEXT[key])
     evidence = manifest["evidence"]
     if key == "one_bidder_at_estimate":
         text["why"] = (
-            "Kur nuk ka ofertë tjetër, çmimi nuk krahasohet me asnjë ofertë. Te punët, çmimi "
-            "tipik i kontratës është "
-            f"{fmt_number(100 * evidence['works_price_share_one_bidder'])}% e vlerës së "
-            "parashikuar kur ka një ofertues dhe "
-            f"{fmt_number(100 * evidence['works_price_share_six_or_more'])}% kur ka gjashtë ose "
-            "më shumë."
-        )
-    elif key == "short_period":
-        text["why"] = (
-            "Afati i shkurtër u lë operatorëve ekonomikë pak kohë për të përgatitur ofertë dhe "
-            "e ul konkurrencën; shpesh mbetet vetëm një ofertues. Ligji e lejon shkurtimin e "
-            "afatit vetëm me arsyetim të urgjencës, dhe jo nën minimumin e afatit të "
-            "përshpejtuar."
+            "Kur ka vetëm një ofertë, institucioni nuk ka çmim tjetër për krahasim. "
+            "Në tenderët për punë, çmimi tipik me një ofertues arrin "
+            f"{fmt_number(100 * evidence['works_price_share_one_bidder'])}% të vlerës së parashikuar. "
+            "Me gjashtë ose më shumë ofertues arrin "
+            f"{fmt_number(100 * evidence['works_price_share_six_or_more'])}%."
         )
     elif key == "late_award":
         fence = evidence["award_fences"]["standard_open"]
         text["what"] = (
-            "Vendimi për dhënien e kontratës u mor shumë më vonë se zakonisht pas afatit për "
-            "dorëzimin e ofertave, për atë lloj procedure. Te procedura e hapur vendimi merret "
-            f"zakonisht pas {fmt_number(fence['median_days'])} ditësh (mediana), kurse kufiri i "
-            f"vonesave të zakonshme është {fmt_number(fence['fence_days'])} ditë. Shënohen "
-            "vetëm tenderët me vlerë të parashikuar të paktën 10\u00a0000\u00a0€."
+            "Vendimi erdhi shumë më vonë se zakonisht. Në procedurë të hapur pritja tipike është "
+            f"{fmt_number(fence['median_days'])} ditë. Paneli shënon pritjet mbi "
+            f"{fmt_number(fence['fence_days'], 1)} ditë për këtë procedurë."
         )
     elif key == "likely_complaint":
-        measured = evidence["complaint_list_2025"]
+        m = evidence["complaint_list_2025"]
         text["why"] = (
-            f"Në vitin 2025 modeli përzgjodhi {fmt_number(measured['selected'])} tenderë; "
-            f"{fmt_number(measured['with_complaint'])} prej tyre "
-            f"({fmt_number(100 * measured['share_with_complaint'])}%) kishin ankesë të "
-            "regjistruar në OSHP, ndërsa ndër të gjithë tenderët e atij viti ankesë kishin "
-            f"{fmt_number(100 * measured['share_of_all_tenders_with_complaint'])}%."
+            f"Në grupin që mund të krahasonim me regjistrin e OSHP-së për vitin 2025, modeli zgjodhi {fmt_number(m['selected'])} tenderë. "
+            f"Nga këta, {fmt_number(m['with_complaint'])} kishin ankesë të regjistruar "
+            f"({fmt_number(100 * m['share_with_complaint'], 1)}%). "
+            f"Në gjithë grupin e vlerësuar atë vit, {fmt_number(100 * m['share_of_all_tenders_with_complaint'], 1)}% kishin ankesë."
         )
     elif key in ("expensive_bid_won", "identical_bids"):
         bids = evidence["bid_comparison"]
         if key == "identical_bids":
             text["why"] = (
-                "Sipas OECD-së dhe Open Contracting Partnership, çmimet identike janë shenjë "
-                "paralajmëruese e një marrëveshjeje të mundshme ndërmjet ofertuesve. Nga "
-                f"{fmt_number(bids['population'])} tenderë me oferta të shkarkuara, "
-                f"{fmt_number(bids['tenders_with_identical_prices'])} kanë çmime identike."
+                "Çmimet e njëjta ia vlen të kontrollohen për një marrëveshje të mundshme ndërmjet ofertuesve. "
+                f"Nga {fmt_number(bids['population'])} tenderë me oferta të shkarkuara, "
+                f"{fmt_number(bids['tenders_with_identical_prices'])} kishin çmime identike."
             )
         else:
             text["what"] = (
-                "Kontrata iu dha një oferte që ishte të paktën "
-                f"{fmt_number(100 * bids['share_at_least'])}% dhe të paktën "
-                f"{fmt_number(bids['eur_at_least'])}{NBSP}€ më e shtrenjtë se oferta më e lirë e të "
-                "njëjtit tender ose lot. Krahasimi bëhet me ofertat e publikuara nga KRPP-ja, "
-                "vetëm për tenderët me kriterin «tenderi i përgjegjshëm me çmimin më të ulët» "
-                "të viteve 2023–2026, me vlerë të parashikuar të paktën 100\u00a0000\u00a0€ dhe me dy ose "
-                "më shumë ofertues."
+                "Oferta fituese kushtoi të paktën "
+                f"{fmt_number(100 * bids['share_at_least'])}% më shumë se oferta më e lirë. "
+                f"Dallimi ishte së paku {fmt_number(bids['eur_at_least'])}{NBSP}€ për të njëjtin tender ose lot."
             )
             text["why"] = (
-                "Me kriterin «tenderi i përgjegjshëm me çmimin më të ulët» fiton oferta më e "
-                "lirë që i plotëson kërkesat e dosjes së tenderit. Kur fiton një ofertë më e "
-                "shtrenjtë, ofertat më të lira nuk janë zgjedhur, p.sh. sepse janë refuzuar "
-                "gjatë vlerësimit; arsyeja nuk gjendet në të dhëna. Nga "
-                f"{fmt_number(bids['population'])} tenderë me oferta të shkarkuara u krahasuan "
-                f"{fmt_number(bids['compared'])}; në {fmt_number(bids['winner_not_lowest'])} "
-                "prej tyre nuk fitoi oferta më e lirë, dhe në "
-                f"{fmt_number(bids['much_more_expensive'])} dallimi e arrin pragun e këtij "
-                f"sinjali. Ndër këta {fmt_number(bids['much_more_expensive'])}, sipas testit të "
-                "KRPP-së oferta më e lirë ishte jo-normalisht e ulët në "
-                f"{fmt_number(bids['listed_lowest_abnormally_low'])}, nuk ishte e tillë në "
-                f"{fmt_number(bids['listed_lowest_not_abnormally_low'])}, kurse në "
-                f"{fmt_number(bids['listed_fewer_than_three_bids'])} testi nuk zbatohet, sepse "
-                "u krahasuan më pak se tri oferta."
+                "Te këta tenderë duhet të fitojë oferta me çmimin më të ulët që plotëson kushtet. "
+                "Raporti i vlerësimit mund të shpjegojë pse u refuzuan ofertat më të lira."
+            )
+            text["method"] = (
+                "Krahasojmë oferta të publikuara nga KRPP-ja për vitet 2023–2026. Kërkojmë të paktën dy ofertues, "
+                "vlerë të parashikuar prej së paku 100 000 € dhe kriterin e çmimit më të ulët ndër ofertat e përgjegjshme.\n\n"
+                f"Nga {fmt_number(bids['population'])} tenderë me oferta, krahasimi ishte i mundur për {fmt_number(bids['compared'])}. "
+                f"Në {fmt_number(bids['winner_not_lowest'])} raste fitoi një ofertë më e shtrenjtë. "
+                f"Në {fmt_number(bids['much_more_expensive'])} raste dallimi plotësoi të dy kushtet e sinjalit.\n\n"
+                f"Sipas testit të KRPP-së, oferta më e lirë doli jashtëzakonisht e ulët në {fmt_number(bids['listed_lowest_abnormally_low'])} raste. "
+                f"Në {fmt_number(bids['listed_lowest_not_abnormally_low'])} raste çmimi nuk i plotësoi këto kushte. "
+                f"Në {fmt_number(bids['listed_fewer_than_three_bids'])} raste kishte më pak se tri oferta për testim. "
+                "Në të dhëna mungojnë adresat e ofertuesve dhe korrigjimet e çmimeve gjatë vlerësimit."
             )
     elif key == "unusual_for_models":
         text["what"] = (
             f"Të paktën {manifest['models_needed']} nga {len(manifest['detector_families'])} "
-            "modele të pambikëqyrura (algoritme që mësojnë pa etiketa) e rendisin tenderin "
-            "ndër më të pazakontët në bashkësinë e të dhënave."
+            "modelet e rendisin tenderin ndër 5% të rasteve më të pazakonta në arkiv."
         )
     return text
 
@@ -512,7 +422,7 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
             (
                 "far_above_estimate",
                 f"Vlera sipas vendimit është {fmt_eur_exact(row['awarded_eur'])} kundrejt "
-                f"{fmt_eur_exact(row['estimated_value_eur'])} të parashikuara: "
+                f"{fmt_eur_exact(row['estimated_value_eur'])} të parashikuara. Kjo është "
                 f"{_percent(row['price_share'] - 1, 1)} ({fmt_eur_exact(row['excess_eur'])}) më "
                 "shumë.",
             )
@@ -526,7 +436,7 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
         out.append(
             (
                 "no_public_call",
-                "Kontrata u dha me procedurë të negociuar pa publikimin e njoftimit të "
+                "Institucioni zgjodhi procedurën e negociuar pa publikimin e njoftimit të "
                 "kontratës. Vlera e parashikuar është "
                 f"{fmt_eur_exact(row['estimated_value_eur'])} dhe {awarded}. "
                 f"{_bidders(row['num_bidders'])}",
@@ -539,16 +449,20 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
                 "late_award",
                 f"Vendimi u mor {fmt_number(row['days_to_award'])} ditë pas afatit për "
                 f"dorëzimin e ofertave. Për {procedure} vendimi merret zakonisht pas "
-                f"{fmt_number(row['typical_award_days'])} ditësh, dhe kufiri i vonesave të "
-                f"zakonshme është {fmt_number(row['award_fence_days'])} ditë." + _complaints(row),
+                f"{fmt_number(row['typical_award_days'])} ditësh. Sistemi veçon pritjet "
+                f"mbi {fmt_number(row['award_fence_days'], 1)} ditë." + _complaints(row),
             )
         )
     if row.get("one_bidder_at_estimate", False):
+        difference = round(float(row["awarded_eur"] - row["estimated_value_eur"]), 2)
+        comparison = "Shuma në vendim është e njëjtë me vlerën e parashikuar."
+        if difference:
+            side = "nën" if difference < 0 else "mbi"
+            comparison = f"Shuma në vendim është {fmt_number(abs(difference), 2)}{NBSP}€ {side} vlerën e parashikuar."
         out.append(
             (
                 "one_bidder_at_estimate",
-                "Ofertoi vetëm një operator ekonomik dhe kontrata u dha me çmim prej "
-                f"{_percent(row['price_share'], 1)} të vlerës së parashikuar.",
+                f"Në procedurën e hapur ofertoi vetëm një kompani. {comparison}",
             )
         )
     if row.get("split_below_threshold", False):
@@ -559,7 +473,7 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
                 f"ngjashëm që ky autoritet kontraktues i shpalli brenda "
                 f"{fmt_number(row['split_group_days'])} ditëve, secili pak nën pragun ligjor "
                 f"prej {fmt_number(row['split_threshold_eur'])}{NBSP}€. Bashkë kanë vlerë të "
-                f"parashikuar {fmt_number(round(row['split_group_value_eur']))}{NBSP}€; ky tender "
+                f"parashikuar {fmt_number(round(row['split_group_value_eur']))}{NBSP}€. Për këtë tender u parashikuan "
                 f"{fmt_number(round(row['estimated_value_eur']))}{NBSP}€.",
             )
         )
@@ -575,7 +489,7 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
                 f"{_percent(row['concentration_share'])} të vlerës së kontratave të këtij "
                 f"autoriteti kontraktues ({fmt_number(row['concentration_supplier_tenders'])} "
                 f"nga {fmt_number(row['concentration_buyer_tenders'])} tenderë me fitues në "
-                "atë vit); "
+                "atë vit). Edhe "
                 "pa kontratën e tij më të madhe, pjesa mbetet "
                 f"{_percent(row['concentration_share_without_largest'])}.",
             )
@@ -584,10 +498,9 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
         out.append(
             (
                 "likely_complaint",
-                "Vlerësimi i modelit të ankesave është "
-                f"{fmt_number(row['complaint_score'], 2)} në shkallën 0–1; në listë hyjnë "
-                f"tenderët me vlerësim prej {fmt_number(manifest['complaint_cutoff'], 2)} e "
-                "lart. Vlerësimi nuk është probabilitet.",
+                f"Ky tender ka {fmt_number(row['complaint_score'], _comparison_digits(row['complaint_score'], manifest['complaint_cutoff']))} në shkallën 0–1 (score). "
+                f"Pragu për të hyrë në listë (threshold) është rreth {fmt_number(manifest['complaint_cutoff'], 2)}. "
+                "Ky numër ndihmon për renditjen e tenderëve dhe nuk është probabilitet për shkelje.",
             )
         )
     if row.get("unusual_for_models", False):
@@ -605,11 +518,194 @@ def reasons(row: pd.Series, manifest: dict) -> list[tuple[str, str]]:
             (
                 "unusual_for_models",
                 f"{fmt_number(row['models_agreeing'])} nga "
-                f"{len(manifest['detector_families'])} modele të pambikëqyrura e rendisin "
+                f"{len(manifest['detector_families'])} modele e rendisin "
                 f"ndër më të pazakontët. {value} dhe {bidders}.",
             )
         )
     return out
+
+
+def _rule_limit(key: str, row: pd.Series, manifest: dict) -> str:
+    """Show the actual screening boundary, not a legal conclusion or a different procedure's cutoff."""
+    rules = manifest["rules"]
+    if key == "short_period":
+        days = row["shortest_legal_days"] * rules[key]["flagged_below_share_of_shortest"]
+        return f"Për këtë procedurë veçojmë afatet nën {fmt_number(days, 1)} ditë."
+    if key == "late_award":
+        return (
+            f"Kontrollojmë pritjet mbi **{fmt_number(row['award_fence_days'], 1)} ditë** "
+            f"për tenderë nga {fmt_eur_full(rules[key]['estimate_from_eur'])} e lart."
+        )
+    if key == "expensive_bid_won":
+        bids = manifest["evidence"]["bid_comparison"]
+        return (
+            f"Dallimi duhet të jetë së paku {_percent(bids['share_at_least'])} "
+            f"dhe së paku {fmt_eur_full(bids['eur_at_least'])}."
+        )
+    if key == "no_public_call":
+        limits = rules[key]["large_from_eur"]
+        amount = limits.get(row["category"], limits["other"])
+        return f"Për këtë kategori kontrollojmë procedurat pa thirrje nga {fmt_eur_full(amount)} e lart."
+    if key == "one_bidder_at_estimate":
+        return "Në procedurë të hapur kërkojmë një ofertues të vetëm dhe dallim në çmim deri në 2%."
+    if key == "split_below_threshold":
+        cfg = rules[key]
+        return f"Kërkojmë të paktën dy tenderë brenda {cfg['days']} ditëve, deri në {_percent(cfg['band_below_threshold'])} nën të njëjtin prag."
+    if key == "identical_bids":
+        return "Krahasojmë oferta nga 10 000 € e lart për të njëjtin lot."
+    if key == "buyer_concentration":
+        return f"Edhe pa kontratën më të madhe, pjesa e fituesit duhet të kalojë {_percent(rules[key]['share_above'])}."
+    return SIGNAL_TEXT[key]["what"]
+
+
+def _comparison_digits(score: float, cutoff: float) -> int:
+    """Prevent a score and its cutoff looking equal on opposite sides of a threshold."""
+    digits = 2
+    while (
+        pd.notna(score)
+        and score != cutoff
+        and digits < 6
+        and round(score, digits) == round(cutoff, digits)
+    ):
+        digits += 1
+    return digits
+
+
+def _signal_overview(row: pd.Series, manifest: dict) -> None:
+    """Separate rule count, votes and complaint score. Only positive signals count once."""
+    flags = int(row["red_flags"])
+    votes = int(row["models_agreeing"])
+    rule_count = sum(is_red_flag(k) for k in available(manifest))
+    voters = len(manifest["detector_families"])
+    score = row["complaint_score"]
+    cutoff = manifest["complaint_cutoff"]
+    digits = _comparison_digits(score, cutoff)
+    score_text = (
+        f"{fmt_number(score, digits)} pikë · pragu {fmt_number(cutoff, digits)}"
+        if pd.notna(score)
+        else "Pa vlerësim për këtë tender"
+    )
+    rule_result = f"{flags} nga {rule_count}" if flags else f"Asnjë nga {rule_count}"
+    items = [
+        (
+            "Rregullat",
+            rule_result,
+            "Një flamur i kuq"
+            if flags == 1
+            else ("Flamuj të kuq" if flags else "Pa flamuj të kuq"),
+            "rule" if flags else "",
+        ),
+        (
+            "Votimi i modeleve",
+            f"{votes} nga {voters}",
+            f"Duhen së paku {manifest['models_needed']} vota",
+            "vote" if row["unusual_for_models"] else "",
+        ),
+        (
+            "CatBoost · ankesat",
+            "U përzgjodh"
+            if row["likely_complaint"]
+            else ("Nën prag" if pd.notna(score) else "Pa të dhëna"),
+            score_text,
+            "complaint" if row["likely_complaint"] else "",
+        ),
+    ]
+    # Only trusted static labels and numeric values. Tender text is always rendered separately.
+    st.html(
+        '<div class="signal-tally">'
+        + "".join(
+            f'<div class="tally-{kind}"><span>{title}</span><strong>{value}</strong><small>{detail}</small></div>'
+            for title, value, detail, kind in items
+        )
+        + "</div>"
+    )
+
+
+def _rule_finding(key: str, sentence: str, row: pd.Series, manifest: dict) -> None:
+    label = SIGNAL_TEXT[key]
+    headline, _, detail = sentence.partition("\n\n")
+    limit = _rule_limit(key, row, manifest)
+    check = label["check"]
+    if key == "late_award":
+        headline = (
+            f"Nga afati për oferta deri te vendimi kaluan **{fmt_number(row['days_to_award'])} ditë**. "
+            f"Pritja tipike për këtë procedurë është **{fmt_number(row['typical_award_days'])} ditë**."
+        )
+        count = row.get("complaints_registered")
+        if pd.notna(count) and count > 0:
+            check = (
+                f"Në OSHP {'figuron 1 ankesë' if count == 1 else f'figurojnë {int(count)} ankesa'}. "
+                "Krahasoni datat me vendimin. A pati pezullim ose rivlerësim para vendimit?"
+            )
+    elif key == "one_bidder_at_estimate":
+        headline += (
+            f" Parashikimi ishte **{fmt_eur_full(row['estimated_value_eur'])}**, "
+            f"ndërsa në vendim figurojnë **{fmt_eur_full(row['awarded_eur'])}**."
+        )
+    with st.container(key=f"reason_{key}", border=True):
+        st.markdown(f"**Rregulli · {label['name']}**  \n{headline}")
+        if limit:
+            st.markdown(f"**Kriteri** · {limit}")
+        st.markdown(f"**Çfarë të kontrolloni** · {check}")
+        with st.expander("Burimi dhe kufizimet e rregullit"):
+            st.markdown(f"**Kufizimi** · {label['limit']}\n\n**Burimi** · {sources_markdown(key)}")
+            if detail:
+                st.write(detail)
+
+
+def render_reasons(
+    row: pd.Series, manifest: dict, gold: pd.DataFrame, awards: pd.DataFrame
+) -> None:
+    """One explanation of the published list, independent of the filter used to reach it."""
+    record = gold.loc[gold.ocid.eq(row["ocid"])].iloc[0]
+    row = row.copy()
+    for field in ("category", "procedure_subtype"):
+        row[field] = record[field]
+    findings = reasons(row, manifest)
+    rules = [(key, text) for key, text in findings if is_red_flag(key)]
+    vote, complaint = row["unusual_for_models"], row["likely_complaint"]
+    with st.container(key="signal_results"):
+        st.markdown(f"##### Sinjalet e këtij tenderi ({len(findings)})")
+        _signal_overview(row, manifest)
+        if record.get("UNAWARDED_HIGH_VALUE", False):
+            st.markdown(
+                f"**Në arkiv mungon vendimi** për tenderin prej **{fmt_eur_full(row['estimated_value_eur'])}**. "
+                "Kontrolloni statusin në e-Prokurimi. Ky kontroll nuk numërohet si flamur i kuq."
+            )
+
+        # Show both sources at once. If there is no rule, give the two ML methods one column each.
+        with st.container(key="findings_grid"):
+            split = bool(rules and (vote or complaint)) or (vote and complaint)
+            if split:
+                left, right = st.columns(2)
+            else:
+                left = right = st.container()
+            if rules:
+                with left:
+                    for key, sentence in rules:
+                        _rule_finding(key, sentence, row, manifest)
+            if vote:
+                vote_panel = right if rules else left
+                with vote_panel, st.container(key="reason_unusual_for_models", border=True):
+                    st.markdown("**Pse e veçuan modelet?**")
+                    render_vote_reason(row["ocid"], gold, awards)
+            if complaint:
+                with right, st.container(key="reason_likely_complaint", border=True):
+                    score, cutoff = row["complaint_score"], manifest["complaint_cutoff"]
+                    digits = _comparison_digits(score, cutoff)
+                    st.markdown(
+                        "**Pse e veçoi CatBoost?**  \n"
+                        f"Në krahasimin me tenderët me ankesë, ky tender mori **{fmt_number(score, digits)} pikë**. "
+                        f"Pragu është **{fmt_number(cutoff, digits)}**."
+                    )
+                    render_complaint_reason(row, compact=True)
+                    count = row.get("complaints_registered")
+                    if not row["late_award"] and pd.notna(count):
+                        st.caption(f"Ankesa të regjistruara në OSHP për këtë tender · {int(count)}")
+                    with st.expander("Si lidhet ky rezultat me ankesat?"):
+                        st.write(dict(findings)["likely_complaint"])
+                        st.write(SIGNAL_TEXT["likely_complaint"]["check"])
+                        st.caption(SIGNAL_TEXT["likely_complaint"]["limit"])
 
 
 def _complaints(row: pd.Series) -> str:
@@ -632,7 +728,7 @@ def identical_sentence(row: pd.Series) -> str:
     price = row["identical_price_eur"]
     text = (
         f"{fmt_number(bidders)} ofertues dhanë saktësisht të njëjtin çmim, "
-        f"{fmt_eur_exact(price)}; çmime identike ka {where}."
+        f"{fmt_eur_full(price)}. Çmime identike ka {where}."
     )
     winning, lots_compared = row.get("winning_bid_eur"), row.get("lots_compared")
     # Only a single compared lot ties the identical price to the winning bid of that lot.
@@ -640,7 +736,7 @@ def identical_sentence(row: pd.Series) -> str:
         if abs(winning - price) < 0.01:
             text += " Oferta fituese është një prej tyre."
         elif winning < price:
-            text += " Këto oferta humbën; fitoi një ofertë më e lirë."
+            text += " Fitoi një ofertë më e lirë."
         else:
             text += " Këto oferta ishin më të lira se oferta fituese."
     return text
@@ -665,42 +761,39 @@ def krpp_sentence(row: pd.Series) -> str:
         return text
     limits = (
         f"mesatarja e ofertave {fmt_eur_exact(mean)} e pjesëtuar me 1,3 jep "
-        f"{fmt_eur_exact(mean / 1.3)}, dhe oferta e dytë e pjesëtuar me 1,1 jep "
+        f"{fmt_eur_exact(mean / 1.3)}. Oferta e dytë e pjesëtuar me 1,1 jep "
         f"{fmt_eur_exact(second / 1.1)}"
     )
     left_out = row.get("bids_left_out")
     basis = (
-        " Testi është llogaritur me ofertat e krahasuara, sepse nuk publikohet cilat prej tyre "
+        "\n\nPërdorim ofertat që mund të krahasohen, sepse nuk publikohet cilat prej tyre "
         "ishin të përgjegjshme (i plotësonin kërkesat e dosjes së tenderit)"
     )
     if pd.notna(left_out) and int(left_out) == 1:
-        basis += "; 1 ofertë me çmim në bazë tjetër (p.sh. çmim për njësi) nuk është përfshirë."
+        basis += ". Një ofertë me çmim në bazë tjetër (p.sh. çmim për njësi) nuk është përfshirë."
     elif pd.notna(left_out) and int(left_out) > 1:
         basis += (
-            f"; {fmt_number(left_out)} oferta me çmim në bazë tjetër (p.sh. çmim për njësi) "
+            f". {fmt_number(left_out)} oferta me çmim në bazë tjetër (p.sh. çmim për njësi) "
             "nuk janë përfshirë."
         )
     else:
         basis += "."
     rule = (
-        " Sipas Rregullores së KRPP-së Nr. 001/2022 (neni 41.3), autoriteti kontraktues kërkon "
-        "shpjegim për çmimin kur oferta është më shumë se 30% nën mesataren e ofertave të "
-        "përgjegjshme dhe më shumë se 10% nën ofertën e dytë më të ulët, kur janë dorëzuar të "
-        "paktën tri oferta; një ofertë e tillë quhet jo-normalisht e ulët. Sipas shembullit të "
-        "udhëzuesit të KRPP-së, pragjet llogariten si mesatarja e pjesëtuar me 1,3 dhe oferta e "
-        "dytë e pjesëtuar me 1,1."
+        "Rregullorja e KRPP-së nr. 001/2022 (neni 41.3) parashikon një kontroll kur ka së paku tri oferta. "
+        "Sipas shembullit të udhëzuesit të KRPP-së, llogaritim dy kufij. "
+        f"{limits[0].upper()}{limits[1:]}."
     )
     if bool(test):
-        return (
-            f"{rule} Oferta më e lirë ishte nën të dy pragjet ({limits}), pra sipas testit ishte "
-            "jo-normalisht e ulët; autoriteti kontraktues duhej t’i kërkonte shpjegim "
-            f"ofertuesit dhe, pas shqyrtimit të shpjegimit, mund ta refuzonte me të drejtë.{basis}"
+        result = (
+            "Oferta më e lirë ishte nën të dy kufijtë. Sipas testit, çmimi ishte jashtëzakonisht i ulët. "
+            "Institucioni duhej të kërkonte sqarim. Pasi ta shqyrtonte sqarimin, mund ta refuzonte me të drejtë ofertën."
         )
-    return (
-        f"{rule} Oferta më e lirë nuk ishte nën të dy pragjet ({limits}), pra sipas testit nuk "
-        "ishte jo-normalisht e ulët; refuzimi i saj për shkak të çmimit nuk mbështetet nga ky "
-        f"test, dhe raporti i vlerësimit duhet ta tregojë arsyen.{basis}"
-    )
+    else:
+        result = (
+            "Testi i KRPP-së nuk e klasifikoi ofertën më të lirë si jashtëzakonisht të ulët. "
+            "Për të kuptuar pse nuk fitoi kjo ofertë, lexoni raportin e vlerësimit."
+        )
+    return f"{result}\n\n{rule}{basis}"
 
 
 def bid_sentence(row: pd.Series) -> str:
@@ -714,7 +807,7 @@ def bid_sentence(row: pd.Series) -> str:
     text = "Në lotin me dallimin më të madh: " if pd.notna(lots) and lots > 1 else ""
     text += (
         f"oferta fituese ishte {fmt_eur_exact(row['winning_bid_eur'])}, ndërsa oferta më e lirë "
-        f"ishte {fmt_eur_exact(lowest)}; dallimi është "
+        f"ishte {fmt_eur_exact(lowest)}. Pra, dallimi është "
         f"{fmt_number(100 * row['bid_difference_share'], 1)}% "
         f"({fmt_eur_exact(row['bid_difference_eur'])}) mbi ofertën më të lirë. Sipas çmimit, "
         f"oferta fituese ishte {place} nga {fmt_number(bidders)} oferta."
@@ -731,13 +824,13 @@ def bid_sentence(row: pd.Series) -> str:
     share = row.get("lowest_bid_vs_estimate")
     if pd.notna(share):
         text += f" Oferta më e lirë ishte {fmt_number(100 * share)}% e vlerës së parashikuar."
-    text += krpp_sentence(row)
+    text += "\n\n" + krpp_sentence(row).strip()
     wins, awarded = row.get("winner_wins_at_buyer"), row.get("buyer_awarded_tenders")
     if pd.notna(wins) and wins > 1 and pd.notna(awarded):
         text += (
-            f" I njëjti operator ekonomik ka fituar {fmt_number(wins)} nga "
+            f"\n\nI njëjti operator ekonomik ka fituar {fmt_number(wins)} nga "
             f"{fmt_number(awarded)} tenderët me fitues të këtij autoriteti kontraktues në të "
-            "dhëna (përfshirë këtë); fitoret e përsëritura mund të jenë të zakonshme te "
+            "dhëna (përfshirë këtë). Fitoret e përsëritura mund të jenë të zakonshme te "
             "autoritetet kontraktuese të mëdha."
         )
     return text

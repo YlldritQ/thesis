@@ -177,6 +177,42 @@ The example meets the threshold in all four detectors. This agreement is
 separate from the six-component average and does not establish calibrated
 confidence, fewer false positives, or independent corroboration.
 
+### What changes the votes for this tender?
+
+The [offline check](../scripts/build_vote_explanations.py) uses the four
+fitted detectors from the verified ML release. For each of the 2,388 tenders
+with at least three votes it makes six copies. In each copy it replaces one
+related set of inputs with values observed together on a different tender.
+The groups cover participation, lot and award structure, monetary values and
+their ranks, the offer period, time to first award and buyer activity.
+Award status stays fixed. Neither the training data nor the queue changes.
+
+The reference population shares the category and award status. It also
+shares procedure subtype and year when there are at least 30 other records.
+If necessary we relax the year first, then the subtype. Within each block
+the donor minimises the sum of absolute distances from the centre of each
+column's observed ranks divided by cohort size, with a penalty for missing
+values. Ties follow archive order. A donor is a numerical reference.
+The purchases can have different specifications and a synthetic combination
+of blocks may be infeasible.
+
+The [calculation](../src/procurement_review/vote_explanations.py) checks the
+original scores and ranks against the release. Each trial replaces a single
+observation in that distribution and retains the original average-tie rule.
+kNN excludes the tender's own reference vector even after moving the query.
+The panel shows the trial with the fewest remaining votes, breaking ties
+by mean rank decline among the original voters. In 239 cases all six trials
+still reach three votes. This is local sensitivity to the chosen replacements.
+It cannot establish why a buyer acted, measure wrongdoing, or separate the
+influence of correlated fields within one block. The separate CatBoost
+explanation uses the published complaint model's SHAP contributions.
+
+To reproduce the table with the trusted local release, run
+`python scripts/build_vote_explanations.py --output /tmp/vote-check` in
+the project environment with a new output directory. The dashboard reads
+only the [manifest](../data/models/vote_explanations/manifest.json) and
+derived table after checking their binding to the current release.
+
 ## Verification and implementation
 
 [`ensemble.py`](../src/thesis/anomaly/ensemble.py) owns the composition and

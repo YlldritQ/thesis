@@ -14,13 +14,14 @@ from _charts import (
     MONEY,
     category_label,
     count_phrase,
+    fmt_eur_full,
     fmt_number,
     method_label,
     procedure_label,
     sq_table,
 )
 from _narrative import METRIC_HELP, contract_severity, explain_flags, plain_summary
-from _signals import SIGNAL_TEXT, is_red_flag, overview, reasons, sources_markdown
+from _signals import overview, render_reasons
 
 from thesis.anomaly import RULES
 
@@ -40,9 +41,9 @@ def _flag_kind(code: str) -> str:
     if rule is None:
         return "sinjal për verifikim"
     return (
-        "hyn në pikët sipas rregullave"
+        "Ky rregull shton pikë."
         if rule.score_enabled
-        else "kontroll i cilësisë së të dhënave, nuk shton pikë"
+        else "Ky kontroll nuk shton pikë. Verifikoni të dhënat në burim."
     )
 
 
@@ -64,7 +65,8 @@ def _signal_status(listed: pd.DataFrame) -> str:
 st.set_page_config(page_title="Kërko tenderë · Prokurimi në Kosovë", page_icon="🔍", layout="wide")
 page_header(
     "Kërko tenderë",
-    "Gjeni një tender dhe shqyrtoni vlerat, ofertuesit dhe arsyet e sinjalizimit të tij.",
+    "Shkruani disa fjalë nga titulli ose emrin e institucionit. Pastaj zgjidhni një tender "
+    "poshtë tabelës për të parë vlerat, numrin e ofertuesve dhe sinjalet.",
 )
 
 dashboard = cached_dashboard_bundle(include_review=True)
@@ -74,9 +76,10 @@ signal_manifest, signal_tenders = overview()
 filtered = sidebar_filters(gold)
 
 q = st.text_input(
-    "Kërko sipas titullit, autoritetit kontraktues ose operatorit ekonomik",
+    "Kërko sipas titullit, institucionit ose fituesit",
     placeholder="P.sh. pajisje mjekësore ose emri i një komune",
-    help="Mund të kërkoni edhe me identifikuesin OCID, numrin e tenderit ose identifikuesin e operatorit ekonomik.",
+    help="Mund të përdorni edhe numrin e tenderit ose OCID. Kërkimi sipas emrit ose numrit "
+    "të biznesit përfshin vetëm operatorët që figurojnë në vendimet për dhënien e kontratës.",
 ).strip()
 
 if q:
@@ -101,16 +104,17 @@ else:
 SORT_LABELS = {
     "Publikimet më të reja": ("release_date", False),
     "Publikimet më të vjetra": ("release_date", True),
-    "Vlera e parashikuar: nga më e larta": ("estimated_value_eur", False),
-    "Vlera e parashikuar: nga më e ulëta": ("estimated_value_eur", True),
-    "Pikët sipas rregullave: nga më të lartat": ("rule_score", False),
-    "Pikët e kombinuara: nga më të lartat": ("ensemble_score", False),
-    "Pikët e detektorit të anomalive (Isolation Forest): nga më të lartat": ("iso_score", False),
+    "Vlera e parashikuar më e lartë": ("estimated_value_eur", False),
+    "Vlera e parashikuar më e ulët": ("estimated_value_eur", True),
+    "Më shumë pikë sipas rregullave": ("rule_score", False),
+    "Më shumë pikë të kombinuara": ("ensemble_score", False),
+    "Më të pazakontët sipas Isolation Forest": ("iso_score", False),
 }
 sort_by = st.selectbox(
     "Rendit rezultatet",
     list(SORT_LABELS),
-    help="Isolation Forest është model i pambikëqyrur i mësimit makinerik (ang. unsupervised): pikët më të larta tregojnë tenderë më të pazakontë krahasuar me të tjerët.",
+    help="Isolation Forest krahason tenderët pa përdorur ankesat (unsupervised learning). "
+    "Sa më i lartë të jetë score, aq më shumë dallon tenderi nga të tjerët.",
 )
 sort_col, ascending = SORT_LABELS[sort_by]
 result = result.sort_values(sort_col, ascending=ascending)
@@ -122,7 +126,8 @@ c3.metric("Autoritete kontraktuese", fmt_number(result["procuring_entity_id"].nu
 
 if result.empty:
     st.info(
-        "Nuk u gjet asnjë tender. Provoni një term tjetër kërkimi ose hiqni disa nga filtrat në menynë anësore."
+        "Nuk u gjet asnjë tender. Provoni një fjalë tjetër ose hiqni disa filtra nga menyja "
+        "anësore."
     )
 else:
     technical_columns = st.checkbox(
@@ -183,7 +188,7 @@ else:
                 "Pikët sipas rregullave", min_value=0.0, max_value=1.0, format="%.2f"
             ),
             "iso_score": st.column_config.ProgressColumn(
-                "Pikët e detektorit të anomalive (Isolation Forest)",
+                "Score i Isolation Forest",
                 min_value=0.0,
                 max_value=1.0,
                 format="%.2f",
@@ -199,11 +204,14 @@ else:
         },
     )
     st.caption(
-        "Qeliza e zbrazët në tabelë, ose shenja «—» në kartelën e tenderit më poshtë, tregon se vlera nuk është publikuar ose se nuk është regjistruar vendim për dhënien e kontratës. Nuk nënkupton zero. Vlerat sipas vendimeve nuk dëshmojnë se janë kryer pagesa."
+        "Qeliza bosh ose shenja «—» tregon se mungon një vlerë ose një vendim. "
+        "Për shembull, kur mungon numri i ofertuesve, nuk dimë sa kompani konkurruan."
     )
     if len(result) > 500:
         st.caption(
-            f"Tabela shfaq 500 nga {fmt_number(len(result))} rezultate. Përdorni kërkimin ose filtrat për të ngushtuar rezultatet."
+            "Tabela dhe lista poshtë saj shfaqin 500 rezultatet e para nga "
+            f"{fmt_number(len(result))}. "
+            "Për të gjetur një tender tjetër, shtoni një fjalë në kërkim ose përdorni filtrat."
         )
 
 st.divider()
@@ -226,7 +234,8 @@ selected = st.selectbox(
 with st.expander("Kërko drejtpërdrejt me OCID"):
     manual = st.text_input("Identifikuesi OCID", placeholder="ocds-…").strip()
     st.caption(
-        "Kërkimi me OCID kryhet në tërë bashkësinë e të dhënave, pavarësisht filtrave të zgjedhur."
+        "OCID është kodi unik i tenderit. Kur e shkruani këtu, kërkimi përfshin gjithë arkivin. "
+        "Fshijeni kodin për t’u kthyer te tenderi që zgjodhët nga lista."
     )
 ocid = manual or selected
 
@@ -234,7 +243,8 @@ if ocid:
     rec = gold[gold["ocid"] == ocid]
     if rec.empty:
         st.warning(
-            "Nuk u gjet tender me këtë identifikues OCID. Kontrolloni nëse e keni kopjuar saktë dhe të plotë."
+            "Nuk u gjet tender me këtë identifikues OCID. Kontrolloni nëse e keni kopjuar saktë "
+            "dhe të plotë."
         )
     else:
         r = rec.iloc[0]
@@ -249,12 +259,12 @@ if ocid:
         c1, c2, c3, c4 = st.columns(4)
         c1.metric(
             "Vlera e parashikuar",
-            fmt_eur(r["estimated_value_eur"]),
+            fmt_eur_full(r["estimated_value_eur"]),
             help=METRIC_HELP["estimated_value_eur"],
         )
         c2.metric(
             "Vlera sipas vendimeve",
-            fmt_eur(r["total_awarded_eur"]) if _has_recorded_award(r) else "—",
+            fmt_eur_full(r["total_awarded_eur"]) if _has_recorded_award(r) else "—",
             help=METRIC_HELP["total_awarded_eur"],
         )
         c3.metric(
@@ -271,54 +281,45 @@ if ocid:
         c4.metric("Afati për dorëzimin e ofertave", duration, help=METRIC_HELP["days_tender_open"])
         if pd.notna(days) and days < 0:
             st.caption(
-                f"Datat e regjistruara nuk përputhen: afati i fundit për dorëzimin e ofertave është {fmt_number(abs(days))} ditë para datës së fillimit. Këto data duhen verifikuar."
+                f"Sipas datave të publikuara, afati për oferta përfundon {fmt_number(abs(days))} "
+                "ditë para hapjes së tenderit. Verifikoni datat në njoftimin zyrtar."
             )
         st.caption(
-            f"{category_label(r['category'])} · {procedure_label(r['procedure_subtype'])} · OCID: {ocid}"
+            f"{category_label(r['category'])} · {procedure_label(r['procedure_subtype'])} · OCID: "
+            f"{ocid}"
         )
 
         st.caption(
-            "Shenja «—» në treguesit e mësipërm tregon se vlera nuk është publikuar në burim."
+            "Vlera sipas vendimeve nuk tregon sa u pagua. Shenja «—» tregon se shifra mungon."
         )
         if listed is not None:
-            st.markdown("#### Flamujt e kuq dhe sinjalet statistikore të këtij tenderi")
             if listed.empty:
                 st.info(
-                    "Ky tender nuk ka asnjë nga flamujt e kuq ose sinjalet statistikore të faqes "
-                    "«Anomalitë». Kjo nuk vërteton se nuk ka parregullsi."
+                    "Ky tender nuk figuron te «Anomalitë». Edhe një tender pa sinjale mund të ketë parregullsi."
                 )
             else:
-                for key, sentence in reasons(listed.iloc[0], signal_manifest):
-                    kind = "" if is_red_flag(key) else " · sinjal statistikor"
-                    st.markdown(f"**{SIGNAL_TEXT[key]['name']}{kind}.** {sentence}")
-                    st.caption(f"Burimi: {sources_markdown(key)}")
-                st.caption(
-                    "Çfarë duhet kontrolluar dhe çfarë nuk tregon secili sinjal shpjegohet te "
-                    "faqja «Anomalitë». Sinjali është arsye për shqyrtim, jo konstatim shkeljeje."
+                render_reasons(listed.iloc[0], signal_manifest, gold, awards)
+
+        with st.expander("Çfarë tregojnë rregullat e analizës fillestare?"):
+            st.caption(
+                "Në analizën fillestare përdorim rregullat e projektit. "
+                "Një tender mund të marrë pikë këtu "
+                "edhe nëse nuk ka asnjë flamur të kuq te «Anomalitë»."
+            )
+            if listed is not None:
+                st.markdown(f"{sev['emoji']} **{sev['label']}** · Vlerësimi në analizën fillestare")
+            flags = explain_flags(rd)
+            if flags:
+                for flag in flags:
+                    st.markdown(f"**{flag['title']}**  \n{flag['detail']}")
+                    st.caption(_flag_kind(flag["code"]))
+            else:
+                st.info(
+                    "Asnjë rregull i analizës fillestare nuk e veçoi këtë tender. "
+                    "Kjo nuk përjashton mundësinë e parregullsive."
                 )
 
-        st.markdown("#### Sinjalet sipas rregullave të analizës fillestare")
-        st.caption(
-            "Rregullat e analizës fillestare janë kontrolle të vetë projektit dhe hyjnë në pikët "
-            "e faqes «Sinjalet për shqyrtim (në hollësi)»; nuk janë flamujt e kuq të faqes "
-            "«Anomalitë»."
-        )
-        if listed is not None:
-            st.markdown(
-                "Statusi në listën «Me përparësi për shqyrtim» të asaj faqeje: "
-                f"{sev['emoji']} **{sev['label']}**"
-            )
-        flags = explain_flags(rd)
-        if flags:
-            for flag in flags:
-                st.markdown(f"**{flag['title']}**  \n{flag['detail']}")
-                st.caption(_flag_kind(flag["code"]))
-        else:
-            st.info(
-                "Asnjë nga rregullat nuk ka sinjalizuar këtë tender. Kjo nuk vërteton se nuk ka parregullsi."
-            )
-
-        st.markdown("#### Operatorët ekonomikë sipas vendimeve për dhënien e kontratës")
+        st.markdown("#### Kë zgjodhi institucioni sipas vendimeve të publikuara?")
         a = awards[awards["ocid"] == ocid].copy()
         if a.empty:
             st.info("Për këtë tender nuk është regjistruar vendim për dhënien e kontratës.")
@@ -354,14 +355,11 @@ if ocid:
                 },
             )
             st.caption(
-                "Operatori ekonomik është ai (ose grupi i operatorëve) i regjistruar në burim. Vendimi për dhënien e kontratës nuk dëshmon se ajo është nënshkruar apo zbatuar, ose se janë kryer pagesa."
+                "Fituesi mund të jetë një operator ose një grup operatorësh. "
+                "Vendimi nuk dëshmon se kontrata është nënshkruar, zbatuar apo paguar."
             )
 
         with st.expander("Vlerësimi i tenderit dhe krahasimi i vlerave"):
-            st.write(
-                "Afati për dorëzimin e ofertave (nga fillimi deri te afati i fundit): "
-                + (f"{fmt_number(days, 1)} ditë." if pd.notna(days) else "nuk është publikuar.")
-            )
             ratio = r["awarded_value_ratio"]
             st.metric(
                 "Vlera sipas vendimeve / vlera e parashikuar",
@@ -372,7 +370,7 @@ if ocid:
             c1, c2, c3 = st.columns(3)
             for column, key, label in (
                 (c1, "rule_score", "Pikët sipas rregullave"),
-                (c2, "iso_score", "Detektori i anomalive (Isolation Forest)"),
+                (c2, "iso_score", "Score i Isolation Forest"),
                 (c3, "ensemble_score", "Pikët e kombinuara"),
             ):
                 column.metric(
@@ -383,7 +381,7 @@ if ocid:
                     else None,
                 )
             st.caption(METRIC_HELP["ensemble_score"])
-            st.write(f"Numri i tenderit në të dhënat burimore: {r['tender_id']}")
+            st.write(f"Numri i tenderit në burim · {r['tender_id']}")
             if st.button("Shpjego pikët e këtij tenderi →", use_container_width=True):
                 st.session_state["review_ocid"] = str(ocid)
                 st.switch_page(Path(__file__).with_name("3_Anomalies.py"))

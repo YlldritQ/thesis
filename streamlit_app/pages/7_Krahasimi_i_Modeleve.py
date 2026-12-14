@@ -24,8 +24,8 @@ st.set_page_config(
 )
 page_header(
     "Krahasimi i modeleve",
-    "Si u zgjodhën modelet e pambikëqyrura që kombinohen për zbulimin e anomalive, sa janë të "
-    "qëndrueshme rezultatet dhe çfarë kuptimi kanë matjet.",
+    "Si i zgjodhëm modelet që veçojnë tenderët e pazakontë? "
+    "Këtu krahasojmë sa shpesh zgjedhin të njëjtët tenderë dhe sa përputhen me rregullat.",
 )
 link_cols = st.columns(3)
 with link_cols[0]:
@@ -76,57 +76,58 @@ train_end = election_settings.get("benchmark_oot_train_max_year", 2023)
 test_start = int(train_end) + 1
 precision_k = thresholds.get("benchmark_precision_at", 500)
 
+priority_cutoff = fmt_number(thresholds.get("rule_score_priority_threshold", 0.7), 1)
+label_cutoff = fmt_number(thresholds.get("rule_label_threshold", 0.4), 1)
 st.info(
-    "Krahasimi mat qëndrueshmërinë dhe përputhjen me etiketa të nxjerra nga rregullat. "
-    "Nuk ka shkelje të konfirmuara si bazë testimi, prandaj rezultatet nuk tregojnë "
-    "cili model zbulon më saktë mashtrimin. Modelet e kombinimit u zgjodhën vetëm sipas "
-    "këtyre matjeve të brendshme. Krahasimi me ankesat e regjistruara në OSHP (Organi "
-    "Shqyrtues i Prokurimit) është te faqja «Vlerësimi i modeleve»: aty kombinimi i modeleve "
-    "krahasohet me modelin më të mirë të vetëm sipas precizionit mesatar (AP)."
+    "Këto teste përdorin rregullat e projektit. Nuk kemi raste të konfirmuara mashtrimi "
+    "për të matur sa mirë do t’i zbulonte secili model. Për të parë sa tenderë me ankesë "
+    "gjetëm në regjistrin e OSHP-së, hapni **Vlerësimi i modeleve**."
 )
 c1, c2, c3 = st.columns(3)
 c1.metric(
-    "Konfigurime të krahasuara",
-    fmt_number(len(lb)),
-    help=f"{fmt_number(len(unsup))} pa etiketa (modele të pambikëqyrura) dhe "
-    f"{fmt_number(len(sup))} me etiketa (modele të mbikëqyrura).",
+    "Lloje modelesh",
+    str(lb["family"].nunique()),
+    help="Një familje përfshin të gjitha variantet e të njëjtit lloj modeli.",
 )
 c2.metric(
-    "Familje modelesh",
-    str(lb["family"].nunique()),
-    help=f"{unsup['family'].nunique()} të pambikëqyrura dhe {sup['family'].nunique()} të "
-    "mbikëqyrura.",
+    "Variante të testuara",
+    fmt_number(len(lb)),
+    help="Kur ndryshojmë parametrat e një modeli, marrim një variant tjetër (konfigurim).",
 )
-c3.metric("Modele në kombinim", str(len(selected_families)))
-st.caption(
-    f"Konfigurimet: {fmt_number(len(unsup))} pa etiketa (modele të pambikëqyrura, që gjejnë "
-    f"tenderë të pazakonshëm) dhe {fmt_number(len(sup))} me etiketa (modele të mbikëqyrura, "
-    "që mësojnë etiketat sipas rregullave)."
+c3.metric(
+    "Modele që përdorim bashkë",
+    str(len(selected_families)),
+    help="Për secilin model në kombinim përdorim vetëm variantin me më shumë pikë.",
 )
 if selected_families:
-    st.markdown(
-        "**Modelet në kombinim:** " + ", ".join(model_label(family) for family in selected_families)
+    st.write(
+        "Për të dalluar tenderët e pazakontë kombinojmë këto modele në një grup (**ensemble**)."
     )
+    st.markdown(" · ".join(f"**{model_label(family)}**" for family in selected_families))
+st.caption(
+    f"Nga {fmt_number(len(lb))} variantet, {fmt_number(len(unsup))} kërkojnë tenderë "
+    f"të pazakontë pa shembuj të shënuar më parë (unsupervised). "
+    f"{fmt_number(len(sup))} variantet e tjera mësojnë të riprodhojnë vendimet e "
+    "rregullave tona (supervised)."
+)
 
 tab_selection, tab_supervised, tab_details = st.tabs(
     [
-        "Zgjedhja e modeleve për kombinim",
-        "Modelet e klasifikimit dhe rregullat",
-        "Metoda dhe hollësitë",
+        "Modelet për raste të pazakonta",
+        "Modelet që mësojnë rregullat",
+        "Metoda dhe parametrat",
     ]
 )
 
 with tab_selection:
-    st.subheader("Cili konfigurim u rendit i pari në secilën familje modelesh?")
-    st.caption(
-        "Shfaqet konfigurimi me pikët më të larta në secilën familje modelesh. Pikët përmbledhin "
-        "tri matje të brendshme; shiriti më i gjatë nuk do të thotë më shumë "
-        "shkelje të zbuluara."
+    st.subheader("Cilat modele zgjodhëm dhe pse?")
+    st.write(
+        "Çdo shirit tregon variantin më të mirë të një lloji modeli. "
+        "Ngjyra tregon cilat modele përdorim bashkë. Gjatësia tregon sa pikë mori "
+        "secili nga tri testet e mëposhtme."
     )
     if unsup.empty:
-        st.info(
-            "Nuk ka rezultate për modelet e mësimit të pambikëqyrur, që identifikojnë raste të pazakonta."
-        )
+        st.info("Nuk ka rezultate për modelet që veçojnë tenderët e pazakontë.")
     else:
         # Keep an actual configuration row; groupby.first() could mix metrics
         # across rows when the best configuration has a missing measurement.
@@ -162,13 +163,19 @@ with tab_selection:
         fig.update_traces(hovertemplate="%{y}<br>Pikët e krahasimit: %{x:.3f}<extra></extra>")
         fig.update_layout(separators=", ")
         st.plotly_chart(fig, use_container_width=True)
-        st.caption(
-            "Pikët = 45% përputhje me etiketat sipas rregullave (AUC) + "
-            "35% ngjashmëri e përzgjedhjeve pas ritrajnimit (Jaccard) + "
-            "20% qëndrueshmëri kur ndryshon rastësia gjatë trajnimit. "
-            "Peshat janë përcaktuar nga autori."
+        st.markdown(
+            "**Si i llogaritëm pikët?** Peshat i caktuam në këtë projekt.\n\n"
+            "- **45% · Përputhja me rregullat.** A dalin lart në listë tenderët që rregullat "
+            "i shënojnë me përparësi?\n"
+            "- **35% · Qëndrueshmëria pas ritrajnimit.** A hyjnë të njëjtët tenderë në listë "
+            "kur e trajnojmë modelin me një mostër tjetër?\n"
+            "- **20% · Ndikimi i rastësisë.** A ndryshon renditja nëse e përsëritim trajnimin "
+            "me të njëjtat të dhëna, por ndryshojmë vlerën fillestare të rastësisë (seed)?"
         )
-        st.subheader("Si krahasohen tri matjet kryesore?")
+        st.caption(
+            "Këto pikë krahasojnë modelet me njëri-tjetrin. Përqindja e shkeljeve të zbuluara "
+            "nuk mund të nxirret nga grafiku."
+        )
         compact = best_per_family.sort_values("composite", ascending=False)[
             [
                 "family_label_sq",
@@ -179,35 +186,40 @@ with tab_selection:
                 "seed_consistency",
             ]
         ]
-        st.dataframe(
-            fmt_columns(
-                compact,
-                {"composite": 3, "proxy_auc_07": 3, "stability_jaccard": 3, "seed_consistency": 3},
-            ),
-            hide_index=True,
-            use_container_width=True,
-            column_config={
-                "family_label_sq": st.column_config.TextColumn("Modeli"),
-                "composite": "Pikët e krahasimit",
-                "proxy_auc_07": "Përputhja me rregullat (AUC)",
-                "stability_jaccard": "Qëndrueshmëria (Jaccard)",
-                "seed_consistency": "Qëndrueshmëria ndaj rastësisë",
-            },
-        )
-        st.caption(
-            "Jaccard: 1 = përzgjidhen të njëjtët tenderë, 0 = asnjë tender i përbashkët. "
-            "Përputhja e lartë me rregullat tregon ngjashmëri me rregullat ekzistuese, "
-            "jo saktësi kundrejt rasteve reale. "
-            f"AUC (sipërfaqja nën kurbën ROC) matet kundrejt etiketave sipas rregullave: "
-            f"≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)} do të "
-            "thotë se tenderi llogaritet «me përparësi sipas rregullave» kur pikët sipas "
-            "rregullave janë të paktën aq; "
-            f"≥{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)} është pragu "
-            "më i gjerë i etiketës. Modelet e klasifikimit (skeda tjetër) mësojnë etiketën me pragun "
-            f"{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}; një prag "
-            "tjetër i pikëve sipas rregullave përdoret për krahasimin e listave te faqja "
-            "«Vlerësimi i modeleve»."
-        )
+        with st.expander("Rezultati i secilit model në të tria testet"):
+            st.dataframe(
+                fmt_columns(
+                    compact,
+                    {
+                        "composite": 3,
+                        "proxy_auc_07": 3,
+                        "stability_jaccard": 3,
+                        "seed_consistency": 3,
+                    },
+                ),
+                hide_index=True,
+                use_container_width=True,
+                column_config={
+                    "family_label_sq": st.column_config.TextColumn("Modeli"),
+                    "composite": "Pikët e krahasimit",
+                    "proxy_auc_07": "Përputhja me rregullat (AUC)",
+                    "stability_jaccard": "Qëndrueshmëria (Jaccard)",
+                    "seed_consistency": "Qëndrueshmëria ndaj rastësisë",
+                },
+            )
+            st.markdown(
+                f"- **AUC** mat sa mirë i rendit modeli tenderët me përparësi përpara të "
+                f"tjerëve. Rregullat u japin përparësi tenderëve me së paku {priority_cutoff} pikë.\n"
+                "- **Jaccard** mat sa përputhen dy lista. Vlera 1 do të thotë se listat "
+                "përmbajnë të njëjtët tenderë. Vlera 0 do të thotë se nuk ka asnjë tender "
+                "të përbashkët.\n"
+                "- **Qëndrueshmëria ndaj rastësisë** tregon sa ngjajnë renditjet kur ndryshon "
+                "vlera fillestare e rastësisë."
+            )
+            st.caption(
+                f"Te skeda «Modelet që mësojnë rregullat», pragu i etiketës është {label_cutoff}. "
+                "Te «Vlerësimi i modeleve» përdorim pragje të tjera për të krahasuar listat."
+            )
         with st.expander("Të gjitha konfigurimet dhe parametrat"):
             columns = [
                 "family_label_sq",
@@ -246,8 +258,8 @@ with tab_selection:
                     "family_label_sq": "Modeli",
                     "params": "Parametrat",
                     "composite": "Pikët e krahasimit",
-                    "proxy_auc_07": f"AUC ndaj rregullave ≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)}",
-                    "proxy_auc_04": f"AUC ndaj rregullave ≥{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}",
+                    "proxy_auc_07": f"AUC ndaj rregullave ≥{priority_cutoff}",
+                    "proxy_auc_04": f"AUC ndaj rregullave ≥{label_cutoff}",
                     "precision_at_k": f"Tenderë me etiketë sipas rregullave ndër {precision_k} të parët (%)",
                     "stability_jaccard": "Jaccard",
                     "seed_consistency": "Qëndrueshmëria ndaj rastësisë",
@@ -257,9 +269,9 @@ with tab_selection:
                 },
             )
             st.caption(
-                "AUC e lartë, së bashku me pjesën e ulët të tenderëve me etiketë sipas rregullave "
-                f"ndër {precision_k} të parët, tregon se detektorët nuk e gjejnë të njëjtin grup "
-                "tenderësh me rregullat."
+                "AUC përmbledh të gjithë renditjen. Edhe kur AUC është e lartë, "
+                f"ndër {precision_k} tenderët e parë mund të ketë pak raste që morën "
+                f"së paku {priority_cutoff} pikë sipas rregullave."
             )
             st.download_button(
                 "Shkarko tabelën e plotë (CSV)",
@@ -283,7 +295,7 @@ with tab_selection:
                     hover_data=["params"],
                     labels={
                         "stability_jaccard": "Qëndrueshmëria (Jaccard)",
-                        "proxy_auc_07": f"Përputhja me rregullat ≥{fmt_number(thresholds.get('rule_score_priority_threshold', 0.7), 1)} (AUC)",
+                        "proxy_auc_07": f"Përputhja me rregullat ≥{priority_cutoff} (AUC)",
                         "family_label_sq": "Modeli",
                         "params": "Parametrat",
                     },
@@ -299,18 +311,19 @@ with tab_selection:
                 st.plotly_chart(fig, use_container_width=True)
 
 with tab_supervised:
-    st.subheader("Sa mirë i riprodhojnë modelet e klasifikimit rregullat?")
+    st.subheader("Sa mirë i riprodhon modeli vendimet e rregullave?")
+    st.write(
+        f"Një tender merr etiketën «po» nëse mbledh të paktën {label_cutoff} pikë sipas "
+        "rregullave. Të tjerët marrin «jo». Këto janë përgjigjet që modelet e klasifikimit "
+        "mësojnë t’i japin vetë."
+    )
     st.markdown(
-        f"Modelet e mbikëqyrura trajnohen me tenderët deri në vitin **{train_end}** dhe testohen "
-        f"me tenderët nga **{test_start}** e tutje. Në të dyja bashkësitë, etiketat "
-        "për krahasim përcaktohen nga vetë rregullat (pragu "
-        f"{fmt_number(thresholds.get('rule_label_threshold', 0.4), 1)}). Etiketa llogaritet "
-        "nga të njëjtat fusha që modeli merr si hyrje, prandaj ROC-AUC afër 1,0000 tregon "
-        "vetëm se modeli e kopjon formulën. Nuk është provë se zbulon parregullsi."
+        f"Modelet i trajnuam me tenderët deri në **{train_end}** dhe i testuam me tenderët "
+        f"nga **{test_start}** e tutje. Modeli dhe rregullat përdorin të njëjtat të dhëna. "
+        "Prandaj edhe një ROC-AUC afër 1 tregon vetëm se modeli e riprodhon mirë rregullin."
     )
     st.caption(
-        "Ky vlerësim me ndarje kohore nuk simulon përdorimin në kohë reale dhe nuk vërteton "
-        "aftësinë për të zbuluar shkelje ose për të përgjithësuar rezultatet në të dhëna të reja."
+        "Ky test me të dhënat e arkivit nuk tregon sa shkelje do të gjente modeli në tenderë të rinj."
     )
     if sup.empty:
         st.info("Nuk ka rezultate për modelet e klasifikimit.")
@@ -352,15 +365,22 @@ with tab_supervised:
             column_config={column: supervised_labels[column] for column in supervised_columns},
         )
         st.caption(
-            "Çdo rresht paraqet një konfigurim. Mungesa e vlerës tregon se matja nuk është kryer. "
-            "ROC-AUC dhe PR-AUC janë sipërfaqet nën kurbën ROC dhe nën kurbën precizion–mbulim."
+            "Çdo rresht paraqet një variant të modelit. Një qelizë bosh tregon se mungon matja. "
+            "ROC-AUC tregon sa mirë i ndan modeli dy grupet. PR-AUC përmbledh marrëdhënien "
+            "mes pjesës së rasteve «po» që gjejmë (recall) dhe pjesës së rezultateve "
+            "që vërtet kanë etiketën «po» (precision)."
         )
         # Missing future-period evaluations must never be replaced by CV
         # and then relabelled as held-out evidence.
         temporal = sup.dropna(subset=["cv_rocauc_mean", "oot_rocauc"])
         if not temporal.empty:
             with st.expander("Krahaso ndarjen kohore me vlerësimin e kryqëzuar"):
-                st.caption("Të dy boshtet matin përputhjen me etiketat sipas rregullave.")
+                st.caption(
+                    "Boshti horizontal tregon rezultatin kur ndërrojmë pjesët e të dhënave "
+                    "për trajnim dhe testim (cross-validation). Boshti vertikal tregon "
+                    "rezultatin te tenderët e viteve pasuese. Një pikë mbi vijën e ndërprerë "
+                    "ka rezultat më të lartë në vitet pasuese."
+                )
                 fig = px.scatter(
                     temporal,
                     x="cv_rocauc_mean",
@@ -420,20 +440,22 @@ def _model_summary(info: dict, name: str) -> dict:
 
 
 with tab_details:
-    st.subheader("Si u bë përzgjedhja?")
+    st.subheader("Si i zgjodhëm modelet?")
     st.markdown(
-        "Për secilën familje modelesh provohen disa konfigurime. Fillimisht përzgjidhet "
-        "konfigurimi me pikët më të larta për çdo familje, pastaj familjet që do të përdoren "
-        "në kombinim. "
-        "Përzgjedhja bazohet në krahasime brenda bashkësisë së analizuar. "
-        "Pikët dhe percentilet kanë kuptim vetëm në raport me këtë bashkësi të dhënash."
+        "1. Për çdo lloj modeli provuam disa variante me parametra të ndryshëm.\n"
+        "2. Nga secili lloj mbajtëm variantin me rezultatin më të mirë.\n"
+        "3. Krahasuam këta fitues sipas pikëve dhe zgjodhëm modelet për kombinim."
     )
-    st.markdown(
-        f"Kontrolli i qëndrueshmërisë përdor **{election_settings.get('benchmark_bootstrap_runs', '—')} "
-        "ritrajnime me mostra të nxjerra sërish nga të dhënat**. Për modelet që varen nga rastësia "
-        f"kryhen **{election_settings.get('benchmark_extra_seeds', '—')} përsëritje shtesë**, "
-        "me vlera fillestare të ndryshme të gjeneratorit të numrave të rastësishëm. "
-        "Ky numër i kufizuar përsëritjesh nuk jep intervale që matin pasigurinë."
+    st.write(
+        "Për të parë nëse ndryshonte lista, secilin variant e trajnuam sërish "
+        f"**{election_settings.get('benchmark_bootstrap_runs', '—')} herë** me mostra "
+        "nga i njëjti arkiv. Për modelet që varen nga rastësia bëmë edhe "
+        f"**{election_settings.get('benchmark_extra_seeds', '—')} përsëritje** "
+        "duke ndryshuar vetëm vlerën fillestare të rastësisë (seed)."
+    )
+    st.caption(
+        "Pikët vlejnë për këtë arkiv. Numri i përsëritjeve është shumë i vogël për të "
+        "llogaritur intervale të besueshme të pasigurisë."
     )
     with st.expander("Konfigurimet e përzgjedhura"):
         rows = [
@@ -463,7 +485,7 @@ with tab_details:
             family = selected.get("family")
             family_labels = sup.drop_duplicates("family").set_index("family")["family_label_sq"]
             readable_family = family_labels.get(family, family) if family else "—"
-            st.markdown(f"**Modeli i përzgjedhur i klasifikimit:** {readable_family}")
+            st.markdown(f"Për klasifikim zgjodhëm **{readable_family}**.")
             st.dataframe(
                 fmt_columns(
                     pd.DataFrame([_model_summary(selected, readable_family)]),
@@ -483,9 +505,9 @@ with tab_details:
                 else "—"
             )
             st.markdown(
-                "**Modeli shpjegues SHAP** riprodhon etiketat sipas rregullave. "
-                "Ai nuk shpjegon pikët e kombinuara dhe nuk është model i pavarur për zbulimin e "
-                "anomalive."
+                f"Me **SHAP** shohim cilat të dhëna ndikuan në rezultatin e modelit "
+                f"**{explainer_name}**. Ky model mëson nga etiketat e rregullave. "
+                "SHAP këtu nuk shpjegon pikët e kombinuara të të gjitha modeleve."
             )
             st.dataframe(
                 fmt_columns(
@@ -537,24 +559,23 @@ with tab_details:
                 use_container_width=True,
             )
             st.caption(
-                "Vlera 1 e treguesit Jaccard do të thotë se u zgjodhën të njëjtat familje modelesh. "
-                "Ky është kontroll i ndikimit të peshave; nuk mat saktësinë e modeleve."
+                "Kur Jaccard është 1, pesha të ndryshme na çojnë te të njëjtat lloje modelesh. "
+                "Këtu matim sa varet përzgjedhja nga peshat që caktuam."
             )
         else:
             st.info("Skenarët alternativë nuk janë të disponueshëm.")
 
     with st.expander("Gjurmueshmëria dhe riprodhimi i analizës"):
-        st.caption(f"Rezultatet u gjeneruan më: {fmt_datetime(champions.get('created_at'))}")
+        st.caption(f"Rezultatet u gjeneruan më {fmt_datetime(champions.get('created_at'))}.")
         st.markdown(
-            "Tabelat, konfigurimet e përzgjedhura dhe skedarët e modeleve lidhen "
-            "me të njëjtin version të të dhënave dhe të kodit. Kontrolli i integritetit "
-            "kryhet përpara ngarkimit, në mënyrë që rezultatet nga ekzekutime të ndryshme të mos "
-            "përzihen. Ky kontroll teknik nuk zëvendëson verifikimin e përfundimeve."
+            "Para se të shfaqë rezultatet, aplikacioni kontrollon kodet identifikuese "
+            "në tabelën më poshtë. Kështu sigurohemi që tabelat dhe modelet i përkasin "
+            "të njëjtit version të analizës. Përfundimet duhen verifikuar veçmas."
         )
         weights = champions.get("composite_weights") or {}
         if weights:
             st.markdown(
-                "**Formula e pikëve të krahasimit:** "
+                "**Pikët e krahasimit** = "
                 f"{fmt_number(weights.get('proxy_auc_07', 0), 2)} × përputhja me rregullat (AUC) + "
                 f"{fmt_number(weights.get('stability_jaccard', 0), 2)} × qëndrueshmëria (Jaccard) + "
                 f"{fmt_number(weights.get('seed_consistency', 0), 2)} × qëndrueshmëria ndaj "
@@ -575,8 +596,8 @@ with tab_details:
             use_container_width=True,
         )
         st.caption(
-            "Përshkrimi i plotë i metodës është në dokumentin docs/methodology.md; tabela e "
-            "plotë në data/models/benchmark/leaderboard.md."
+            "Metodën e plotë e gjeni në `docs/methodology.md`. "
+            "Tabela e plotë gjendet në `data/models/benchmark/leaderboard.md`."
         )
 
     with st.expander("Të dhëna teknike (në anglisht)"):

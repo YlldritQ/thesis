@@ -23,8 +23,8 @@ st.set_page_config(
 )
 page_header(
     "Fjalori i termave",
-    "Termat e prokurimit, sinjalet dhe matjet e modeleve që përdoren në panel, me burimet nga "
-    "legjislacioni dhe universitetet e Kosovës.",
+    "Kërkoni një fjalë që hasët në panel ose hapni një nga temat më poshtë. "
+    "Te «Analiza dhe modelet» mund të shihni si llogariten rezultatet me tenderët e vitit 2025.",
 )
 
 dashboard = cached_dashboard_bundle(include_model_metadata=True)
@@ -60,67 +60,57 @@ def _percent(share: float, digits: int = 1) -> str:
     return f"{fmt_number(100 * share, digits)}%"
 
 
-st.markdown(
-    "**Filloni me faqen Anomalitë:** zgjidhni llojin e sinjalit, zgjidhni një tender dhe lexoni "
-    "pse u shënua. Faqja **Kërko tenderë** shërben për një rast të caktuar, kurse "
-    "**Përmbledhja** për pamjen e përgjithshme. Kjo faqe i shpjegon termat që hasen gjatë "
-    "analizës."
-)
 if not release_dates.empty:
     populated_months = release_dates.dt.strftime("%Y-%m").nunique()
     start_date, end_date = release_dates.min(), release_dates.max()
     calendar_months = (end_date.year - start_date.year) * 12 + end_date.month - start_date.month + 1
     st.caption(
-        f"Bashkësia e analizuar: {fmt_number(len(gold))} tenderë · "
-        f"{start_date:%m.%Y}–{end_date:%m.%Y} · të dhëna për {populated_months} nga "
-        f"{calendar_months} muajt e kësaj periudhe. Është një version i ruajtur i të dhënave, jo "
-        "monitorim në kohë reale."
+        f"Paneli përmban {fmt_number(len(gold))} tenderë nga {start_date:%m.%Y} deri në "
+        f"{end_date:%m.%Y}. Nga {calendar_months} muajt e kësaj periudhe kemi të dhëna për "
+        f"{populated_months}. "
+        "Të dhënat nuk përditësohen në kohë reale."
     )
 else:
     st.info("Nuk ka data publikimi për të përcaktuar periudhën e mbuluar.")
 
 PROCUREMENT_TERMS = {
-    "Autoriteti kontraktues": "Institucioni publik që e zhvillon prokurimin, p.sh. një ministri, "
-    "komunë ose ndërmarrje publike. Në të dhënat teknike fusha quhet «procuring entity» ose "
-    "«buyer».",
-    "Operatori ekonomik": "Term i përgjithshëm i ligjit për furnizuesin, ofruesin e shërbimeve "
-    "dhe kontraktuesin e punëve (Ligji për Prokurimin Publik, neni 4, pika 1.19). Në panel "
-    "përdoret për çdo subjekt që dorëzon ofertë ose fiton kontratë.",
-    "Furnizuesi": "Në ligj, operatori ekonomik që furnizon mallra (neni 4, pika 1.59). Paneli e "
-    "përdor termin më të gjerë «operator ekonomik»; në skedarët teknikë fusha quhet «supplier».",
-    "Ofertuesi (tenderuesi)": "Operatori ekonomik që ka dorëzuar ofertë; ligji e quan "
-    "«tenderues» (neni 4, pika 1.66). Paneli i numëron ofertuesit e regjistruar në burimin e të "
-    "dhënave.",
-    "Fituesi": "Operatori ekonomik i shënuar në vendimin për dhënien e kontratës. Mungesa e "
-    "identifikuesve ose emrat e shkruar ndryshe mund të ndikojnë në numërim.",
-    "Tenderi": "Në këtë panel, si në përdorimin e përditshëm, një aktivitet prokurimi i "
-    "identifikuar në të dhëna; mund të ketë disa lote dhe disa vendime për dhënien e kontratës. "
-    "Në ligj fjala ka kuptim më të ngushtë: «tender» është dokumenti (oferta) që operatori "
-    "ekonomik ia dorëzon autoritetit kontraktues (neni 4, pika 1.65), kurse e gjithë procedura "
-    "quhet «aktivitet i prokurimit» (pika 1.42).",
-    "Oferta": "Çmimi dhe kushtet që një operator ekonomik i ofron për një tender. Në ligj "
-    "quhet «tender».",
+    "Tenderi": "Kur një komunë kërkon oferta për të blerë kompjuterë, në panel e quajmë "
+    "gjithë këtë proces «tender». Mund të ketë disa lote dhe disa fitues. Në ligj procesi "
+    "quhet «aktivitet i prokurimit» (neni 4, pika 1.42). Fjala «tender» në ligj i referohet "
+    "vetë ofertës (pika 1.65).",
+    "Oferta": "Çmimi dhe kushtet që propozon një kompani për të marrë pjesë në tender.",
+    "Autoriteti kontraktues": "Institucioni që shpall tenderin, për shembull komuna që "
+    "kërkon të blejë kompjuterë. Në të dhëna quhet «procuring entity» ose «buyer».",
+    "Operatori ekonomik": "Kush ofron mallra, shërbime ose punë (neni 4, pika 1.19). "
+    "Për shembull, kompania që i ofron komunës kompjuterë.",
+    "Furnizuesi": "Operatori ekonomik që furnizon mallra (neni 4, pika 1.59). "
+    "Në skedarët e të dhënave gjendet me emrin «supplier».",
+    "Ofertuesi (tenderuesi)": "Operatori ekonomik që ka dorëzuar ofertë. Ligji e quan "
+    "«tenderues» (neni 4, pika 1.66). Paneli numëron vetëm ofertuesit e regjistruar.",
+    "Fituesi": "Operatori që institucioni ka zgjedhur sipas vendimit për dhënien e kontratës. "
+    "Nëse i njëjti emër shkruhet në dy mënyra dhe mungon numri i biznesit, paneli mund ta "
+    "numërojë dy herë.",
     "Loti": "Pjesë e veçantë e një tenderi, p.sh. furnizimi i një lloji pajisjeje. Lotet mund "
     "të kenë fitues të ndryshëm.",
     "Dosja e tenderit": "Dokumentet me të cilat autoriteti kontraktues i përcakton kërkesat, "
     "specifikimet dhe kriteret e tenderit (neni 27 i ligjit).",
     "Njoftimi i kontratës": "Njoftimi me të cilin autoriteti kontraktues e shpall publikisht "
     "tenderin. Nga dita e tij fillon afati për dorëzimin e ofertave.",
-    "Afati për dorëzimin e ofertave": "Koha nga njoftimi deri në afatin e fundit për oferta. Për "
-    "procedurën e hapur ligji kërkon të paktën 20 ditë (40 për kontratat me vlerë të madhe); me "
-    "arsyetim urgjence afati shkurtohet deri në 10 (15) ditë. Për kuotimin e çmimeve kërkohen "
-    "të paktën 5 ditë (nenet 36, 44 dhe 46).",
-    "Vlera e parashikuar": "Vlera që autoriteti kontraktues e ka parashikuar për kontratën para "
-    "tenderit. Nuk tregon shumën e paguar.",
-    "Vendimi për dhënien e kontratës": "Rezultati i regjistruar i përzgjedhjes së operatorit "
-    "ekonomik; në formatin OCDS quhet «award». Nuk provon se kontrata është nënshkruar apo "
-    "zbatuar, ose se janë kryer pagesa.",
-    "Vlera sipas vendimit": "Vlera e shënuar në vendimin për dhënien e kontratës. Mund të "
-    "përfshijë disa lote; nuk tregon sa është paguar.",
-    "Klasat e vlerës së kontratës": "Sipas nenit 19 të ligjit: vlerë e madhe (nga 125\u00a0000\u00a0€ për "
-    "furnizime dhe shërbime, nga 500\u00a0000\u00a0€ për punë), vlerë e mesme (nga 10\u00a0000\u00a0€), vlerë e "
-    "vogël (nga 1\u00a0000\u00a0€) dhe vlerë minimale (nën 1\u00a0000\u00a0€). Klasa e përcakton procedurën dhe "
-    "afatet.",
+    "Afati për dorëzimin e ofertave": "Sa ditë kanë kompanitë për të dorëzuar ofertat pas "
+    "njoftimit. Në procedurën e hapur afati minimal është 20 ditë për kontratat e zakonshme "
+    "dhe 40 ditë për ato me vlerë të madhe. Në raste urgjente të arsyetuara, këto afate mund "
+    "të shkurtohen në 10 dhe 15 ditë përkatësisht. Për kuotimin e çmimeve minimumi është 5 ditë "
+    "(nenet 36, 44 dhe 46).",
+    "Vlera e parashikuar": "Sa mendon institucioni se do të kushtojë blerja para se të marrë ofertat.",
+    "Vendimi për dhënien e kontratës": "Vendimi që tregon cilin operator zgjodhi institucioni. "
+    "Në OCDS quhet «award». Vetëm nga vendimi nuk dimë a u nënshkrua kontrata, a u zbatua "
+    "ose a u bë pagesa.",
+    "Vlera sipas vendimit": "Shuma që figuron në vendim. Mund të përfshijë disa lote. "
+    "Për të ditur sa u pagua duhen të dhëna për pagesat.",
+    "Klasat e vlerës së kontratës": "Vlera ndikon te procedura dhe afatet (neni 19). "
+    "Kontratat nën 1 000 € kanë vlerë minimale. Vlera e vogël fillon nga 1 000 € dhe e mesmja "
+    "nga 10 000 €. Për furnizime e shërbime vlera e madhe fillon nga 125 000 €, kurse për "
+    "punë nga 500 000 €.",
     "Procedura e hapur": "Procedurë në të cilën çdo operator ekonomik i interesuar mund të "
     "dorëzojë ofertë (neni 33 i ligjit).",
     "Procedura e kufizuar dhe procedura konkurruese me negociata": "Procedura në të cilat "
@@ -139,133 +129,137 @@ PROCUREMENT_TERMS = {
     "Kontrata i jepet «tenderit të përgjegjshëm me çmimin më të ulët» ose «tenderit "
     "ekonomikisht më të favorshëm» (neni 60).",
     "Oferta jo-normalisht e ulët": "Ofertë me çmim aq të ulët sa vë në dyshim zbatimin e "
-    "kontratës; ligji e quan «tender jo-normalisht i ulët» (neni 61). Sipas Rregullores së "
-    "KRPP-së Nr. 001/2022 (neni 41.3), autoriteti kontraktues kërkon shpjegim kur çmimi është "
-    "më shumë se 30% nën mesataren e ofertave të përgjegjshme dhe më shumë se 10% nën ofertën e "
-    "dytë më të ulët, kur janë dorëzuar të paktën tri oferta.",
+    "kontratës. Ligji e quan «tender jo-normalisht i ulët» (neni 61). Sipas Rregullores së "
+    "KRPP-së Nr. 001/2022 (neni 41.3), autoriteti kontraktues kërkon shpjegim kur ka të "
+    "paktën tri oferta dhe çmimi i plotëson të dy kushtet. Duhet të jetë më shumë se 30% nën "
+    "mesataren e ofertave të përgjegjshme dhe më shumë se 10% nën ofertën e dytë më të ulët.",
     "Ndarja e kërkesave të prokurimit": "Ndarja e një nevoje në disa tenderë më të vegjël për "
     "t’iu shmangur procedurës që kërkohet mbi një prag vlere. Ligji e ndalon (nenet 16–18).",
-    "KRPP": "Komisioni Rregullativ i Prokurimit Publik: i nxjerr rregullat e prokurimit publik "
-    "dhe e mban platformën e-Prokurimi.",
-    "OSHP": "Organi Shqyrtues i Prokurimit: i shqyrton ankesat e operatorëve ekonomikë kundër "
-    "vendimeve të autoriteteve kontraktuese. Regjistri i tij publik është burimi i ankesave në "
-    "këtë analizë.",
-    "Ankesa e regjistruar": "Ankesë e regjistruar në OSHP për një tender, pavarësisht nga "
-    "përfundimi i saj. Ankesa nuk është konstatim shkeljeje, dhe mungesa e ankesës nuk provon "
-    "se tenderi ishte i rregullt.",
+    "KRPP": "Komisioni Rregullativ i Prokurimit Publik nxjerr rregullat e prokurimit publik "
+    "dhe mban platformën e-Prokurimi.",
+    "OSHP": "Organi Shqyrtues i Prokurimit shqyrton ankesat e operatorëve ndaj vendimeve të "
+    "institucioneve. Ankesat në panel vijnë nga regjistri publik i OSHP-së.",
+    "Ankesa e regjistruar": "OSHP-ja ka regjistruar të paktën një ankesë për tenderin. "
+    "E numërojmë edhe kur OSHP-ja e ka refuzuar. Vetëm nga prania ose mungesa e ankesës "
+    "nuk mund të themi nëse ka pasur shkelje.",
     "Platforma e-Prokurimi": "Platforma elektronike e prokurimit publik të Kosovës "
     "(e-prokurimi.rks-gov.net), ku publikohen njoftimet dhe dorëzohen ofertat.",
-    "FPP (ang. CPV)": "Fjalori i Përgjithshëm i Prokurimit: sistemi i kodeve që i përshkruan "
+    "FPP (ang. CPV)": "Fjalori i Përgjithshëm i Prokurimit përdor kode për të përshkruar "
     "mallrat, shërbimet ose punët që prokurohen. CPV është shkurtesa në anglisht (Common "
     "Procurement Vocabulary).",
-    "OCDS": "Open Contracting Data Standard: standard ndërkombëtar për publikimin e të dhënave "
+    "OCDS": "Open Contracting Data Standard është standard ndërkombëtar për publikimin e të dhënave "
     "të kontraktimit në format të hapur. Të dhënat e panelit janë Publikimi 115 i KRPP-së në "
     "këtë format, i shpërndarë nga Open Contracting Partnership.",
     "OCID": "Identifikuesi i një tenderi në formatin OCDS. Pjesa pas «ocds-uhzcmx-» është numri "
     "i prokurimit në platformën e-Prokurimi.",
 }
 
-unsupervised = (
-    f"{len(families)} modele të pambikëqyrura ({', '.join(model_label(f) for f in families)})"
-    if families
-    else "Disa modele të pambikëqyrura"
-)
 ANALYSIS_TERMS = {
-    "Anomalia": "Një vlerë ose kombinim të dhënash që dallon nga të tjerat. Mund të ketë "
-    "shpjegim të ligjshëm ose të vijë nga një gabim në të dhëna. Anomalia nuk është mashtrim.",
-    "Flamuri i kuq": "Situatë në të dhëna që përputhet me një rregull të publikuar nga ligji, "
-    "KRPP-ja ose organizata ndërkombëtare (Bashkimi Evropian, Banka Botërore, OECD, Open "
-    "Contracting Partnership). Është arsye për ta lexuar dosjen e tenderit, jo akuzë. Burimi "
-    "tregohet te secili flamur.",
-    "Sinjali statistikor": "Sinjal që nuk mbështetet në një rregull të publikuar, por në një "
-    "model: gjasa për ankesë (modeli i mbikëqyrur) dhe tenderi i pazakontë (modelet e "
-    "pambikëqyrura).",
-    "Sinjali për shqyrtim": "Emër i përbashkët për flamujt e kuq dhe sinjalet statistikore. Në "
-    "faqen «Sinjalet për shqyrtim (në hollësi)» fjala përdoret edhe për rregullat e pikëve të "
-    "analizës së hollësishme.",
-    "Pikët sipas rregullave": "Në analizën e hollësishme, shuma e peshave të rregullave që "
-    "plotësohen te një tender, nga 0 në 1.",
-    "Pikët e kombinuara": "Vlerë nga 0 në 1 që bashkon renditjen e modeleve, pikët sipas "
-    "rregullave dhe krahasimin me tenderë të ngjashëm. Shërben për t’i renditur rastet për "
-    "shqyrtim brenda bashkësisë së analizuar; nuk e mat probabilitetin e mashtrimit.",
-    "Etiketa sipas rregullave": "Vlerë po/jo e përcaktuar nga pikët sipas rregullave. Përdoret "
-    "për krahasimin e modeleve; nuk është etiketë e një shkeljeje të konfirmuar.",
-    "Mësimi makinerik (ang. machine learning)": "Fushë e shkencës kompjuterike që zhvillon "
-    "metoda për të mësuar nga të dhënat. Në universitetet e Kosovës përdoren edhe format «të "
-    "mësuarit e makinës» dhe «mësimi i makinës».",
-    "Modeli": "Metodë që mëson rregullsi nga të dhënat dhe i zbaton te raste të reja. Modele të "
-    "ndryshme mund të veçojnë raste të ndryshme.",
-    "Mësimi i mbikëqyrur (ang. supervised learning)": "Trajnimi i një modeli me raste për të "
-    "cilat dihet rezultati (etiketa). Modeli i ankesave (CatBoost) mëson nga tenderët e viteve "
-    "2020–2024, për të cilët dihet nëse është regjistruar ankesë në OSHP.",
-    "Mësimi i pambikëqyrur (ang. unsupervised learning)": "Analiza e të dhënave pa etiketa. "
-    f"{unsupervised} i rendisin tenderët sipas asaj se sa dallojnë nga të tjerët. Në "
-    "Universitetin e Prishtinës përdoret edhe forma «të mësuarit pa mbikëqyrje».",
-    "Veçoria (ang. feature)": "E dhënë e një tenderi që e përdor modeli, p.sh. vlera e "
-    "parashikuar, numri i loteve ose afati për dorëzimin e ofertave.",
-    "Bashkësia e të dhënave (ang. dataset)": "Tërësia e tenderëve që analizohen: një version i "
-    "ruajtur i Publikimit 115 të KRPP-së.",
-    "Trajnimi dhe testimi": "Modeli trajnohet me një pjesë të të dhënave dhe matet me një pjesë "
-    "që nuk e ka parë. Modeli i ankesave është trajnuar me tenderët e viteve 2020–2024 dhe "
-    "është matur me ata të vitit 2025. Viti 2025 nuk është test plotësisht i paprekur: "
-    "rezultatet e tij ishin parë para se të zgjidhej pragu i paracaktuar, dhe një vit i ri për "
-    "matje nuk ka pasur.",
-    "Rrjedhja e informacionit (ang. data leakage)": "Gabim kur modeli mëson nga të dhëna që në "
-    "çastin e vlerësimit nuk do të diheshin. Prandaj modeli i ankesave matet me tenderët e vitit "
-    "2025, të cilët nuk janë përdorur në trajnim; historiku i ofertuesve, që e përdor modeli, "
-    "dihet vetëm pas hapjes së ofertave.",
-    "Klasifikimi": "Caktimi i rasteve në kategori, p.sh. «me ankesë» ose «pa ankesë». Modeli i "
-    "klasifikimit nuk përcakton nëse është kryer një shkelje.",
-    "Parapërpunimi": "Përgatitja e të dhënave për analizë: pastrimi, unifikimi i formateve dhe "
-    "trajtimi i vlerave që mungojnë.",
-    "Shpjegueshmëria (interpretueshmëria)": "Mundësia për të treguar si është llogaritur një "
-    "rezultat. Paneli e tregon kontributin e modeleve, të rregullave dhe të krahasimit me "
-    "tenderë të ngjashëm; shpjegimi nuk e provon shkakun e një parregullsie.",
-    "SHAP": "Metodë që tregon sa e ngriti ose e uli secila veçori vlerësimin e modelit për një "
-    "tender (vlerat shpjeguese të Shapley-t). Tregon çfarë e lëvizi vlerësimin; nuk është shkak "
-    "dhe nuk është provë.",
+    "Anomalia": "Diçka që bie në sy kur e krahasojmë një tender me të tjerët. Për shembull, "
+    "një tender mund të ketë vlerë shumë më të lartë sepse përfshin më shumë mallra. "
+    "Duhet parë dosja para se të nxjerrim përfundime.",
+    "Sinjali për shqyrtim": "Një arsye për ta hapur dosjen e tenderit. Te «Anomalitë» sinjalet "
+    "vijnë nga rregulla të publikuara ose nga modelet e projektit.",
+    "Flamuri i kuq (red flag)": "Tenderi plotëson një rregull të bazuar në një burim të "
+    "publikuar. Për shembull, në një procedurë të hapur pati vetëm një ofertues dhe çmimi "
+    "ishte shumë afër vlerës së parashikuar. Burimin e gjeni te secili flamur.",
+    "Sinjali statistikor": "Një model e ka veçuar tenderin. Te «Anomalitë» ka dy sinjale "
+    "të tilla, një për ngjashmërinë me tenderët me ankesë dhe një për rastet e pazakonta.",
+    "Përzgjedhur nga modeli i ankesave": "Tenderi mori pikë të mjaftueshme për të hyrë në "
+    "listën e modelit. Për të parë a pati vërtet ankesë, kontrolloni regjistrin e OSHP-së.",
+    "Tender i pazakontë sipas modeleve": "Disa modele e renditën tenderin ndër rastet më "
+    "të pazakonta. Krahasoni vlerën, numrin e ofertuesve dhe të dhënat që mungojnë me ato "
+    "të tenderëve të ngjashëm.",
+    "Score (pikët e modelit)": "Numër që modeli i jep një tenderi për ta renditur. "
+    "Te modeli i ankesave score shkon nga 0 në 1. Sa më i lartë, aq më shumë i ngjan "
+    "tenderi rasteve me ankesë. Një score 0,70 nuk do të thotë se ka 70% gjasë për shkelje.",
+    "Threshold (pragu i përzgjedhjes)": "Sa pikë i duhen një tenderi për të hyrë në listë. "
+    "Për shembull, me pragun 0,53 hyn tenderi që ka score 0,67. Tenderi me 0,40 mbetet jashtë. "
+    "Kur e ulim pragun, në listë mund të hyjnë më shumë tenderë me dhe pa ankesë.",
+    "Pikët sipas rregullave": "Te «Sinjalet për shqyrtim (në hollësi)» çdo rregull ka një "
+    "peshë. Mbledhim peshat e rregullave që plotëson tenderi dhe i pjesëtojmë me 2. "
+    "Rezultati mund të arrijë deri në 1.",
+    "Pikët e kombinuara": "Për renditjen në analizën e hollësishme bashkojmë pikët sipas "
+    "rregullave, renditjen nga modelet dhe krahasimin me tenderë të ngjashëm. "
+    "Këto pikë nga 0 në 1 tregojnë cilat dosje ia vlen të shohim të parat.",
+    "Machine learning": "Metoda që mësojnë nga shembujt. Për shembull, i japim modelit "
+    "tenderë të viteve të kaluara që të mësojë cilat tipare hasen më shpesh te tenderët me ankesë.",
+    "Modeli": "Program që përdor atë që ka mësuar nga të dhënat për të vlerësuar një rast. "
+    "Dy modele mund ta renditin të njëjtin tender në vende të ndryshme.",
+    "Supervised learning": "Gjatë trajnimit i japim modelit edhe përgjigjen për secilin "
+    "shembull. CatBoost mësoi duke parë për cilët tenderë të viteve 2020–2024 "
+    "ishte regjistruar ankesë në OSHP.",
+    "Unsupervised learning": "Modelet krahasojnë tenderët pa u treguar paraprakisht cilët "
+    "kanë ankesë. Kështu gjejnë raste që dallojnë shumë nga të tjerat.",
+    "Feature": "Një e dhënë që përdor modeli, për shembull numri i loteve ose vlera e parashikuar.",
+    "Label (etiketa)": "Përgjigjja që duam të mësojë modeli. Për modelin e ankesave është "
+    "«me ankesë» ose «pa ankesë të regjistruar».",
+    "Etiketa sipas rregullave": "Në analizën e hollësishme shënojmë «po» ose «jo» sipas "
+    "pikëve që jep grupi i rregullave. Kjo etiketë shërben për të krahasuar modelet. "
+    "Nuk dëshmon shkelje.",
+    "Dataset": "Të dhënat që analizojmë së bashku. Për tenderët përdorim një kopje të "
+    "Publikimit 115 të KRPP-së.",
+    "Training dhe testing (trajnimi dhe testimi)": "Modeli i ankesave mësoi nga tenderët e "
+    "viteve 2020–2024. E testuam me tenderët e vitit 2025. Rezultatet e vitit 2025 i kishim "
+    "parë para se të zgjidhnim pragun fillestar. Për ta verifikuar në mënyrë të pavarur "
+    "këtë zgjedhje, na duhet një vit tjetër.",
+    "Data leakage": "Kur modeli merr një të dhënë që nuk do ta kishim në kohën e vlerësimit. "
+    "Për shembull, nuk mund të përdorim emrat e ofertuesve ditën kur shpallet tenderi. "
+    "Ata i mësojmë vetëm pasi hapen ofertat.",
+    "Classification (klasifikimi)": "Ndarja e rasteve në grupe. Për shembull, sapo caktojmë "
+    "pragun, mund të themi cilët tenderë hyjnë në listë dhe cilët mbeten jashtë.",
+    "Preprocessing (përgatitja e të dhënave)": "Para analizës pastrojmë të dhënat, i kthejmë "
+    "datat e shumat në të njëjtin format dhe kontrollojmë çfarë mungon.",
+    "Explainability (shpjegimi i rezultatit)": "Mundësia për të parë si arriti modeli te "
+    "rezultati i një tenderi. Për shembull, mund të shohim sa ndikoi numri i ofertuesve.",
+    "SHAP": "Tregon si ndikoi secila e dhënë në rezultatin e modelit për një tender. "
+    "Shtylla djathtas e rrit rezultatin, ndërsa ajo majtas e ul. Sa më e gjatë shtylla, "
+    "aq më i madh ndikimi. Nga kjo nuk dimë pse u bë një ankesë.",
+    "Log-odds": "Shkalla që përdor modeli përpara se ta kthejë rezultatin në score nga 0 në 1. "
+    "Një rritje prej 0,20 në grafikun SHAP nuk përkthehet drejtpërdrejt në 20 pikë përqindjeje.",
+    "HHI (Herfindahl–Hirschman Index)": "A ndahet vlera e vendimeve mes shumë fituesve "
+    "apo e merr kryesisht një kompani? Sa më e përqendruar vlera te pak fitues, aq më i lartë HHI.",
 }
 
 EVALUATION_TERMS = {
-    "Klasa pozitive": "Ajo që modeli kërkon të gjejë. Te modeli i ankesave, klasa pozitive "
-    "është «tender me ankesë të regjistruar në OSHP».",
-    "Pragu (ang. threshold)": "Vlerësimi i modelit nga i cili një tender hyn në listë. Prag më "
-    "i ulët jep listë më të gjatë: gjen më shumë tenderë me ankesë, por edhe më shumë pa "
-    "ankesë.",
-    "Pozitiv i vërtetë (TP) dhe pozitiv i rremë (FP)": "Tender i përzgjedhur që ka ankesë; "
-    "tender i përzgjedhur që nuk ka ankesë.",
-    "Negativ i vërtetë (TN) dhe negativ i rremë (FN)": "Tender jashtë listës që nuk ka ankesë; "
-    "tender me ankesë që mbeti jashtë listës. Pozitivi i rremë dhe negativi i rremë janë dy "
-    "llojet e gabimit.",
-    "Saktësia (ang. accuracy)": "Pjesa e tenderëve të klasifikuar saktë: (TP + TN) pjesëtuar me "
-    "numrin e të gjithë tenderëve. Kur ankesat janë të rralla, saktësia është e lartë edhe pa "
-    "asnjë përzgjedhje, prandaj krahasohet gjithmonë me atë vlerë bazë.",
-    "Precizioni (ang. precision)": "Pjesa e tenderëve të listës që kanë vërtet ankesë: "
-    "TP / (TP + FP). Në panel shfaqet edhe si «me ankesë brenda përzgjedhjes».",
-    "Mbulimi (ang. recall)": "Pjesa e tenderëve me ankesë që gjenden në listë: TP / (TP + FN). "
-    "Në panel quhet edhe «mbulimi i ankesave».",
-    "F1": "Mesatarja harmonike e precizionit dhe e mbulimit; është e lartë vetëm kur të dyja "
-    "janë të larta.",
-    "Precizioni mesatar (AP)": "Matje e renditjes pa zgjedhur prag: sa mirë modeli i vendos "
-    "tenderët me ankesë në krye të listës. 1 është renditje e përsosur; një renditje e "
-    "rastësishme merr afërsisht pjesën e tenderëve me ankesë.",
-    "ROC-AUC": "Gjasa që modeli t’i japë vlerësim më të lartë një tenderi me ankesë sesa një "
-    "tenderi pa ankesë, të zgjedhur rastësisht. 0,5 është renditje e rastësishme, 1 renditje e "
-    "përsosur.",
-    "Interval besueshmërie": "Kufijtë brenda të cilëve pritet të jetë vlera e vërtetë e një "
-    "matjeje, zakonisht me besueshmëri 95%. Interval i gjerë do të thotë matje e pasigurt.",
-    "Pikë përqindjeje (p.p.)": "Dallimi ndërmjet dy përqindjeve: nga 8% në 10% është rritje "
-    "prej 2 pikësh përqindjeje (2 p.p.), jo prej 2%.",
-    "Kuartili dhe devijimi interkuartil (IQR)": "Kuartili i tretë (Q3) është vlera nën të cilën "
-    "gjenden 75% e rasteve; devijimi interkuartil është dallimi Q3 − Q1. Kufiri "
-    "Q3 + 1,5 × IQR përdoret për vendimet shumë të vonuara.",
-    "Indeksi Jaccard": "Sa përputhen dy lista: numri i tenderëve të përbashkët pjesëtuar me "
-    "numrin e tenderëve që janë të paktën në njërën listë. 0 do të thotë asnjë i përbashkët, "
-    "1 lista të njëjta.",
-    "Korrelacioni i Spearmanit": "Sa ngjajnë dy renditje: 1 do të thotë renditje e njëjtë, "
-    "0 renditje pa lidhje.",
-    "ECE (gabimi i pritur i kalibrimit)": "Sa larg janë vlerësimet e modelit nga shpeshtësia e "
-    "vërejtur e rasteve pozitive; 0 do të thotë kalibrim i përsosur.",
+    "Precision (precizioni)": "Nga tenderët që përzgjodhi modeli, sa kishin ankesë të "
+    "regjistruar? Llogaritet me TP / (TP + FP).",
+    "Recall (mbulimi)": "Nga të gjithë tenderët me ankesë të regjistruar, sa arriti të "
+    "gjente modeli? Llogaritet me TP / (TP + FN).",
+    "Accuracy (saktësia)": "Sa tenderë i klasifikoi saktë modeli? Numërojmë tenderët me ankesë "
+    "që përzgjodhi (TP) dhe ata pa ankesë që la jashtë (TN). Këtë shumë e pjesëtojmë me "
+    "numrin e të gjithë tenderëve të testuar.",
+    "Klasa pozitive": "Grupi që duam të gjejë modeli. Këtu janë tenderët me ankesë në OSHP.",
+    "True positive (TP)": "Modeli e përzgjodhi tenderin dhe ai kishte ankesë.",
+    "False positive (FP)": "Modeli e përzgjodhi tenderin, por nuk gjetëm ankesë në regjistër.",
+    "True negative (TN)": "Modeli e la tenderin jashtë listës dhe nuk gjetëm ankesë në regjistër.",
+    "False negative (FN)": "Modeli e la tenderin jashtë listës, edhe pse kishte ankesë.",
+    "F1": "Bashkon precision dhe recall në një numër. Është mesatarja harmonike e tyre. "
+    "Për të arritur F1 të lartë duhen rezultate të mira në të dyja matjet.",
+    "Average precision (AP)": "Sa mirë i rendit modeli tenderët me ankesë në krye të listës? "
+    "Matet pa zgjedhur një prag të vetëm. Vlera 1 tregon renditje të përsosur. "
+    "Po t’i renditnim rastësisht, AP do të ishte afërsisht sa pjesa e tenderëve me ankesë.",
+    "ROC-AUC": "Marrim rastësisht një tender me ankesë dhe një pa ankesë. Sa shpesh merr "
+    "më shumë pikë i pari? Vlera 0,5 i përgjigjet një renditjeje të rastësishme. "
+    "Vlera 1 tregon renditje të përsosur.",
+    "Confidence interval (intervali i besueshmërisë)": "Tregon sa e pasigurt është matja. "
+    "Për të njëjtin nivel besueshmërie, për shembull 95%, intervali më i gjerë tregon "
+    "më shumë pasiguri.",
+    "Pikë përqindjeje (p.p.)": "Kur një përqindje rritet nga 8% në 10%, ndryshimi është "
+    "10 − 8 = 2 pikë përqindjeje.",
+    "Percentile (percentili)": "Tregon vendin e një tenderi në renditje. Një tender te "
+    "percentili 95 ka më shumë pikë se rreth 95% e tenderëve.",
+    "Kuartilet dhe IQR": "Q1 dhe Q3 janë vlerat që ndajnë 25% të rasteve më të ulëta dhe "
+    "25% të rasteve më të larta nga pjesa tjetër. IQR është dallimi Q3 − Q1. Për të gjetur "
+    "vendimet që vonohen shumë përdorim kufirin Q3 + 1,5 × IQR.",
+    "Indeksi Jaccard": "Sa ngjajnë dy lista tenderësh? Nëse të dyja listat "
+    "së bashku përmbajnë 10 tenderë të ndryshëm dhe 4 ndodhen në të dyja, indeksi është 4/10 = "
+    "0,4.",
+    "Korrelacioni i Spearmanit": "Sa ngjajnë dy renditje? Vlera 1 tregon renditje të "
+    "njëjtë, ndërsa −1 tregon renditje krejtësisht të kundërt.",
+    "ECE (Expected Calibration Error)": "Krahason parashikimet e modelit me atë që ndodhi. "
+    "Për shembull, ndër tenderët që modeli i vlerëson afër 20%, sa për qind kanë vërtet "
+    "ankesë? Sa më i vogël dallimi mesatar, aq më afër zeros është ECE.",
 }
 
 
@@ -286,27 +280,37 @@ def _measured_example() -> None:
     tp, fp = cells["true_positive"], cells["false_positive"]
     fn, tn = cells["false_negative"], cells["true_negative"]
     with st.container(border=True):
-        st.markdown("**Shembull me matjen e vitit 2025 (modeli i ankesave, pragu i paracaktuar)**")
-        st.markdown(
-            f"Nga {fmt_number(cells['population'])} tenderë të vitit 2025, "
-            f"{fmt_number(cells['registered_review_tenders'])} kishin ankesë të regjistruar në "
-            f"OSHP. Modeli përzgjodhi {fmt_number(cells['flagged_tenders'])} tenderë: "
-            f"{fmt_number(tp)} me ankesë (pozitivë të vërtetë) dhe {fmt_number(fp)} pa ankesë "
-            f"(pozitivë të rremë). Jashtë listës mbetën {fmt_number(fn)} tenderë me ankesë "
-            f"(negativë të rremë) dhe {fmt_number(tn)} pa ankesë (negativë të vërtetë)."
+        st.markdown("**Si doli modeli i ankesave në vitin 2025?**")
+        st.write(
+            f"Krahasuam {fmt_number(cells['population'])} tenderë me regjistrin e OSHP-së. "
+            f"Nga këta, {fmt_number(tp + fn)} kishin të paktën një ankesë. "
+            f"Me pragun fillestar, modeli përzgjodhi {fmt_number(tp + fp)} tenderë."
         )
         st.markdown(
-            f"- **Precizioni** = {fmt_number(tp)} / {fmt_number(tp + fp)} = "
-            f"{_percent(cells['registered_review_precision'])}\n"
-            f"- **Mbulimi** = {fmt_number(tp)} / {fmt_number(tp + fn)} = "
-            f"{_percent(cells['registered_review_recall'])}\n"
-            f"- **Saktësia** = ({fmt_number(tp)} + {fmt_number(tn)}) / "
-            f"{fmt_number(cells['population'])} = {_percent(cells['accuracy'], 2)}, kundrejt "
-            f"{_percent(cells['accuracy_without_selection'], 2)} pa asnjë përzgjedhje"
+            f"**Precision · {_percent(cells['registered_review_precision'])}**  \n"
+            f"Nga {fmt_number(tp + fp)} tenderët në listë, **{fmt_number(tp)} kishin ankesë**. "
+            f"Për {fmt_number(fp)} të tjerët nuk gjetëm ankesë në regjistër."
+        )
+        st.markdown(
+            f"**Recall · {_percent(cells['registered_review_recall'])}**  \n"
+            f"Nga {fmt_number(tp + fn)} tenderët me ankesë, **{fmt_number(tp)} hynë në listë**. "
+            f"Jashtë saj mbetën {fmt_number(fn)} tenderë me ankesë."
+        )
+        st.markdown(
+            f"**Accuracy · {_percent(cells['accuracy'], 2)}**  \n"
+            f"Modeli klasifikoi saktë **{fmt_number(tp + tn)} tenderë**. "
+            f"Përzgjodhi {fmt_number(tp)} tenderë me ankesë dhe la jashtë {fmt_number(tn)} pa "
+            "ankesë."
+        )
+        st.info(
+            "Pse del saktësia kaq e lartë? Shumica e tenderëve nuk kishin ankesë. "
+            "Edhe po ta linim listën bosh, saktësia do të ishte "
+            f"{_percent(cells['accuracy_without_selection'], 2)}. "
+            "Për të ditur sa raste me ankesë gjetëm, shohim recall."
         )
         st.caption(
-            "Matja tregon përputhjen me regjistrin e ankesave, jo shkelje të vërtetuara: një "
-            "tender pa ankesë të regjistruar nuk është domosdo i rregullt."
+            "Ankesa nuk dëshmon shkelje. Kjo matje tregon sa përputhet lista me regjistrin e "
+            "OSHP-së."
         )
 
 
@@ -315,10 +319,12 @@ def _signal_block(key: str) -> None:
     count = fmt_number(manifest["counts"][key]["tenders"])
     with st.expander(f"{text['name']} · {count} tenderë"):
         st.write(text["what"])
-        st.markdown(f"**Pse ka rëndësi.** {text['why']}")
-        st.markdown(f"**Çfarë të kontrolloni.** {text['check']}")
-        st.markdown(f"**Çfarë nuk tregon.** {text['limit']}")
-        st.caption(f"Burimi: {sources_markdown(key)}")
+        st.markdown(f"**Pse ka rëndësi?**  \n{text['why']}")
+        st.markdown(f"**Çfarë të kontrolloni?**  \n{text['check']}")
+        st.markdown(f"**Çfarë nuk tregon sinjali?**  \n{text['limit']}")
+        if text.get("method"):
+            st.markdown(f"**Si e llogaritëm këtë sinjal?**  \n{text['method']}")
+        st.caption(sources_markdown(key))
 
 
 def _signals_section() -> None:
@@ -331,10 +337,10 @@ def _signals_section() -> None:
     keys = available(manifest)
     red = [key for key in keys if is_red_flag(key)]
     statistical = [key for key in keys if not is_red_flag(key)]
-    st.markdown(f"#### Flamujt e kuq ({len(red)}, secili me rregull të publikuar)")
+    st.markdown(f"#### Flamujt e kuq ({len(red)})")
     for key in red:
         _signal_block(key)
-    st.markdown(f"#### Sinjalet statistikore ({len(statistical)}, pa rregull të publikuar)")
+    st.markdown(f"#### Sinjalet nga modelet ({len(statistical)})")
     for key in statistical:
         _signal_block(key)
 
@@ -342,8 +348,8 @@ def _signals_section() -> None:
 query = (
     st.text_input(
         "Kërko një term",
-        placeholder="p.sh. lot, ofertues, prag, saktësia",
-        help="Kërkimi përfshin termat e prokurimit, të analizës dhe të vlerësimit të modeleve.",
+        placeholder="p.sh. ofertues, score, threshold, precision, recall",
+        help="Kërkojmë në emrat e termave dhe në shpjegimet e tyre.",
     )
     .strip()
     .casefold()
@@ -365,6 +371,8 @@ if query:
             found = True
             st.markdown(f"#### {heading}")
             _show(matches)
+    if query in {"accuracy", "saktësia", "precision", "precizioni", "recall", "mbulimi"}:
+        _measured_example()
     if not found:
         st.info("Nuk u gjet asnjë term. Provoni një fjalë tjetër ose fshini tekstin e kërkimit.")
     st.caption("Fshini tekstin e kërkimit për t’i parë të gjitha pjesët e fjalorit.")
@@ -388,19 +396,17 @@ else:
 
     with tab_signals:
         st.markdown(
-            "Faqja **Anomalitë** i liston tenderët sipas llojit të sinjalit. **Flamuri i kuq** "
-            "mbështetet në një rregull të publikuar; **sinjali statistikor** vjen nga një model. "
-            "Asnjë sinjal nuk është konstatim shkeljeje: ai tregon vetëm se dosja e tenderit "
-            "meriton të lexohet."
+            "Hapni një sinjal për të parë pse u shënua tenderi dhe çfarë të kontrolloni. "
+            "**Flamujt e kuq** bazohen në rregulla të publikuara. **Sinjalet statistikore** "
+            "vijnë nga modelet. Asnjëri nuk dëshmon shkelje."
         )
         _signals_section()
 
         st.subheader("Ngjyrat në faqen «Sinjalet për shqyrtim (në hollësi)»")
         st.caption(
-            "Ngjyrat i përmbledhin rregullat e plotësuara dhe renditjen statistikore të analizës "
-            "së hollësishme. Nuk tregojnë fajësi dhe nuk e zëvendësojnë shqyrtimin e "
-            "dokumenteve. Faqja Anomalitë nuk përdor ngjyra: ajo tregon llojin dhe numrin e "
-            "sinjaleve të çdo tenderi."
+            "Ngjyra ndihmon të zgjidhni cilën dosje të hapni më parë. Ajo varet nga "
+            "rregullat që plotëson tenderi dhe nga pikët e kombinuara. "
+            "Te «Anomalitë» shihni llojin dhe numrin e sinjaleve për secilin tender."
         )
         examples = [
             (
@@ -418,7 +424,7 @@ else:
             ),
             (
                 {"ensemble_score": 0.1},
-                "Nuk ka sinjale të dukshme; kjo nuk e vërteton mungesën e problemeve.",
+                "Nuk ka sinjale të dukshme. Ende mund të ketë probleme.",
             ),
         ]
         for example, explanation in examples:
@@ -427,72 +433,67 @@ else:
 
         with st.expander("Rregullat e pikëve në analizën e hollësishme"):
             st.caption(
-                "Këto rregulla përdoren vetëm për pikët sipas rregullave në faqen «Sinjalet për "
-                "shqyrtim (në hollësi)». Nuk janë flamujt e kuq të faqes Anomalitë."
+                "Këto rregulla japin pikë në analizën e hollësishme. Faqja «Anomalitë» "
+                "i llogarit flamujt e kuq veçmas."
             )
             for _, (title, detail, _) in sorted(
                 FLAG_NARRATIVE.items(), key=lambda item: -item[1][2]
             ):
                 st.markdown(f"**{title}**  \n{detail}")
 
-        st.subheader("Shembull: vetëm një ofertues")
+        st.subheader("Si mund të lexohet një rast me vetëm një ofertues?")
         st.markdown(
-            "Në një procedurë të hapur është regjistruar vetëm **një ofertues** dhe kontrata "
-            "është dhënë me çmim brenda 2% të vlerës së parashikuar. Faqja Anomalitë e liston "
-            "tenderin me flamurin «Një ofertues, çmim afër vlerës së parashikuar». Shqyrtuesi "
-            "i kontrollon kërkesat e kualifikimit, afatin dhe tregun: mund të ketë pak "
-            "operatorë ekonomikë të kualifikuar ose arsye të tjera të ligjshme."
+            "Marrim një procedurë të hapur me vlerë të parashikuar **100 000 €**. "
+            "Ka vetëm **një ofertues**. Vendimi për dhënien e kontratës shënon **99 000 €**. "
+            "Dallimi është 1%, pra brenda kufirit prej 2%. Te «Anomalitë» ky tender merr "
+            "flamurin «Një ofertues, çmim afër vlerës së parashikuar»."
         )
-        st.info(
-            "Kur vlera sipas vendimeve për dhënien e kontratës është më e lartë se vlera e "
-            "parashikuar, duhen kontrolluar lotet dhe përmbajtja e secilës vlerë. Vetëm ky "
-            "dallim nuk dëshmon tejkalim të shpenzimeve apo pagesë të tepërt."
+        st.markdown(
+            "**Çfarë të kontrolloni?** A patën kompanitë kohë të mjaftueshme për ofertat? "
+            "Sa kompani në treg i plotësojnë kërkesat e këtij tenderi?"
         )
-        with st.expander("Llogaritja e pikëve sipas rregullave në këtë shembull"):
+        with st.expander("Sa pikë jep ky rast në analizën e hollësishme?"):
             st.markdown(
-                "Në analizën e hollësishme, rregulli më i gjerë për një ofertues në procedurë "
-                "të hapur (pa kushtin e çmimit) shton **0,375 pikë**: pesha 0,75 pjesëtohet me "
-                "2. Pjesëtimi me 2 është shkallë paraqitjeje e projektit, që pikët të mbeten "
-                "ndërmjet 0 dhe 1; nuk është prag i matur. Vetëm ky rregull mbetet nën pragun "
-                "0,5 të pikëve sipas rregullave. Kontrolli i "
-                "dallimit ndërmjet vlerave shton **0 pikë** dhe shërben vetëm për verifikimin e "
-                "të dhënave."
+                "Këtu mjafton të ketë një ofertues në procedurë të hapur, pavarësisht nga çmimi. "
+                "Ky rregull jep **0,375 pikë** (0,75 ÷ 2). Vetëm ky rregull nuk mjafton për të "
+                "arritur pragun 0,5. Pjesëtimin me 2 e zgjodhëm për ta paraqitur rezultatin "
+                "në shkallën 0–1. Kontrolli i dallimit mes vlerave shton **0 pikë**."
+            )
+            st.caption(
+                "Edhe kur shuma në vendime e tejkalon parashikimin, duhen kontrolluar lotet "
+                "dhe çfarë përfshin secila shumë. Nga vendimet nuk dimë sa u pagua."
             )
         st.warning(DATA_LIMITATION_BIDS)
 
     with tab_analysis:
-        st.subheader("Analiza dhe modelet")
-        _show(ANALYSIS_TERMS)
-        st.subheader("Si matet një model")
-        st.caption(
-            "Këto terma përdoren në faqet «Vlerësimi i modeleve» dhe «Krahasimi i modeleve». "
-            "Shkurtesat TP, FP, TN dhe FN vijnë nga anglishtja."
-        )
         _measured_example()
+        st.subheader("Si funksionojnë modelet?")
+        _show(ANALYSIS_TERMS)
+        if families:
+            with st.expander("Cilat modele kërkojnë tenderë të pazakontë?"):
+                st.markdown("\n".join(f"- {model_label(family)}" for family in families))
+        st.subheader("Si i matim rezultatet?")
         _show(EVALUATION_TERMS)
 
     with tab_values:
-        st.subheader("Tri dallime që ndihmojnë në leximin e shifrave")
+        st.subheader("Si t’i lexoni shifrat në tabelë")
         c1, c2, c3 = st.columns(3)
         c1.markdown(
-            "**Mungon ≠ zero**\n\nShenja **—** do të thotë se vlera mungon ose nuk mund të "
-            "llogaritet. **0** është vlerë e regjistruar. Një muaj pa të dhëna nuk provon se "
-            "nuk u zhvillua prokurim."
+            "**Kur shfaqet shenja «—»?**\n\nKur vlera mungon ose nuk mund të llogaritet. "
+            "Nëse numri i ofertuesve është **0**, në burim janë regjistruar zero ofertues."
         )
         c2.markdown(
-            "**Mesatarja dhe mediana**\n\nMesatarja është shuma e pjesëtuar me numrin e "
-            "vlerave. Mediana është vlera në mes të listës së renditur; ndikohet më pak nga "
-            "tenderët me vlera shumë të mëdha."
+            "**Mesatarja apo mediana?**\n\nTre tenderë vlejnë 10, 20 dhe 90 mijë euro. "
+            "Mesatarja është 40 mijë euro. Mediana është vlera në mes, pra 20 mijë euro."
         )
         c3.markdown(
-            "**Përqindja dhe baza e saj**\n\nPërqindja llogaritet mbi një grup të caktuar. "
-            "P.sh. tenderët me një ofertues krahasohen vetëm me tenderët për të cilët dihet "
-            "numri i ofertuesve."
+            "**Cilët tenderë numërojmë?**\n\nNga 10 tenderë, për 8 e dimë numrin e ofertuesve. "
+            "Dy patën vetëm një ofertues. Përqindja është 2 nga 8, pra **25%**."
         )
         st.markdown(
-            "**Percentili** tregon pozicionin në një renditje. Një tender rreth percentilit 95 "
-            "është ndër 5% e rasteve në krye të renditjes. Ky është pozicion relativ, jo "
-            "probabilitet 95% që të ketë shkelje. Filtrat nuk i rillogarisin pikët e ruajtura."
+            "**Percentili** tregon vendin në renditje. Te percentili 95, tenderi ka më shumë "
+            "pikë se rreth 95% e tenderëve. Kjo nuk tregon sa gjasa ka për shkelje. "
+            "Kur vendosni filtra, pikët mbeten të njëjta."
         )
         metric_labels = {
             "estimated_value_eur": "Vlera e parashikuar",
@@ -525,11 +526,10 @@ else:
             )
             if families and minimum_agreement is not None and flag_quantile is not None:
                 st.markdown(
-                    "**high_confidence** është emërtim teknik i trashëguar. Në këtë version do "
-                    f"të thotë se të paktën **{minimum_agreement} nga {len(families)} modele** "
-                    "e vendosin tenderin në pjesën e sipërme prej "
-                    f"**{_percent(1 - flag_quantile, 0)}** të renditjes. Tregon përputhje "
-                    "ndërmjet modeleve; nuk është matje e sigurisë se ka shkelje."
+                    f"Kur **high_confidence** ka vlerën «True», të paktën **{minimum_agreement} "
+                    f"nga {len(families)} modele** e renditin tenderin në "
+                    f"**{_percent(1 - flag_quantile, 0)}** të rasteve më të pazakonta. "
+                    "Kjo fushë tregon sa modele pajtohen. Nuk vlerëson gjasat për shkelje."
                 )
 
     with tab_sources:
@@ -537,53 +537,37 @@ else:
         st.markdown(
             "**Prokurimi publik.** Termat ndjekin tekstin shqip të "
             f"[Ligjit për Prokurimin Publik, Nr. 04/L-042]({SOURCES['lpp']['url']}) dhe të "
-            f"[Rregullores së KRPP-së Nr. 001/2022]({SOURCES['krpp_regulation']['url']}): "
-            "autoritet kontraktues, operator ekonomik, dosje e tenderit, vlerë e parashikuar, "
-            "kuotim i çmimeve, kontratë publike kornizë, tender i përgjegjshëm, tender "
-            "jo-normalisht i ulët."
+            f"[Rregullores së KRPP-së Nr. 001/2022]({SOURCES['krpp_regulation']['url']})."
         )
         st.markdown(
             "Platforma e-Prokurimi i publikon veçmas **B08 — Njoftimin për dhënien e "
             "kontratës** dhe **B52 — Njoftimin për nënshkrimin e kontratës** "
             "([shembull në platformën e-Prokurimi](https://e-prokurimi.rks-gov.net/SPIN_PROD/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?id=2577669)). "
-            "Ky dallim ruhet edhe në panel: vendimi për dhënien e kontratës nuk është "
-            "nënshkrim i saj."
+            "Në panel shohim vendimet për dhënien e kontratës. Nga këto vendime nuk "
+            "mund të konfirmojmë nëse palët e nënshkruan kontratën."
         )
         st.markdown(
             "**Statistika.** «Mesatarja», «mediana» dhe shkurtesa «p.p.» për pikët e "
-            "përqindjes përdoren si në publikimet e Bankës Qendrore të Republikës së Kosovës: "
+            "përqindjes përdoren edhe në publikimet e Bankës Qendrore të Kosovës, "
             "[Raporti i Stabilitetit Financiar, nr. 21](https://bqk-kos.org/wp-content/uploads/2025/08/BQK_FSR_21.pdf) "
             "dhe [Vlerësimi Tremujor Ekonomik, TM4 2025](https://bqk-kos.org/wp-content/uploads/2026/04/BQK_VTE_TM4_2025.pdf)."
         )
         st.markdown(
-            "**Mësimi makinerik.** Termat u krahasuan me burime të universiteteve të Kosovës: "
-            "programi i lëndës "
+            "**Machine learning.** Për termat në shqip konsultuam "
+            "programin e lëndës "
             "[Mësimi Makinerik (FIEK, Universiteti i Prishtinës)](https://fiek.uni-pr.edu/desk/inc/media/BB0C5A0F-4D25-4099-9274-C7D71E7E3A82.pdf), "
             "dy punime masteri të FSHMN-së së Universitetit të Prishtinës "
             "([2024](https://fshmn.uni-pr.edu/desk/inc/media/E75E4D77-12D7-493F-B4FC-CD4DCFF1B811.pdf), "
             "[2026](https://fshmn.uni-pr.edu/desk/inc/media/58B4422A-D120-4F28-BFA7-DF0D25662862.pdf)) "
-            "dhe programi i lëndës "
+            "dhe programin e lëndës "
             "[Mësimi i makinës (Universiteti i Prizrenit)](https://fshk.uni-prizren.com/wp-content/uploads/2023/08/Mesimi_i_makines.pdf). "
-            "Prej tyre vijnë: mësimi i mbikëqyrur, veçori, bashkësi të dhënash, prag, saktësia, "
-            "precizioni, interval besueshmërie dhe rrjedhja e informacionit. Termi anglisht "
-            "jepet në kllapa me «ang.» vetëm herën e parë; F1, ROC-AUC, SHAP dhe emrat e "
-            "algoritmeve mbeten në anglisht, si në këto punime."
+            "Në panel i ruajmë termat teknikë në anglisht që t’i gjeni edhe në kod e në "
+            "dokumentacion."
         )
-        st.subheader("Zgjedhje të këtij projekti")
+        st.subheader("Si i shkruajmë numrat dhe datat?")
         st.markdown(
-            "- **Tender.** Fjala përdoret si në jetën e përditshme, për gjithë aktivitetin e "
-            "prokurimit; kuptimi më i ngushtë i ligjit shpjegohet te termi «Tenderi».\n"
-            "- **Operator ekonomik, jo «furnizues».** Ligji e përdor «furnizues» vetëm për "
-            "mallra, prandaj paneli e përdor termin e përgjithshëm.\n"
-            "- **«Mbulimi» për «recall».** Për këtë term nuk u gjet një përkthim i ngulitur në "
-            "burimet e Kosovës; paneli përdor «mbulimi» dhe e jep termin anglisht në kllapa.\n"
-            "- **Numrat.** Hapësirë për mijëshet dhe presje dhjetore (8 524; 10,49 miliardë €; "
-            "8,0%), datat si dd.mm.vvvv. Në publikimet zyrtare të Kosovës gjenden të dyja "
-            "mënyrat e shkrimit (ligji shkruan «125.000 Euro», raportet e BQK-së «855.2 milionë "
-            "euro»); paneli e ndjek normën drejtshkrimore të shqipes.\n"
-            "- **Butonat.** Butonat dhe etiketat e shkurtra janë në urdhërore njëjës (Kërko, "
-            "Shkarko, Hap), si në portalet publike të Kosovës; udhëzimet në tekst janë në "
-            "shumësin e mirësjelljes (Zgjidhni, Klikoni)."
+            "Te **8 524,50 €**, hapësira ndan mijëshet dhe presja ndan centët. "
+            "Data **05.04.2025** lexohet 5 prill 2025."
         )
 
 st.divider()

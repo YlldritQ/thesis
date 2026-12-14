@@ -27,17 +27,17 @@ from _charts import (
 st.set_page_config(page_title="Përmbledhja · Prokurimi në Kosovë", page_icon="📊", layout="wide")
 page_header(
     "Përmbledhja e prokurimit",
-    "Si ndryshojnë numri dhe vlera e tenderëve të përzgjedhur dhe sa konkurrencë ka mes ofertuesve?",
+    "Zgjidhni vitin, kategorinë ose institucionin në menynë anësore. "
+    "Krahasoni sa tenderë u shpallën, çfarë vlere kishin dhe sa shpesh pati vetëm një ofertues.",
 )
 
 gold = cached_gold()
 filtered = sidebar_filters(gold)
-st.caption(
-    f"Rezultatet e filtrimit: {fmt_number(len(filtered))} nga {fmt_number(len(gold))} tenderë. Të gjithë grafikët më poshtë pasqyrojnë filtrat e zgjedhur."
-)
+st.caption(f"Grafikët përfshijnë {fmt_number(len(filtered))} nga {fmt_number(len(gold))} tenderë.")
 if filtered.empty:
     st.info(
-        "Asnjë tender nuk përputhet me filtrat e zgjedhur. Zgjidhni një periudhë më të gjerë ose përdorni «Hiq filtrat»."
+        "Asnjë tender nuk përputhet me filtrat e zgjedhur. Zgjidhni një periudhë më të gjerë ose "
+        "përdorni «Hiq filtrat»."
     )
     st.stop()
 
@@ -47,7 +47,7 @@ cols[1].metric("Vlera e parashikuar", fmt_eur(filtered["estimated_value_eur"].su
 cols[2].metric(
     "Vlera sipas vendimeve",
     fmt_eur(filtered["total_awarded_eur"].sum(min_count=1)),
-    help="Shuma e vlerave të shënuara në vendimet për dhënien e kontratës. Nuk përfaqëson pagesa të kryera.",
+    help="Shuma e vlerave në vendimet për dhënien e kontratës. Nuk tregon sa është paguar.",
 )
 cols[3].metric(
     "Me vendim për dhënien e kontratës",
@@ -56,7 +56,14 @@ cols[3].metric(
     delta_color="off",
 )
 st.caption(
-    "Vendimet për dhënien e kontratës nuk dëshmojnë se kontratat janë nënshkruar apo zbatuar, ose se janë kryer pagesa. Dallimi krahasuar me vlerën e parashikuar nuk tregon domosdoshmërisht kursim."
+    "**Vlera e parashikuar** është shuma që institucionet planifikuan para tenderit. "
+    "**Vlera sipas vendimeve** përfshin vetëm shumat që figurojnë në vendimet e publikuara. "
+    "Nëse për disa tenderë mungon vendimi, krahasimi nuk mbulon të njëjtët tenderë. "
+    "Diferenca nuk mat kursimet."
+)
+st.caption(
+    "Vendimi tregon kë zgjodhi institucioni. Për të verifikuar nënshkrimin, zbatimin ose pagesat "
+    "duhen dokumente të tjera."
 )
 
 monthly = monthly_summary(filtered)
@@ -69,12 +76,14 @@ with activity:
     right.plotly_chart(time_series_value(monthly), use_container_width=True)
     unknown_dates = int(filtered["release_date"].isna().sum())
     st.caption(
-        f"Grafikët bazohen në datën e publikimit; muajt pa të dhëna shfaqen bosh. Tenderët pa datë publikimi ({fmt_number(unknown_dates)}) përfshihen në treguesit kryesorë, por jo në grafikët kohorë."
+        "Çdo shtyllë përfaqëson një muaj publikimi. Muajt pa të dhëna mbeten bosh. "
+        f"Në totalet lart përfshihen edhe tenderët pa datë publikimi ({fmt_number(unknown_dates)})."
     )
     latest_release = pd.to_datetime(filtered["release_date"], errors="coerce").max()
     if pd.notna(latest_release) and latest_release.day < latest_release.days_in_month:
         st.caption(
-            f"Muaji i fundit ({latest_release:%m.%Y}) është i pjesshëm: të dhënat përfundojnë më {latest_release:%d.%m.%Y}, ndaj shtylla e tij mund të duket më e ulët se muajt e tjerë."
+            f"Publikimi i fundit në këtë përzgjedhje është i datës {latest_release:%d.%m.%Y}. "
+            "Muaji i fundit mund të jetë i paplotë."
         )
     left, right = st.columns(2)
     left.plotly_chart(
@@ -90,7 +99,8 @@ with activity:
         use_container_width=True,
     )
     st.caption(
-        "Procedura përcaktohet sipas kodit të prokurimit dhe përshkrimit në burim. Tenderët pa klasifikim paraqiten me shënimin «E papërcaktuar»."
+        "Grafiku e dallon llojin e procedurës nga kodi i prokurimit dhe përshkrimi në njoftim. "
+        "Kur këto nuk mjaftojnë, shfaqet «E papërcaktuar»."
     )
 
 with competition:
@@ -118,7 +128,7 @@ with competition:
     )
     cols[2].metric("Pa të dhëna për ofertuesit", fmt_number((~observed).sum()))
     if observed_count:
-        st.subheader("Sa të shpeshtë janë tenderët me një ofertues?")
+        st.subheader("Sa shpesh pati vetëm një ofertues?")
         fig = go.Figure()
         fig.add_trace(
             go.Scatter(
@@ -137,10 +147,13 @@ with competition:
         st.plotly_chart(numeric_date_axis(style_chart(fig)), use_container_width=True)
     else:
         st.info(
-            "Për tenderët e filtruar mungojnë të dhënat për ofertuesit. Pjesëmarrja nuk mund të llogaritet."
+            "Për tenderët e filtruar mungojnë të dhënat për ofertuesit. Pjesëmarrja nuk mund të "
+            "llogaritet."
         )
     st.caption(
-        "Përqindja llogaritet vetëm për tenderët me të dhëna për ofertuesit. Mungesa e këtyre të dhënave nuk do të thotë se nuk janë dorëzuar oferta. Pjesëmarrja e vetëm një ofertuesi është arsye për shqyrtim, por nuk provon parregullsi."
+        "Përqindjen e llogarisim vetëm kur dihet numri i ofertuesve. Kur mungon ky numër, "
+        "nuk dimë sa oferta pati. Një ofertues i vetëm është arsye për shqyrtim, por nuk provon "
+        "parregullsi."
     )
     coverage_fig = go.Figure(
         go.Bar(
@@ -151,7 +164,7 @@ with competition:
         )
     )
     coverage_fig.update_layout(
-        title="Sa të plota janë të dhënat për ofertuesit?",
+        title="Për sa tenderë dihet numri i ofertuesve?",
         yaxis_title="% e të gjithë tenderëve të muajit",
     )
     coverage_fig.update_yaxes(range=[0, 100], ticksuffix="%")
@@ -166,16 +179,18 @@ with distribution:
         st.plotly_chart(value_histogram(filtered["estimated_value_eur"]), use_container_width=True)
         missing_values = int(filtered["estimated_value_eur"].isna().sum())
         st.caption(
-            f"Tenderët grupohen sipas intervaleve të vlerës së parashikuar, në €. Nuk përfshihen në grafik tenderët pa vlerë të publikuar ({fmt_number(missing_values)})."
+            "Secila shtyllë tregon sa tenderë kanë vlerë të parashikuar në atë interval. "
+            f"Jashtë grafikut mbeten {fmt_number(missing_values)} tenderë pa vlerë të publikuar."
         )
     with right:
         median = filtered["estimated_value_eur"].median()
         p90 = filtered["estimated_value_eur"].quantile(0.9)
         st.metric("Vlera mediane", fmt_eur(median))
         st.caption("Të paktën gjysma e vlerave janë më të vogla ose të barabarta me këtë shumë.")
-        st.metric("Vlera nën të cilën është 90% e tenderëve", fmt_eur(p90))
+        st.metric("Percentili i 90-të", fmt_eur(p90))
         st.caption(
-            "Percentili i 90-të i vlerës së parashikuar: 90% e tenderëve me vlerë të publikuar kanë vlerë më të vogël ose të barabartë me këtë shumë."
+            "Rreth 90% e tenderëve me vlerë të publikuar kanë vlerë të parashikuar deri në këtë "
+            "shumë."
         )
     st.plotly_chart(
         top_n_bar(
@@ -188,7 +203,8 @@ with distribution:
         use_container_width=True,
     )
     st.caption(
-        "Renditja bazohet në vlerën e parashikuar të tenderëve të filtruar; nuk mat performancën e autoriteteve kontraktuese."
+        "Për secilin institucion mbledhim vlerat e parashikuara të tenderëve që keni përzgjedhur. "
+        "Renditja nuk mat cilësinë e punës së institucionit."
     )
 
 with st.expander("Shkarko të dhënat e filtruara"):
@@ -212,5 +228,6 @@ with st.expander("Shkarko të dhënat e filtruara"):
         use_container_width=True,
     )
     st.caption(
-        "Skedari përfshin të gjithë tenderët e filtruar, edhe ata me vlera të munguara. Emrat teknikë të kolonave ruhen, që të dhënat të mund të përdoren në analiza të tjera."
+        "Skedari përfshin edhe tenderët me të dhëna të paplota. "
+        "Kolonat ruajnë emrat teknikë për analiza të tjera."
     )

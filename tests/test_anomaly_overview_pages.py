@@ -81,7 +81,13 @@ def test_guided_page_leads_from_a_signal_to_a_tender_and_its_reasons() -> None:
     assert _listed(at) == len(overview)
     table = _table(at)
     # How many red flags and signals a tender has sits beside its title.
-    assert list(table.columns[:3]) == ["Titulli i tenderit", "Flamuj të kuq", "Numri i sinjaleve"]
+    assert list(table.columns[:5]) == [
+        "Titulli i tenderit",
+        "Flamuj të kuq",
+        "Votimi",
+        "CatBoost",
+        "Numri i sinjaleve",
+    ]
     assert table["Llojet e sinjaleve"].str.len().gt(0).all()
     assert table["Titulli i tenderit"].ne("").all()
     # No supplier is named in a list of signals.
@@ -90,13 +96,12 @@ def test_guided_page_leads_from_a_signal_to_a_tender_and_its_reasons() -> None:
 
     # Step 3: the first tender of the list is explained without any further click.
     most = _first(overview)
-    reasons = [block.value for block in at.markdown if "*Çfarë të kontrolloni:*" in block.value]
+    reasons = [block.value for block in at.markdown if "**Burimi** ·" in block.value]
     assert any(f"Sinjalet e këtij tenderi ({most['signals']})" in b.value for b in at.markdown)
-    # Each signal: a sentence with the tender's own figures, what to check, what it does not
-    # show and the published rule it rests on.
-    assert len(reasons) == most["signals"]
-    assert all("*Çfarë nuk tregon:*" in reason for reason in reasons)
-    assert all("*Burimi:*" in reason for reason in reasons)
+    # Every signal has a visible next step. Only rules have a published source.
+    assert sum("**Çfarë të kontrolloni** ·" in b.value for b in at.markdown) == most["signals"]
+    assert len(reasons) == most["red_flags"]
+    assert all("**Kufizimi** ·" in reason for reason in reasons)
     assert any("](https://" in reason for reason in reasons)
     assert any(b.value.startswith("Vlera e parashikuar: **") for b in at.markdown)
     assert any("Vendimi për dhënien e kontratës: **" in b.value for b in at.markdown)
@@ -151,7 +156,7 @@ def test_guided_page_leads_from_a_signal_to_a_tender_and_its_reasons() -> None:
     large = unusual.loc[unusual["estimated_value_eur"].ge(100_000)]
     assert _listed(at) == len(large)
     assert any(
-        f"nga {len(unusual):,}".replace(",", "\u00a0") + " me këtë zgjedhje sinjali" in b.value
+        f"nga {len(unusual):,}".replace(",", "\u00a0") + " para filtrimit" in b.value
         for b in at.markdown
     )
     # Year and search narrow it further; a search with no match explains what to do.
@@ -179,6 +184,25 @@ def test_search_finds_names_typed_without_albanian_letters() -> None:
     assert _listed(at) == with_letters > 100
 
 
+def test_examples_and_reset_work_without_enabling_speaker_notes() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(PAGE), default_timeout=180).run()
+    for label, number in [
+        ("Liceu Artistik", "616-25-4150-5-1-1"),
+        ("Brezovicë", "210-25-8078-1-2-1"),
+    ]:
+        next(button for button in app.button if button.label == label).click().run()
+        assert not app.exception and not app.get("component_instance")
+        assert _listed(app) == 1 and any(number in c.value for c in app.caption)
+    app.text_input(key="demo_query").input("210-25-8078-1-2-1").run()
+    assert _listed(app) == 1
+    next(
+        button for button in app.button if button.label == "Pastro filtrat dhe kërkimin"
+    ).click().run()
+    assert not app.exception and _listed(app) == len(_overview())
+
+
 def test_guided_page_opens_on_the_signal_chosen_on_the_home_page() -> None:
     from streamlit.testing.v1 import AppTest
 
@@ -194,8 +218,8 @@ def test_guided_page_opens_on_the_signal_chosen_on_the_home_page() -> None:
 
     columns, ascending, _ = ORDER["short_period"]
     first = listed.sort_values([*columns, "ocid"], ascending=[*ascending, True]).iloc[0]
-    reasons = [block.value for block in at.markdown if "*Çfarë të kontrolloni:*" in block.value]
-    assert any("Tenderi pranoi oferta për" in reason for reason in reasons)
+    reasons = [block.value for block in at.markdown if "**Burimi** ·" in block.value]
+    assert any("Tenderi pranoi oferta për" in block.value for block in at.markdown)
     assert any("Ligji për Prokurimin Publik" in reason for reason in reasons)
     assert any(first["ocid"] in caption.value for caption in at.caption)
 
@@ -276,7 +300,9 @@ def test_detailed_page_says_where_a_tender_chosen_elsewhere_is() -> None:
     at.session_state["review_ocid"] = ocid
     at.run()
     assert not at.exception
-    assert any("(#tenderi)" in note.value for note in at.success)
+    # A linked tender and its evidence now come before the list picker.
+    assert any("Sinjalet e këtij tenderi" in note.value for note in at.markdown)
+    assert at.header[0].proto.anchor == "tenderi"
     assert at.text_input(key="anomaly_manual_ocid").value == ocid
     # Without a chosen tender the page offers the short way instead.
     plain = AppTest.from_file(str(DETAIL), default_timeout=300)
@@ -421,7 +447,7 @@ def test_reason_sentences_use_the_tender_s_own_figures_and_survive_missing_facts
     assert "dallimi është 25,0% (100,0\u00a0mijë\u00a0€) mbi ofertën më të lirë" in sentence
     assert "oferta fituese ishte e dyta më e lirë nga 3 oferta" in sentence
     assert "80% e vlerës së parashikuar" in sentence
-    assert "pra sipas testit nuk ishte jo-normalisht e ulët" in sentence
+    assert "nuk e klasifikoi ofertën më të lirë si jashtëzakonisht të ulët" in sentence
     assert "neni 41.3" in sentence and "udhëzuesit të KRPP-së" in sentence
     assert "nuk publikohet cilat prej tyre ishin të përgjegjshme" in sentence
     assert "Përveç ofertës më të lirë" not in sentence
@@ -432,7 +458,9 @@ def test_reason_sentences_use_the_tender_s_own_figures_and_survive_missing_facts
         in dict(reasons(fourth, manifest))["expensive_bid_won"]
     )
     assert "ka fituar 6 nga 40 tenderët" in sentence
-    assert "Fitoi oferta më e shtrenjtë" in short_names(dearer)
+    # The winning offer here is second out of three, not the most expensive offer.
+    assert "Fitoi një ofertë më e shtrenjtë" in short_names(dearer)
+    assert "Fitoi oferta më e shtrenjtë" not in short_names(dearer)
     # The KRPP test finds the lowest bid abnormally low: it may have been rejected lawfully.
     low = dearer.copy()
     low["lowest_abnormally_low"] = True

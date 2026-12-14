@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">Si shpjegohet përzgjedhja e një tenderi?</title>
+  <desc id="desc">Një tender mund të ketë flamur të kuq, të jetë statistikisht i pazakontë ose të renditet lart nga modeli i ankesave. Shqyrtuesi verifikon arsyet në dosje.</desc>
+  <defs>
+    <marker id="arrow" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L10 6 1 11" stroke="#356378" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#143448}
+      .stage{font-size:19px;letter-spacing:1.5px;font-weight:700;fill:#096d64}
+      .label{font-size:26px;font-weight:700}
+      .body{font-size:22px;fill:#385668}
+      .box{fill:#f0f5f8;stroke:#c6d6df;stroke-width:1.5}
+      .flow{fill:none;stroke:#356378;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="560" fill="white"/>
+  <text x="22" y="39" class="stage">DOSJA</text>
+  <text x="299" y="39" class="stage">METODA</text>
+  <text x="868" y="39" class="stage">ÇFARË SHIHNI NË EKRAN?</text>
+  <g class="flow">
+    <path d="M205 260H242V126H287"/>
+    <path d="M242 260H287"/>
+    <path d="M242 260V394H287"/>
+    <path d="M780 126H850"/>
+    <path d="M780 260H850"/>
+    <path d="M780 394H850"/>
+  </g>
+  <g transform="translate(52 136)">
+    <path d="M0 12H99L130 43V174H0Z" fill="#dceae9" stroke="#9abdbb" stroke-width="1.5"/>
+    <path d="M10 0H109L140 31V162H10Z" fill="#f6fcfa" stroke="#397772" stroke-width="2"/>
+    <path d="M109 0V31H140" fill="#d9f2eb" stroke="#397772" stroke-width="2"/>
+    <path d="M28 32H83" stroke="#0b665f" stroke-width="9"/>
+    <path d="M28 55H120M28 70H120M28 85H94" stroke="#82aaa9" stroke-width="5"/>
+    <path d="M28 104H121V142H28ZM28 123H121M81 104V142" fill="none" stroke="#397772" stroke-width="1.5"/>
+  </g>
+  <text x="120" y="357" text-anchor="middle" class="label">Një tender</text>
+  <text x="120" y="390" text-anchor="middle" class="body">me kodin e vet</text>
+  <rect x="297" y="69" width="473" height="114" rx="9" class="box"/>
+  <text x="317" y="105" class="label">9 flamuj të kuq</text>
+  <text x="317" y="139" class="body">P.sh. në procedurë të hapur, një ofertues</text>
+  <text x="317" y="166" class="body">dhe çmim brenda 2% të parashikimit.</text>
+  <rect x="297" y="203" width="473" height="114" rx="9" class="box"/>
+  <text x="317" y="239" class="label">4 modele për rastet e pazakonta</text>
+  <text x="317" y="273" class="body">Së paku 3 modele e rendisin tenderin</text>
+  <text x="317" y="300" class="body">mes 5% të rasteve më të pazakonta.</text>
+  <rect x="297" y="337" width="473" height="114" rx="9" fill="#e4f5f0" stroke="#85c9b9" stroke-width="1.5"/>
+  <text x="317" y="373" class="label">Modeli i ankesave, CatBoost v2</text>
+  <text x="317" y="407" class="body">Përdor 62 tregues, përfshirë historikun</text>
+  <text x="317" y="434" class="body">e ofertuesve dhe tenderë të ngjashëm.</text>
+  <text x="868" y="114" class="label">Arsyeja e flamurit të kuq</text>
+  <text x="868" y="151" class="body">Cilin kusht plotëson tenderi?</text>
+  <text x="868" y="248" class="label">Numri i modeleve</text>
+  <text x="868" y="285" class="body">Sa modele e veçuan këtë tender?</text>
+  <text x="868" y="382" class="label">Pikët e modelit dhe SHAP</text>
+  <text x="868" y="419" class="body">Çfarë i rriti ose i uli pikët?</text>
+  <path d="M22 483H1258" stroke="#c6d6df" stroke-width="2"/>
+  <text x="22" y="529" class="label">Një tender mund të ketë disa sinjale. Kontrolloni secilën arsye në dosjen e tenderit.</text>
+</svg>
