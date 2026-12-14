@@ -3,211 +3,182 @@
 RULE_TEXT_SQ: dict[str, dict[str, str]] = {
     "SINGLE_BIDDER": {
         "description": (
-            "Vetëm një ofertues në një procedurë që nuk klasifikohet si procedurë e hapur standarde "
-            "(sinjal që kërkon shqyrtim në kontekst)."
+            "Vetëm një ofertues mori pjesë. Burimi e klasifikon procedurën jashtë grupit "
+            "të procedurave të hapura standarde."
         ),
         "threshold_rationale": (
-            "Numri i publikuar i ofertuesve është një. Ky është tregues përshkrues, "
-            "jo konstatim i një shkeljeje ligjore."
+            "Rregulli kërkon saktësisht një ofertues të regjistruar. Kjo mjafton për të "
+            "shqyrtuar pjesëmarrjen, por nuk provon shkelje."
         ),
         "limitations": (
-            "Një ofertues i vetëm mund të shpjegohet nga mënyra e organizimit të procedurës, "
-            "madhësia e tregut ose plotësia e të dhënave për ofertuesit."
+            "Kontrolloni llojin e procedurës, sa kompani mund të ofertonin dhe nëse "
+            "burimi përfshin të gjithë ofertuesit."
         ),
     },
     "SINGLE_BIDDER_OPEN": {
-        "description": (
-            "Vetëm një ofertues në një procedurë që burimi e klasifikon si procedurë e hapur standarde."
-        ),
+        "description": "Në një procedurë të hapur standarde mori pjesë vetëm një ofertues.",
         "threshold_rationale": (
-            "Numri i publikuar i ofertuesve është një dhe nënlloji i procedurës në burim është "
-            "procedurë e hapur standarde. Pesha 0,75 është zgjedhje e shprehur e autorit. "
-            "Pas shkallëzimit për paraqitje, ky kusht i vetëm mbetet nën pragun 0,5 për shqyrtim."
+            "Kur burimi shënon një ofertues në këtë procedurë, rregulli merr peshën 0,75. "
+            "Këtë peshë e caktuam ne. Në shkallën përfundimtare, vetëm ky sinjal jep "
+            "më pak se 0,5 pikë dhe nuk e arrin pragun për shqyrtim."
         ),
         "limitations": (
-            "Nuk vërteton marrëveshje të fshehtë mes ofertuesve. Burimi nuk jep numrin e "
-            "operatorëve të kualifikuar në treg ose ofertat e përjashtuara para publikimit."
+            "Pjesëmarrja e ulët nuk provon marrëveshje të fshehtë. Burimi nuk tregon "
+            "sa kompani i plotësonin kushtet ose sa oferta u përjashtuan para publikimit."
         ),
     },
     "ZERO_BIDDER": {
-        "description": (
-            "Numri i publikuar i ofertuesve është zero dhe nuk ka vendim të regjistruar për "
-            "dhënien e kontratës (kontroll i ecurisë së procedurës)."
+        "description": "Burimi shënon zero ofertues dhe asnjë vendim për dhënien e kontratës.",
+        "threshold_rationale": (
+            "Të dyja kushtet duhet të plotësohen. Nëse numri i ofertuesve mungon, "
+            "rregulli nuk zbatohet."
         ),
-        "threshold_rationale": "Numri i publikuar i ofertuesve është zero.",
         "limitations": (
-            "Rregulli kërkon gjithashtu që të mos ketë vendime të regjistruara për dhënien e "
-            "kontratës. Nuk është sinjal për dhënie të drejtpërdrejtë të kontratës. Mungesa "
-            "e të dhënave për ofertuesit nuk e aktivizon këtë rregull."
+            "Kontrolloni deri ku ka arritur procedura. Ky sinjal nuk tregon se autoriteti "
+            "e ka dhënë kontratën drejtpërdrejt."
         ),
     },
     "RATIO_BELOW_50": {
         "description": (
-            "Vlera sipas vendimeve është të paktën 1%, por më pak se 50% e vlerës së parashikuar."
+            "Shuma në vendimet për dhënien e kontratës arrin të paktën 1% të vlerës së "
+            "parashikuar, por mbetet nën 50% të saj."
         ),
         "threshold_rationale": (
-            "Intervali i kontrollit është 0,01 ≤ raporti < 0,50. Është zgjedhje e projektit "
-            "dhe nuk është përcaktuar sipas pragjeve ligjore."
+            "Pjesëtojmë shumën në vendime me vlerën e parashikuar. Intervalin "
+            "0,01 ≤ raporti < 0,50 e zgjodhëm për këtë analizë. Nuk është prag ligjor."
         ),
         "limitations": (
-            "Shuma e vlerave sipas vendimeve për të gjithë tenderin mund të mos jetë e "
-            "krahasueshme me vlerat e parashikuara për lote të veçanta."
+            "Vendimet mund të mbulojnë vetëm disa pjesë të tenderit (lote). "
+            "Para se të krahasoni shumat, verifikoni që mbulojnë të njëjtat lote."
         ),
     },
     "RATIO_ABOVE_ESTIMATE": {
         "description": (
-            "Vlera totale sipas vendimeve është të paktën 105% dhe jo më shumë se 400% e "
-            "vlerës së parashikuar (interval krahasimi)."
+            "Shuma në vendimet për dhënien e kontratës është nga 105% deri në 400% "
+            "e vlerës së parashikuar."
         ),
         "threshold_rationale": (
-            "Intervali i kontrollit është 1,05–4,00. Është zgjedhje e projektit dhe nuk "
-            "është përcaktuar sipas pragjeve ligjore."
+            "Pjesëtojmë shumën në vendime me vlerën e parashikuar. Intervalin "
+            "1,05 ≤ raporti ≤ 4,00 e zgjodhëm për këtë analizë. Nuk është prag ligjor."
         ),
         "limitations": (
-            "Nuk shton pikë derisa të sigurohet se vlerat e parashikuara dhe vlerat sipas "
-            "vendimeve janë të krahasueshme për secilin lot ose kontratë."
+            "Ky dallim nuk shton pikë. Fillimisht duhet verifikuar nëse të dyja shumat "
+            "mbulojnë të njëjtat lote ose kontrata."
         ),
     },
     "IMPLAUSIBLE_ESTIMATE": {
-        "description": (
-            "Vlera sipas vendimeve është mbi katërfishin e vlerës së parashikuar; fushat "
-            "mund të mos jenë të krahasueshme ose mund të ketë gabim në të dhëna."
-        ),
+        "description": "Shuma në vendime është mbi katërfishin e vlerës së parashikuar.",
         "threshold_rationale": (
-            "Raporti mbi 4,0 është zgjedhje e projektit dhe përdoret vetëm për kontrollin "
-            "e cilësisë së të dhënave."
+            "Raportin mbi 4 e përdorim vetëm për të gjetur gabime të mundshme në të dhëna."
         ),
         "limitations": (
-            "Dallimi mund të shpjegohet nga një gabim në burim. Nuk nxirret përfundim për "
-            "integritetin e procedurës së prokurimit."
+            "Kontrolloni nëse shumat i referohen të njëjtës njësi dhe janë shënuar saktë. "
+            "Ky dallim nuk provon shkelje në procedurë."
         ),
     },
     "NEGATIVE_DAYS_TO_AWARD": {
-        "description": (
-            "Data e vendimit për dhënien e kontratës është para datës së regjistruar të "
-            "përfundimit të tenderit (kontroll i cilësisë së datave)."
-        ),
+        "description": "Sipas datave në arkiv, vendimi i parë u mor para mbylljes së afatit për oferta.",
         "threshold_rationale": (
-            "Data dhe ora e vendimit të parë të regjistruar janë më të hershme se data "
-            "dhe ora e regjistruar e përfundimit të tenderit."
+            "Krahasojmë datën dhe orën e vendimit të parë për dhënien e kontratës "
+            "me datën dhe orën kur përfundoi afati për oferta."
         ),
         "limitations": (
-            "Kuptimi i fushave të datave në burim ose korrigjimet e tyre mund ta shpjegojnë këtë renditje."
+            "Verifikoni çfarë shënon secila datë në njoftim dhe nëse autoriteti e ka korrigjuar."
         ),
     },
     "ULTRA_SHORT_OPEN": {
-        "description": (
-            "Afati për dorëzimin e ofertave është më i shkurtër se 7 ditë në një procedurë "
-            "që burimi e klasifikon si procedurë të hapur standarde (vetëm për kontroll)."
-        ),
+        "description": "Një procedurë e hapur standarde la më pak se 7 ditë për dorëzimin e ofertave.",
         "threshold_rationale": (
-            "Prag konservativ i përzgjedhur nga autori për shqyrtimin e rasteve, jo test i "
-            "respektimit të afateve ligjore."
+            "Për këtë analizë zgjodhëm të kontrollojmë afatet nga 0 deri në më pak se 7 ditë. "
+            "Te faqja Anomalitë, sinjali «Afat shumë i shkurtër për oferta» përdor një "
+            "kriter tjetër. Ai e krahason afatin me minimumin ligjor."
         ),
         "limitations": (
-            "Të dhënat e nxjerra nuk përfshijnë rrethanat e urgjencës, korrigjimet e "
-            "njoftimeve ose të gjitha përjashtimet që vlejnë në periudha të ndryshme. Për "
-            "këtë arsye, ky tregues nuk jep kontribut të drejtpërdrejtë në pikët e kombinuara. "
-            "Është i veçantë nga flamuri «Afat shumë i shkurtër për oferta» te faqja "
-            "Anomalitë, i cili krahasohet me afatin minimal ligjor."
+            "Arkivi mund të mos përfshijë arsyet e urgjencës, korrigjimet ose përjashtimet "
+            "që vlenin atëherë. Ky kontroll nuk përcakton nëse afati ishte i ligjshëm "
+            "dhe nuk shton drejtpërdrejt pikë në vlerësimin e kombinuar."
         ),
     },
     "PRICE_QUOTATION_VALUE_BAND_CONFLICT": {
-        "description": (
-            "Burimi e kodon procedurën si kuotim të çmimeve, ndërsa vlera e parashikuar "
-            "është të paktën 10\u00a0000\u00a0€ (kontroll i cilësisë së të dhënave)."
-        ),
+        "description": "Vlera e parashikuar duket e lartë për një procedurë kuotimi të çmimeve.",
         "threshold_rationale": (
-            "Nënlloji i publikuar i procedurës është kuotim i çmimeve dhe vlera e "
-            "parashikuar është të paktën 10\u00a0000\u00a0€."
+            "Kontrollojmë procedurat që burimi i shënon si kuotim të çmimeve dhe që kanë "
+            "vlerë të parashikuar prej të paktën 10\u00a0000\u00a0€."
         ),
         "limitations": (
-            "Mund të shpjegohet nga gabime në burim, ndryshime të dokumenteve, mënyra e "
-            "paraqitjes së loteve ose marrëveshjeve kornizë, apo rrethana të tjera të "
-            "dokumentuara. Nuk është konstatim i paligjshmërisë."
+            "Verifikoni llojin e procedurës, ndryshimet në dokumente dhe si janë paraqitur "
+            "lotet ose marrëveshjet kornizë. Vlera më vete nuk provon shkelje."
         ),
     },
     "BUYER_NAME_ID_COLLISION": {
-        "description": (
-            "I njëjti emër i normalizuar i autoritetit kontraktues shfaqet me disa "
-            "identifikues në burim (kontroll i cilësisë së të dhënave)."
-        ),
+        "description": "I njëjti emër i autoritetit kontraktues shfaqet me disa kode identifikimi.",
         "threshold_rationale": (
-            "I njëjti emër i normalizuar lidhet me më shumë se një identifikues të "
-            "plotësuar në burim."
+            "Pasi i shkruajmë emrat në një format të njëjtë, kërkojmë emrat që lidhen "
+            "me të paktën dy kode të ndryshme. Kodet bosh nuk numërohen."
         ),
         "limitations": (
-            "Mund të pasqyrojë ndryshim të sistemit të identifikimit ose subjekte "
-            "juridike të ndryshme me emra të ngjashëm. Procesi i përpunimit i mban veçmas."
+            "Autoriteti mund të ketë ndërruar kodin. Mund të jenë edhe institucione të "
+            "ndryshme me emra të ngjashëm. Në analizë i mbajmë veçmas."
         ),
     },
     "HIGH_VALUE_SINGLE": {
-        "description": (
-            "Tender me vlerë në grupin e 1% të tenderëve me vlerat më të larta dhe me "
-            "vetëm një ofertues."
-        ),
+        "description": "Vetëm një ofertues mori pjesë në një nga tenderët me vlerën më të lartë në kategorinë e vet.",
         "threshold_rationale": (
-            "Vlera arrin percentilin e 99-të brenda kategorisë dhe është regjistruar "
-            "vetëm një ofertues. Kushtet janë përzgjedhur nga autori."
+            "Zgjodhëm si prag vlerën që ndan 1% të tenderëve më të mëdhenj të kategorisë "
+            "(percentili i 99-të). Kërkojmë një ofertues të vetëm dhe vlerë të parashikuar "
+            "të barabartë me pragun ose më të lartë."
         ),
         "limitations": (
-            "Percentili varet nga bashkësia e të dhënave të analizuara. Sinjali shpreh "
-            "ndërthurjen e dy kushteve dhe nuk përbën dëshmi të pavarur."
+            "Pragu varet nga tenderët në arkiv. Ky sinjal bashkon dy të dhëna që i kemi "
+            "tashmë dhe nuk përbën provë të pavarur."
         ),
     },
     "END_BEFORE_START_OPEN": {
-        "description": (
-            "Në një procedurë të hapur standarde, data e përfundimit është para datës së "
-            "fillimit (kontroll i cilësisë së datave)."
-        ),
+        "description": "Në një procedurë të hapur standarde, data e mbylljes del para datës së hapjes.",
         "threshold_rationale": (
-            "Data dhe ora e regjistruar e përfundimit janë më të hershme se data dhe "
-            "ora e regjistruar e fillimit."
+            "Kontrollojmë nëse data dhe ora e mbylljes së afatit për oferta i paraprijnë "
+            "datës dhe orës së fillimit."
         ),
         "limitations": (
-            "Përdoret vetëm për kontrollin e cilësisë së të dhënave burimore, jo si "
-            "përcaktim i integritetit të procedurës."
+            "Verifikoni datat në njoftimin zyrtar. Rregulli zbulon mospërputhje në të "
+            "dhëna dhe nuk përcakton nëse procedura ishte e rregullt."
         ),
     },
     "LOT_VALUE_MISMATCH": {
-        "description": (
-            "Shuma e vlerave të loteve ndryshon nga vlera e tenderit njëkohësisht për "
-            "më shumë se 100 € dhe më shumë se 0,1%."
-        ),
+        "description": "Shuma e vlerave të pjesëve të tenderit (loteve) ndryshon nga vlera totale e tenderit.",
         "threshold_rationale": (
-            "Tolerancë e kombinuar e mospërputhjes: 100 € në vlerë absolute dhe 0,1% "
-            "në vlerë relative."
+            "Dallimi duhet të kalojë të dy kufijtë njëkohësisht, 100 € dhe 0,1% të vlerës së tenderit."
         ),
         "limitations": (
-            "Vlerat e loteve dhe vlera e tenderit mund të jenë përmbledhur në mënyra të ndryshme."
+            "Verifikoni nëse autoriteti ka përdorur të njëjtën mënyrë llogaritjeje "
+            "për secilin lot dhe për të gjithë tenderin."
         ),
     },
     "WINNER_TAKES_ALL_LARGE": {
         "description": (
-            "Në një tender me disa lote dhe vlerë të parashikuar të paktën 100\u00a0000\u00a0€, "
-            "të paktën 95% e vlerës sipas vendimeve lidhet me një operator ekonomik."
+            "Në një tender me disa lote dhe disa vendime, të paktën 95% e shumës "
+            "në vendime i takon të njëjtit operator ekonomik."
         ),
         "threshold_rationale": (
-            "Pjesa prej 95% dhe vlera minimale prej 100\u00a0000\u00a0€ janë përzgjedhur nga autori."
+            "Për këtë kontroll zgjodhëm tenderët me vlerë të parashikuar prej të paktën "
+            "100\u00a0000\u00a0€ dhe pjesën minimale prej 95% për një operator."
         ),
         "limitations": (
-            "Përdor shumën e vlerave sipas vendimeve për të gjithë tenderin, sepse "
-            "vendimet lidhen me lotet vetëm sipas titujve. Kërkon shqyrtimin e "
-            "strukturës së loteve. Pragjet nuk janë përcaktuar mbi bazën e rezultateve të verifikuara."
+            "Vendimet mund t’i lidhim me lotet vetëm nga titujt. Prandaj llogarisim "
+            "pjesën e operatorit për të gjithë tenderin. Kontrolloni secilin lot në dokumente. "
+            "Për caktimin e pragjeve nuk përdorëm raste me rezultate të verifikuara."
         ),
     },
     "UNAWARDED_HIGH_VALUE": {
-        "description": (
-            "Tender me vlerë në grupin e 5% të tenderëve me vlerat më të larta, pa "
-            "vendim të regjistruar për dhënien e kontratës (kontroll i ecurisë së procedurës)."
-        ),
+        "description": "Për një tender me vlerë të lartë mungon vendimi për dhënien e kontratës.",
         "threshold_rationale": (
-            "Vlera arrin percentilin e 95-të brenda kategorisë dhe nuk ka vendim të "
-            "regjistruar për dhënien e kontratës."
+            "Kontrollojmë tenderët pa vendim të regjistruar, me vlerë të parashikuar që "
+            "arrin ose kalon pragun e 5% të tenderëve më të mëdhenj në kategori "
+            "(percentili i 95-të)."
         ),
         "limitations": (
-            "Tenderi mund të jetë anuluar, i papërfunduar ose të mos ketë përfunduar "
-            "me dhënie kontrate për arsye të ligjshme. Nuk është sinjal korrupsioni."
+            "Procedura mund të vazhdojë ende, të jetë anuluar ose të ketë përfunduar pa "
+            "dhënie kontrate për arsye të ligjshme. Mungesa e vendimit nuk tregon korrupsion."
         ),
     },
 }

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="sq">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; color:#f4fcfc; font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#10343e; font-variant-numeric:tabular-nums}
+  main {padding:12px 19px 14px}
+  header,footer,nav {display:flex; align-items:center; gap:8px}
+  button,select {font:inherit; color:inherit; cursor:pointer; border:0; border-radius:8px; background:transparent; font-weight:600}
+  button {padding:7px 12px; white-space:nowrap; font-size:14px}
+  button:hover,select:hover {background-color:#ffffff17}
+  button:focus-visible,select:focus-visible {outline:2px solid #ffcf85;outline-offset:1px}
+  button:disabled {opacity:.45;cursor:default}
+  header {color:#9ae6d6}
+  #count {font-weight:650; font-size:12px; letter-spacing:.06em; white-space:nowrap}
+  select {min-width:0; max-width:100%; padding:5px 3px; text-overflow:ellipsis; font-size:15px}
+  option,optgroup {background:white;color:#16303e}
+  nav {margin-left:auto;gap:0}
+  nav button {font-size:21px;padding:0;width:32px;height:31px}
+  #notes {margin:5px 0 8px;font-size:14px;font-weight:500;color:#ffda9c;line-height:1.35}
+  #notes strong {letter-spacing:.05em;text-transform:uppercase;font-size:11px;margin-right:.7em}
+  #speech {margin:0 0 12px; font-size:clamp(16px,2.1vw,19px); line-height:1.4; overflow:auto; text-wrap:pretty; scrollbar-color:#84dfc7 #10343e}
+  #speech p {margin:0}
+  #speech p+p {margin-top:.42em}
+  #next {background:#9ae6d6;color:#083733; min-width:90px}
+  #next:hover {background:#c3faed}
+  #play,#back {border:1px solid #ffffff40}
+  #status {color:#c7d9db; font-size:13px; margin:0 auto 0 4px; overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #rail {height:4px;width:100%;background:#315861}
+  #progress {height:100%;background:#84dfc7}
+  main.folded #notes,main.folded #speech,main.folded footer {display:none}
+  @media(max-width:550px){
+    main{padding:9px 13px 11px} header,footer {gap:4px}
+    #speech{font-size:16px;margin:6px 0 11px}
+    #notes{font-size:13px}
+    #notes strong{display:none}
+    #count {font-size:11px} #status {font-size:12px}
+    button {padding:7px 9px;font-size:13px} #next{min-width:0}
+    nav button {width:27px}
+  }
+</style>
+<div id="rail"><div id="progress"></div></div>
+<main aria-label="Walkthrough">
+  <header>
+    <span id="count"></span>
+    <select id="jump" aria-label="Zgjidh pjesën e prezantimit"></select>
+    <nav>
+      <button id="start" title="Prej fillimit" aria-label="Prej fillimit">↺</button>
+      <button id="fold" title="Fshihi ose shfaqi shënimet" aria-label="Fshihi ose shfaqi shënimet">−</button>
+      <button id="exit" title="Mbylle walkthrough-in" aria-label="Mbylle walkthrough-in">×</button>
+    </nav>
+  </header>
+  <div id="notes"><strong>Në ekran</strong><span id="cue"></span></div>
+  <div id="speech" aria-label="Çka me i thanë profesorit" aria-live="polite" tabindex="0"></div>
+  <footer>
+    <button id="play"></button>
+    <span id="status"></span>
+    <button id="back">← Prapa</button>
+    <button id="next">Para →</button>
+  </footer>
+</main>
+<script>
+  const send = (type, data) => parent.postMessage({isStreamlitMessage:true, type:"streamlit:"+type, ...data},location.origin);
+  let loadedKey, release;
+  window.addEventListener("message", event => {
+    if (event.source !== parent || event.origin !== location.origin || event.data?.type !== "streamlit:render") return;
+    const {args} = event.data;
+    if (loadedKey === args.nonce) return;
+    loadedKey = args.nonce;
+    release?.();
+    release = init(args);
+  });
+  send("componentReady",{apiVersion:1});
+
+  function init(config) {
+    const {steps} = config;
+    const chapters = [...new Set(steps.map(s => s.chapter))];
+    const total = steps.reduce((n,s) => n+s.seconds,0);
+    const duration = seconds => Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+    let scrollTimer;
+    const win = window.parent, doc = win.document;
+    const el = id => document.getElementById(id);
+    const panel = document.querySelector("main");
+    const root = doc.querySelector('[data-testid="stMain"]');
+    const reduced = win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const norm = text => text.replace(/\s+/g," ").trim();
+    let index = config.start, auto = config.play;
+    let target, ready, left, attempts, changing = false;
+    const find = (selector, match="") => Array.from(root.querySelectorAll(selector))
+      .find(node => node.getBoundingClientRect().height && norm(node.innerText || "").includes(match));
+
+    function resize() {
+      // Reserve room for the actual tender and let longer cues wrap on small screens.
+      const speech = el("speech");
+      const chrome = panel.offsetHeight - speech.offsetHeight;
+      speech.style.maxHeight = Math.max(90,win.innerHeight * .52 - chrome) + "px";
+      const height = Math.ceil(panel.offsetHeight + 4);
+      send("setFrameHeight",{height});
+      root.style.setProperty("--prova-space", (height+25) + "px");
+    }
+
+    function center(animate=false) {
+      if (!target?.isConnected) return;
+      const rect = target.getBoundingClientRect();
+      const room = window.frameElement.getBoundingClientRect().top - 22;
+      const top = Math.max(28, (room-rect.height)/2);
+      root.scrollBy({top:rect.top-top,behavior:animate && !reduced ? "smooth" : "instant"});
+    }
+
+    function locate(step) {
+      // During a rerun Streamlit briefly keeps the previous search results on screen.
+      if (step.waitFor && !find(step.waitFor)) return;
+      if (step.expand) {
+        const summary = find('[data-testid="stExpander"] summary', step.expand);
+        const details = summary?.closest("details");
+        if (!details) return;
+        if (!details.open) {summary.click();return;}
+        const node = details.querySelector(step.selector);
+        if (node?.getBoundingClientRect().height) return node;
+        return;
+      }
+      if (!step.tab) return find(step.selector,step.match);
+      const tab = find('[role="tab"]',step.tab);
+      if (!tab) return;
+      if (tab.getAttribute("aria-selected") !== "true") {tab.click(); return;}
+      const img = find('[role="tabpanel"] img');
+      if (img?.naturalWidth) return img;
+    }
+
+    function controls() {
+      const last = index === steps.length-1;
+      el("play").textContent = auto ? "Ⅱ Pauzë" : "▶ Auto";
+      el("play").disabled = last;
+      el("status").textContent = !ready ? "Po hapet…" :
+        !target ? "Shiko udhëzimin" : last ? "Fundi i prezantimit" :
+          auto ? Math.ceil(left)+" s" : (index+1)+" / "+steps.length+" · "+duration(total);
+      el("back").disabled = index === 0;
+      el("next").textContent = last ? "Prej fillimit" : "Para →";
+    }
+
+    function present() {
+      target?.removeAttribute("data-prova-focus");
+      target = null;
+      ready = false;
+      attempts = 0;
+      const step = steps[index];
+      left = step.seconds;
+      if (index === steps.length-1) auto = false;
+      el("count").textContent = "Pika "+(chapters.indexOf(step.chapter)+1)+" / "+chapters.length;
+      el("jump").value = index;
+      el("progress").style.width = (index+1)*100/steps.length+"%";
+      el("speech").style.visibility = "hidden";
+      el("cue").textContent = step.cue;
+      el("speech").replaceChildren(...step.say.split("\n\n").map(text => {
+        const line = document.createElement("p");
+        line.textContent = text;
+        return line;
+      }));
+      el("speech").scrollTop = 0;
+      controls();
+      resize();
+    }
+
+    function move(i) {
+      if (changing || i<0) return;
+      if (i===steps.length) {i=0; auto=false;}
+      const next = steps[i];
+      if (next.view !== steps[index].view) {
+        changing = true;
+        el("status").textContent = "Po hapet…";
+        send("setComponentValue",{value:{step:next.id,auto},dataType:"json"});
+        return;
+      }
+      index = i;
+      syncLink();
+      present();
+    }
+
+    function exit() { send("setComponentValue",{value:{step:"exit"},dataType:"json"}); }
+    function syncLink() {
+      const url = new URL(win.location.href);
+      url.searchParams.delete("prova");
+      url.searchParams.set("walkthrough",steps[index].id);
+      if (auto && index<steps.length-1) url.searchParams.set("auto","1");
+      else url.searchParams.delete("auto");
+      win.history.replaceState(win.history.state,"",url.href);
+    }
+    function toggle() {
+      if (index === steps.length-1) return;
+      auto = !auto;
+      syncLink();
+      controls();
+    }
+    function keys(e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      if (e.target.closest?.('input,textarea,select,[contenteditable=true],[role=combobox]')) return;
+      if (e.key==="Escape") exit();
+      else if (e.key==="ArrowRight") move(index+1);
+      else if (e.key==="ArrowLeft") move(index-1);
+      else if (e.key===" " && !e.target.closest?.("button")) toggle();
+      else return;
+      e.preventDefault();
+    }
+    el("jump").replaceChildren();
+    chapters.forEach((name,n) => {
+      const group = document.createElement("optgroup");
+      group.label = (n+1)+" · "+name;
+      steps.forEach((step,i) => {
+        if (step.chapter === name) group.append(new Option(step.title,i));
+      });
+      el("jump").append(group);
+    });
+    el("back").onclick = () => move(index-1);
+    el("next").onclick = () => move(index+1);
+    el("play").onclick = toggle;
+    el("jump").onchange = e => move(Number(e.target.value));
+    el("start").onclick = () => {auto=false;move(0)};
+    el("exit").onclick = exit;
+    el("fold").onclick = () => {
+      const folded = panel.classList.toggle("folded");
+      el("fold").textContent = folded ? "+" : "−";
+      if (folded) {auto = false;syncLink();}
+      controls(); resize(); center();
+    };
+    const adjust = () => {resize();center()};
+    win.addEventListener("resize",adjust);
+    win.addEventListener("keydown",keys);
+    document.addEventListener("keydown",keys);
+    function cleanup() {
+      clearInterval(timer);
+      clearTimeout(scrollTimer);
+      window.removeEventListener("pagehide",cleanup);
+      document.removeEventListener("keydown",keys);
+      win.removeEventListener("resize",adjust);
+      win.removeEventListener("keydown",keys);
+      target?.removeAttribute("data-prova-focus");
+      if (!doc.querySelector(".st-key-prova_panel")) root.style.removeProperty("--prova-space");
+    }
+    window.addEventListener("pagehide",cleanup);
+    present();
+    // Targets are streamed into the DOM. Count down only after the selected item is visible.
+    const timer = setInterval(() => {
+      if (changing || doc.hidden) return;
+      // A rerun may replace a table or chart just after the first paint.
+      if (target && !target.isConnected) {ready = false;target = null;}
+      if (!ready) {
+        target = locate(steps[index]);
+        if (target) {
+          el("speech").style.visibility = "visible";
+          target.setAttribute("data-prova-focus","");
+          center(true);
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(center,750);
+          ready=true;
+        } else if (++attempts >= 100) {
+          el("speech").style.visibility = "visible";
+          auto=false; ready=true;
+        }
+        controls();
+      } else if (auto) {
+        left -= .2;
+        const speech = el("speech");
+        if (speech.scrollHeight > speech.clientHeight && !reduced) {
+          const elapsed = steps[index].seconds - left;
+          speech.scrollTop = (speech.scrollHeight - speech.clientHeight) *
+            Math.min(1,Math.max(0,(elapsed-3)/(steps[index].seconds-6)));
+        }
+        controls();
+        if (left <= 0) move(index+1);
+      }
+    },200);
+    return cleanup;
+  }
+</script>
+</html>

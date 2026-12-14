@@ -88,7 +88,9 @@ def test_explore_opens_explanations_for_the_selected_tender(monkeypatch) -> None
     ).click().run()
     assert not at.exception
     assert at.text_input(key="anomaly_manual_ocid").value == selected_ocid
-    assert any(heading.value in displayed_choice for heading in at.subheader)
+    # The linked tender is the main heading above the list settings.
+    assert at.header[0].proto.anchor == "tenderi"
+    assert at.header[0].value in displayed_choice
 
 
 def test_anomaly_signal_view_can_show_tenders_below_the_default_threshold() -> None:
@@ -385,6 +387,10 @@ def test_anomaly_page_explains_the_complaint_model_score() -> None:
     )
     assert any("E ngritën më shumë" in block.value for block in at.markdown)
     caption = next(c.value for c in at.caption if "vlera SHAP të modelit të ankesave" in c.value)
+    assert "+0,40 nuk do të thotë rritje prej 40%" in caption
+    assert any(
+        "Votat e katër modeleve për anomali llogariten veçmas" in m.value for m in at.markdown
+    )
     # The explanation must not be read as a cause or as evidence about the tender.
     assert "nuk është" in caption and "provë për tenderin" in caption
     assert "pas hapjes së ofertave" in caption

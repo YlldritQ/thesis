@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">Si e testuam modelin e ankesave sipas viteve</title>
+  <desc id="desc">Në çdo test trajnuam modelin me vitet e mëparshme dhe e vlerësuam në vitin pasues. Përzgjedhja përfshiu vitet 2022 deri më 2024. Rezultatet e vitit 2025 i kishim parë gjatë zhvillimit të modelit të parë.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#143448}
+    .stage{font-size:19px;letter-spacing:1.5px;font-weight:700;fill:#096d64}
+    .year{font-size:23px;font-weight:700;text-anchor:middle}
+    .label{font-size:23px;font-weight:700}
+    .fitted{fill:#dfebf2}
+    .hold{fill:#086e65}
+    .test{fill:#fff}
+    .body{font-size:22px;fill:#385668}
+    .center{font-size:22px;font-weight:700;text-anchor:middle}
+  </style>
+  <rect width="1280" height="560" fill="white"/>
+  <text x="22" y="40" class="stage">SI E TESTUAM CATBOOST V2 VIT PAS VITI?</text>
+  <text x="22" y="87" class="body">Në çdo rresht modeli mëson nga vitet e mëparshme. E testojmë me tenderët e vitit pasues.</text>
+  <g class="year">
+    <text x="341" y="151">2020</text>
+    <text x="507" y="151">2021</text>
+    <text x="673" y="151">2022</text>
+    <text x="839" y="151">2023</text>
+    <text x="1005" y="151">2024</text>
+    <text x="1171" y="151">2025</text>
+  </g>
+  <path d="M258 164H1254M258 229H1254M258 294H1254M22 359H1254M258 424H1254"
+        stroke="#c5d6df" stroke-width="1.4" fill="none"/>
+  <g class="label">
+    <text x="22" y="206">Krahasimi</text>
+    <text x="22" y="271">Krahasimi</text>
+    <text x="22" y="336">Përzgjedhja</text>
+    <text x="22" y="401">Testi i vitit 2025</text>
+  </g>
+  <g class="fitted">
+    <rect x="262" y="172" width="324" height="49" rx="6"/>
+    <rect x="262" y="237" width="490" height="49" rx="6"/>
+    <rect x="262" y="302" width="656" height="49" rx="6"/>
+    <rect x="262" y="367" width="822" height="49" rx="6"/>
+  </g>
+  <g class="hold">
+    <rect x="594" y="172" width="158" height="49" rx="6"/>
+    <rect x="760" y="237" width="158" height="49" rx="6"/>
+    <rect x="926" y="302" width="158" height="49" rx="6"/>
+    <rect x="1092" y="367" width="158" height="49" rx="6"/>
+  </g>
+  <g class="center">
+    <text x="424" y="204">Trajnim</text>
+    <text x="507" y="269">Trajnim</text>
+    <text x="590" y="334">Trajnim</text>
+    <text x="673" y="399">Ritrajnim me 47 934 tenderë</text>
+    <text x="673" y="204" class="test">Testim</text>
+    <text x="839" y="269" class="test">Testim</text>
+    <text x="1005" y="334" class="test">Testim</text>
+    <text x="1171" y="399" class="test">Testim</text>
+  </g>
+  <text x="22" y="478" class="label">Si e zgjodhëm modelin?</text>
+  <text x="22" y="512" class="body">Kërkuam të gjenim 80–95% të tenderëve me</text>
+  <text x="22" y="540" class="body">ankesë duke shqyrtuar sa më pak dosje.</text>
+  <text x="675" y="478" class="label">Çfarë dinim për vitin 2025?</text>
+  <text x="675" y="512" class="body">2025 mbeti jashtë trajnimit. Disa rezultate</text>
+  <text x="675" y="540" class="body">i kishim parë kur zhvilluam modelin e parë.</text>
+</svg>

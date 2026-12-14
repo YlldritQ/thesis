@@ -42,7 +42,8 @@ st.set_page_config(
 
 page_header(
     "Autoritetet dhe operatorët ekonomikë",
-    "Krahasoni veprimtarinë e autoriteteve kontraktuese dhe shpërndarjen e vlerës sipas vendimeve për dhënien e kontratës.",
+    "Te «Autoritetet kontraktuese» shihni cilat kompani zgjodhi një institucion. Te «Operatorët "
+    "ekonomikë» kërkoni një kompani për të parë cilat institucione e zgjodhën.",
 )
 
 dashboard = cached_dashboard_bundle()
@@ -166,7 +167,7 @@ ENTITY_SORT_LABELS = {
 }
 SUPPLIER_SORT_LABELS = {
     "total_awarded_eur": "Vlera sipas vendimeve",
-    "tenders_won": "Tenderë me vendim në favor të operatorit ekonomik",
+    "tenders_won": "Tenderë të fituar sipas vendimeve",
     "distinct_procuring_entities": "Numri i autoriteteve kontraktuese",
 }
 
@@ -234,25 +235,25 @@ ENTITY_TECHNICAL_LABELS = {
     "zero_bidder_pct": "Pa ofertues (%)",
     "buyer_name_id_collision": "Emër i njëjtë me identifikues të ndryshëm (1 = po)",
     "end_before_start_pct": "Tenderë me afat para datës së fillimit (%)",
-    "median_awarded_ratio": "Mediana e raportit: vlera sipas vendimit / vlera e parashikuar",
+    "median_awarded_ratio": "Mediana e raportit mes vlerës në vendim dhe parashikimit",
     "rule_score_avg": "Mesatarja e pikëve sipas rregullave",
     "rule_score_max": "Pikët më të larta sipas rregullave",
     "first_release": "Publikimi i parë",
     "last_release": "Publikimi i fundit",
     "supplier_hhi": "HHI (grupimi i zgjedhur)",
-    "supplier_hhi_name_fallback": "HHI: identifikuesi i biznesit → emri → identifikuesi i palës",
-    "supplier_hhi_source_party_fallback": "HHI: identifikuesi i biznesit → identifikuesi i palës → emri",
-    "supplier_hhi_id_only": "HHI: vetëm identifikuesi i biznesit",
-    "supplier_hhi_unknown_one_group_scenario": "HHI: të paidentifikuarit si një grup",
-    "supplier_hhi_unknown_distinct_rows_scenario": "HHI: të paidentifikuarit si rreshta të veçantë",
-    "supplier_identity_value_coverage_pct": "Vlera e përfshirë: biznesi → emri → pala (%)",
-    "supplier_source_party_identity_value_coverage_pct": "Vlera e përfshirë: biznesi → pala → emri (%)",
-    "supplier_business_id_value_coverage_pct": "Vlera e përfshirë: vetëm identifikuesi i biznesit (%)",
+    "supplier_hhi_name_fallback": "HHI · numri i biznesit → emri → kodi i palës",
+    "supplier_hhi_source_party_fallback": "HHI · numri i biznesit → kodi i palës → emri",
+    "supplier_hhi_id_only": "HHI · vetëm numri i biznesit",
+    "supplier_hhi_unknown_one_group_scenario": "HHI · të paidentifikuarit si një grup",
+    "supplier_hhi_unknown_distinct_rows_scenario": "HHI · të paidentifikuarit si rreshta të veçantë",
+    "supplier_identity_value_coverage_pct": "Vlera e përfshirë · biznesi → emri → pala (%)",
+    "supplier_source_party_identity_value_coverage_pct": "Vlera e përfshirë · biznesi → pala → emri (%)",
+    "supplier_business_id_value_coverage_pct": "Vlera e përfshirë · vetëm numri i biznesit (%)",
 }
 SUPPLIER_TECHNICAL_LABELS = {
     "supplier_key": "Identifikuesi i grupit",
     "primary_name": "Emri kryesor",
-    "tenders_won": "Tenderë me vendim në favor të operatorit ekonomik",
+    "tenders_won": "Tenderë të fituar sipas vendimeve",
     "award_rows": "Rreshta të vendimeve",
     "total_awarded_eur": "Vlera sipas vendimeve (€)",
     "median_awarded_eur": "Vlera mediane sipas vendimit (€)",
@@ -330,7 +331,8 @@ def _value_bar(frame: pd.DataFrame, label: str, value: str, title: str, axis: st
 
 
 st.caption(
-    "Kjo faqe përfshin të gjithë periudhën e mbuluar nga të dhënat. Filtrat e zgjedhur në faqet e tjera nuk zbatohen këtu."
+    "Këtu shihni gjithë periudhën në arkiv. Filtrat e faqeve të tjera nuk zbatohen. Shumat në "
+    "vendime nuk tregojnë sa u pagua."
 )
 entity_names = entities.set_index("procuring_entity_id")["name"]
 entities["display_name"] = _name_labels(entities, "name", "procuring_entity_id")
@@ -348,18 +350,21 @@ c1.metric(
 c2.metric(
     "Operatorë ekonomikë në të dhëna",
     fmt_number(len(suppliers)),
-    help="Operatorët ekonomikë grupohen sipas identifikuesit të biznesit. Kur ai mungon, përdoret emri ose identifikuesi i palës në burim. Ky nuk është numër i verifikuar i operatorëve ekonomikë.",
+    help="Kur mungon numri i biznesit, i grupojmë të dhënat sipas emrit ose kodit të palës në "
+    "burim. Emrat e shkruar ndryshe mund ta rritin numrin e operatorëve.",
 )
 c3.metric(
-    "Pjesa e vlerës me operator ekonomik të identifikuar",
+    "Vlera me fitues të identifikuar (%)",
     _percent(coverage),
-    help="Përqindja e vlerës sipas vendimeve që mund të lidhet me operatorët ekonomikë, sipas mënyrës së grupimit dhe të dhënave në burim.",
+    help="Për çdo 100 € në vendimet e publikuara, sa euro mund t’i lidhim me një operator? "
+    "Përqindja varet nga mënyra si i grupojmë emrat dhe kodet e biznesit.",
 )
 
 missing_identity_tenders = entities.loc[~known_entity_ids, "tenders"].sum()
 if missing_identity_tenders:
     st.caption(
-        f"Tenderë pa identifikues të autoritetit: {fmt_number(missing_identity_tenders)}. Të dhënat pa këtë identifikues nuk numërohen si autoritet më vete."
+        f"Për {fmt_number(missing_identity_tenders)} tenderë mungon kodi i institucionit. "
+        "Institucionet pa kod nuk përfshihen në numërim."
     )
 
 tab_entity, tab_supplier = st.tabs(["Autoritetet kontraktuese", "Operatorët ekonomikë"])
@@ -382,7 +387,8 @@ with tab_entity:
         )
         chart_entities = chart_entities[chart_entities["tenders"] >= min_tenders]
         st.caption(
-            "Përqindja llogaritet vetëm për tenderët me numër të publikuar ofertuesish. Në profil mund të shihni edhe sa të plota janë këto të dhëna."
+            "Përqindjen e llogarisim vetëm për tenderët ku dihet numri i ofertuesve. Profili "
+            "poshtë grafikut tregon sa shpesh është publikuar ky numër."
         )
     if chart_entities[sort_by].notna().any():
         axis = {
@@ -396,7 +402,7 @@ with tab_entity:
                 chart_entities,
                 "display_name",
                 sort_by,
-                "10 autoritete kryesore sipas treguesit të zgjedhur",
+                "10 autoritetet me vlerat më të larta",
                 axis,
             ),
             use_container_width=True,
@@ -404,7 +410,8 @@ with tab_entity:
     else:
         st.info("Nuk ka të dhëna të mjaftueshme për këtë krahasim.")
     st.caption(
-        "Renditja përshkruan të dhënat e publikuara. Vëllimi i lartë i prokurimit ose një sinjal statistikor nuk nënkupton shkelje."
+        "Shtylla më e gjatë tregon vlerën më të lartë për treguesin që zgjodhët. Pozita në "
+        "renditje nuk provon shkelje."
     )
 
     st.divider()
@@ -431,7 +438,8 @@ with tab_entity:
         )
         c4.metric("Me vendim për dhënien e kontratës", fmt_number(e["awarded_tenders"]))
         st.caption(
-            f"Numri i ofertuesve është publikuar për {_percent(e['bidder_data_coverage_pct'])} të tenderëve të këtij autoriteti. Shenja «—» tregon se vlera mungon."
+            f"Për {_percent(e['bidder_data_coverage_pct'])} të tenderëve të këtij institucioni e "
+            "dimë numrin e ofertuesve. Shenja «—» tregon se shifra mungon."
         )
 
         yearly = (
@@ -447,11 +455,11 @@ with tab_entity:
         yearly["million_eur"] = yearly["value"] / 1e6
         c1, c2 = st.columns(2)
         for column, key, title, axis in (
-            (c1, "tenders", "Sa tenderë janë publikuar sipas viteve?", "Numri i tenderëve"),
+            (c1, "tenders", "Sa tenderë u shpallën çdo vit?", "Numri i tenderëve"),
             (
                 c2,
                 "million_eur",
-                "Si ndryshon vlera e parashikuar nga viti në vit?",
+                "Vlera e parashikuar sipas viteve",
                 "Vlera e parashikuar (milionë €)",
             ),
         ):
@@ -476,15 +484,14 @@ with tab_entity:
                 )
                 st.plotly_chart(fig, use_container_width=True)
         st.caption(
-            "Për vitet me të dhëna të pjesshme, numri i tenderëve mund të jetë më i ulët. Shikoni periudhën e mbuluar nga të dhënat në faqen «Përmbledhja»."
+            "Përpara se të krahasoni dy vite, kontrolloni te «Përmbledhja» nëse ka të dhëna për "
+            "të gjithë muajt."
         )
 
         all_entity_awards = awards_keyed[awards_keyed["procuring_entity_id"] == eid]
         entity_awards = all_entity_awards[all_entity_awards["supplier_key"].notna()]
         if entity_awards.empty:
-            st.info(
-                "Për këtë autoritet kontraktues nuk ka vendime për dhënien e kontratës me operatorë ekonomikë të identifikueshëm."
-            )
+            st.info("Nuk gjetëm vendime të këtij institucioni ku mund të identifikojmë fituesin.")
         else:
             top_suppliers = (
                 entity_awards.groupby("supplier_key")
@@ -502,7 +509,7 @@ with tab_entity:
                     top_suppliers,
                     "supplier_label",
                     "awarded_value_eur",
-                    "Cilët operatorë ekonomikë kanë vlerën më të lartë sipas vendimeve?",
+                    "Fituesit me vlerën më të lartë sipas vendimeve",
                     "Vlera sipas vendimeve (€)",
                 ),
                 use_container_width=True,
@@ -515,32 +522,36 @@ with tab_entity:
                 identified_total / total_value * 100 if total_value > 0 else float("nan")
             )
             st.caption(
-                f"Operatorët ekonomikë të paraqitur në grafik (deri në dhjetë) përfaqësojnë {_percent(share)} të vlerës sipas vendimeve të këtij autoriteti kontraktues. Gjithsej, {_percent(identity_coverage)} e vlerës mund të lidhet me operatorë ekonomikë të identifikueshëm në burim."
+                f"Operatorëve në grafik u takon {_percent(share)} e vlerës së vendimeve të këtij "
+                "institucioni. Gjithsej, mund të identifikojmë fituesit për "
+                f"{_percent(identity_coverage)} të vlerës."
             )
 
         with st.expander("Si matet përqendrimi i vlerës te operatorët ekonomikë? (HHI)"):
             st.write(METRIC_HELP["supplier_hhi"])
             st.caption(
-                "Rezultati ndryshon kur mungojnë identifikuesit e operatorëve ekonomikë. Tri llogaritjet më poshtë tregojnë si ndikon mënyra e grupimit në rezultat. Ky grupim nuk vërteton identitetin juridik të subjekteve dhe nuk mat përqendrimin në një treg kombëtar."
+                "Kur mungon numri i biznesit, mund të përdorim emrin ose kodin e palës. Tabela "
+                "tregon si ndryshon HHI për këtë institucion me secilën zgjedhje. Ky grupim nuk "
+                "vërteton identitetin juridik të operatorëve."
             )
             scenarios = pd.DataFrame(
                 [
                     {
-                        "Grupimi i operatorëve ekonomikë": "Identifikuesi i biznesit → emri → identifikuesi i palës",
+                        "Si i grupojmë operatorët": "Numri i biznesit → emri → kodi i palës",
                         "HHI (0–10 000)": e["supplier_hhi_name_fallback"],
                         "Vlera e përfshirë në llogaritje (%)": e[
                             "supplier_identity_value_coverage_pct"
                         ],
                     },
                     {
-                        "Grupimi i operatorëve ekonomikë": "Identifikuesi i biznesit → identifikuesi i palës → emri",
+                        "Si i grupojmë operatorët": "Numri i biznesit → kodi i palës → emri",
                         "HHI (0–10 000)": e["supplier_hhi_source_party_fallback"],
                         "Vlera e përfshirë në llogaritje (%)": e[
                             "supplier_source_party_identity_value_coverage_pct"
                         ],
                     },
                     {
-                        "Grupimi i operatorëve ekonomikë": "Vetëm identifikuesi i biznesit",
+                        "Si i grupojmë operatorët": "Vetëm numri i biznesit",
                         "HHI (0–10 000)": e["supplier_hhi_id_only"],
                         "Vlera e përfshirë në llogaritje (%)": e[
                             "supplier_business_id_value_coverage_pct"
@@ -556,7 +567,9 @@ with tab_entity:
                 use_container_width=True,
             )
             st.caption(
-                "Identifikuesi i palës dallon një palë në publikimin burimor; nuk është identifikues juridik i verifikuar. Edhe emrat e njëjtë mund t’u përkasin subjekteve të ndryshme."
+                "Lexoni shigjetat nga e majta në të djathtë. Nëse mungon identifikuesi i parë, "
+                "përdoret i dyti. Kodi i palës vlen për regjistrin burimor. Dy kompani të "
+                "ndryshme mund të kenë të njëjtin emër."
             )
 
     with st.expander("Tabela krahasuese e të gjitha autoriteteve"):
@@ -575,15 +588,18 @@ with tab_entity:
         st.dataframe(shown, hide_index=True, use_container_width=True, column_config=shown_config)
     with st.expander("Të gjithë treguesit teknikë të autoriteteve"):
         st.caption(
-            "Fushat origjinale ruhen për analizë dhe verifikim. HHI-ja llogaritet mbi vlerat e shënuara në vendime; nuk mat përqendrimin e një tregu të përcaktuar."
+            "HHI tregon sa përqendrohet vlera e vendimeve të secilit institucion te pak "
+            "operatorë. Nga kjo tabelë nuk mund të matet pjesa e tyre në treg."
         )
         shown, shown_config = _display_table(entities, ENTITY_TECHNICAL_LABELS)
         st.dataframe(shown, hide_index=True, use_container_width=True, column_config=shown_config)
 
 with tab_supplier:
-    st.subheader("Cilët operatorë ekonomikë figurojnë në vendimet për dhënien e kontratës?")
+    st.subheader("Cilët operatorë u zgjodhën fitues?")
     st.caption(
-        "Operatori ekonomik mund të jetë një subjekt ose një grup operatorësh. Të dhënat grupohen fillimisht sipas identifikuesit të biznesit, më pas sipas emrit dhe, kur të dy mungojnë, sipas identifikuesit të palës në burim. Ky proces nuk vërteton identitetin juridik të operatorit ekonomik. Krahasimi përdor vetëm tregues neutralë (vlera, numri i tenderëve, numri i autoriteteve) dhe nuk është renditje rreziku."
+        "Fituesi mund të jetë një kompani ose një grup kompanish. Mund t’i krahasoni sipas vlerës "
+        "së vendimeve, numrit të tenderëve ose institucioneve. Asnjë nga këta tregues nuk mat "
+        "rrezikun e shkeljeve."
     )
     sort_by = st.selectbox(
         "Krahaso operatorët ekonomikë sipas",
@@ -603,7 +619,7 @@ with tab_supplier:
                 chart_suppliers,
                 "display_name",
                 sort_by,
-                "10 operatorë ekonomikë kryesorë sipas treguesit të zgjedhur",
+                "10 operatorët me vlerat më të larta",
                 axis,
             ),
             use_container_width=True,
@@ -628,15 +644,17 @@ with tab_supplier:
         "Zgjidh një operator ekonomik",
         supplier_options,
         format_func=_supplier_label,
-        help="Operatorët renditen sipas vlerës sipas vendimeve, nga më e larta. Shkruani në kuti për të kërkuar sipas emrit ose identifikuesit të biznesit.",
+        help="Kërkoni me emrin ose numrin e biznesit. Në fillim shfaqen operatorët me vlerën më "
+        "të lartë të vendimeve.",
     )
     if selected_key is not None:
         supplier = supplier_lookup.loc[selected_key]
         c1, c2, c3, c4 = st.columns(4)
         c1.metric(
-            "Tenderë me vendim në favor të operatorit ekonomik",
+            "Tenderë të fituar sipas vendimeve",
             fmt_number(supplier["tenders_won"]),
-            help="Numri i tenderëve të veçantë në të cilët ky operator ekonomik figuron në një vendim për dhënien e kontratës.",
+            help="Nëse një tender ka disa vendime në favor të këtij operatori, këtu e numërojmë "
+            "vetëm një herë.",
         )
         c2.metric(
             "Vlera sipas vendimeve",
@@ -647,18 +665,17 @@ with tab_supplier:
         c4.metric(
             "Vendime për tenderë me një ofertues",
             _percent(supplier["single_bidder_win_pct"]),
-            help="Llogaritet mbi regjistrimet e vendimeve ku numri i ofertuesve është i njohur. Një tender me disa vendime mund të numërohet më shumë se një herë.",
+            help="Për këtë përqindje numërojmë veçmas çdo vendim ku dihet numri i ofertuesve. Një "
+            "tender mund të ketë disa vendime.",
         )
         identity_label = IDENTITY_LABELS.get(
             supplier["identity_source"], "Identitet i papërcaktuar"
         )
-        st.caption(
-            f"Baza e grupimit: {identity_label.lower()}. Identifikuesi i grupit: {_key_text(selected_key)}."
-        )
+        st.caption(f"{identity_label} · {_key_text(selected_key)}")
 
         supplier_awards = awards_keyed[awards_keyed["supplier_key"] == selected_key]
         if supplier_awards.empty:
-            st.info("Nuk ka vendime të regjistruara për këtë grupim të operatorit ekonomik.")
+            st.info("Nuk gjetëm vendime për këtë operator.")
         else:
             authorities = (
                 supplier_awards.groupby("procuring_entity_id")
@@ -676,13 +693,14 @@ with tab_supplier:
                     authorities,
                     "authority_label",
                     "awarded_value_eur",
-                    "Cilat autoritete kontraktuese kanë marrë vendime në favor të këtij operatori ekonomik?",
+                    "Cilat institucione e zgjodhën këtë operator?",
                     "Vlera sipas vendimeve (€)",
                 ),
                 use_container_width=True,
             )
             st.caption(
-                "Shfaqen deri në dhjetë autoritete kontraktuese. Vlerat janë ato të shënuara në vendimet e regjistruara dhe nuk dëshmojnë pagesa të kryera."
+                "Grafiku tregon deri në dhjetë institucione sipas shumës që figuron në vendimet e "
+                "tyre. Për pagesat duhen të dhëna të tjera."
             )
             award_records = (
                 supplier_awards[
@@ -728,17 +746,19 @@ with tab_supplier:
             st.info("Nuk ka vlera pozitive për këtë krahasim.")
         else:
             st.plotly_chart(
-                lorenz_curve(positive, "operatorët ekonomikë me vlerë të regjistruar"),
+                lorenz_curve(positive, "operatorët me vlerë pozitive"),
                 use_container_width=True,
             )
             st.caption(
-                "Operatorët ekonomikë renditen nga vlera më e ulët te vlera më e lartë. Sa më larg vijës së barazisë të jetë kurba, aq më e madhe është pjesa e vlerës që përqendrohet te një numër i vogël operatorësh ekonomikë. Grafiku përshkruan vetëm të dhënat e analizuara; nuk mat pjesën e tregut."
+                "Te 50% në boshtin horizontal shihni sa nga vlera i takon gjysmës së parë të "
+                "operatorëve. Sa më poshtë vijës së ndërprerë bie kurba, aq më shumë vlerë "
+                "përqendrohet te pak operatorë. Krahasimi përfshin vetëm vendimet në arkiv."
             )
 
     with st.expander("Tabela krahasuese e të gjithë operatorëve ekonomikë"):
         columns = {
             "primary_name": "Operatori ekonomik",
-            "tenders_won": "Tenderë me vendim në favor të operatorit ekonomik",
+            "tenders_won": "Tenderë të fituar sipas vendimeve",
             "total_awarded_eur": "Vlera sipas vendimeve (€)",
             "distinct_procuring_entities": "Autoritete kontraktuese",
             "share_of_total_awarded_pct": "Përqindja e vlerës së përgjithshme (%)",
@@ -750,7 +770,9 @@ with tab_supplier:
         st.dataframe(shown, hide_index=True, use_container_width=True, column_config=shown_config)
     with st.expander("Të gjithë treguesit teknikë të operatorëve ekonomikë"):
         st.caption(
-            "Fushat origjinale, përfshirë identifikuesit dhe mënyrën e grupimit, ruhen për verifikim. Treguesi i vendimeve me një ofertues nuk shfaqet në tabelat që rendisin operatorë ekonomikë me emër."
+            "Grupojmë vendimet sipas numrit të biznesit. Kur ai mungon, përdorim emrin, pastaj "
+            "kodin e palës. Ky grupim nuk vërteton identitetin juridik. Përqindjen e vendimeve me "
+            "një ofertues e gjeni në profilin e operatorit."
         )
         technical = suppliers.assign(
             identity_source=suppliers["identity_source"]

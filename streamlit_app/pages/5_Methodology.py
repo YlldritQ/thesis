@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import streamlit as st
-from _bootstrap import cached_gold, page_header
+from _bootstrap import app_link, cached_gold, page_header
 from _charts import (
     RULE_TABLE_CAPTION,
     count_phrase,
@@ -22,6 +22,7 @@ from _charts import (
 )
 from _narrative import DATA_LIMITATION_BIDS, FLAG_NARRATIVE
 from _signals import available, is_red_flag, overview, signal_text, sources_markdown
+from _tour import start_tour
 from pyarrow.parquet import ParquetFile
 
 from procurement_review.anomaly_signals import load_weighted_anomalies
@@ -37,9 +38,10 @@ from thesis.jsonutil import loads_json
 st.set_page_config(
     page_title="Si funksionon analiza · Prokurimi në Kosovë", page_icon="📖", layout="wide"
 )
+rehearsal = start_tour("Methodology")
 page_header(
     "Si funksionon analiza",
-    "Burimi i të dhënave, hapat e përpunimit dhe kufizimet e analizës.",
+    "Si zgjedhim tenderët për shqyrtim dhe si e kontrollojmë sa mirë funksionon modeli i ankesave?",
 )
 
 DOCS = paths.DOCS
@@ -75,10 +77,7 @@ def _render_dq_artifact(report_path: Path, parquet_path: Path) -> None:
     c1.metric("Rreshta të të dhënave", fmt_number(row_count))
     c2.metric("Kontrolli i cilësisë", result)
     c3.metric("Paralajmërime", str(metadata.get("warning_count", "—")))
-    st.caption(
-        "Rezultati pozitiv tregon se janë përmbushur kushtet e kontrolluara; "
-        "ai nuk vërteton plotësinë e burimit."
-    )
+    st.caption("Edhe nëse të gjitha kontrollet kalojnë, në burim mund të mungojnë të dhëna.")
 
     with st.expander("Raporti i plotë dhe koha e kontrollit (në anglisht)"):
         st.caption(f"Data e kontrollit: {fmt_datetime(run_at)}")
@@ -95,30 +94,71 @@ _period = (
     else ""
 )
 st.markdown(
-    "**Burimi:** Publikimi 115 i Komisionit Rregullativ të Prokurimit Publik (KRPP), "
-    "i shpërndarë nga Open Contracting Partnership "
-    f"([data.open-contracting.org]({SOURCE_URL})) në formatin OCDS (standardi ndërkombëtar "
-    f"i të dhënave të hapura të prokurimit). Analiza përfshin {fmt_number(len(_gold))} "
-    f"tenderë{_period}. Është kopje e ruajtur, pa përditësim automatik: nuk është "
-    "monitorim në kohë reale dhe as regjistër i plotë i prokurimit kombëtar."
+    f"Analizuam **{fmt_number(len(_gold))} tenderë**{_period}. "
+    "Përdorëm një kopje të arkivit të Komisionit Rregullativ të Prokurimit Publik (KRPP). "
+    "Të dhënat nuk përditësohen automatikisht."
 )
+st.caption(
+    f"[Publikimi 115 i KRPP-së]({SOURCE_URL}) · Open Contracting Partnership · "
+    "Formati OCDS (Open Contracting Data Standard). Arkivi mund të mos përfshijë çdo tender në Kosovë."
+)
+
+# The diagrams and examples describe this study's frozen data.
+diagrams = {
+    "Arkitektura": (
+        "arkitektura.svg",
+        "Numri i prokurimit lidh tenderin me ankesat e tij. Edhe kur ka disa ankesa, e numërojmë si një tender me ankesë.",
+    ),
+    "Sinjalet": (
+        "sinjalet.svg",
+        "Një tender mund të shfaqet në listë edhe kur nuk ka asnjë flamur të kuq. Mjafton që ta veçojë njëra nga dy analizat statistikore.",
+    ),
+    "Testimi në kohë": (
+        "testimi.svg",
+        "Lexoni secilin rresht nga e majta në të djathtë. Vitet me ngjyrë të çelët shërbyen për trajnim. Vitin me ngjyrë të gjelbër e përdorëm për testim.",
+    ),
+    "Krahasimi për 2025": (
+        "krahasimi.svg",
+        "Këtu krahasojmë katër mënyra renditjeje me lista të së njëjtës madhësi. Te «Vlerësimi i modeleve» ndryshojmë madhësinë e listës për të njëjtin model.",
+    ),
+}
+with st.expander("Diagramet e sistemit dhe rezultatet e studimit", expanded=rehearsal):
+    for tab, (filename, takeaway) in zip(st.tabs(list(diagrams)), diagrams.values()):
+        with tab:
+            diagram = DOCS / "diagrams" / filename
+            if diagram.is_file():
+                st.image(str(diagram), use_container_width=True)
+                st.caption(takeaway)
+            else:
+                st.info("Ky diagram mungon në këtë instalim të panelit.")
+
+if rehearsal:
+    from _tour_examples import render_examples
+
+    render_examples()
 
 tab_steps, tab_signals, tab_rules, tab_quality, tab_technical = st.tabs(
     [
         "Hapat dhe kufizimet",
-        "Flamujt e kuq dhe sinjalet",
-        "Rregullat e analizës fillestare",
+        "Sinjalet te Anomalitë",
+        "Rregullat fillestare",
         "Cilësia e të dhënave",
-        "Dokumentacioni teknik (në anglisht)",
+        "Dokumentacioni teknik",
     ]
 )
 
 with tab_steps:
-    st.subheader("Çfarë bën ky projekt?")
+    st.subheader("Si hyn një tender te «Anomalitë»?")
     st.markdown(
-        "Projekti i ndihmon përdoruesit të kuptojnë të dhënat e publikuara të prokurimit "
-        "dhe të përzgjedhin tenderë për shqyrtim të mëtejshëm. Termat teknikë shpjegohen te "
-        "faqja «Fjalori i termave»."
+        "Mjafton një prej këtyre arsyeve.\n\n"
+        "- **Plotëson kushtet e një rregulli.** Për shembull, në një procedurë të hapur ka vetëm një ofertues dhe çmimi i tij është brenda 2% të vlerës së parashikuar. Këtë e quajmë flamur të kuq.\n"
+        "- **Dallon nga tenderët e tjerë.** Disa modele e rendisin mes rasteve më të pazakonta, për shembull për shkak të vlerës shumë të lartë.\n"
+        "- **U ngjan tenderëve me ankesë.** Modeli i ankesave i jep pikë të mjaftueshme për të hyrë në listë."
+    )
+    st.subheader("Si e dimë sa mirë punon modeli i ankesave?")
+    st.write(
+        "Krahasojmë listën që zgjodhi modeli me regjistrin e Organit Shqyrtues të Prokurimit (OSHP). "
+        "Numërojmë tenderët me të paktën një ankesë të regjistruar, pavarësisht si përfundoi ankesa."
     )
     registration = load_registration_evaluation(
         paths.MODELS / "review_registration_evaluation.json",
@@ -126,35 +166,8 @@ with tab_steps:
         paths.SILVER_AWARDS,
     )
     if registration:
-        st.subheader("Renditja sipas rasteve me ankesë")
-        st.write(
-            "Pamja «Sipas modelit të ankesave» te «Sinjalet për shqyrtim (në hollësi)» përdor modelin "
-            "CatBoost (algoritëm i mësimit makinerik me pemë vendimi) për të renditur "
-            "tenderët sipas ngjashmërisë me rastet që kanë ankesë të regjistruar në OSHP "
-            "(Organi Shqyrtues i Prokurimit), "
-            "pavarësisht rezultatit të ankesës. Veçoritë (ang. features) e modelit përfshijnë vlerën e "
-            "parashikuar, procedurën, autoritetin kontraktues, afatin për dorëzimin e ofertave, "
-            "ofertuesit dhe historikun e viteve të mëparshme. "
-            "Ankesa e vetë tenderit nuk përdoret si veçori."
-        )
-        if (paths.MODELS / "review_registration_v2" / "manifest.json").is_file():
-            st.write(
-                "Versioni i tanishëm shton historikun e operatorëve ekonomikë që kanë ofertuar: "
-                "pjesëmarrjet, fitimet dhe ankesat e tyre të mëparshme, si dhe tenderë të "
-                "ngjashëm të mëhershëm sipas titullit. Çdo histori përdor vetëm ngjarje para "
-                "datës së fillimit të tenderit."
-            )
-            st.write(
-                "Ky version u përzgjodh duke u provuar vit pas viti mbi vitet 2022–2024: u zgjodh "
-                "versioni që, për të gjetur 80–95% të ankesave, kërkon më pak tenderë për "
-                "shqyrtim. Pastaj u provua vetëm një herë në vitin 2025. Mbulimi (ang. recall) "
-                "është pjesa e ankesave të regjistruara që gjen lista."
-            )
-            st.write(
-                "Modeli i parë (v1), i ruajtur për krahasim, u përzgjodh ndër 20 konfigurime "
-                "me të dhënat e vitit 2024. Pragjet e përzgjedhjes u caktuan gjatë zhvillimit dhe "
-                "u provuan pa ndryshim në 2025 dhe në grupin e vogël të vitit 2026."
-            )
+        has_v2 = (paths.MODELS / "review_registration_v2" / "manifest.json").is_file()
+        if has_v2:
             operating_points = load_operating_points(
                 paths.MODELS / "review_registration_v2_operating_points.json",
                 paths.GOLD_TENDERS,
@@ -162,79 +175,78 @@ with tab_steps:
                 paths.MODELS / "review_registration_v2" / "scores.csv",
             )
             if operating_points.get("default_point") == "fewest_errors":
+                best = operating_points["cohorts"]["2025"]["points"]["fewest_errors"]
+                cutoff = next(
+                    p["cutoff"] for p in operating_points["points"] if p["key"] == "fewest_errors"
+                )
+                st.info(
+                    "**Shembull nga viti 2025**  \n"
+                    f"Nga {fmt_number(best['registered_review_tenders'])} tenderë me ankesë, "
+                    f"modeli gjeti **{fmt_number(best['true_positive'])}** me listën fillestare. "
+                    f"Për t’i gjetur duhej të shqyrtonim **{fmt_number(best['flagged_tenders'])} dosje**."
+                )
                 st.write(
-                    "Lista e parazgjedhur përdor pragun me numrin më të vogël të gabimeve në "
-                    "vitin 2024: tenderë të përzgjedhur pa ankesë dhe tenderë me ankesë jashtë "
-                    "përzgjedhjes. Pragjet me synim mbulimi 80–95% mbeten të zgjedhshme; "
-                    "ato gjejnë më shumë ankesa, por përzgjedhin shumë tenderë pa ankesë."
+                    "Modeli i jep çdo tenderi pikë (**score**) nga 0 në 1. Për të hyrë në listën "
+                    f"fillestare duhen rreth {fmt_number(cutoff, 2)} pikë. Ky është pragu (**threshold**). "
+                    "Kur e ulim pragun, gjejmë më shumë tenderë me ankesë dhe kemi më shumë dosje për të kontrolluar."
                 )
-            group_importance = load_group_importance(
-                paths.MODELS / "review_registration_v2_explanations",
-                paths.MODELS / "review_registration_v2" / "scores.csv",
+                app_link(
+                    "pages/6_Validation.py", "Krahasoni listën fillestare me listën e zgjeruar →"
+                )
+
+        with st.expander("Çfarë të dhënash përdor modeli?"):
+            st.write(
+                "Modeli quhet CatBoost. Ai përdor vlerën e parashikuar, procedurën, institucionin, "
+                "afatin dhe të dhënat për ofertuesit. Ankesa e vetë tenderit nuk hyn në llogaritjen e pikëve."
             )
-            if not group_importance.empty:
-                st.markdown("**Nga se varet më shumë vlerësimi i modelit të ankesave**")
-                st.dataframe(
-                    sq_table(
-                        pd.DataFrame(
-                            {
-                                "Grupi i veçorive": group_importance["label_sq"],
-                                "Numri i veçorive": group_importance["features"],
-                                "Pjesa e ndikimit (%)": 100 * group_importance["share"],
-                            }
+            if has_v2:
+                st.write(
+                    "Në versionin e dytë shtuam pjesëmarrjet, fitoret dhe ankesat e mëparshme të ofertuesve. "
+                    "Kërkuam edhe tenderë me tituj të ngjashëm. Historiku përfshin vetëm ngjarje para fillimit të tenderit."
+                )
+                group_importance = load_group_importance(
+                    paths.MODELS / "review_registration_v2_explanations",
+                    paths.MODELS / "review_registration_v2" / "scores.csv",
+                )
+                if not group_importance.empty:
+                    st.markdown("**Cilat të dhëna ndikuan më shumë te pikët në vitin 2025?**")
+                    st.dataframe(
+                        sq_table(
+                            pd.DataFrame(
+                                {
+                                    "Grupi i të dhënave": group_importance["label_sq"],
+                                    "Numri i treguesve": group_importance["features"],
+                                    "Pjesa e ndikimit (%)": 100 * group_importance["share"],
+                                }
+                            ),
+                            {"Pjesa e ndikimit (%)": 1},
                         ),
-                        {"Pjesa e ndikimit (%)": 1},
-                    ),
-                    hide_index=True,
-                    use_container_width=True,
-                )
-                st.caption(
-                    "Pjesa e ndikimit është kontributi mesatar absolut SHAP i grupit te tenderët "
-                    "e vitit 2025, si pjesë e totalit. Tregon nga se varet renditja e modelit, jo "
-                    "shkaqet e ankesave. Kontributet për një tender të veçantë shfaqen te "
-                    "«Sinjalet për shqyrtim (në hollësi)»."
-                )
-        st.write(
-            "Rezultatet dhe ngarkesa e shqyrtimit paraqiten te «Vlerësimi i modeleve». "
-            "Kjo është provë retrospektive; vlerësimi numerik nuk është probabilitet mashtrimi."
-        )
-        st.caption(
-            "Rregullat dhe kombinimi i modeleve të anomalive më poshtë përshkruajnë "
-            "analizën fillestare. Ato ruhen për krahasim dhe nuk janë shpjegimi i "
-            "vlerësimit të modelit të ankesave. Flamujt e kuq të faqes «Anomalitë» "
-            "shpjegohen te skeda «Flamujt e kuq dhe sinjalet»."
-        )
-    c1, c2, c3 = st.columns(3)
-    c1.markdown(
-        "**1 · Përgatiten të dhënat**\n\n"
-        "Njoftimet e publikuara në formatin OCDS organizohen sipas tenderit, "
-        "autoritetit kontraktues dhe vendimit për dhënien e kontratës. "
-        "Kontrollohen identifikuesit, datat dhe vlerat që mungojnë."
-    )
-    c2.markdown(
-        "**2 · Kërkohen sinjale**\n\n"
-        "Rregullat identifikojnë situata të caktuara, si pjesëmarrja e një ofertuesi të vetëm. "
-        "Modelet statistikore (mësimi makinerik i pambikëqyrur) identifikojnë tenderë që dallojnë "
-        "nga të tjerët në bashkësinë e analizuar."
-    )
-    c3.markdown(
-        "**3 · Shqyrtohet konteksti**\n\n"
-        "Paneli paraqet arsyet e sinjalizimit, shifrat dhe kufizimet e analizës. Një sinjal "
-        "nuk është akuzë: për të arritur në një përfundim duhen shqyrtuar dokumentet burimore "
-        "dhe rrethanat e procedurës."
-    )
-    st.subheader("Si duhen kuptuar pikët?")
-    st.markdown(
-        "**Pikët sipas rregullave** përmbledhin sinjalet me peshat e zgjedhura nga autori. "
-        "**Pikët e kombinuara** bashkojnë renditjet e modeleve, rregullat dhe krahasimin "
-        "me tenderë të ngjashëm. Vlerat janë nga 0 në 1: një vlerë më e lartë rrit "
-        "përparësinë për shqyrtim, por nuk tregon probabilitetin e një shkeljeje."
-    )
-    st.info(
-        "Pikët krahasojnë tenderët brenda bashkësisë së analizuar. Ato mund të ndryshojnë "
-        "kur ndryshon kjo bashkësi. Rezultatet nuk janë verifikuar kundrejt një liste "
-        "të pavarur të shkeljeve të konfirmuara."
-    )
+                        hide_index=True,
+                        use_container_width=True,
+                    )
+                    st.caption(
+                        "Me SHAP matim sa ndryshon secili tregues pikët e modelit. Për këtë tabelë "
+                        "llogarisim mesataren e madhësisë së ndikimit, pavarësisht drejtimit. "
+                        "Tabela nuk shpjegon pse një kompani paraqiti ankesë."
+                    )
+        with st.expander("Si e zgjodhëm modelin dhe pragun?"):
+            st.write(
+                "Për versionin e parë krahasuam 20 konfigurime me të dhënat e vitit 2024. "
+                "Për versionin e dytë i testuam modelet vit pas viti nga 2022 deri më 2024. "
+                "Në secilin test modeli mësoi vetëm nga vitet e mëparshme."
+            )
+            st.write(
+                "Kërkuam modelin që gjente 80 deri në 95 nga çdo 100 tenderë me ankesë me sa më pak dosje për shqyrtim. "
+                "Kjo përqindje quhet **recall**. Më pas e trajnuam me të dhënat deri në fund të vitit 2024 dhe e testuam në 2025."
+            )
+            st.write(
+                "Për listën fillestare zgjodhëm pragun që dha më pak gabime në 2024. "
+                "Si gabime numërojmë tenderët pa ankesë që hynë në listë dhe tenderët me ankesë që mbetën jashtë saj."
+            )
+            st.caption(
+                "Viti 2025 mbeti jashtë trajnimit. Disa rezultate të tij i kishim parë gjatë zhvillimit, "
+                "para se të shtonim pragun e listës fillestare. Për një test krejt të pavarur duhen të dhëna të reja."
+            )
     _, _, signal_study = load_weighted_anomalies(
         paths.MODELS / "anomaly_signals",
         paths.DATA
@@ -249,28 +261,29 @@ with tab_steps:
     if signal_study:
         macro = signal_study["macro_average_precision_2022_2024"]
         beats = signal_study["decision"]["D1_ensemble_beats_single_detector"]
-        st.markdown(
-            "**Pse disa modele dhe jo një?** Kur nuk ka etiketa, nuk dihet cili model është "
-            "më i miri. Me ankesat e regjistruara kjo mund të provohet, me AP: precizioni "
-            "mesatar (ang. average precision) tregon sa mirë renditja i vendos rastet pozitive "
-            "në krye; 1 është renditje e përsosur.\n\n"
-            f"- Mesatarja e katër modeleve: AP {fmt_number(macro['mean4'], 3)}; modeli më i mirë "
-            f"i vitit paraprak: {fmt_number(macro['best_previous'], 3)}. Mesatarja "
-            + ("e kaloi" if beats else "nuk e kaloi")
-            + " modelin më të mirë.\n"
-            "- Me peshat e sinjaleve të mësuara nga ankesat e viteve të mëparshme: AP "
-            f"{fmt_number(macro['weighted_all'], 3)}; formula e publikuar: "
-            f"{fmt_number(macro['published_formula'], 3)}.\n\n"
-            "Rezultatet e plota janë te «Vlerësimi i modeleve»."
-        )
-    st.subheader("Çfarë nuk mund të tregojnë këto të dhëna?")
-    st.markdown(
-        f"- {DATA_LIMITATION_BIDS}\n"
-        "- Dallimi ndërmjet vlerës së parashikuar dhe vlerave të shënuara në vendimet "
-        "për dhënien e kontratës mund të vijë nga lote ose publikime të paplota; ai nuk mat "
-        "vetvetiu kursimin apo tejkalimin e shpenzimeve.\n"
-        "- Mungesa e një sinjali nuk vërteton se një procedurë është pa probleme."
+        with st.expander("Si krahasohen modelet për tenderët e pazakontë?"):
+            st.write(
+                "Për vitet 2022–2024 matëm sa lart i vendoste secila metodë tenderët me ankesë. "
+                "Përdorëm **average precision (AP)**. Sa më afër 1 të jetë AP, aq më mirë i rendit metoda këta tenderë."
+            )
+            st.markdown(
+                f"- Mesatarja e katër modeleve arriti AP **{fmt_number(macro['mean4'], 3)}**.\n"
+                f"- Modeli që doli më mirë një vit më parë arriti AP **{fmt_number(macro['best_previous'], 3)}**.\n"
+                f"- Kur i caktuam peshat e sinjaleve sipas ankesave të kaluara, AP ishte **{fmt_number(macro['weighted_all'], 3)}**.\n"
+                f"- Formula fillestare arriti AP **{fmt_number(macro['published_formula'], 3)}**."
+            )
+            st.caption(
+                "Mesatarja e katër modeleve "
+                + ("e kaloi" if beats else "nuk e kaloi")
+                + " modelin më të mirë të vitit të kaluar."
+            )
+    st.subheader("Çfarë nuk tregon rezultati?")
+    st.write(
+        "Pikët ndihmojnë të vendosni cilën dosje ta hapni të parën. Një vlerësim prej 0,67 "
+        "nuk do të thotë se ka 67% mundësi për shkelje. Edhe kur tenderi nuk del në listë, ai mund të ketë probleme."
     )
+    with st.expander("Çfarë mungon në të dhënat për ofertat dhe pagesat?"):
+        st.write(DATA_LIMITATION_BIDS)
     with st.expander("Parimet e përdorimit të përgjegjshëm"):
         _render_document("responsible_use.md")
 
@@ -283,10 +296,8 @@ with tab_signals:
         red_keys = [key for key in keys if is_red_flag(key)]
         stat_keys = [key for key in keys if not is_red_flag(key)]
         st.markdown(
-            f"Faqja «Anomalitë» liston {len(red_keys)} flamuj të kuq: secili mbështetet në një "
-            f"rregull të publikuar. Ajo liston edhe {len(stat_keys)} sinjale statistikore, që "
-            "nuk mbështeten në rregull të publikuar. Asnjë sinjal nuk është akuzë ose konstatim "
-            "ligjor."
+            f"Te «Anomalitë» ka {len(red_keys)} flamuj të kuq që bazohen në rregulla të publikuara "
+            f"dhe {len(stat_keys)} sinjale nga modelet. Hapni një sinjal për të parë si e llogarisim."
         )
 
         def _signal_block(key: str) -> None:
@@ -294,7 +305,12 @@ with tab_signals:
             count = manifest["counts"][key]["tenders"]
             with st.expander(f"{text['name']} · {count_phrase(count, 'tender', 'tenderë')}"):
                 st.markdown(text["what"])
-                st.markdown(f"**Burimi:** {sources_markdown(key)}")
+                st.write(text["why"])
+                if text.get("method"):
+                    st.write(text["method"])
+                st.markdown(f"**Çfarë të kontrolloni.** {text['check']}")
+                st.caption(text["limit"])
+                st.markdown(sources_markdown(key))
 
         st.subheader("Flamujt e kuq")
         for key in red_keys:
@@ -304,13 +320,15 @@ with tab_signals:
             _signal_block(key)
 
 with tab_rules:
-    st.subheader("Cilat rregulla zbatohen?")
+    st.subheader("Si i llogaritëm pikët në analizën fillestare?")
     enabled_count = sum(rule.score_enabled for rule in RULES)
+    st.write(
+        f"Në analizën fillestare kontrolluam {len(RULES)} rregulla. Vetëm {enabled_count} prej tyre japin pikë. "
+        "Të tjerat ndihmojnë për të gjetur gabime në të dhëna ose për të ndjekur procedurën."
+    )
     st.caption(
-        f"Zbatohen {len(RULES)} rregulla të analizës fillestare. Vetëm {enabled_count} prej tyre "
-        "ndikojnë në pikët sipas rregullave; të tjerat shërbejnë për kontroll të të dhënave "
-        "ose ndjekje të ecurisë së procedurës. Asnjë prej tyre nuk përbën konstatim ligjor. "
-        "Ato përdoren vetëm te faqja «Sinjalet për shqyrtim (në hollësi)», jo te faqja «Anomalitë»."
+        "Këto pikë i gjeni te «Sinjalet për shqyrtim (në hollësi)». "
+        "Te «Anomalitë» përdorim flamujt e kuq që shpjegohen në skedën «Sinjalet te Anomalitë»."
     )
     signal_types = {
         "review": "Shqyrtim i tenderit",
@@ -322,7 +340,7 @@ with tab_rules:
         title, explanation, _ = FLAG_NARRATIVE.get(rule.code, (rule.code, rule.description, 1))
         rows.append(
             {
-                "Rregulla": title,
+                "Rregulli": title,
                 "Lloji": signal_types.get(rule.signal_type, rule.signal_type),
                 "Pikët që shton": rule.weight / RULE_SCORE_NORMALISER if rule.score_enabled else 0,
                 "Shpjegimi": explanation,
@@ -337,9 +355,9 @@ with tab_rules:
         },
     )
     st.caption(
-        "Mblidhen pikët e rregullave të përmbushura, deri në një vlerë maksimale prej 1. Rregulla për një ofertues "
-        "në procedurë të hapur zëvendëson rregullën e përgjithshme për një ofertues, "
-        "që i njëjti fakt të mos numërohet dy herë."
+        "Pikët mblidhen deri në 1. Nëse ka vetëm një ofertues në procedurë të hapur, këtë fakt e numërojmë vetëm një herë. "
+        "Pikët e kombinuara përfshijnë edhe renditjen e modeleve dhe krahasimin me tenderë të ngjashëm. "
+        "Këto pikë mund të ndryshojnë kur ndryshon grupi i tenderëve."
     )
     with st.expander("Peshat, pragjet dhe referencat e plota"):
         st.code("rule_score = clip(sum(weight × triggered) / 2, 0, 1)", language="text")
@@ -347,10 +365,9 @@ with tab_rules:
         st.dataframe(rule_table_sq(rule_descriptions()), hide_index=True, use_container_width=True)
 
 with tab_quality:
-    st.subheader("Çfarë rezultatesh kanë dhënë kontrollet e të dhënave?")
+    st.subheader("A i kaluan të dhënat kontrollet?")
     st.caption(
-        "Zgjidhni bashkësinë e të dhënave për të parë raportin e kontrollit. Paralajmërimet "
-        "tregojnë çështje që kërkojnë vëmendje edhe kur kontrollet kryesore kanë përfunduar me sukses."
+        "Zgjidhni një tabelë për të parë rezultatet. Lexoni edhe paralajmërimet kur kontrolli ka kaluar."
     )
     quality_groups = {
         "Të dhënat e përpunuara të tenderëve": (
@@ -364,7 +381,7 @@ with tab_quality:
             paths.GOLD_TENDERS,
         ),
     }
-    chosen_quality_group = st.selectbox("Bashkësia e të dhënave", list(quality_groups))
+    chosen_quality_group = st.selectbox("Tabela", list(quality_groups))
     _render_dq_artifact(*quality_groups[chosen_quality_group])
 
 with tab_technical:
@@ -388,9 +405,7 @@ with tab_technical:
         c2.markdown(f"**Veçori për krahasim me tenderë të ngjashëm ({len(CONTEXT_FEATURES)})**")
         c2.markdown("\n".join(f"- {feature_label(name)}" for name in CONTEXT_FEATURES))
         st.caption(
-            "Veçoritë e modelit të ankesave (CatBoost) janë të grupuara në tabelën «Nga se "
-            "varet vlerësimi i modelit të ankesave» te skeda «Hapat dhe kufizimet». "
-            "Përqindjet dhe pikët llogariten kundrejt gjithë bashkësisë së analizuar."
+            "Për modelin e ankesave, hapni skedën «Hapat dhe kufizimet» dhe pastaj «Çfarë të dhënash përdor modeli?»."
         )
     with st.expander("Vendimet për projektimin e sistemit (në anglisht)"):
         adrs = sorted((DOCS / "adr").glob("*.md"))

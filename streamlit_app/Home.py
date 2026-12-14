@@ -14,6 +14,7 @@ from _signals import (
     overview,
     signal_text,
 )
+from _tour import start_tour
 
 st.set_page_config(
     page_title="Ballina · Prokurimi në Kosovë",
@@ -23,17 +24,10 @@ st.set_page_config(
 )
 
 signal_manifest, signal_table = overview()
-dearer_bid = (
-    "fitore e një oferte shumë më të shtrenjtë, "
-    if "expensive_bid_won" in available(signal_manifest)
-    else ""
-)
+start_tour("")
 page_header(
-    "Gjeni tenderët që meritojnë shqyrtim",
-    "Paneli analizon tenderët e publikuar nga KRPP-ja dhe shënon flamujt e kuq sipas "
-    f"rregullave të publikuara: {dearer_bid}afat shumë i shkurtër, kontratë shumë mbi vlerën e "
-    "parashikuar, kontratë e madhe pa thirrje publike, vendim i vonuar, tenderë të ndarë nën "
-    "pragun ligjor dhe të tjerë. Për secilin tregohet burimi.",
+    "Cilët tenderë ia vlen të kontrolloni?",
+    "Zgjidhni një tender për të parë çfarë ra në sy dhe cilat dokumente ia vlen të lexoni.",
 )
 
 dashboard = cached_dashboard_bundle(include_model_metadata=True, include_review=True)
@@ -49,38 +43,40 @@ dates = gold["release_date"].dropna()
 period = (
     f"{dates.min():%m.%Y} – {dates.max():%m.%Y}" if not dates.empty else "Periudhë e papërcaktuar"
 )
-st.caption(f"Burimi: KRPP, Publikimi 115 (Open Contracting Partnership) · {period}")
+with st.container(key="archive_summary"):
+    st.markdown(f"**{fmt_number(len(gold))} tenderë** në arkivin e KRPP-së · {period}")
+    st.caption("Këto të dhëna nuk përditësohen automatikisht.")
 
 if not signal_table.empty:
     signal_counts = signal_manifest["counts"]
-    start, with_signal, several = st.columns([1.6, 1, 1])
-    with start, st.container(border=True):
-        st.markdown("### Filloni këtu")
-        st.write(
-            "Hapni listën e tenderëve me sinjale. Për çdo tender shihni pse u shënua, së "
-            "bashku me faktet e tij dhe lidhjen te njoftimi zyrtar."
-        )
+    red = signal_counts["any_red_flag"]
+    total = signal_counts["any"]["tenders"]
+    only_models = total - red["tenders"]
+    st.markdown("### Filloni këtu")
+    start, search = st.columns([1.4, 1])
+    with start:
         if st.button("Shiko anomalitë →", type="primary", use_container_width=True):
             st.switch_page(PAGE)
-        st.caption(
-            "Tre hapa: zgjidhni llojin e sinjalit → zgjidhni një tender → lexoni pse u shënua."
+        st.caption("Lista përfshin vetëm tenderët me të paktën një sinjal.")
+    with search:
+        app_link("pages/2_Explore.py", "Kërko në të gjithë tenderët →")
+        st.caption("Kërkoni sipas titullit ose numrit të tenderit, edhe kur nuk ka sinjale.")
+
+    with st.container(border=True):
+        st.markdown(f"**Si u zgjodhën {fmt_number(total)} tenderët për shqyrtim?**")
+        with_signal, models = st.columns(2)
+        with_signal.metric(
+            "Tenderë me të paktën një flamur të kuq",
+            fmt_number(red["tenders"]),
         )
-    red = signal_counts["any_red_flag"]
-    with_signal.metric(
-        "Tenderë me të paktën një flamur të kuq",
-        fmt_number(red["tenders"]),
-        delta=f"{fmt_number(100 * red['tenders'] / len(gold), 1)}% e tenderëve",
-        delta_color="off",
-    )
-    several.metric(
-        "Tenderë me dy ose më shumë flamuj të kuq",
-        fmt_number(
-            sum(
-                count for number, count in red["by_number_of_red_flags"].items() if int(number) >= 2
-            )
-        ),
-        help="Tenderë që shfaqen në të paktën dy lista flamujsh të kuq.",
-    )
+        with_signal.caption(
+            "Një flamur i kuq do të thotë se tenderi plotëson kushtet e një rregulli të publikuar."
+        )
+        models.metric("Tenderë që i veçuan vetëm modelet", fmt_number(only_models))
+        models.caption(
+            "Këta tenderë dallojnë nga të tjerët ose u ngjajnë rasteve me ankesë. Asnjëri nuk ka flamur të kuq."
+        )
+        st.caption("Edhe kur ka disa sinjale, një tender numërohet vetëm një herë.")
 
     def _cards(keys: list[str]) -> None:
         cards = [
@@ -105,17 +101,27 @@ if not signal_table.empty:
                     open_signal_page(key)
 
     shown_signals = available(signal_manifest)
+    with st.expander("Sinjale statistikore (pa rregull të publikuar)"):
+        st.write(
+            "Një model kërkon raste të ngjashme me tenderët me ankesë. Të tjerët kërkojnë tenderë të pazakontë."
+        )
+        _cards([key for key in shown_signals if not is_red_flag(key)])
     st.markdown("### Flamujt e kuq sipas rregullave të publikuara")
+    several = sum(
+        count for number, count in red["by_number_of_red_flags"].items() if int(number) >= 2
+    )
+    st.metric(
+        "Tenderë me dy ose më shumë flamuj të kuq",
+        fmt_number(several),
+        help=f"Këta tenderë përfshihen te {fmt_number(red['tenders'])} tenderët me flamur të kuq.",
+    )
     st.caption(
-        "Secili kontrollon një fakt të regjistruar sipas një rregulli të ligjit, të KRPP-së "
-        "ose të një organizate ndërkombëtare; burimi tregohet te lista."
+        f"Këta {fmt_number(several)} përfshihen te {fmt_number(red['tenders'])} tenderët me flamur të kuq. "
+        "Hapni një listë për të parë arsyen dhe burimin e rregullit."
     )
     _cards([key for key in shown_signals if is_red_flag(key)])
-    with st.expander("Sinjale statistikore (pa rregull të publikuar)"):
-        _cards([key for key in shown_signals if not is_red_flag(key)])
     st.caption(
-        "Sinjali është arsye për ta lexuar dosjen e tenderit, jo konstatim shkeljeje. "
-        "Një tender mund të ketë disa sinjale."
+        "Çdo sinjal është arsye për kontroll, jo konstatim shkeljeje. Një tender mund të shfaqet në disa karta."
     )
 
 st.markdown("### Të dhënat në një vështrim")
@@ -129,7 +135,7 @@ cols[1].metric(
 cols[2].metric(
     "Vlera e parashikuar",
     fmt_eur(gold["estimated_value_eur"].sum(min_count=1)),
-    help="Shuma e vlerave të parashikuara të publikuara. Nuk është shpenzim i realizuar.",
+    help="Sa kishin planifikuar të shpenzonin institucionet, sipas njoftimeve. Pagesat reale mund të ndryshojnë.",
 )
 awarded = int(gold["n_awards"].ge(1).sum())
 cols[3].metric(
@@ -177,11 +183,11 @@ for col, heading, detail, route, button in zip(
             st.write(detail)
         app_link(route, button)
 
-with st.expander("Çfarë përfshijnë këto të dhëna?"):
+with st.expander("Nga vijnë të dhënat dhe çfarë mungon?"):
     st.write(
-        f"Analiza përfshin {fmt_number(len(gold))} tenderë të Publikimit 115 të KRPP-së, "
-        "të shpërndarë nga Open Contracting Partnership. Është një version i ruajtur i të dhënave, "
-        "pa përditësim automatik; nuk përfaqëson domosdoshmërisht çdo prokurim në Kosovë."
+        "Komisioni Rregullativ i Prokurimit Publik (KRPP) publikon të dhënat e tenderëve. "
+        "Për këtë analizë kemi përdorur [Publikimin 115](https://data.open-contracting.org/en/publication/115) "
+        "nga Open Contracting Partnership. Arkivi mund të mos përfshijë çdo tender në Kosovë."
     )
     if not dates.empty:
         populated = dates.dt.strftime("%Y-%m").nunique()
@@ -192,49 +198,28 @@ with st.expander("Çfarë përfshijnë këto të dhëna?"):
             f"Ka të dhëna në {populated} nga {calendar} muaj të periudhës. {fmt_number(gold['release_date'].isna().sum())} tenderë nuk kanë datë publikimi dhe nuk paraqiten në grafikun kohor."
         )
     st.write(
-        "Objekti `award` në të dhënat burimore përfaqëson një vendim për dhënien e kontratës. "
-        "Ai nuk dëshmon se kontrata është nënshkruar apo zbatuar, ose se janë kryer pagesa. "
-        "Diferenca ndërmjet vlerës së parashikuar dhe vlerës sipas vendimeve "
-        "nuk duhet interpretuar si kursim buxhetor."
-    )
-    st.markdown("[Burimi i të dhënave](https://data.open-contracting.org/en/publication/115)")
-
-with st.expander("Si krijohen flamujt e kuq dhe sinjalet statistikore?"):
-    st.write(
-        "Faqja Anomalitë i mbledh sinjalet në lista të veçanta. Flamujt e kuq kontrollojnë "
-        "fakte të regjistruara sipas rregullave të publikuara nga ligji për prokurimin publik, "
-        "KRPP-ja ose organizata ndërkombëtare; burimi tregohet te çdo listë."
-    )
-    st.write(
-        "Dy sinjale janë statistikore dhe nuk kanë rregull të publikuar: gjasa për ankesë sipas "
-        "modelit të mbikëqyrur dhe tenderi i pazakontë sipas modeleve të pambikëqyrura."
-    )
-    st.write(
-        "Asnjë sinjal nuk është konstatim shkeljeje. Sinjali tregon vetëm se dosja e tenderit "
-        "meriton të lexohet."
+        "Vendimi për dhënien e kontratës tregon ofertën e zgjedhur. Nga ky vendim nuk dimë "
+        "nëse palët e kanë nënshkruar apo zbatuar kontratën ose nëse kanë kryer pagesa. "
+        "Prandaj diferenca nga vlera e parashikuar nuk mat kursimin."
     )
 
-with st.expander("Pikët e kombinuara dhe modeli i ankesave (faqja Sinjalet për shqyrtim)"):
-    st.write(
-        "Faqja Sinjalet për shqyrtim ruan analizën e hollësishme të projektit. Rregullat e saj "
-        "shqyrtojnë pjesëmarrjen e ofertuesve, vlerat dhe afatet. "
-        f"Renditjet e prodhuara nga {ensemble_family_count} modele për zbulimin e anomalive "
-        "kombinohen me pikët sipas rregullave dhe me krahasimin me tenderë të ngjashëm. "
-        "Pikët shprehin pozicionin relativ brenda bashkësisë së analizuar; nuk tregojnë "
-        "probabilitetin e mashtrimit."
+with st.expander("Si ta lexoni rezultatin e një tenderi?"):
+    st.markdown(
+        "- **Flamuri i kuq** tregon cilin rregull e plotëson tenderi. Për shembull, sa kohë patën kompanitë për të ofertuar?\n"
+        "- **Modeli i ankesave** u jep më shumë pikë tenderëve që u ngjajnë rasteve me ankesë "
+        "në Organin Shqyrtues të Prokurimit (OSHP).\n"
+        "- **Modelet për anomalitë** kërkojnë tenderë që dallojnë nga të tjerët. Për shembull, vlera mund të jetë shumë e lartë."
     )
     st.write(
-        "Listat e faqes Anomalitë nuk i përdorin këto pikë; lista e tenderëve të pazakontë "
-        "përdor vetëm përputhjen ndërmjet të njëjtave modele."
+        f"Në analizën fillestare përdorëm {ensemble_family_count} modele për zbulimin e anomalive. "
+        "Pikët e kombinuara përfshijnë edhe rregullat dhe krahasimin me tenderë të ngjashëm. "
+        "Këtë renditje mund ta shqyrtoni te «Sinjalet për shqyrtim (në hollësi)»."
     )
-    st.write(
-        "Pamja «Sipas modelit të ankesave» përdor një model të veçantë, që i rendit tenderët "
-        "sipas ngjashmërisë me tenderët e mëparshëm me ankesë të regjistruar në OSHP. Ky model "
-        "është vlerësuar me regjistrin e ankesave; rezultatet dhe kufizimet gjenden te faqja "
-        "Vlerësimi i modeleve. Ankesa e regjistruar nuk është konstatim shkeljeje."
+    st.caption(
+        "Te «Anomalitë» çdo sinjal shfaqet më vete. Për të parë sa tenderë me ankesë gjeti modeli, "
+        "hapni «Vlerësimi i modeleve»."
     )
 
 st.caption(
-    "Punim diplome (Bachelor) · Paneli është vegël kërkimore; nuk është shërbim zyrtar i "
-    "institucioneve."
+    "Punim diplome · Ky aplikacion është mjet kërkimor. Institucionet nuk ofrojnë shërbime përmes tij."
 )

@@ -55,7 +55,8 @@ def test_validation_page_answers_whether_an_ensemble_beats_one_detector() -> Non
     assert "A përputhen anomalitë me ankesat?" in [s.value for s in at.subheader]
     table = next(frame.value for frame in at.dataframe if "AP, mesatarja 2022–2024" in frame.value)
     methods = list(table["Metoda"])
-    assert "Gjasa për ankesë nga sinjalet e anomalive" in methods
+    assert "Renditja sipas sinjaleve të lidhura me ankesa" in methods
+    assert not any(method.startswith("Gjasa për ankesë") for method in methods)
     assert "Ensembli i katër detektorëve, mesatarja" in methods
     # The plain value ranking is shown, so nobody reads the anomaly score as the best finder.
     assert "Vetëm vlera e parashikuar, pa anomali (pas planit)" in methods

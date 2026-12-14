@@ -36,13 +36,13 @@ PROCEDURE_LABELS = {
 # The unsupervised models, named once for every page.
 MODEL_LABELS_SQ = {
     "iso": "Isolation Forest",
-    "lof": "LOF (faktori lokal i anomalisë)",
+    "lof": "LOF (Local Outlier Factor)",
     "ee": "Elliptic Envelope",
     "ocsvm": "One-Class SVM",
-    "pca": "PCA (gabimi i rindërtimit)",
-    "gmm": "GMM (përzierje gausiane)",
-    "knn": "KNN (distanca te fqinjët)",
-    "hbos": "HBOS (histogrami)",
+    "pca": "PCA (reconstruction error)",
+    "gmm": "GMM (Gaussian Mixture Model)",
+    "knn": "KNN (k-Nearest Neighbors)",
+    "hbos": "HBOS (Histogram-Based Outlier Score)",
 }
 # Inputs of the unsupervised models and of the comparison with similar tenders.
 FEATURE_LABELS_SQ = {
@@ -51,30 +51,28 @@ FEATURE_LABELS_SQ = {
     "num_bidders": "Numri i ofertuesve",
     "num_parties": "Numri i palëve të regjistruara",
     "n_awards": "Numri i vendimeve për dhënien e kontratës",
-    "n_supplier_identities": "Numri i operatorëve ekonomikë fitues",
+    "n_supplier_identities": "Numri i fituesve",
     "log_awarded_eur": "Vlera sipas vendimeve (logaritëm)",
-    "awarded_value_ratio": "Vlera sipas vendimeve ndaj vlerës së parashikuar",
-    "days_to_first_award": "Ditët nga afati i ofertave deri te vendimi i parë",
-    "days_tender_open": "Afati për dorëzimin e ofertave (ditë)",
-    "winner_top_share": "Pjesa e vlerës te fituesi kryesor",
+    "awarded_value_ratio": "Vlera në vendime / vlera e parashikuar",
+    "days_to_first_award": "Ditë nga mbyllja e ofertave te vendimi i parë",
+    "days_tender_open": "Afati për oferta (ditë)",
+    "winner_top_share": "Pjesa e vlerës që mori fituesi kryesor",
     "value_rank_within_category": "Renditja e vlerës brenda kategorisë",
     "value_rank_within_method": "Renditja e vlerës brenda procedurës",
-    "value_rank_within_entity": "Renditja e vlerës brenda autoritetit kontraktues",
-    "entity_tender_count": "Numri i tenderëve të autoritetit kontraktues",
+    "value_rank_within_entity": "Renditja sipas vlerës në institucion",
+    "entity_tender_count": "Numri i tenderëve të institucionit",
     "is_single_bidder": "Vetëm një ofertues",
     "is_zero_bidder": "Asnjë ofertues i regjistruar",
     "was_awarded": "Ka vendim për dhënien e kontratës",
     "lot_value_mismatch": "Shuma e loteve ndryshon nga vlera e tenderit",
     "end_before_start": "Afati mbaron para datës së fillimit",
     # Comparison with similar tenders: distance from the group's usual value (z-score).
-    "log_value_z_within_entity": "Vlera e parashikuar kundrejt tenderëve të autoritetit kontraktues",
-    "log_value_z_within_category": "Vlera e parashikuar kundrejt tenderëve të kategorisë",
-    "log_value_z_within_method": "Vlera e parashikuar kundrejt tenderëve të procedurës",
-    "bidders_z_within_entity": "Numri i ofertuesve kundrejt tenderëve të autoritetit kontraktues",
-    "bidders_z_within_category": "Numri i ofertuesve kundrejt tenderëve të kategorisë",
-    "awarded_ratio_z_within_category": (
-        "Vlera sipas vendimeve ndaj vlerës së parashikuar, kundrejt tenderëve të kategorisë"
-    ),
+    "log_value_z_within_entity": "Vlera krahasuar me tenderët e institucionit",
+    "log_value_z_within_category": "Vlera krahasuar me tenderët e kategorisë",
+    "log_value_z_within_method": "Vlera krahasuar me tenderët e së njëjtës procedurë",
+    "bidders_z_within_entity": "Ofertues krahasuar me tenderët e institucionit",
+    "bidders_z_within_category": "Ofertues krahasuar me tenderët e kategorisë",
+    "awarded_ratio_z_within_category": "Raporti i vlerave krahasuar me tenderët e kategorisë",
 }
 
 
@@ -134,10 +132,15 @@ def fmt_eur(value: float | None) -> str:
     return f"{fmt_number(value)}{NBSP}€"
 
 
+def fmt_eur_full(value: float | None) -> str:
+    """A tender's full price, including cents when present."""
+    return "—" if value is None or pd.isna(value) else f"{_money(value)}{NBSP}€"
+
+
 def fmt_eur_exact(value: float | None) -> str:
-    """Amounts under 100 000 € in full euros, so that 9 990 € is not shown as 10,0 thousand."""
+    """Keep amounts under 100 000 € in full for comparisons near a cutoff."""
     if value is not None and pd.notna(value) and abs(value) < 100_000:
-        return f"{fmt_number(round(value))}{NBSP}€"
+        return fmt_eur_full(value)
     return fmt_eur(value)
 
 
@@ -228,8 +231,8 @@ def ensemble_contribution_bar(explanation: pd.DataFrame, title: str = "") -> go.
     """Localize presentation text without changing the published score components."""
     fig = _ensemble_contribution_bar(explanation, title=title)
     fig.update_layout(
-        title=title or "Kontributi i përbërësve në pikët e kombinuara",
-        xaxis_title="Kontributi në pikët e kombinuara",
+        title=title or "Si u llogaritën pikët e kombinuara?",
+        xaxis_title="Pikët që shton secila pjesë",
         separators=", ",
         margin={"r": 60},
     )
@@ -253,11 +256,11 @@ def shap_waterfall(
     fig.update_layout(
         title=title
         or (
-            "SHAP: modeli i trajnuar sipas rregullave "
-            f"(vlera e modelit në log-shanse: {fmt_number(x_value, 3)}; "
-            f"baza: {fmt_number(base_value, 3)})"
+            "SHAP · Modeli i trajnuar sipas rregullave"
+            f"<br>Rezultati {fmt_number(x_value, 3)} · "
+            f"baza {fmt_number(base_value, 3)}"
         ),
-        xaxis_title="Kontributi në vlerën e modelit të trajnuar sipas rregullave (log-shanse)",
+        xaxis_title="Ndikimi në rezultat (log-odds)",
         separators=", ",
     )
     for trace in fig.data:
@@ -271,7 +274,7 @@ def registration_contribution_bar(contributions: pd.Series, *, top: int = 8) -> 
     rest = contributions.iloc[top:]
     if len(rest):
         shown = pd.concat(
-            [shown, pd.Series({f"Të tjerat ({len(rest)} veçori)": float(rest.sum())})]
+            [shown, pd.Series({f"Të dhënat e tjera ({len(rest)})": float(rest.sum())})]
         )
     shown = shown.iloc[::-1]
     fig = go.Figure(
@@ -283,18 +286,27 @@ def registration_contribution_bar(contributions: pd.Series, *, top: int = 8) -> 
             text=[f"{'+' if value >= 0 else '−'}{fmt_number(abs(value), 2)}" for value in shown],
             textposition="outside",
             cliponaxis=False,
-            hovertemplate="%{y}<br>Kontributi: %{x:.3f}<extra></extra>",
+            customdata=[
+                "I rrit pikët për ankesë"
+                if value > 0
+                else "I ul pikët për ankesë"
+                if value < 0
+                else "Nuk i ndryshon pikët"
+                for value in shown
+            ],
+            hovertemplate="%{y}<br>%{customdata}<br>%{x:+.3f} log-odds<extra></extra>",
         )
     )
     fig.update_layout(
-        xaxis_title="Kontributi në vlerësimin e modelit (log-shanse); djathtas e ngre, majtas e ul",
+        title_text="Ndikimi te modeli i ankesave",
+        xaxis_title="← Ul pikët për ankesë     |     Rrit pikët për ankesë →",
         yaxis_title="",
         showlegend=False,
     )
     fig.add_vline(x=0, line_width=1, line_color=PALETTE["neutral"])
     # Room at both ends, so that a value written beside its bar never runs into the feature names.
     low, high = min(float(shown.min()), 0.0), max(float(shown.max()), 0.0)
-    room = 0.16 * ((high - low) or 1.0)
+    room = 0.23 * ((high - low) or 1.0)
     fig.update_xaxes(range=[low - room, high + room])
     return style_chart(fig, height=90 + 34 * len(shown))
 
@@ -499,7 +511,7 @@ def time_series_value(monthly: pd.DataFrame) -> go.Figure:
         )
     )
     fig.update_layout(
-        title="Sa është vlera e parashikuar çdo muaj?", yaxis_title="Milionë euro", xaxis_title=None
+        title="Sa ishte vlera e parashikuar çdo muaj?", yaxis_title="Milionë euro", xaxis_title=None
     )
     return numeric_date_axis(style_chart(fig))
 
@@ -592,7 +604,7 @@ def lorenz_curve(values: pd.Series, label: str) -> go.Figure:
                 mode="lines",
                 name="Shpërndarja e vlerës",
                 line={"color": PALETTE["primary"], "width": 3},
-                hovertemplate="%{x:.0%} e subjekteve<br>%{y:.1%} e vlerës<extra></extra>",
+                hovertemplate="%{x:.0%} e operatorëve<br>%{y:.1%} e vlerës<extra></extra>",
             )
         )
         fig.add_trace(
@@ -608,8 +620,8 @@ def lorenz_curve(values: pd.Series, label: str) -> go.Figure:
         fig.add_annotation(text="Nuk ka vlera pozitive për këtë krahasim.", showarrow=False)
     fig.update_layout(
         title=f"Si shpërndahet vlera? · {label}",
-        xaxis_title="Përqindja kumulative e subjekteve",
-        yaxis_title="Përqindja kumulative e vlerës",
+        xaxis_title="Operatorët nga vlera më e ulët te më e larta",
+        yaxis_title="Pjesa e vlerës së përgjithshme",
     )
     fig.update_xaxes(tickformat=".0%", range=[0, 1])
     fig.update_yaxes(tickformat=".0%", range=[0, 1])

@@ -17,6 +17,7 @@ import streamlit as st
 from _bootstrap import app_link, cached_validation_report, page_header
 from _charts import feature_label, fmt_columns, fmt_number, model_label
 from _narrative import FLAG_NARRATIVE
+from _tour import start_tour
 
 from procurement_review.anomaly_signals import load_weighted_anomalies
 from procurement_review.evaluation import load_registration_evaluation, load_review_evaluation
@@ -28,10 +29,11 @@ from thesis.viz import PALETTE
 st.set_page_config(
     page_title="Vlerësimi i modeleve · Prokurimi në Kosovë", page_icon="🧪", layout="wide"
 )
+start_tour("Validation")
 page_header(
     "Vlerësimi i modeleve",
-    "A përputhen sinjalet e anomalive dhe modelet me ankesat e regjistruara në OSHP "
-    "(Organi Shqyrtues i Prokurimit)? Matjet e brendshme teknike janë në fund të faqes.",
+    "Sa dosje duhet të shqyrtojmë për të gjetur tenderët me ankesë? "
+    "Listat e modelit i krahasojmë me regjistrin e Organit Shqyrtues të Prokurimit (OSHP).",
 )
 link_cols = st.columns(3)
 with link_cols[0]:
@@ -116,31 +118,47 @@ if accuracy:
     point_keys = [point["key"] for point in accuracy["points"]]
     nothing, best, broadest = points["none"], points[default_key], points[point_keys[-1]]
     interval = (measured.get("gain_interval95") or {}).get(default_key)
+    cutoffs = {point["key"]: point.get("cutoff") for point in accuracy["points"]}
     st.subheader("Sa tenderë klasifikohen saktë?")
+    registered = fmt_number(nothing["registered_review_tenders"])
     st.info(
-        "**Në një shikim.** Lista e parazgjedhur e modelit të ankesave (CatBoost, versioni 2) "
-        f"përzgjedh {fmt_number(best['flagged_tenders'])} tenderë; "
-        f"{fmt_number(100 * best['registered_review_precision'], 1)}% e tyre kanë ankesë të "
-        "regjistruar në OSHP, por lista gjen vetëm "
-        f"{fmt_number(100 * best['registered_review_recall'], 1)}% të të gjithë tenderëve me "
-        "ankesë. Ankesa është shenjë e pjesshme suksesi: ajo nuk e sheh mungesën e "
-        "konkurrencës, sepse tenderët me një ofertues rrallë kanë ankesë. Mungesa e ankesës "
-        "nuk provon se tenderi ishte i rregullt."
+        "**Në një shikim · 2025**  \n"
+        f"Nga **{fmt_number(nothing['population'])} tenderë** që krahasuam, "
+        f"**{registered}** kishin të paktën një ankesë të regjistruar. "
+        "Çdo tender numërohet vetëm një herë. Të dyja listat përdorin të njëjtin model."
     )
-    st.write(
-        "Suksesi është përzgjedhja e një tenderi për të cilin është regjistruar ankesë në "
-        "OSHP. Një tender i përzgjedhur pa ankesë (pozitiv i rremë) dhe një tender me ankesë "
-        "që mbetet jashtë përzgjedhjes (negativ i rremë) numërohen të dy si gabime. Saktësia "
-        "(ang. accuracy) është pjesa e tenderëve të klasifikuar saktë: të përzgjedhur me "
-        "ankesë ose të papërzgjedhur pa ankesë. Mbulimi i ankesave (ang. recall) është pjesa "
-        "e tenderëve me ankesë që janë në listë. «Me ankesë brenda përzgjedhjes» (precizioni, "
-        "ang. precision) është pjesa e tenderëve të listës që kanë ankesë. Pragu (ang. "
-        "threshold) është vlerësimi i modelit nga i cili një tender hyn në listë."
+    with st.container(key="coverage_summary"):
+        short_list, wide_list = st.columns(2)
+        for column, name, result in (
+            (short_list, "Lista fillestare", best),
+            (wide_list, "Lista e zgjeruar", broadest),
+        ):
+            with column, st.container(border=True):
+                st.markdown(
+                    f"**{name} · {fmt_number(result['flagged_tenders'])} dosje për shqyrtim**"
+                )
+                st.markdown(
+                    f"Gjetëm **{fmt_number(result['true_positive'])} nga {registered}** "
+                    "tenderët me ankesë."
+                )
+                coverage = result["registered_review_recall"]
+                if coverage is not None:
+                    st.progress(
+                        coverage,
+                        text=f"Mbulimi i rasteve me ankesë · {fmt_number(100 * coverage, 1)}%",
+                    )
+                st.caption(
+                    f"{fmt_number(result['false_negative'])} tenderë me ankesë mbetën jashtë listës."
+                )
+    st.markdown(
+        "**Si ndryshon lista?** Modeli i ankesave (CatBoost v2) i jep çdo tenderi një numër "
+        "pikësh (**score**). Pragu (**threshold**) është minimumi i pikëve për të hyrë në listë. "
+        f"Për listën fillestare pragu është rreth {fmt_number(cutoffs[default_key], 2)}. "
+        f"Kur e ulim në rreth {fmt_number(cutoffs[point_keys[-1]], 2)}, hyjnë më shumë dosje."
     )
     accuracy_table = pd.DataFrame(
         [_accuracy_row(ACCURACY_LABELS[key], points[key]) for key in ("none", *point_keys)]
     )
-    cutoffs = {point["key"]: point.get("cutoff") for point in accuracy["points"]}
     accuracy_table.insert(
         1,
         "Pragu (vlerësimi i modelit)",
@@ -149,59 +167,100 @@ if accuracy:
             for key in ("none", *point_keys)
         ],
     )
-    st.dataframe(
-        fmt_columns(accuracy_table, ACCURACY_DECIMALS),
-        hide_index=True,
-        use_container_width=True,
+    with st.expander("Krahasoni të gjitha pragjet dhe numrin e gabimeve"):
+        st.dataframe(
+            fmt_columns(accuracy_table, ACCURACY_DECIMALS),
+            column_config={
+                "Pragu i përzgjedhjes": "Mënyra e përzgjedhjes",
+                "Pragu (vlerësimi i modelit)": "Pragu",
+                "Të përzgjedhur": "Në listë",
+                "Mbulimi i ankesave (%)": "Mbulimi (recall, %)",
+                "Me ankesë brenda përzgjedhjes (%)": "Precizioni (precision, %)",
+            },
+            hide_index=True,
+            use_container_width=True,
+        )
+        st.caption(
+            "Kolonat «Me ankesë» dhe «Pa ankesë» ndajnë tenderët që hyjnë në listë. "
+            "Dy kolonat «Jashtë» ndajnë ata që mbeten jashtë saj. Pragjet shfaqen të rrumbullakosura."
+        )
+    all_selected = accuracy.get("selected_per_year_all_scored", {}).get(default_key, {}).get("2025")
+    if all_selected is not None and all_selected > best["flagged_tenders"]:
+        with st.expander("Pse te «Anomalitë» shfaqen më shumë tenderë për vitin 2025?"):
+            st.write(
+                "Sinjali «Përzgjedhur nga modeli i ankesave» përdor të njëjtin prag si "
+                f"lista fillestare. Në të gjithë arkivin e vitit 2025 e kaluan këtë prag "
+                f"{fmt_number(all_selected)} tenderë. Vetëm {fmt_number(best['flagged_tenders'])} "
+                "prej tyre mund t’i krahasonim me regjistrin e OSHP-së. Të tjerët i lamë "
+                "jashtë vlerësimit."
+            )
+    st.markdown(
+        "**Pse nuk mjafton saktësia (accuracy)?**  \n"
+        f"Pa zgjedhur asnjë tender do të kishim {fmt_number(100 * nothing['accuracy'], 1)}% "
+        "saktësi, sepse shumica e tenderëve nuk kanë ankesë të regjistruar. Por nuk do të "
+        "gjenim asnjë rast me ankesë."
+    )
+    st.markdown(
+        "**Si t’i lexoni rezultatet e listës fillestare?**\n\n"
+        "- **Sa prej tenderëve me ankesë i gjetëm?** "
+        f"{fmt_number(best['true_positive'])} nga {fmt_number(best['registered_review_tenders'])}. "
+        f"Mbulimi (**recall**) është {fmt_number(100 * best['registered_review_recall'], 1)}%.\n"
+        "- **Sa prej dosjeve që zgjodhëm kishin ankesë?** "
+        f"{fmt_number(best['true_positive'])} nga {fmt_number(best['flagged_tenders'])}. "
+        f"Precizioni (**precision**) është {fmt_number(100 * best['registered_review_precision'], 1)}%."
     )
     st.caption(
-        "Shkurtimet në tabelë: TP = pozitiv i vërtetë (në listë, me ankesë); FP = pozitiv i "
-        "rremë (në listë, pa ankesë); FN = negativ i rremë (jashtë listës, me ankesë); "
-        "TN = negativ i vërtetë (jashtë listës, pa ankesë)."
+        "Kur shtuam dy pragjet e para, i kishim parë rezultatet e vitit 2025. "
+        "Prandaj ky krahasim nuk është provë e re për këto dy pragje. Mungesa e ankesës në regjistër "
+        "nuk provon se tenderi ishte i rregullt."
     )
-    st.info(
-        f"Në vitin 2025, {fmt_number(nothing['registered_review_tenders'])} nga "
-        f"{fmt_number(nothing['population'])} tenderë kanë ankesë, prandaj edhe pa asnjë "
-        f"përzgjedhje {fmt_number(100 * nothing['accuracy'], 1)}% e tenderëve klasifikohen "
-        f"saktë. Pragu i parazgjedhur, «{ACCURACY_LABELS[default_key]}», përzgjedh "
-        f"{fmt_number(best['flagged_tenders'])} tenderë: {fmt_number(best['true_positive'])} "
-        f"me ankesë dhe {fmt_number(best['false_positive'])} pa ankesë; "
-        f"{fmt_number(best['false_negative'])} tenderë me ankesë mbeten jashtë. Gabimet janë "
-        f"{fmt_number(best['errors'])} kundrejt {fmt_number(nothing['errors'])} pa asnjë "
-        f"përzgjedhje dhe saktësia është {fmt_number(100 * best['accuracy'], 1)}%, edhe pse "
-        f"lista mbulon vetëm {fmt_number(100 * best['registered_review_recall'], 1)}% të "
-        "ankesave. Me pragun "
-        f"më të gjerë, «{ACCURACY_LABELS[point_keys[-1]]}», gjenden "
-        f"{fmt_number(broadest['true_positive'])} tenderë me ankesë, por gabimet janë "
-        f"{fmt_number(broadest['errors'])} dhe saktësia "
-        f"{fmt_number(100 * broadest['accuracy'], 1)}%."
-    )
-    st.caption(
-        "Një listë e rrit saktësinë vetëm kur më shumë se gjysma e tenderëve të saj kanë "
-        "ankesë. Pragu me saktësinë më të lartë dhe pragu me të paktën gjysmën e listës me "
-        "ankesë u caktuan me vitin 2024, me modelin e trajnuar me vitet 2020–2023, dhe u "
-        "zbatuan pa ndryshim. Ata u shtuan pasi rezultatet e vitit 2025 ishin parë, prandaj "
-        "viti 2025 nuk është provë e re për ta."
-        + (
-            " Intervali 95% i përmirësimit të saktësisë së pragut të parazgjedhur, krahasuar "
-            f"me mungesën e përzgjedhjes, është {_signed_points(interval['low'])} deri "
-            f"{_signed_points(interval['high'])} pikë përqindjeje, pa pasigurinë e caktimit "
-            "të pragut."
-            if interval
-            else ""
+    with st.expander("Çfarë quajmë gabim dhe si llogaritet saktësia?"):
+        st.markdown(
+            "Secili tender bie në njërin nga katër grupet. Për pragun fillestar kemi "
+            "këto rezultate.\n\n"
+            f"- **TP** · Në listë, me ankesë — {fmt_number(best['true_positive'])} tenderë.\n"
+            f"- **FP** · Në listë, pa ankesë — {fmt_number(best['false_positive'])} tenderë.\n"
+            f"- **FN** · Jashtë listës, me ankesë — {fmt_number(best['false_negative'])} tenderë.\n"
+            f"- **TN** · Jashtë listës, pa ankesë — {fmt_number(best['true_negative'])} tenderë."
         )
-        + " «Synimi i mbulimit 80%» do të thotë se pragu u caktua në vitin 2024 që lista të "
-        "përfshijë të paktën 80% të tenderëve me ankesë"
-        + (
-            f"; në 2025 u gjet {fmt_number(100 * points['recall80']['registered_review_recall'], 1)}%."
-            if "recall80" in points
-            else "."
+        st.write(
+            f"Në këtë matje, gabimet janë FP dhe FN. Me pragun fillestar kemi "
+            f"{fmt_number(best['errors'])} gabime. Pa zgjedhur asnjë tender do të kishim "
+            f"{fmt_number(nothing['errors'])} gabime. Saktësia është pjesa e të gjithë tenderëve "
+            f"që u klasifikuan drejt (TP dhe TN), këtu {fmt_number(100 * best['accuracy'], 1)}%."
         )
-        + " Pragu i parazgjedhur është i njëjtë me atë të sinjalit «Gjasë e lartë për ankesë "
-        "(model)» te faqja «Anomalitë». Mungesa e ankesës në regjistër nuk provon se tenderi ishte i "
-        "rregullt."
-    )
-    with st.expander("Bartja e pragut nga viti në vit dhe grupi i vitit 2026"):
+        st.write(
+            "Krahasuar me një listë bosh, saktësia rritet vetëm nëse më shumë se gjysma e "
+            "dosjeve të zgjedhura kanë ankesë. Me pragun më të ulët rritet mbulimi, "
+            f"por gabimet arrijnë në {fmt_number(broadest['errors'])} dhe saktësia bie "
+            f"në {fmt_number(100 * broadest['accuracy'], 1)}%."
+        )
+        if interval:
+            st.caption(
+                "Krahasuar me listën bosh, intervali 95% për ndryshimin e saktësisë me "
+                f"pragun fillestar shkon nga {_signed_points(interval['low'])} deri në "
+                f"{_signed_points(interval['high'])} pikë përqindjeje. Intervali nuk përfshin "
+                "pasigurinë që vjen nga zgjedhja e pragut."
+            )
+    with st.expander("Si u caktuan pragjet dhe si dolën në vitin pasues?"):
+        st.write(
+            "Për dy pragjet e para të modelit, kërkuam listën me më pak gabime dhe "
+            "listën ku së paku gjysma e tenderëve kishin ankesë. Për të caktuar pragjet, "
+            "e trajnuam modelin me vitet 2020–2023 dhe e testuam në vitin 2024. "
+            "Për testimin e vitit 2025, në trajnim përfshimë edhe vitin 2024. "
+            "Pragjet i mbajtëm të njëjta."
+        )
+        if "recall80" in points:
+            st.write(
+                "Për pragjet e tjera caktuam sa prej tenderëve me ankesë synonim të gjenim. "
+                "Për shembull, për synimin 80% kërkuam një prag që gjatë vitit 2024 të gjente "
+                "të paktën 80% të tyre. Në vitin 2025, i njëjti prag gjeti "
+                f"{fmt_number(100 * points['recall80']['registered_review_recall'], 1)}%."
+            )
+        st.caption(
+            "Tabela tregon si funksionoi secili nga dy pragjet e para një vit pasi u caktua. "
+            "Tenderët e vitit të zbatimit mbetën jashtë trajnimit."
+        )
         transfer_rows = [
             {
                 "Viti i caktimit": step["set_on"],
@@ -230,17 +289,15 @@ if accuracy:
             f"{fmt_number(later_default['true_positive'])} me ankesë"
         )
         st.caption(
-            "Në vitet e zhvillimit çdo prag u caktua me rezultatet e vitit paraprak dhe u "
-            "zbatua në vitin pasues; modeli nuk i kishte parë tenderët e vitit të zbatimit. "
-            f"Në grupin e vitit 2026 ({fmt_number(later['none']['population'])} tenderë, "
-            f"{fmt_number(later['none']['registered_review_tenders'])} me ankesë) me pragun e "
-            f"parazgjedhur {selected_later}; saktësia është "
+            f"Në grupin e vitit 2026 kemi {fmt_number(later['none']['population'])} tenderë. "
+            f"Prej tyre, {fmt_number(later['none']['registered_review_tenders'])} kanë ankesë. "
+            f"Me pragun fillestar {selected_later}. Saktësia është "
             f"{fmt_number(100 * later_default['accuracy'], 1)}% kundrejt "
             f"{fmt_number(100 * later['none']['accuracy'], 1)}% pa asnjë përzgjedhje. Grupi "
             "është shumë i vogël për përfundime."
         )
     st.download_button(
-        "Shkarko vlerësimin: saktësia sipas pragjeve",
+        "Shkarko saktësinë sipas pragjeve (JSON)",
         data=(paths.MODELS / ACCURACY_REPORT).read_bytes(),
         file_name="saktesia-sipas-pragjeve.json",
         mime="application/json",
@@ -250,12 +307,12 @@ if accuracy:
 
 
 SIGNAL_STUDY_ROWS = (
-    ("best_previous", "Një detektor: më i miri i vitit paraprak"),
+    ("best_previous", "Detektori më i mirë i vitit paraprak"),
     ("mean4", "Ensembli i katër detektorëve, mesatarja"),
     ("vote4", "Ensembli i katër detektorëve, votimi"),
     ("mean8", "Të tetë detektorët, mesatarja"),
-    ("published_formula", "Formula e publikuar: 4 detektorë, rregulla, kontekst"),
-    ("weighted_all", "Gjasa për ankesë nga sinjalet e anomalive"),
+    ("published_formula", "Formula fillestare (4 detektorë, rregulla dhe kontekst)"),
+    ("weighted_all", "Renditja sipas sinjaleve të lidhura me ankesa"),
     ("complaint_ranker_v2", "Modeli i ankesave (CatBoost, versioni 2), për krahasim"),
     ("ensemble_published", "Ensembli i publikuar, me fusha pas dhënies (jo i vlefshëm)"),
 )
@@ -266,7 +323,7 @@ POSTHOC_ROWS = (
 )
 CURVE_LABELS = {
     "value_only": "Vetëm vlera e parashikuar",
-    "weighted_all": "Gjasa për ankesë nga sinjalet e anomalive",
+    "weighted_all": "Renditja sipas sinjaleve të lidhura me ankesa",
     "mean4": "Ensembli i katër detektorëve, mesatarja",
     "published_formula": "Formula e publikuar",
     "single_knn": "KNN",
@@ -310,13 +367,16 @@ if signal_study:
     year_2025 = signal_study["per_year"]["2025"]
     st.subheader("A përputhen anomalitë me ankesat?")
     st.write(
-        "Detektorët (modelet e pambikëqyrura, ang. unsupervised) nuk shohin ankesa: ata "
-        "gjejnë tenderë që dallojnë nga tenderët e zakonshëm. Këtu çdo sinjal anomalie provohet "
-        "me ankesat e regjistruara. Detektorët për vitin Y mësuan vetëm nga tenderët e viteve "
-        "para Y dhe përdorën vetëm të dhëna që njihen para vendimit për dhënien e kontratës. "
-        "Për çdo vit përzgjidhen 5% e parë e tenderëve. Ensembli është kombinimi i katër "
-        "detektorëve. Precizioni mesatar (AP, ang. average precision): sa mirë renditja i "
-        "vendos rastet pozitive në krye; 1 është renditje e përsosur."
+        "Një tender mund të jetë i pazakontë edhe kur askush nuk ankohet. "
+        "Detektorët kërkojnë tenderë që dallojnë nga të tjerët, pa mësuar nga ankesat. "
+        "Në tabelë, «ensembli» është kombinimi i disa detektorëve."
+    )
+    st.markdown(
+        "- **E gjithë lista.** Precizioni mesatar (**average precision**, AP) tregon sa lart "
+        "renditen tenderët me ankesë. AP është 1 kur të gjithë këta tenderë dalin përpara "
+        "atyre pa ankesë.\n"
+        "- **Vetëm 5% e parë e listës.** Nga këto dosje, sa kanë ankesë të regjistruar? "
+        "Kolona TP jep numrin me ankesë, ndërsa FP jep numrin pa ankesë."
     )
     rows = [
         _study_row(label, macro[key], year_2025[key])
@@ -333,21 +393,22 @@ if signal_study:
             for key, label in POSTHOC_ROWS
         ]
         rows[-2:-2] = baseline_rows
-    st.dataframe(
-        fmt_columns(
-            pd.DataFrame(rows),
-            {
-                AP_MEAN: 3,
-                "AP 2025": 3,
-                "Me ankesë në 5% e parë, 2025 (%)": 1,
-                LIFT: 2,
-                "Me ankesë (TP)": 0,
-                "Pa ankesë (FP)": 0,
-            },
-        ),
-        hide_index=True,
-        use_container_width=True,
-    )
+    with st.expander("Shihni rezultatet për secilën metodë"):
+        st.dataframe(
+            fmt_columns(
+                pd.DataFrame(rows),
+                {
+                    AP_MEAN: 3,
+                    "AP 2025": 3,
+                    "Me ankesë në 5% e parë, 2025 (%)": 1,
+                    LIFT: 2,
+                    "Me ankesë (TP)": 0,
+                    "Pa ankesë (FP)": 0,
+                },
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
     decision = signal_study["decision"]
     ensemble_vs_single = signal_study["comparisons"]["D1_mean4_vs_best_previous"]
     weighted_key = next(
@@ -363,62 +424,80 @@ if signal_study:
         # The stored comparison is against KNN; it is shown only when KNN is the chosen detector.
         top5 = posthoc["mean4_vs_single_knn_top5_precision"]
         precision_note = (
-            " Në 5% e parë të listës, përkundrazi, ensembli ka më shumë tenderë me ankesë se "
-            f"{chosen} ({_signed(100 * top5['difference'], 1)} pikë përqindjeje, mesatarja "
-            f"2022–2024; intervali 95%: {_signed(100 * top5['low'], 1)} deri "
-            f"{_signed(100 * top5['high'], 1)}), "
-            "dhe AP e tij është mbi mesataren e katër detektorëve të veçantë "
-            f"({fmt_number(macro['mean4'], 3)} kundrejt "
-            f"{fmt_number(posthoc['average_member_of_mean4'], 3)}). Përfundimi varet nga "
-            "matja: ensembli është më i mirë se detektori tipik, por jo se detektori më i mirë."
+            "\n\n**Te 5% e parë** pjesa e tenderëve me ankesë është më e lartë për "
+            f"kombinimin se për {chosen}. Diferenca mesatare në vitet 2022–2024 është "
+            f"{_signed(100 * top5['difference'], 1)} pikë përqindjeje "
+            f"(intervali 95%: {_signed(100 * top5['low'], 1)} deri "
+            f"{_signed(100 * top5['high'], 1)})."
         )
-    st.info(
-        f"Në 2025, {fmt_number(rate_2025, 1)}% e tenderëve kanë ankesë. Sipas precizionit mesatar (AP), ensembli i "
-        f"katër detektorëve {verdict} detektorin e veçantë që doli më i miri në vitin paraprak, "
-        f"{chosen}. Dallimi në AP, mesatarja 2022–2024, është "
-        f"{_signed(ensemble_vs_single['difference'], 3)} (intervali 95%: "
-        f"{_signed(ensemble_vs_single['low'], 3)} deri {_signed(ensemble_vs_single['high'], 3)})."
-        + precision_note
-        + " Kur pesha e çdo sinjali mësohet nga ankesat e viteve të mëparshme, AP rritet me "
-        f"{_signed(weighted_vs_formula['difference'], 3)} kundrejt formulës së publikuar "
-        f"(intervali 95%: {_signed(weighted_vs_formula['low'], 3)} deri "
-        f"{_signed(weighted_vs_formula['high'], 3)})."
-        + (
-            " Megjithatë, renditja vetëm sipas vlerës së parashikuar i kalon të gjitha "
-            "sinjalet e anomalive: ankesat bien te tenderët e mëdhenj me konkurrencë, jo te "
-            "tenderët statistikisht të pazakontë. Anomalitë shërbejnë si arsye të "
-            "shpjegueshme për shqyrtim; tenderët me gjasë për ankesë i gjen më mirë modeli "
-            "i ankesave."
-            if posthoc
-            else ""
+    if posthoc and "complaint_ranker_v2" in year_2025:
+        # Compare only rankings from the same test year and use the stored baseline.
+        value_ap = posthoc["per_year"]["2025"]["value_only"]["all"]["average_precision"]
+        st.write(
+            "Si pikë krahasimi (**baseline**) i renditëm tenderët nga vlera e "
+            "parashikuar më e lartë te më e ulëta. Në vitin 2025 kjo renditje arriti "
+            f"AP **{fmt_number(value_ap, 3)}**. Kombinimi i katër detektorëve me mesatare "
+            f"arriti **{fmt_number(year_2025['mean4']['average_precision'], 3)}** dhe modeli "
+            f"i ankesave **{fmt_number(year_2025['complaint_ranker_v2']['average_precision'], 3)}**."
         )
-    )
-    after_award = macro.get("published_formula_after_award")
     st.caption(
-        "AP mat sa lart renditen tenderët me ankesë në listë: sa më afër 1, aq më lart. Një "
-        "renditje e rastësishme arrin AP sa pjesa e tenderëve me ankesë. AP nuk është saktësia "
-        "(pjesa e tenderëve të klasifikuar saktë). Shkurtimet TP dhe FP janë shpjeguar më "
-        "lart. Rreshti «Modeli i ankesave» është modeli që krijon sinjalin «Gjasë e lartë për "
-        "ankesë» te faqja «Anomalitë». Ensembli i publikuar duket "
-        "më i mirë kryesisht sepse përdor edhe fusha që njihen pas dhënies, si ditët deri te "
-        "vendimi: ankesa e shtyn vendimin, prandaj këto fusha e shohin ankesën, nuk e "
-        "parashikojnë."
-        + (
-            f" E njëjta formulë me këto fusha, por me detektorë të trajnuar vetëm me vitet e "
-            f"mëparshme, arrin {fmt_number(after_award, 3)}; pjesa tjetër vjen nga detektorët "
-            "e formulës së publikuar, që u trajnuan edhe me tenderët që vlerësohen."
-            if after_award is not None
-            else ""
-        )
-        + " Disa statistika krahasuese (renditja e vlerës, numri i tenderëve të autoritetit "
-        "kontraktues) llogariten mbi tërë të dhënat, pa ankesa. Intervalet trajtojnë tenderët "
-        "si të pavarur dhe mbajnë peshat të fiksuara, prandaj janë pak më të ngushta se "
-        "pasiguria e vërtetë. Plani i provës u shkrua para ritrajnimit të detektorëve, por "
-        "ankesat e të gjitha viteve ishin parë më herët. Mungesa e ankesës nuk provon se "
-        "tenderi ishte i rregullt."
+        f"Në vitin 2025, {fmt_number(rate_2025, 1)}% e tenderëve kishin ankesë. "
+        "Për një renditje të rastësishme do të prisnim një AP afër kësaj pjese. "
+        "Rreshtat me shënimin «pas planit» janë krahasime të shtuara më vonë."
     )
+    with st.expander("A jep rezultate më të mira kombinimi i katër detektorëve?"):
+        st.info(
+            "**Përfundimi varet nga matja.**\n\n"
+            f"**Në të gjithë listën**, sipas AP, kombinimi me mesatare {verdict} "
+            "detektorin e veçantë me rezultatin më të mirë të vitit paraprak. "
+            f"Në vitet 2022–2024 diferenca mesatare e AP ishte "
+            f"{_signed(ensemble_vs_single['difference'], 3)} (intervali 95%: "
+            f"{_signed(ensemble_vs_single['low'], 3)} deri {_signed(ensemble_vs_single['high'], 3)})."
+            + precision_note
+        )
+        if posthoc and chosen_family == "knn":
+            st.write(
+                f"Në vitin 2025, detektori që përdorëm për krahasim ishte {chosen}. "
+                "Mesatarja e katër rezultateve individuale është një krahasim tjetër. "
+                f"Në vitet 2022–2024 kjo mesatare e AP ishte "
+                f"{fmt_number(posthoc['average_member_of_mean4'], 3)}, ndërsa "
+                f"AP e kombinimit ishte {fmt_number(macro['mean4'], 3)}."
+            )
+        st.write(
+            "Në një test tjetër, përdorëm ankesat e viteve të kaluara për të përcaktuar "
+            "sa peshë t’i jepnim secilit sinjal. Krahasuar me formulën fillestare, "
+            f"AP ndryshoi me {_signed(weighted_vs_formula['difference'], 3)} "
+            f"(intervali 95%: {_signed(weighted_vs_formula['low'], 3)} deri "
+            f"{_signed(weighted_vs_formula['high'], 3)})."
+        )
+    after_award = macro.get("published_formula_after_award")
+    with st.expander("Pse rreshti i fundit nuk vlen për parashikim?"):
+        st.caption(
+            "Ai përdor fusha që njihen pas dhënies së kontratës. Për shembull, "
+            "ankesa mund ta vonojë vendimin. Ditët e pritjes mund të pasqyrojnë "
+            "një ankesë që tashmë ka ndodhur, ndaj nuk e parashikojnë atë."
+        )
+        if after_award is not None:
+            st.write(
+                "Me po ato fusha, por me detektorë të trajnuar vetëm në vitet e kaluara, "
+                f"formula arriti AP {fmt_number(after_award, 3)}. Në variantin e publikuar "
+                "detektorët kishin parë gjatë trajnimit edhe tenderët e testit."
+            )
+        st.write(
+            "Për krahasimin vjetor i trajnuam detektorët me vitet e mëparshme dhe përdorëm "
+            "të dhënat që njiheshin para vendimit. Disa tregues, si renditja sipas vlerës "
+            "dhe numri i tenderëve të një institucioni, u llogaritën mbi tërë arkivin pa "
+            "përdorur ankesat."
+        )
+        st.caption(
+            "Për intervalet i trajtuam tenderët si të pavarur dhe i mbajtëm peshat fikse. "
+            "Kjo mund ta nënvlerësojë pasigurinë. Planin e testit e hartuam para ritrajnimit "
+            "të detektorëve, por ankesat e të gjitha viteve i kishim parë më herët."
+        )
     if posthoc:
-        with st.expander("Sa tenderë me ankesë ka në listat me gjatësi të ndryshme? (2025)"):
+        with st.expander(
+            "Si ndryshon përqindja e tenderëve me ankesë kur zgjerojmë listën? (2025)"
+        ):
             curve = posthoc["per_year"]["2025"]
             curve_rows = [
                 {
@@ -441,7 +520,7 @@ if signal_study:
                 "Pjesa e tenderëve me ankesë kur përzgjidhet 1%, 2%, 5%, 10% ose 20% e parë "
                 "e vitit 2025. Viti 2025 ishte parë më herët, prandaj shifrat janë përshkruese."
             )
-    with st.expander("Sa shpesh kanë ankesë tenderët e çdo rregulli? (2020–2024)"):
+    with st.expander("Sa shpesh patën ankesë tenderët që shënoi secili rregull? (2020–2024)"):
         rules = signal_study["rules_2020_2024"]
         rule_rows = [
             {
@@ -473,11 +552,10 @@ if signal_study:
             use_container_width=True,
         )
         st.caption(
-            f"Mesatarja: {fmt_number(100 * rules['complaint_rate'], 1)}% e "
-            f"{fmt_number(rules['tenders'])} tenderëve kanë ankesë. Tenderët me një ofertues "
-            "kanë rrallë ankesë, sepse ankesën e paraqet zakonisht një ofertues që humb. Kjo "
-            "tregon kufirin e ankesës si shenjë suksesi: ajo nuk i sheh rreziqet ku nuk ka "
-            "konkurrencë. Peshat e rregullave nuk u ndryshuan."
+            f"Nga {fmt_number(rules['tenders'])} tenderë, {fmt_number(100 * rules['complaint_rate'], 1)}% "
+            "kishin ankesë. Ankesat janë të rralla kur ka vetëm një ofertues. Zakonisht "
+            "ankohet një ofertues që humb. Prandaj vetëm nga ankesat është e vështirë "
+            "të vlerësojmë mungesën e konkurrencës. Peshat e rregullave mbetën të njëjta."
         )
     st.divider()
 
@@ -500,20 +578,13 @@ for report_name, report_title, download_name in REGISTRATION_REPORTS:
     if not registration:
         continue
     if not registration_header_shown:
-        st.subheader("A gjenden tenderët me ankesë të regjistruar?")
+        st.subheader("Cili version gjeti më shumë tenderë me ankesë?")
         st.write(
-            "Këtu suksesi është përzgjedhja e një tenderi për të cilin është regjistruar "
-            "ankesë në OSHP. Ankesa numërohet pavarësisht nëse është në shqyrtim, është "
-            "tërhequr, është refuzuar ose ka sjellë korrigjim. Kjo mat përputhjen me rastet "
-            "e regjistruara."
+            "Krahasoni rreshtat e të njëjtit vit me po aq dosje për shqyrtim. "
+            "Shikoni sa tenderë me ankesë gjeti secili version. Numërojmë edhe ankesat "
+            "e tërhequra, të refuzuara ose ende në shqyrtim."
         )
         registration_header_shown = True
-    st.markdown(f"**{report_title}**")
-    st.caption(
-        registration["scope_sq"]
-        .replace("Modeli i përditësuar", "Modeli v2")
-        .replace("tenderë të arkivit", "tenderë në të dhëna")
-    )
     rows = []
     for row in registration["comparisons"]:
         m = row["metrics"]
@@ -532,20 +603,6 @@ for report_name, report_title, download_name in REGISTRATION_REPORTS:
                 else None,
             }
         )
-    st.dataframe(
-        fmt_columns(
-            pd.DataFrame(rows),
-            {
-                "Tenderë të përzgjedhur": 0,
-                "Me ankesë të regjistruar": 0,
-                "Mbulimi i ankesave (%)": 1,
-                "Pjesa e tenderëve të përzgjedhur (%)": 1,
-                "Me ankesë brenda përzgjedhjes (%)": 1,
-            },
-        ),
-        hide_index=True,
-        use_container_width=True,
-    )
     # The stored conclusion is not repeated: its figures are written by hand in the frozen
     # report and one range disagrees with the table. The figures below come from the rows.
     rows_95 = [
@@ -553,107 +610,127 @@ for report_name, report_title, download_name in REGISTRATION_REPORTS:
         for item in registration["comparisons"]
         if item["year"] == 2025 and "95%" in _method_text(item["method_sq"], report_name)
     ]
-    if rows_95:
-        shares = [100 * item["metrics"]["workload_fraction"] for item in rows_95]
-        low, high = fmt_number(min(shares), 1), fmt_number(max(shares), 1)
-        st.info(
-            "Me synimin e mbulimit 95%, në vitin 2025 lista përmban "
-            f"{low if low == high else low + '–' + high}% të tenderëve "
-            "(tabela më lart). Këto janë matje të mbulimit të ankesave të regjistruara, jo "
-            "saktësi e zbulimit të mashtrimit."
-        )
-    st.caption(
-        "Mbulimi tregon sa tenderë me ankesë u gjetën. Madhësia e përzgjedhjes tregon "
-        "punën që kërkohet për shqyrtim. Mungesa e ankesës në regjistër nuk provon se "
-        "tenderi ishte i rregullt. Të dhënat mund të përmbajnë ndryshime pas ankesës; kjo "
-        "provë nuk rindërton parashikime të kryera përpara saj."
-    )
-    st.download_button(
-        f"Shkarko vlerësimin: {report_title[0].lower() + report_title[1:]}",
-        data=(paths.MODELS / report_name).read_bytes(),
-        file_name=download_name,
-        mime="application/json",
-        key=f"download-{report_name}",
-    )
-    st.divider()
-
-if registration_header_shown:
-    st.subheader("Kufizimet e modelit të ankesave (CatBoost, versioni 2)")
-    st.markdown(
-        "- Modeli u trajnua me tenderët e viteve 2020–2024. Viti 2025 është i vetmi vit i "
-        "matur pas trajnimit, por ishte parë më herët; prandaj nuk është provë e paprekur.\n"
-        "- Grupi i vitit 2026 është shumë i vogël për përfundime.\n"
-        "- Historiku i ofertuesve njihet vetëm pas hapjes së ofertave; disa ankesa e "
-        "paraprijnë atë moment.\n"
-        "- Ankesa e regjistruar nuk është konstatim shkeljeje. Mungesa e ankesës nuk provon "
-        "se tenderi ishte i rregullt.\n"
-        "- Tenderët me një ofertues rrallë kanë ankesë; modeli nuk i sheh rreziqet ku nuk ka "
-        "konkurrencë."
-    )
-    st.divider()
-
-if external:
-    st.subheader("Provat e mëparshme: urdhra korrigjues")
-    st.caption(
-        "Modelet krahasohen me renditjen fillestare dhe me renditjen sipas vlerës. "
-        "Çdo provë tregon modelin dhe grupin përkatës. Testet e mëparshme u përdorën më pas "
-        "për zhvillimin e modelit pasardhës; grupi i fundit mbeti i papërdorur deri te "
-        "vlerësimi. U verifikuan urdhra të OSHP-së për anulim, korrigjim ose rivlerësim brenda "
-        "180 ditëve."
-    )
-    for study in external["studies"]:
-        st.markdown(f"**{study['title_sq']}**")
-        st.caption(
-            study["scope_sq"]
-            .replace("kandidatit të ri", "modelit pasardhës")
-            .replace("Kandidati i ri", "Modeli pasardhës")
-        )
-        display_rows = []
-        for row in study["rows"]:
-            metrics = study["results"]["strategies"][row["strategy"]][str(row["budget"])]
-            display_rows.append(
-                {
-                    "method_sq": row["method_sq"],
-                    "budget": row["budget"],
-                    "confirmed": metrics["verified_corrective"],
-                    "unresolved": metrics["unresolved"],
-                }
+    with st.expander(report_title):
+        if "v2" in report_name:
+            st.write(
+                "Versioni v2 merr parasysh kush ka ofertuar në të kaluarën, ankesat e "
+                "mëparshme të ofertuesve dhe tenderët e ngjashëm. Në testet e viteve "
+                "2022–2024 kërkuam sa dosje duheshin për të gjetur 80–95% të tenderëve me ankesë."
             )
-        table = pd.DataFrame(display_rows)
-        table = table.rename(
-            columns={
-                "method_sq": "Metoda",
-                "budget": "Tenderë për shqyrtim",
-                "confirmed": "Me urdhër të verifikuar",
-                "unresolved": "Të pazgjidhur",
-            }
-        )
+        else:
+            st.write(
+                "Për versionin v1 përdorëm vitet 2020–2023 për trajnim dhe vitin 2024 për "
+                "përzgjedhje. Pastaj e trajnuam sërish me të pesë vitet."
+            )
         st.dataframe(
             fmt_columns(
-                table,
-                {"Tenderë për shqyrtim": 0, "Me urdhër të verifikuar": 0, "Të pazgjidhur": 0},
+                pd.DataFrame(rows),
+                {
+                    "Tenderë të përzgjedhur": 0,
+                    "Me ankesë të regjistruar": 0,
+                    "Mbulimi i ankesave (%)": 1,
+                    "Pjesa e tenderëve të përzgjedhur (%)": 1,
+                    "Me ankesë brenda përzgjedhjes (%)": 1,
+                },
             ),
             hide_index=True,
             use_container_width=True,
         )
-    st.caption(
-        "Dokumentet u shqyrtuan me asistentë të inteligjencës artificiale, pa parë renditjen. "
-        "Etiketat nuk janë certifikuar nga ekspertë njerëzorë të pavarur. Rastet e pazgjidhura "
-        "kanë dokumente të padisponueshme dhe nuk trajtohen si rezultate negative."
+        if rows_95:
+            shares = [100 * item["metrics"]["workload_fraction"] for item in rows_95]
+            low, high = fmt_number(min(shares), 1), fmt_number(max(shares), 1)
+            st.info(
+                "Me synimin 95% duhej të shqyrtonim "
+                f"{low if low == high else low + '–' + high}% të tenderëve të vitit 2025. "
+                "Kjo përqindje tregon madhësinë e listës krahasuar me të gjithë tenderët e atij viti."
+            )
+        st.caption(
+            registration["scope_sq"]
+            .replace("Modeli i përditësuar", "Modeli v2")
+            .replace("tenderë të arkivit", "tenderë në të dhëna")
+        )
+        st.download_button(
+            "Shkarko rezultatet e krahasimit (JSON)",
+            data=(paths.MODELS / report_name).read_bytes(),
+            file_name=download_name,
+            mime="application/json",
+            key=f"download-{report_name}",
+        )
+
+if registration_header_shown:
+    st.subheader("Cilat janë kufizimet e modelit të ankesave?")
+    st.markdown(
+        "- **A ka pasur shkelje?** Këtë duhet ta verifikojmë në dokumente. "
+        "Një ankesë mund të jetë e pabazuar. Kur ka vetëm një ofertues, ankesat janë të rralla "
+        "edhe nëse konkurrenca meriton shqyrtim.\n"
+        "- **A do ta kishim ditur para ankesës?** Disa ankesa bëhen para hapjes së ofertave. "
+        "Atëherë ende nuk e dimë kush ka ofertuar. Arkivi mund të përmbajë të dhëna "
+        "të ndryshuara pas ankesës.\n"
+        "- **A do të përsëritet rezultati?** Modelin v2 e trajnuam me vitet 2020–2024. "
+        "Viti 2025 mbeti jashtë trajnimit, por disa rezultate i kishim parë më herët. "
+        "Për vitin 2026 kemi shumë pak të dhëna për një përfundim të sigurt."
     )
-    st.info(
-        "Këto rezultate matin gjetjen e urdhrave korrigjues në të dhëna. Nuk matin saktësinë e "
-        "zbulimit të mashtrimit. Fushat e përmbledhura mund të jenë ndryshuar pas vendimit. "
-        "Në provën e fundit, modeli me kontekstin e tregut dha rezultat më të dobët dhe "
-        "nuk u përzgjodh për përdorim. Modeli i mëparshëm i renditjes (CatBoost) mbetet "
-        "eksperimental; mungesa e një urdhri nuk e provon rregullsinë e tenderit."
-    )
-    st.download_button(
-        "Shkarko raportin e provës",
-        data=(paths.MODELS / "review_evaluation.json").read_bytes(),
-        file_name="vleresimi-i-renditjes.json",
-        mime="application/json",
-    )
+
+if external:
+    with st.expander("Testet e mëparshme për urdhrat korrigjues të OSHP-së"):
+        st.write(
+            "Këtu kërkuam një rezultat tjetër. A urdhëroi OSHP-ja anulim, korrigjim ose "
+            "rivlerësim brenda 180 ditëve? Krahasuam modelet me renditjen fillestare "
+            "dhe me renditjen sipas vlerës. Vetëm grupin e fundit e ruajtëm pa e parë deri në "
+            "testin përfundimtar. Rezultatet e tjera ndihmuan në zhvillimin e modelit pasardhës."
+        )
+        for study in external["studies"]:
+            st.markdown(f"**{study['title_sq']}**")
+            st.caption(
+                study["scope_sq"]
+                .replace("kandidatit të ri", "modelit pasardhës")
+                .replace("Kandidati i ri", "Modeli pasardhës")
+            )
+            display_rows = []
+            for row in study["rows"]:
+                metrics = study["results"]["strategies"][row["strategy"]][str(row["budget"])]
+                display_rows.append(
+                    {
+                        "method_sq": row["method_sq"],
+                        "budget": row["budget"],
+                        "confirmed": metrics["verified_corrective"],
+                        "unresolved": metrics["unresolved"],
+                    }
+                )
+            table = pd.DataFrame(display_rows)
+            table = table.rename(
+                columns={
+                    "method_sq": "Metoda",
+                    "budget": "Tenderë për shqyrtim",
+                    "confirmed": "Me urdhër të verifikuar",
+                    "unresolved": "Të pazgjidhur",
+                }
+            )
+            st.dataframe(
+                fmt_columns(
+                    table,
+                    {"Tenderë për shqyrtim": 0, "Me urdhër të verifikuar": 0, "Të pazgjidhur": 0},
+                ),
+                hide_index=True,
+                use_container_width=True,
+            )
+        st.caption(
+            "Dokumentet i shqyrtuam me ndihmën e inteligjencës artificiale pa parë renditjen. "
+            "Rezultatet nuk janë certifikuar nga ekspertë të pavarur. Kur dokumentet mungojnë, "
+            "rasti mbetet i pazgjidhur dhe nuk llogaritet si rast pa urdhër."
+        )
+        st.info(
+            "Rezultatet tregojnë sa urdhra korrigjues gjetëm. Nuk matin saktësinë e "
+            "zbulimit të mashtrimit. Të dhënat mund të kenë ndryshuar pas vendimit. "
+            "Modeli që përdori të dhënat e tregut dha rezultat më të dobët dhe nuk u zgjodh. "
+            "Modeli i mëparshëm (CatBoost) mbetet eksperimental."
+        )
+        st.download_button(
+            "Shkarko raportin e testimit (JSON)",
+            data=(paths.MODELS / "review_evaluation.json").read_bytes(),
+            file_name="vleresimi-i-renditjes.json",
+            mime="application/json",
+        )
     st.divider()
 
 report = cached_validation_report()
@@ -686,13 +763,13 @@ calib = report.get("supervised_calibration") or {}
 baseline = report.get("rule_only_baseline_and_confusion") or {}
 
 st.warning(
-    "Kontrollet teknike më poshtë matin qëndrueshmërinë dhe përputhjen me rregullat. "
-    "Ato nuk përdorin etiketa të pavarura të mashtrimit dhe nuk matin sa saktë zbulohet ai."
+    "Kontrollet e mëposhtme i përkasin analizës fillestare. Ato matin qëndrueshmërinë "
+    "e listave dhe përputhjen me rregullat. Nuk përdorëm etiketa të pavarura për mashtrim."
 )
 c1, c2, c3 = st.columns(3)
 c1.metric("Tenderë të vlerësuar", fmt_number(report.get("n_records")))
 c2.metric(
-    "Veçoritë hyrëse të modeleve",
+    "Tregues për çdo tender",
     str(report.get("n_features", "—")),
     help="Veçoritë numerike që modelet statistikore përdorin për çdo tender. "
     "Nuk janë të njëjtat me treguesit e rregullave të paraqitur te faqja «Sinjalet për "
@@ -719,12 +796,10 @@ with tab_agreement:
         else "shumicën e modeleve"
     )
     st.caption(
-        "Grafiku krahason tenderët e përzgjedhur sipas rregullave "
-        f"(pikët ≥ {rule_threshold_text}) me ata sipas pikëve të kombinuara "
-        f"(≥ {ensemble_threshold_text}). Rregullat janë edhe pjesë e kombinimit, ndaj ky "
-        "krahasim nuk është verifikim i pavarur. Ky prag është më i gjerë se lista «I "
-        "pazakontë sipas modeleve të pambikëqyrura» te faqja «Anomalitë», ku tenderi duhet "
-        f"të jetë në 5% e parë për të paktën {agreement_text}."
+        "Këtu kthehemi te analiza fillestare. Grafiku krahason dy lista. Në të parën hyjnë "
+        f"tenderët me të paktën {rule_threshold_text} pikë sipas rregullave. Në të dytën "
+        f"hyjnë ata me të paktën {ensemble_threshold_text} pikë të kombinuara. "
+        "Të dyja listat përdorin rregullat, ndaj krahasimi nuk është kontroll i pavarur."
     )
     if not confusion:
         st.info("Krahasimi me rregullat nuk është i disponueshëm.")
@@ -765,9 +840,9 @@ with tab_agreement:
         fig.update_xaxes(tickformat=",~f")
         st.plotly_chart(fig, use_container_width=True)
         st.caption(
-            f"Pragu i pikëve sipas rregullave: {rule_threshold_text} · "
-            f"Pragu i pikëve të kombinuara: {ensemble_threshold_text}. "
-            "Këto pragje janë përcaktuar për analizën; nuk janë kufij ligjorë."
+            "Këto pragje i zgjodhëm për analizën. Ato nuk janë kufij ligjorë. Te «Anomalitë», "
+            "sinjali «Tender i pazakontë sipas modeleve» ka kusht tjetër. Së paku "
+            f"{agreement_text} duhet ta renditin tenderin ndër 5% më të pazakontët."
         )
         ensemble_only_share = baseline.get("pct_ensemble_that_is_ml_only")
         if isinstance(ensemble_only_share, (int, float)):
@@ -779,18 +854,19 @@ with tab_agreement:
                 "rule_only_demoted_by_ensemble", 0
             )
             nested = (
-                " Të gjithë tenderët e sinjalizuar nga rregullat janë edhe mbi pragun e pikëve "
-                "të kombinuara. Pra, njëri grup përfshihet brenda tjetrit, por numri i tenderëve ndryshon ndjeshëm."
+                " Të gjithë tenderët e listës së parë gjenden edhe në të dytën."
                 if confusion.get("rule_only_demoted_by_ensemble", 0) == 0
                 else ""
             )
             st.info(
-                f"{fmt_number(ensemble_only_share * 100, 1)}% e tenderëve mbi pragun e pikëve të kombinuara "
-                "nuk e kalojnë pragun e rregullave. Kjo tregon dallim në përzgjedhje, "
-                "jo shkelje të reja të zbuluara. "
-                f"Pragu {ensemble_threshold_text} i pikëve të kombinuara përfshin "
-                f"{fmt_number(100 * ensemble_set / max(total, 1), 1)}% të tenderëve, ndërsa pragu "
-                f"i rregullave {fmt_number(100 * rule_set / max(total, 1), 1)}%." + nested
+                f"Me rregullat përzgjodhëm **{fmt_number(rule_set)}** tenderë "
+                f"({fmt_number(100 * rule_set / max(total, 1), 1)}% të totalit). "
+                f"Me pikët e kombinuara përzgjodhëm **{fmt_number(ensemble_set)}** "
+                f"({fmt_number(100 * ensemble_set / max(total, 1), 1)}% të totalit)." + nested
+            )
+            st.caption(
+                f"Nga tenderët e listës së dytë, {fmt_number(ensemble_only_share * 100, 1)}% "
+                "nuk hynë në listën e parë. Pa i shqyrtuar dosjet nuk dimë sa prej tyre kanë shkelje."
             )
         with st.expander("Shifrat e krahasimit"):
             st.dataframe(
@@ -814,9 +890,9 @@ with tab_agreement:
 with tab_stability:
     st.subheader("A përzgjidhen të njëjtët tenderë kur analiza përsëritet?")
     st.caption(
-        "Modelet trajnohen sërish me mostra të të dhënave. Treguesi Jaccard krahason "
-        "grupet e tenderëve të përzgjedhur: 0 = asnjë tender i përbashkët; "
-        "1 = grupe të njëjta. Qëndrueshmëria nuk tregon nëse sinjalet janë të sakta."
+        "E trajnojmë modelin disa herë me mostra të ndryshme dhe krahasojmë listat. "
+        "Treguesi Jaccard është 1 kur listat kanë po të njëjtët tenderë dhe 0 kur nuk kanë "
+        "asnjë tender të përbashkët. Edhe një model i qëndrueshëm mund të gabojë."
     )
     stability_rows = [
         {
@@ -877,8 +953,8 @@ with tab_stability:
     if quantiles:
         st.subheader("Sa tenderë përzgjidhen kur ndryshon pragu?")
         st.caption(
-            "Një prag më i lartë e shkurton listën për shqyrtim. Kushti për përputhjen "
-            "ndërmjet modeleve mbetet i njëjtë; ndryshon vetëm pragu i renditjes."
+            "Këtu ndryshojmë sa tenderë marrim nga kreu i renditjes së secilit model. "
+            "Numri i modeleve që duhet të pajtohen mbetet i njëjtë."
         )
         sensitivity_rows = [
             {
@@ -907,28 +983,29 @@ with tab_stability:
             (v for v in quantiles.values() if abs(v.get("quantile", 0) - 0.95) < 1e-9), None
         )
         st.caption(
-            "Pragu 95% veçon 5% e parë në secilin model. Tenderi përzgjidhet kur të paktën "
-            f"{agreement_text} e vendosin në këtë pjesë"
+            "Në këtë tabelë, pragu 95% do të thotë që marrim 5% e parë të renditjes së "
+            f"secilit model. Një tender hyn në listë kur së paku {agreement_text} e renditin aty."
             + (
-                f"; prandaj lista përmban {fmt_number(100 * at_95['flagged_share'], 1)}% të "
+                f" Kështu, lista përmban {fmt_number(100 * at_95['flagged_share'], 1)}% të "
                 f"tenderëve ({fmt_number(at_95['flagged_count'])})."
                 if at_95 and at_95.get("flagged_share") is not None
-                else "."
+                else ""
             )
         )
 
 with tab_details:
     st.caption(
-        "Këto matje ndihmojnë shqyrtimin akademik. Një etiketë sipas rregullave është "
-        "një rezultat i llogaritur nga vetë sistemi, jo dëshmi e një shkeljeje të verifikuar."
+        "Këtu përdorim etiketat që vetë sistemi ua jep tenderëve sipas rregullave. "
+        "Një etiketë tregon nëse tenderi e kaloi pragun e pikëve. Për të verifikuar "
+        "një shkelje duhet të lexojmë dosjen."
     )
     with st.expander("Sa mirë i riprodhon modeli i klasifikimit etiketat sipas rregullave?"):
         st.markdown(
             "Gjatë vlerësimit të kryqëzuar (ang. cross-validation), të dhënat ndahen në pjesë për trajnim dhe testim. "
             "ROC-AUC dhe PR-AUC (sipërfaqet nën kurbën ROC dhe nën kurbën precizion–mbulim) "
             "krahasohen me etiketat sipas rregullave. Vlerat e larta "
-            "tregojnë se modeli i klasifikimit i riprodhon rregullat; ato nuk e matin zbulimin e "
-            "mashtrimit. Ky model përdoret për shpjegimin SHAP të rregullave."
+            "tregojnë se modeli i klasifikimit i riprodhon rregullat. Matjet nuk tregojnë "
+            "sa raste mashtrimi gjejmë. Me SHAP shohim çfarë ndikoi në rezultatin e këtij modeli."
         )
         st.caption(
             f"Pragu i etiketës sipas rregullave: {_metric_text(report.get('rule_label_threshold'), 1)}"
@@ -1003,8 +1080,8 @@ with tab_details:
         st.markdown(
             "Modelet ritrajnohen me më pak veçori hyrëse dhe renditjet e tyre krahasohen. "
             "Edhe kur përdoren vetëm fushat e njohura para rezultatit të procedurës, "
-            "vlerësimi bëhet me të njëjtët tenderë historikë; ai nuk provon se modeli do "
-            "të funksionojë në të ardhmen."
+            "testimi përdor po ata tenderë nga arkivi. Ende nuk dimë si do të funksionojë "
+            "modeli me tenderë të rinj."
         )
         subsets = (report.get("deployed_score_feature_ablation") or {}).get("subsets") or {}
         subset_labels = {

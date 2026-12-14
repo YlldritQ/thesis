@@ -1,0 +1,22 @@
+/* Mounted only in a rehearsal tab. Keep the main window free for the evidence. */
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {display:none !important}
+[data-testid="stMain"] .block-container {
+  padding:1.7rem clamp(1.2rem,4vw,4rem) calc(var(--prova-space, 290px) + 55vh);
+  max-width:1250px
+}
+.st-key-prova_panel {
+  position:fixed !important; z-index:995; bottom:14px; left:50%; transform:translateX(-50%);
+  width:min(900px,calc(100% - 28px)) !important; overflow:hidden; background:#10343e;
+  border-radius:18px; box-shadow:0 9px 38px #09253338,0 1px 4px #09253342;
+}
+.st-key-prova_panel iframe {display:block; width:100%; border:0}
+[data-prova-focus] {
+  outline:3px solid #008670 !important; outline-offset:5px; border-radius:7px;
+  box-shadow:0 0 0 9px #22b09f1a
+}
+[data-testid="stMain"] [role="tabpanel"] img {
+  max-height:calc(100dvh - var(--prova-space, 290px) - 84px); object-fit:contain;
+}
+@media (max-width:640px) {
+  .st-key-prova_panel {width:calc(100% - 16px) !important; bottom:8px; border-radius:13px}
+}
